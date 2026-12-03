@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.sql-comment-deletion'
 
-export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
     `${tmpDir}/before.sql`,
@@ -19,7 +19,7 @@ id BIGSERIAL PRIMARY KEY,`,
 CREATE TABLE users (
 id BIGSERIAL PRIMARY KEY,`,
   )
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.sql`, `${tmpDir}/after.sql`)
 
@@ -31,6 +31,7 @@ id BIGSERIAL PRIMARY KEY,`,
   await expect(beforeRows).toContainText('-- This is an sql comment')
   await expect(afterRows).toContainText('CREATE TABLE users')
   await expect(deletedRows).toHaveCount(1)
-  await expect(deletedRows.first()).toHaveText('-- This is an sql comment')
+  const firstDeletedRow = deletedRows.nth(0)
+  await expect(firstDeletedRow).toHaveText('-- This is an sql comment')
   await expect(insertedRows).toHaveCount(0)
 }

@@ -4,6 +4,7 @@ type LocatorExternal = ReturnType<TestApi['Locator']>
 
 export const name = 'diff.video-invalid-both'
 
+// Requires the integrated diff view and the editor workers that render its two sides.
 export const skip = 1
 
 const expectText = async (expect: TestApi['expect'], locator: LocatorExternal, value: string): Promise<void> => {

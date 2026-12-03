@@ -4,8 +4,6 @@ import { RendererProcess as RendererProcessRegistry, RendererWorker } from '@lvc
 import { handleMessagePort } from '../src/parts/HandleMessagePort/HandleMessagePort.ts'
 import * as RendererProcess from '../src/parts/RendererProcess/RendererProcess.ts'
 
-declare const MessageChannel: { new (): any }
-
 test('connects the view directly to the renderer process', async () => {
   const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 31)
   const { port1, port2 } = new MessageChannel()

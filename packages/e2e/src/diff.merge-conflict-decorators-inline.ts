@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.merge-conflict-decorators-inline'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const content = `<<<<<<< HEAD
 const value = 'current'
@@ -12,7 +12,7 @@ const value = 'incoming'
 
   await FileSystem.writeFile(`${tmpDir}/before.ts`, content)
   await FileSystem.writeFile(`${tmpDir}/after.ts`, content)
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.ts`, `${tmpDir}/after.ts`)
   await Command.execute('DiffView.setDiffMode', 'inline')

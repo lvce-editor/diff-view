@@ -44,3 +44,7 @@ export const sideBySide = (): string => {
 export const switchToDiff = (label: string): string => {
   return I18nString.i18nString(UiStrings.SwitchToDiff, { PH1: label })
 }
+
+export const searchMatchCount = (total: number): string => {
+  return I18nString.i18nString(UiStrings.SearchMatchCount, { PH1: String(total), PH2: String(total) })
+}

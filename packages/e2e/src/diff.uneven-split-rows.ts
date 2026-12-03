@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.uneven-split-rows'
 
-export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
     `${tmpDir}/before.tsx`,
@@ -37,7 +37,7 @@ export default function Home() {
 }
 `,
   )
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.tsx`, `${tmpDir}/after.tsx`)
 
@@ -52,7 +52,10 @@ export default function Home() {
   await expect(afterRows).toContainText("import HeaderSimple from '../components/HeaderSimple'")
   await expect(afterRows).toContainText("import Hero from '../components/Hero'")
   await expect(afterRows).toContainText('<h1>Hello!</h1>')
-  await expect(deletedRows.first()).toBeVisible()
-  await expect(insertedRows.first()).toBeVisible()
-  await expect(emptyLineNumbers.first()).toBeVisible()
+  const firstDeletedRow = deletedRows.nth(0)
+  await expect(firstDeletedRow).toBeVisible()
+  const firstInsertedRow = insertedRows.nth(0)
+  await expect(firstInsertedRow).toBeVisible()
+  const firstEmptyLineNumber = emptyLineNumbers.nth(0)
+  await expect(firstEmptyLineNumber).toBeVisible()
 }

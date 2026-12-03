@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.svelte-final-blank-line'
 
-export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
     `${tmpDir}/before.js`,
@@ -26,7 +26,7 @@ export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Worksp
 \tconst template_name = context.state.scope.root.unique('root'); // TODO infer name from parent
 `,
   )
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.js`, `${tmpDir}/after.js`)
 

@@ -16,16 +16,6 @@ const readImageContent = async (uri: string, protocol: string): Promise<unknown>
 export const loadImageSrc = async (uri: string): Promise<string> => {
   const protocol = getProtocol(uri)
   const content = await readImageContent(uri, protocol)
-  const blob = new (
-    globalThis as unknown as {
-      Blob: new (parts: readonly unknown[]) => unknown
-    }
-  ).Blob([content])
-  return (
-    globalThis as unknown as {
-      URL: {
-        createObjectURL(blob: unknown): string
-      }
-    }
-  ).URL.createObjectURL(blob)
+  const blob = new Blob([content as BlobPart])
+  return URL.createObjectURL(blob)
 }

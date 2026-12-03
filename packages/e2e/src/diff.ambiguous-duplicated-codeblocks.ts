@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.ambiguous-duplicated-codeblocks'
 
-const expectRowsToHaveText = async (expect: any, rows: any, texts: readonly string[]): Promise<void> => {
+const expectRowsToHaveText = async (expect: Parameters<Test>[0]['expect'], rows: ReturnType<Parameters<Test>[0]['Locator']>, texts: readonly string[]): Promise<void> => {
   for (let index = 0; index < texts.length; index += 1) {
     const expectedLocator0 = rows.nth(index)
     await expect(expectedLocator0).toHaveText(texts[index])
@@ -38,7 +38,7 @@ const block = `if (enabled) {
   cleanup()
 }`
 
-export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
     `${tmpDir}/before.ts`,
@@ -55,7 +55,7 @@ ${block}
 ${block}
 const afterAnchor = true`,
   )
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.ts`, `${tmpDir}/after.ts`)
 

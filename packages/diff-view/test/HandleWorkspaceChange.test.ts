@@ -6,10 +6,7 @@ import { handleWorkspaceChange } from '../src/parts/HandleWorkspaceChange/Handle
 test('handleWorkspaceChange returns state unchanged when content has not changed', async (): Promise<void> => {
   FileSystemWorker.registerMockRpc({
     'FileSystem.readFile': async (uri: string): Promise<string> => {
-      if (uri === 'file:///tmp/before.txt') {
-        return 'same content'
-      }
-      if (uri === 'file:///tmp/after.txt') {
+      if (uri === 'file:///tmp/before.txt' || uri === 'file:///tmp/after.txt') {
         return 'same content'
       }
       throw new Error(`unexpected uri: ${uri}`)

@@ -30,18 +30,19 @@ const shuffleLines = (lines: readonly string[]): string[] => {
   return shuffledLines
 }
 
+// Requires the integrated diff view and the editor workers that render its two sides.
 export const skip = 1
 
 export const name = 'diff.sorted-lines-and-shuffled-lines'
 
-export const test: Test = async ({ expect, FileSystem, Locator, Main, Workspace }) => {
+export const test: Test = async ({ Command, expect, FileSystem, Locator, Main }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const sortedLines = createSortedLines()
   const shuffledLines = shuffleLines(sortedLines)
 
   await FileSystem.writeFile(`${tmpDir}/file-1.txt`, `${sortedLines.join('\n')}\n`)
   await FileSystem.writeFile(`${tmpDir}/file-2.txt`, `${shuffledLines.join('\n')}\n`)
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await Main.openUri(`diff://${tmpDir}/file-1.txt<->${tmpDir}/file-2.txt`)
 

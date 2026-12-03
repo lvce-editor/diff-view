@@ -2,11 +2,11 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.emoji-status-replacement'
 
-export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/file-1.txt`, `status: 🚧 in progress`)
   await FileSystem.writeFile(`${tmpDir}/file-2.txt`, `status: ✅ in progress`)
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/file-1.txt`, `${tmpDir}/file-2.txt`)
 
@@ -17,6 +17,8 @@ export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Worksp
 
   await expect(beforePane).toContainText('status: 🚧 in progress')
   await expect(afterPane).toContainText('status: ✅ in progress')
-  await expect(beforeDeletion.first()).toBeVisible()
-  await expect(afterInsertion.first()).toBeVisible()
+  const firstBeforeDeletion = beforeDeletion.nth(0)
+  await expect(firstBeforeDeletion).toBeVisible()
+  const firstAfterInsertion = afterInsertion.nth(0)
+  await expect(firstAfterInsertion).toBeVisible()
 }

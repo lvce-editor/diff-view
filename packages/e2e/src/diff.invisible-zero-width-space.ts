@@ -2,13 +2,14 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.invisible-zero-width-space'
 
+// Requires the integrated diff view and the editor workers that render its two sides.
 export const skip = 1
 
-export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/file-1.txt`, `alpha beta`)
   await FileSystem.writeFile(`${tmpDir}/file-2.txt`, `alpha\u{200B}beta`)
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/file-1.txt`, `${tmpDir}/file-2.txt`)
 
@@ -17,6 +18,6 @@ export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Worksp
   const changedTokens = Locator('.DiffToken--changed')
 
   await expect(beforePane).toContainText('alpha beta')
-  await expect(afterPane).toContainText('alphabeta')
+  await expect(afterPane).toContainText('alpha\u{B}beta')
   await expect(changedTokens).toHaveCount(2)
 }

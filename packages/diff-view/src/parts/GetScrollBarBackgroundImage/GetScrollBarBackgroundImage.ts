@@ -78,7 +78,7 @@ const getScrollBarMarkerBackgroundImage = ({ color, end, start }: ScrollBarMarke
 }
 
 export const getScrollBarBackgroundImage = (inlineChanges: readonly InlineDiffChange[], totalLineCount: number): string => {
-  if (inlineChanges.length === 0 || totalLineCount === 0) {
+  if (totalLineCount === 0 || inlineChanges.length === 0) {
     return 'none'
   }
 

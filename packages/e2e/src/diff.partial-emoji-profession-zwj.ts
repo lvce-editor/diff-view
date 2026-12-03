@@ -2,11 +2,11 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.partial-emoji-profession-zwj'
 
-export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/file-1.txt`, `role: 🧑‍💻`)
   await FileSystem.writeFile(`${tmpDir}/file-2.txt`, `role: 🧑‍🎨`)
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/file-1.txt`, `${tmpDir}/file-2.txt`)
 
@@ -17,6 +17,8 @@ export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Worksp
 
   await expect(beforePane).toContainText('role: 🧑‍💻')
   await expect(afterPane).toContainText('role: 🧑‍🎨')
-  await expect(beforeDeletion.first()).toBeVisible()
-  await expect(afterInsertion.first()).toBeVisible()
+  const firstBeforeDeletion = beforeDeletion.nth(0)
+  await expect(firstBeforeDeletion).toBeVisible()
+  const firstAfterInsertion = afterInsertion.nth(0)
+  await expect(firstAfterInsertion).toBeVisible()
 }

@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.mode-switch-preserves-scroll'
 
+// Requires the integrated diff view and the editor workers that render its two sides.
 export const skip = 1
 
 const getLargeFileContent = (changedLine: string): string => {
@@ -13,11 +14,11 @@ const getLargeFileContent = (changedLine: string): string => {
   return lines.join('\n')
 }
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, getLargeFileContent('bottom before'))
   await FileSystem.writeFile(`${tmpDir}/after.txt`, getLargeFileContent('bottom after'))
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
   await Command.execute('DiffView.handleWheel', 9, 9_999_999)

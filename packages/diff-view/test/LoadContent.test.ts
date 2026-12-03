@@ -168,7 +168,7 @@ test('loadContent stores pane load errors instead of throwing', async (): Promis
 })
 
 test('loadContent sets image render mode when a side has an image extension', async (): Promise<void> => {
-  const createObjectUrlMock = jest.spyOn((globalThis as any).URL, 'createObjectURL').mockReturnValue('blob:before.png')
+  const createObjectUrlMock = jest.spyOn(URL, 'createObjectURL').mockReturnValue('blob:before.png')
   const diffWorkerRpc = DiffWorker.registerMockRpc({
     'Diff.diffInline': async (): Promise<readonly unknown[]> => {
       throw new Error('should not invoke diff worker for image panes')
@@ -359,7 +359,7 @@ test('loadContent resolves language ids and tokenizes both panes when syntax met
     },
   })
   const syntaxHighlightingWorkerRpc = {
-    dispose: (): void => {},
+    dispose: async (): Promise<void> => {},
     invocations: [] as unknown[][],
     invoke: async (method: string, ...params: readonly unknown[]): Promise<unknown> => {
       syntaxHighlightingWorkerRpc.invocations = [...syntaxHighlightingWorkerRpc.invocations, [method, ...params]]
@@ -377,9 +377,10 @@ test('loadContent resolves language ids and tokenizes both panes when syntax met
       }
       throw new Error(`unexpected method: ${method}`)
     },
-    set: (): void => {},
+    invokeAndTransfer: async (): Promise<void> => {},
+    send: (): void => {},
   }
-  SyntaxHighlightingWorker.set(syntaxHighlightingWorkerRpc as any)
+  SyntaxHighlightingWorker.set(syntaxHighlightingWorkerRpc)
 
   const state = {
     ...createDefaultState(),

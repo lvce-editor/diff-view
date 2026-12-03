@@ -2,12 +2,12 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.inline-scrolling'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const content = Array.from({ length: 900 }, (_, index) => `shared line ${index + 1}`).join('\n')
   await FileSystem.writeFile(`${tmpDir}/before.txt`, `${content}\nbottom before`)
   await FileSystem.writeFile(`${tmpDir}/after.txt`, `${content}\nbottom after`)
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
   await Command.execute('DiffView.setDiffMode', 'inline')

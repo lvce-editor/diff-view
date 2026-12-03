@@ -4,7 +4,7 @@ export const getProtocol = (uri: string): string => {
   if (!uri) {
     return 'file'
   }
-  const match = uri.match(protocolRegex)
+  const match = protocolRegex.exec(uri)
   if (match) {
     return match[1]
   }

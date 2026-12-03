@@ -40,10 +40,7 @@ export const readFile = async (uri: string): Promise<string> => {
   if (protocol === 'file') {
     return FileSystemWorker.readFile(toFileUri(uri))
   }
-  if (protocol === 'fetch') {
-    return RendererWorker.readFile(uri)
-  }
-  if (protocol === 'memfs') {
+  if (protocol === 'fetch' || protocol === 'memfs') {
     return RendererWorker.readFile(uri)
   }
   return readExtensionFile(protocol, uri)

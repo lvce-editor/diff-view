@@ -1,12 +1,12 @@
 import { expect, jest, test } from '@jest/globals'
 import { ViewletCommand } from '@lvce-editor/constants'
 import { createMockRpc } from '@lvce-editor/rpc'
+import { RendererProcess } from '@lvce-editor/rpc-registry'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as DiffType from '../src/parts/DiffType/DiffType.ts'
 import * as DiffViewStates from '../src/parts/DiffViewStates/DiffViewStates.ts'
 import * as InputName from '../src/parts/InputName/InputName.ts'
 import * as Render2 from '../src/parts/Render2/Render2.ts'
-import * as RendererProcess from '../src/parts/RendererProcess/RendererProcess.ts'
 
 test('render2 queues renderer commands and returns a lightweight commit marker', async () => {
   const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 17)

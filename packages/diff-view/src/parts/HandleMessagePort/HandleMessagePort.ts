@@ -1,6 +1,5 @@
 import { PlainMessagePortRpc } from '@lvce-editor/rpc'
-import { RendererWorker } from '@lvce-editor/rpc-registry'
-import * as RendererProcess from '../RendererProcess/RendererProcess.ts'
+import { RendererWorker, RendererProcess } from '@lvce-editor/rpc-registry'
 
 export const handleMessagePort = async (port: MessagePort, viewletCommandMap: Readonly<Record<string, unknown>>, setAsRendererProcess = true): Promise<void> => {
   const executeViewletCommand = async (uid: number, command: string, ...args: readonly unknown[]): Promise<void> => {

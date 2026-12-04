@@ -1,5 +1,6 @@
 import { ViewletCommand } from '@lvce-editor/constants'
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
+import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import type { VisibleLine } from '../VisibleLine/VisibleLine.ts'
 import * as CursorConstants from '../CursorConstants/CursorConstants.ts'
 import { getDiffRowMap } from '../GetDiffRowMap/GetDiffRowMap.ts'
@@ -18,10 +19,12 @@ const getEmptyLineNumberHeights = (visibleLines: readonly VisibleLine[], itemHei
       continue
     }
 
-    if (emptyLineCount > 0) {
-      heights.push(emptyLineCount * itemHeight)
-      emptyLineCount = 0
+    if (emptyLineCount === 0) {
+      continue
     }
+
+    heights.push(emptyLineCount * itemHeight)
+    emptyLineCount = 0
   }
 
   if (emptyLineCount > 0) {
@@ -40,7 +43,7 @@ const getEmptyLineNumberCss = (visibleLinesLeft: readonly VisibleLine[], visible
     .join('\n\n')
 }
 
-export const renderCss = (oldState: DiffViewState, newState: DiffViewState): any => {
+export const renderCss = (oldState: DiffViewState, newState: DiffViewState): RenderCommand => {
   const {
     deltaY,
     finalDeltaY,

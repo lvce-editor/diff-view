@@ -1,13 +1,13 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'sample.diff-editor-replacement'
+export const name = 'viewlet.diff-editor-replacement'
 
-export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/file-1.txt`, `abc`)
   await FileSystem.writeFile(`${tmpDir}/file-2.txt`, `def`)
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
 
   // act
   await DiffView.open(`${tmpDir}/file-1.txt`, `${tmpDir}/file-2.txt`)

@@ -9,13 +9,13 @@ const getLargeFileContent = (bottomLine: string): string => {
   return lines.join('\n')
 }
 
-export const name = 'diff.diff-editor-scrolling'
+export const name = 'viewlet.diff-editor-scrolling'
 
-export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/file-1.txt`, getLargeFileContent('bottom change before'))
   await FileSystem.writeFile(`${tmpDir}/file-2.txt`, getLargeFileContent('bottom change after'))
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/file-1.txt`, `${tmpDir}/file-2.txt`)
 

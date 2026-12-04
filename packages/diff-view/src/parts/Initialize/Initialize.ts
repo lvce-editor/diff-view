@@ -38,17 +38,18 @@ export const initialize = async (): Promise<void> => {
     initializeTextMeasurementWorker(),
   ])
 
-  if (TextMeasurementWorker && typeof TextMeasurementWorker.invoke === 'function') {
-    const ids = getKeys()
-    for (const id of ids) {
-      const stateTuple = getDiffViewState(id)
-      if (!stateTuple) {
-        continue
-      }
-      const charWidth = await measureCharWidth(stateTuple.newState)
-      if (charWidth) {
-        setDiffViewState(id, stateTuple.oldState, { ...stateTuple.newState, charWidth })
-      }
+  if (!TextMeasurementWorker || typeof TextMeasurementWorker.invoke !== 'function') {
+    return
+  }
+  const ids = getKeys()
+  for (const id of ids) {
+    const stateTuple = getDiffViewState(id)
+    if (!stateTuple) {
+      continue
+    }
+    const charWidth = await measureCharWidth(stateTuple.newState)
+    if (charWidth) {
+      setDiffViewState(id, stateTuple.oldState, { ...stateTuple.newState, charWidth })
     }
   }
 }

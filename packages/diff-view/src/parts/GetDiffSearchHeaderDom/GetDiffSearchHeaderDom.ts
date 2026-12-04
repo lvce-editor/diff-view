@@ -47,7 +47,7 @@ export const getDiffSearchHeaderDom = (contentLeft: string, contentRight: string
     {
       childCount: 0,
       className: 'DiffSearchMatchCount',
-      text: `${total} of ${total}`,
+      text: DiffStrings.searchMatchCount(total),
       type: VirtualDomElements.Div,
     },
   ]

@@ -2,13 +2,13 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.open-second-diff-clears-old-content'
 
-export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before-a.txt`, 'old before')
   await FileSystem.writeFile(`${tmpDir}/after-a.txt`, 'old after')
   await FileSystem.writeFile(`${tmpDir}/before-b.txt`, 'new before')
   await FileSystem.writeFile(`${tmpDir}/after-b.txt`, 'new after')
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before-a.txt`, `${tmpDir}/after-a.txt`)
 

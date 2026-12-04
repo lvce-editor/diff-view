@@ -7,14 +7,14 @@ const getLines = (content: string): readonly string[] => {
   return content.split('\n')
 }
 
-const clamp = (value: number, min: number, max: number): number => {
-  return Math.min(Math.max(value, min), max)
+const clamp = (value: number, max: number): number => {
+  return Math.min(Math.max(value, 0), max)
 }
 
 const setCursor = (state: DiffViewState, cursorColumnIndex: number, cursorRowIndex: number): DiffViewState => {
   const lines = getLines(state.contentRight)
-  const nextCursorRowIndex = clamp(cursorRowIndex, 0, lines.length - 1)
-  const nextCursorColumnIndex = clamp(cursorColumnIndex, 0, lines[nextCursorRowIndex].length)
+  const nextCursorRowIndex = clamp(cursorRowIndex, lines.length - 1)
+  const nextCursorColumnIndex = clamp(cursorColumnIndex, lines[nextCursorRowIndex].length)
   if (state.rightEditor.cursorColumnIndex === nextCursorColumnIndex && state.rightEditor.cursorRowIndex === nextCursorRowIndex) {
     return state
   }
@@ -43,8 +43,8 @@ export const moveCursorLeft = (state: DiffViewState): DiffViewState => {
 
 export const moveCursorRight = (state: DiffViewState): DiffViewState => {
   const lines = getLines(state.contentRight)
-  const cursorRowIndex = clamp(state.rightEditor.cursorRowIndex, 0, lines.length - 1)
-  const cursorColumnIndex = clamp(state.rightEditor.cursorColumnIndex, 0, lines[cursorRowIndex].length)
+  const cursorRowIndex = clamp(state.rightEditor.cursorRowIndex, lines.length - 1)
+  const cursorColumnIndex = clamp(state.rightEditor.cursorColumnIndex, lines[cursorRowIndex].length)
   if (cursorColumnIndex < lines[cursorRowIndex].length) {
     return setCursor(state, cursorColumnIndex + 1, cursorRowIndex)
   }
@@ -68,6 +68,6 @@ export const moveCursorToStartOfLine = (state: DiffViewState): DiffViewState => 
 
 export const moveCursorToEndOfLine = (state: DiffViewState): DiffViewState => {
   const lines = getLines(state.contentRight)
-  const cursorRowIndex = clamp(state.rightEditor.cursorRowIndex, 0, lines.length - 1)
+  const cursorRowIndex = clamp(state.rightEditor.cursorRowIndex, lines.length - 1)
   return setCursor(state, lines[cursorRowIndex].length, cursorRowIndex)
 }

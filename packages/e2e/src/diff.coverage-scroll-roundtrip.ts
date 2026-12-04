@@ -6,12 +6,12 @@ const getContent = (): string => {
   return Array.from({ length: 80 }, (_, index) => `line ${index + 1}`).join('\n')
 }
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const content = getContent()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, content)
   await FileSystem.writeFile(`${tmpDir}/after.txt`, content)
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 

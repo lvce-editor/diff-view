@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.whitespace-only-changes'
 
-export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
     `${tmpDir}/before.txt`,
@@ -20,7 +20,7 @@ export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Worksp
     return value
 }`,
   )
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 
@@ -30,6 +30,6 @@ export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Worksp
   await expect(afterRows).toContainText('const value = 1')
   await expect(beforeRows).toContainText('return value')
   await expect(afterRows).toContainText('return value')
-  const changedToken = Locator('.DiffToken--changed').first()
+  const changedToken = Locator('.DiffToken--changed').nth(0)
   await expect(changedToken).toBeVisible()
 }

@@ -2,21 +2,22 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.text-cursor'
 
+// Skip reason: Requires the integrated diff editor focus and cursor fixture.
 export const skip = navigator.platform === 'Win32'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'alpha')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'beta')
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   await Command.execute('ColorTheme.setColorTheme', 'slime')
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 
   const beforeRows = Locator('.DiffEditorContentLeft .DiffEditorRows')
   const afterRows = Locator('.DiffEditorContentRight .DiffEditorRows')
-  const beforeLineNumber = Locator('.DiffEditorContentLeft .DiffEditorLineNumber').first()
-  const sash = Locator('.SashVertical').first()
+  const beforeLineNumber = Locator('.DiffEditorContentLeft .DiffEditorLineNumber').nth(0)
+  const sash = Locator('.SashVertical').nth(0)
   const cursor = Locator('.EditorCursorRight')
 
   await expect(beforeRows).toHaveCSS('cursor', 'text')

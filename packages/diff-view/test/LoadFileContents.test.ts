@@ -5,7 +5,7 @@ import { loadFileContents } from '../src/parts/LoadFileContents/LoadFileContents
 test('loadFileContents loads both files in order', async (): Promise<void> => {
   const fileSystemWorkerInvocations: unknown[][] = []
   const fileSystemWorkerRpc = {
-    dispose: (): void => {},
+    dispose: async (): Promise<void> => {},
     invoke: async (method: string, ...params: readonly unknown[]): Promise<string> => {
       fileSystemWorkerInvocations.push([method, ...params])
       if (method !== 'FileSystem.readFile') {
@@ -17,9 +17,10 @@ test('loadFileContents loads both files in order', async (): Promise<void> => {
       }
       throw new Error(`unexpected params: ${String(uri)}`)
     },
-    set: (): void => {},
+    invokeAndTransfer: async (): Promise<void> => {},
+    send: (): void => {},
   }
-  FileSystemWorker.set(fileSystemWorkerRpc as any)
+  FileSystemWorker.set(fileSystemWorkerRpc)
 
   const result = await loadFileContents('data://before-content', '/tmp/after.txt')
 
@@ -42,7 +43,7 @@ test('loadFileContents captures per-side read errors', async (): Promise<void> =
     value: 'Error: file not found\n    at read missing file',
   })
   const fileSystemWorkerRpc = {
-    dispose: (): void => {},
+    dispose: async (): Promise<void> => {},
     invoke: async (method: string, ...params: readonly unknown[]): Promise<string> => {
       if (method !== 'FileSystem.readFile') {
         throw new Error(`unexpected method: ${method}`)
@@ -53,9 +54,10 @@ test('loadFileContents captures per-side read errors', async (): Promise<void> =
       }
       throw new Error(`unexpected params: ${String(uri)}`)
     },
-    set: (): void => {},
+    invokeAndTransfer: async (): Promise<void> => {},
+    send: (): void => {},
   }
-  FileSystemWorker.set(fileSystemWorkerRpc as any)
+  FileSystemWorker.set(fileSystemWorkerRpc)
 
   const result = await loadFileContents('data://before-content', '/tmp/after.txt')
 

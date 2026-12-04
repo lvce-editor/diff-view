@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.video-text-left-video-right'
 
+// Requires the media diff fixture and its renderer for both sides.
 export const skip = 1
 
 const mp4DataUriRegex = /^data:video\/mp4;base64,/

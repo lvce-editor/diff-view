@@ -2,11 +2,11 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.line-endings'
 
-export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before-crlf.txt`, 'alpha\r\nbeta\r\ngamma\r\n')
   await FileSystem.writeFile(`${tmpDir}/after-lf.txt`, 'alpha\nbeta changed\ngamma\n')
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before-crlf.txt`, `${tmpDir}/after-lf.txt`)
 

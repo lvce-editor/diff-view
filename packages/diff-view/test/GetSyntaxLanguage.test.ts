@@ -8,49 +8,34 @@ const languages = [
   { extensions: ['.md'], id: 'markdown', tokenize: 'markdown' },
   { fileNames: ['.env'], id: 'env', tokenize: 'env' },
   { fileNames: ['Dockerfile'], id: 'dockerfile', tokenize: 'dockerfile' },
-]
+] as const
 
-test('getSyntaxLanguage returns the correct language for a .ts file', (): void => {
-  const result = getSyntaxLanguage('file.ts', languages)
-  expect(result).toEqual({ languageId: 'typescript', tokenizerPath: 'typescript' })
-})
-
-test('getSyntaxLanguage returns the correct language for a .js file', (): void => {
-  const result = getSyntaxLanguage('file.js', languages)
-  expect(result).toEqual({ languageId: 'javascript', tokenizerPath: 'javascript' })
-})
-
-test('getSyntaxLanguage returns unknown for file without extension', (): void => {
-  const result = getSyntaxLanguage('Makefile', languages)
-  expect(result).toEqual({ languageId: 'unknown', tokenizerPath: '' })
-})
-
-test('getSyntaxLanguage matches by file name', (): void => {
-  const result = getSyntaxLanguage('/path/to/Dockerfile', languages)
-  expect(result).toEqual({ languageId: 'dockerfile', tokenizerPath: 'dockerfile' })
-})
-
-test('getSyntaxLanguage handles extension case insensitivity', (): void => {
-  const result = getSyntaxLanguage('File.TS', languages)
-  expect(result).toEqual({ languageId: 'typescript', tokenizerPath: 'typescript' })
-})
-
-test('getSyntaxLanguage handles second extension for .test.ts files', (): void => {
-  const result = getSyntaxLanguage('file.test.ts', languages)
-  expect(result).toEqual({ languageId: 'typescript', tokenizerPath: 'typescript' })
-})
-
-test('getSyntaxLanguage handles uri with query string', (): void => {
-  const result = getSyntaxLanguage('file.ts?query=1', languages)
-  expect(result).toEqual({ languageId: 'typescript', tokenizerPath: 'typescript' })
-})
-
-test('getSyntaxLanguage handles empty languages list', (): void => {
-  const result = getSyntaxLanguage('file.ts', [])
-  expect(result).toEqual({ languageId: 'unknown', tokenizerPath: '' })
-})
-
-test('getSyntaxLanguage handles language with no tokenizer', (): void => {
-  const result = getSyntaxLanguage('custom.ext', [{ extensions: ['.ext'], id: 'custom' }])
-  expect(result).toEqual({ languageId: 'custom', tokenizerPath: '' })
+test.each([
+  {
+    args: ['file.ts', languages],
+    expected: { languageId: 'typescript', tokenizerPath: 'typescript' },
+    name: 'getSyntaxLanguage returns the correct language for a .ts file',
+  },
+  {
+    args: ['file.js', languages],
+    expected: { languageId: 'javascript', tokenizerPath: 'javascript' },
+    name: 'getSyntaxLanguage returns the correct language for a .js file',
+  },
+  { args: ['Makefile', languages], expected: { languageId: 'unknown', tokenizerPath: '' }, name: 'getSyntaxLanguage returns unknown for file without extension' },
+  { args: ['/path/to/Dockerfile', languages], expected: { languageId: 'dockerfile', tokenizerPath: 'dockerfile' }, name: 'getSyntaxLanguage matches by file name' },
+  { args: ['File.TS', languages], expected: { languageId: 'typescript', tokenizerPath: 'typescript' }, name: 'getSyntaxLanguage handles extension case insensitivity' },
+  {
+    args: ['file.test.ts', languages],
+    expected: { languageId: 'typescript', tokenizerPath: 'typescript' },
+    name: 'getSyntaxLanguage handles second extension for .test.ts files',
+  },
+  { args: ['file.ts?query=1', languages], expected: { languageId: 'typescript', tokenizerPath: 'typescript' }, name: 'getSyntaxLanguage handles uri with query string' },
+  { args: ['file.ts', []], expected: { languageId: 'unknown', tokenizerPath: '' }, name: 'getSyntaxLanguage handles empty languages list' },
+  {
+    args: ['custom.ext', [{ extensions: ['.ext'], id: 'custom' }]],
+    expected: { languageId: 'custom', tokenizerPath: '' },
+    name: 'getSyntaxLanguage handles language with no tokenizer',
+  },
+] as const)('$name', ({ args, expected }) => {
+  expect(getSyntaxLanguage(args[0], args[1])).toEqual(expected)
 })

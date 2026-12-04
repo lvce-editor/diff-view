@@ -1,10 +1,11 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'sample.diff-editor-sql'
+export const name = 'viewlet.diff-editor-sql'
 
+// Requires the integrated diff view and the editor workers that render its two sides.
 export const skip = 1
 
-export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
     `${tmpDir}/query-before.sql`,
@@ -20,7 +21,7 @@ FROM users
 WHERE id = 2;
 `,
   )
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/query-before.sql`, `${tmpDir}/query-after.sql`)
 

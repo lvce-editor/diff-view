@@ -2,17 +2,18 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.edit-right-side'
 
+// Requires the integrated diff view and the editor workers that render its two sides.
 export const skip = 1
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'alpha')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'beta')
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 
   const afterRows = Locator('.DiffEditorContentRight .DiffEditorRows')
-  const afterRow = afterRows.locator('.EditorRow').first()
+  const afterRow = afterRows.locator('.EditorRow').nth(0)
   const input = Locator('.DiffEditorInput')
 
   await expect(input).toHaveCount(1)

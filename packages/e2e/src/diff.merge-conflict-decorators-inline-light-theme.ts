@@ -2,9 +2,10 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.merge-conflict-decorators-inline-light-theme'
 
+// Requires the integrated diff view and the editor workers that render its two sides.
 export const skip = 1
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const content = `<<<<<<< HEAD
 body { color: green; }
@@ -14,7 +15,7 @@ body { color: blue; }
 
   await FileSystem.writeFile(`${tmpDir}/before.css`, content)
   await FileSystem.writeFile(`${tmpDir}/after.css`, content)
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   await Command.execute('ColorTheme.setColorTheme', 'ayu')
 
   await DiffView.open(`${tmpDir}/before.css`, `${tmpDir}/after.css`)

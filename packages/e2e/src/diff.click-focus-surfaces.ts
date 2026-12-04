@@ -2,19 +2,19 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.click-focus-surfaces'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'alpha')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'beta')
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 
   const leftRows = Locator('.DiffEditorContentLeft .DiffEditorRows')
   const rightRows = Locator('.DiffEditorContentRight .DiffEditorRows')
   const input = Locator('.DiffEditorInput')
-  const firstLineNumber = Locator('.DiffEditorContentLeft .DiffEditorLineNumber').first()
-  const verticalSash = Locator('.SashVertical').first()
+  const firstLineNumber = Locator('.DiffEditorContentLeft .DiffEditorLineNumber').nth(0)
+  const verticalSash = Locator('.SashVertical').nth(0)
   const inlineEditor = Locator('.InlineDiffEditor')
 
   await Command.execute('DiffView.handleClickLeftSide')

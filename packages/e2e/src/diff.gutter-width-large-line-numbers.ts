@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-type TestContext = Readonly<Parameters<Test>[0]>
+type TestContext = Pick<Parameters<Test>[0], 'Command' | 'DiffView' | 'expect' | 'FileSystem' | 'Locator'>
 
 const getContent = (lineCount: number): string => {
   if (lineCount === 1) {
@@ -10,11 +10,11 @@ const getContent = (lineCount: number): string => {
   return `${'x\n'.repeat(lineCount - 1)}x`
 }
 
-const expectGutterWidth = async ({ DiffView, expect, FileSystem, Locator, Workspace }: TestContext, lineCount: number, expectedWidth: string): Promise<void> => {
+const expectGutterWidth = async ({ Command, DiffView, expect, FileSystem, Locator }: TestContext, lineCount: number, expectedWidth: string): Promise<void> => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before-${lineCount}.txt`, '')
   await FileSystem.writeFile(`${tmpDir}/after-${lineCount}.txt`, getContent(lineCount))
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before-${lineCount}.txt`, `${tmpDir}/after-${lineCount}.txt`)
 
@@ -24,8 +24,8 @@ const expectGutterWidth = async ({ DiffView, expect, FileSystem, Locator, Worksp
 
 export const name = 'diff.gutter-width-large-line-numbers'
 
-export const test: Test = async (api) => {
-  await expectGutterWidth(api, 1, '37px')
-  await expectGutterWidth(api, 10_000, '73px')
-  await expectGutterWidth(api, 1_000_000, '91px')
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+  await expectGutterWidth({ Command, DiffView, expect, FileSystem, Locator }, 1, '37px')
+  await expectGutterWidth({ Command, DiffView, expect, FileSystem, Locator }, 10_000, '73px')
+  await expectGutterWidth({ Command, DiffView, expect, FileSystem, Locator }, 1_000_000, '91px')
 }

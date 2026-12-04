@@ -82,7 +82,7 @@ export const getInlineDiffRows = (contentLeft: string, contentRight: string): re
     const leftLine = leftLines[leftIndex]
     const rightLine = rightLines[rightIndex]
 
-    if (leftIndex < leftLines.length && rightIndex < rightLines.length && leftLine === rightLine) {
+    if (leftLine === rightLine && leftIndex < leftLines.length && rightIndex < rightLines.length) {
       rows.push(getContextRow(leftLineNumber, rightLineNumber, leftLine))
       leftIndex++
       rightIndex++
@@ -109,11 +109,13 @@ export const getInlineDiffRows = (contentLeft: string, contentRight: string): re
       leftLineNumber++
     }
 
-    if (rightIndex < rightLines.length) {
-      rows.push(getInsertionRow(rightLineNumber, rightLines[rightIndex]))
-      rightIndex++
-      rightLineNumber++
+    if (rightIndex >= rightLines.length) {
+      continue
     }
+
+    rows.push(getInsertionRow(rightLineNumber, rightLines[rightIndex]))
+    rightIndex++
+    rightLineNumber++
   }
 
   return addConflictDecoratorRows(rows)

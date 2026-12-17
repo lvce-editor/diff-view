@@ -6,7 +6,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'alpha\nbeta\ngamma')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'alpha\nbeta\ngamma')
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
@@ -14,7 +14,8 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   const cursor = Locator('.EditorCursorRight')
   await expect(cursor).toBeVisible()
 
-  await DiffView.setCursorPosition(3, 2)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('DiffView.setCursorPosition', 3, 2)
 
   await expect(cursor).toHaveCSS('left', '76px')
   await expect(cursor).toHaveCSS('top', '40px')

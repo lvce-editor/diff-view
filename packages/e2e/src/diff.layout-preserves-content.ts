@@ -9,9 +9,10 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/file-1.txt`, `const value = cat`)
   await FileSystem.writeFile(`${tmpDir}/file-2.txt`, `const value = cut`)
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
-  await DiffView.setLayout('horizontal')
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('DiffView.setLayout', 'horizontal')
 
   await DiffView.open(`${tmpDir}/file-1.txt`, `${tmpDir}/file-2.txt`)
 
@@ -23,7 +24,8 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   await expect(beforePane).toContainText('const value = cat')
   await expect(afterPane).toContainText('const value = cut')
 
-  await DiffView.setLayout('vertical')
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('DiffView.setLayout', 'vertical')
 
   const expectedLocator1 = Locator('.DiffPrototypeLayout--vertical')
   await expect(expectedLocator1).toBeVisible()

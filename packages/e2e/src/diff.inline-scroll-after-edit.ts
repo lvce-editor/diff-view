@@ -8,11 +8,13 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   const after = Array.from({ length: 120 }, (_, index) => `new line ${index}`).join('\n')
   await FileSystem.writeFile(`${tmpDir}/before.txt`, before)
   await FileSystem.writeFile(`${tmpDir}/after.txt`, after)
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
-  await DiffView.setDiffMode('inline')
-  await DiffView.setCursorPosition(0, 0)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('DiffView.setDiffMode', 'inline')
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('DiffView.setCursorPosition', 0, 0)
   await Command.execute('DiffView.insertLineBreak')
 
   const rows = Locator('.InlineDiffEditor .DiffEditorRows')

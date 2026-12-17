@@ -11,15 +11,17 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   const content = getContent()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, content)
   await FileSystem.writeFile(`${tmpDir}/after.txt`, content)
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 
   const rightRows = Locator('.DiffEditorContentRight .DiffEditorRows')
   await expect(rightRows).toContainText('line 1')
-  await DiffView.handleWheel(0, 9999)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('DiffView.handleWheel', 0, 9999)
   await expect(rightRows).toContainText('line 80')
-  await DiffView.handleWheel(0, -9999)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('DiffView.handleWheel', 0, -9999)
   await expect(rightRows).toContainText('line 1')
 }

@@ -6,15 +6,17 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'before value')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'after value')
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 
   const activeToggle = Locator('.DiffEditorWhitespaceToggleActive')
   await expect(activeToggle).toHaveCount(0)
-  await DiffView.toggleWhitespace()
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('DiffView.toggleWhitespace')
   await expect(activeToggle).toHaveCount(1)
-  await DiffView.toggleWhitespace()
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('DiffView.toggleWhitespace')
   await expect(activeToggle).toHaveCount(0)
 }

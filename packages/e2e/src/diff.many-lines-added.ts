@@ -16,7 +16,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
 
   await FileSystem.writeFile(`${tmpDir}/file-1.txt`, ``)
   await FileSystem.writeFile(`${tmpDir}/file-2.txt`, addedContent)
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/file-1.txt`, `${tmpDir}/file-2.txt`)
@@ -29,7 +29,8 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   await expect(expectedLocator0).toHaveCount(1)
   await expect(afterPane).toContainText('added line 1')
 
-  await DiffView.handleWheel(0, 9999)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('DiffView.handleWheel', 0, 9999)
 
   await expect(afterPane).toContainText('added line 63')
 }

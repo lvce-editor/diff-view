@@ -20,11 +20,12 @@ after`
 
   await FileSystem.writeFile(`${tmpDir}/before.txt`, content)
   await FileSystem.writeFile(`${tmpDir}/after.txt`, content)
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
-  await DiffView.setDiffMode('inline')
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('DiffView.setDiffMode', 'inline')
 
   const inlineRows = Locator('.InlineDiffEditor .DiffEditorRows')
   const gitButtons = Locator('.InlineDiffEditor .DiffEditorRows .EditorRow.GitButtons')

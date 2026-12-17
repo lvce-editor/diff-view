@@ -7,14 +7,15 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   const content = Array.from({ length: 900 }, (_, index) => `shared line ${index + 1}`).join('\n')
   await FileSystem.writeFile(`${tmpDir}/before.txt`, `${content}\nbottom before`)
   await FileSystem.writeFile(`${tmpDir}/after.txt`, `${content}\nbottom after`)
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 
   const scrollBar = Locator('.DiffScrollBar')
   const scrollBarThumb = Locator('.DiffScrollBarThumb')
   for (const mode of ['side-by-side', 'inline'] as const) {
-    await DiffView.setDiffMode(mode)
+    // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+    await Command.execute('DiffView.setDiffMode', mode)
     await expect(scrollBar).toHaveCSS('cursor', 'default')
     await expect(scrollBarThumb).toHaveCSS('cursor', 'default')
 

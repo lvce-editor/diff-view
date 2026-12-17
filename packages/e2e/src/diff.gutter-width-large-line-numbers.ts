@@ -11,14 +11,15 @@ const getContent = (lineCount: number): string => {
 }
 
 const expectGutterWidth = async (
-  { DiffView, expect, FileSystem, Locator, Workspace }: TestContext,
+  { Command, DiffView, expect, FileSystem, Locator }: TestContext,
   lineCount: number,
   expectedWidth: string,
 ): Promise<void> => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before-${lineCount}.txt`, '')
   await FileSystem.writeFile(`${tmpDir}/after-${lineCount}.txt`, getContent(lineCount))
-  await Workspace.setUri(tmpDir)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before-${lineCount}.txt`, `${tmpDir}/after-${lineCount}.txt`)
 

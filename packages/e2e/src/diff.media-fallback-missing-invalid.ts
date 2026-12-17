@@ -7,9 +7,10 @@ export const skip = 1
 
 const svgDataUriRegex = /^data:image\/svg\+xml;/
 
-export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
-  await Workspace.setUri(tmpDir)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await FileSystem.writeFile(`${tmpDir}/right.svg`, '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"></svg>')
   await DiffView.open(`${tmpDir}/missing-left.svg`, `${tmpDir}/right.svg`)

@@ -5,12 +5,13 @@ export const name = 'diff.invisible-bom'
 // Requires the integrated diff view and the editor workers that render its two sides.
 export const skip = 1
 
-export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const byteOrderMark = decodeURIComponent('%EF%BB%BF')
   await FileSystem.writeFile(`${tmpDir}/file-1.txt`, `alpha`)
   await FileSystem.writeFile(`${tmpDir}/file-2.txt`, `${byteOrderMark}alpha`)
-  await Workspace.setUri(tmpDir)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/file-1.txt`, `${tmpDir}/file-2.txt`)
 

@@ -93,7 +93,7 @@ const createExpectedRightGutterItems = (blankBlockPosition: number, visibleBlock
   return items
 }
 
-export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const beforeBlockCount = 6
   const afterBlockCount = 3
@@ -101,7 +101,8 @@ export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Worksp
 
   await FileSystem.writeFile(`${tmpDir}/before.ts`, createFileContent(beforeBlockCount))
   await FileSystem.writeFile(`${tmpDir}/after.ts`, createFileContent(afterBlockCount))
-  await Workspace.setUri(tmpDir)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.ts`, `${tmpDir}/after.ts`)
 

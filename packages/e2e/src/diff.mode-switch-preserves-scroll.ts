@@ -14,11 +14,12 @@ const getLargeFileContent = (changedLine: string): string => {
   return lines.join('\n')
 }
 
-export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, getLargeFileContent('bottom before'))
   await FileSystem.writeFile(`${tmpDir}/after.txt`, getLargeFileContent('bottom after'))
-  await Workspace.setUri(tmpDir)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
   await DiffView.handleWheel(9, 9_999_999)

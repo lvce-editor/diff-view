@@ -2,13 +2,14 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.inline-scroll-after-edit'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const before = Array.from({ length: 120 }, (_, index) => `old line ${index}`).join('\n')
   const after = Array.from({ length: 120 }, (_, index) => `new line ${index}`).join('\n')
   await FileSystem.writeFile(`${tmpDir}/before.txt`, before)
   await FileSystem.writeFile(`${tmpDir}/after.txt`, after)
-  await Workspace.setUri(tmpDir)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
+  await Command.execute('Workspace.setUri', tmpDir)
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
   await DiffView.setDiffMode('inline')
   await DiffView.setCursorPosition(0, 0)

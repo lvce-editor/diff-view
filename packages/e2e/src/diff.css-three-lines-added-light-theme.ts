@@ -5,7 +5,7 @@ export const name = 'diff.css-three-lines-added-light-theme'
 // Skip reason: Requires the full editor theme and CSS diff fixture.
 export const skip = navigator.platform === 'Win32'
 
-export const test: Test = async ({ ColorTheme, DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
     `${tmpDir}/before.css`,
@@ -22,7 +22,8 @@ export const test: Test = async ({ ColorTheme, DiffView, expect, FileSystem, Loc
 }
 `,
   )
-  await Workspace.setUri(tmpDir)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
+  await Command.execute('Workspace.setUri', tmpDir)
   await ColorTheme.setColorTheme('ayu')
 
   await DiffView.open(`${tmpDir}/before.css`, `${tmpDir}/after.css`)

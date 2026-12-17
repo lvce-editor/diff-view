@@ -36,7 +36,7 @@ const expectOneOf = async (callbacks: ReadonlyArray<() => Promise<void>>): Promi
   throw toError(errors[0], 'No expected layout matched')
 }
 
-export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
     `${tmpDir}/before.ts`,
@@ -53,7 +53,8 @@ renderItem()
 renderItem()
 const afterAnchor = true`,
   )
-  await Workspace.setUri(tmpDir)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.ts`, `${tmpDir}/after.ts`)
 

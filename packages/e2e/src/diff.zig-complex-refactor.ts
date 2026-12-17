@@ -6,7 +6,7 @@ export const name = 'diff.zig-complex-refactor'
 export const skip = 1
 const openBrace = '{'
 
-export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
     `${tmpDir}/main-before.zig`,
@@ -58,7 +58,8 @@ pub fn main() !void {
 }
 `,
   )
-  await Workspace.setUri(tmpDir)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/main-before.zig`, `${tmpDir}/main-after.zig`)
 

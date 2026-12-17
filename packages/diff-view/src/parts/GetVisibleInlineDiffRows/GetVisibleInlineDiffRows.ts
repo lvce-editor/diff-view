@@ -11,7 +11,7 @@ export const getVisibleInlineDiffRows = (inlineChanges: readonly InlineDiffChang
 
   for (let index = 0; index < inlineChanges.length; index++) {
     const inlineChange = inlineChanges[index]
-    const nextInlineChange = inlineChanges[index + 1]
+    const nextInlineChange = inlineChanges.at(index + 1)
 
     if (inlineChange.type === InlineDiffChangeType.Deletion && nextInlineChange?.type === InlineDiffChangeType.Insertion) {
       visibleRows.push({

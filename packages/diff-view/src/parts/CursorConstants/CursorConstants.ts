@@ -1,10 +1,9 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 
-const DefaultCharWidth = 9
 export const LineHeight = 20
 export const GutterPaddingWidth = 28
 export const RowPaddingLeft = 12
 
 export const getCharWidth = (state: DiffViewState): number => {
-  return state.charWidth ?? DefaultCharWidth
+  return state.charWidth
 }

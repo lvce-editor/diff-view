@@ -1,4 +1,4 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { diff2 } from '../src/parts/Diff2/Diff2.ts'
 import * as Diff from '../src/parts/Diff/Diff.ts'
@@ -7,6 +7,10 @@ import * as DiffViewStates from '../src/parts/DiffViewStates/DiffViewStates.ts'
 import { render2 } from '../src/parts/Render2/Render2.ts'
 import { renderIncremental } from '../src/parts/RenderIncremental/RenderIncremental.ts'
 import { saveState } from '../src/parts/SaveState/SaveState.ts'
+
+beforeEach(() => {
+  DiffViewStates.clear()
+})
 
 test('saveState returns the persisted subset of the current state', (): void => {
   const uid = 21

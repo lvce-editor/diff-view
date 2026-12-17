@@ -2,16 +2,16 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.cursor-navigation-horizontal'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'alpha\nbeta')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'alpha\nbeta')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 
   const cursor = Locator('.EditorCursorRight')
-  await Command.execute('DiffView.setCursorPosition', 4, 0)
+  await DiffView.setCursorPosition(4, 0)
   await expect(cursor).toHaveCSS('left', '85px')
   await expect(cursor).toHaveCSS('top', '0px')
 

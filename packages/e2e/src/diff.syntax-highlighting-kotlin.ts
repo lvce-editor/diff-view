@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.syntax-highlighting-kotlin'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
     `${tmpDir}/left.kt`,
@@ -20,7 +20,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
 }
 `,
   )
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/left.kt`, `${tmpDir}/right.kt`)
 

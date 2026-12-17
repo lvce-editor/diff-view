@@ -15,17 +15,17 @@ const getContent = (): string => {
   return lines.join('\n')
 }
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const content = getContent()
 
   await FileSystem.writeFile(`${tmpDir}/before.txt`, content)
   await FileSystem.writeFile(`${tmpDir}/after.txt`, content)
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
-  await Command.execute('DiffView.setDiffMode', 'inline')
-  await Command.execute('DiffView.handleWheel', 9, 9_999_999)
+  await DiffView.setDiffMode('inline')
+  await DiffView.handleWheel(9, 9_999_999)
 
   const inlineRows = Locator('.InlineDiffEditor .DiffEditorRows')
   const gitButtons = Locator('.InlineDiffEditor .DiffEditorRows .EditorRow.GitButtons')

@@ -14,6 +14,7 @@ export const getInlineDiffState = async (
   const inlineChanges = await getInlineDiffChanges(linesLeft, linesRight)
   return {
     inlineChanges,
-    totalLineCount: diffMode === 'inline' ? getInlineDiffRows(contentLeft, contentRight).length : Math.max(getVisibleInlineDiffRows(inlineChanges).length, 1),
+    totalLineCount:
+      diffMode === 'inline' ? getInlineDiffRows(contentLeft, contentRight).length : Math.max(getVisibleInlineDiffRows(inlineChanges).length, 1),
   }
 }

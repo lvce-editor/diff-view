@@ -12,7 +12,13 @@ interface BlobLike {
 }
 
 const isBlobLike = (value: unknown): value is BlobLike => {
-  return typeof value === 'object' && value !== null && Object.prototype.toString.call(value) === '[object Blob]' && 'text' in value && typeof value.text === 'function'
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    Object.prototype.toString.call(value) === '[object Blob]' &&
+    'text' in value &&
+    typeof value.text === 'function'
+  )
 }
 
 const readExtensionFile = async (protocol: string, uri: string): Promise<string> => {

@@ -5,7 +5,7 @@ export const name = 'diff.mode-switch-resize-roundtrip'
 // Requires the integrated diff view and the editor workers that render its two sides.
 export const skip = 1
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
     `${tmpDir}/before.txt`,
@@ -19,11 +19,11 @@ shared`,
 after
 shared`,
   )
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
-  await Command.execute('DiffView.setDiffMode', 'inline')
-  await Command.execute('DiffView.handleResize', 420, 180)
+  await DiffView.setDiffMode('inline')
+  await DiffView.handleResize(420, 180)
 
   const inlineEditor = Locator('.InlineDiffEditor')
   const inlineRows = Locator('.InlineDiffEditor .DiffEditorRows')
@@ -31,7 +31,7 @@ shared`,
   await expect(inlineRows).toContainText('- before')
   await expect(inlineRows).toContainText('+ after')
 
-  await Command.execute('DiffView.setDiffMode', 'side-by-side')
+  await DiffView.setDiffMode('side-by-side')
 
   const horizontalEditor = Locator('.DiffEditorHorizontal')
   const leftRows = Locator('.DiffEditorContentLeft .DiffEditorRows')
@@ -40,7 +40,7 @@ shared`,
   await expect(leftRows).toContainText('before')
   await expect(rightRows).toContainText('after')
 
-  await Command.execute('DiffView.setDiffMode', 'inline')
+  await DiffView.setDiffMode('inline')
 
   await expect(inlineEditor).toBeVisible()
   await expect(inlineRows).toContainText('- before')

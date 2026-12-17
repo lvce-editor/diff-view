@@ -4,11 +4,11 @@ export const name = 'viewlet.diff-editor-insert-newline'
 // Requires the integrated diff view and the editor workers that render its two sides.
 export const skip = 1
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'alpha')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'gammaBeta')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 
@@ -17,7 +17,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
 
   await expect(input).toHaveCount(1)
   // insert newline after 'gamma'
-  await Command.execute('DiffView.handleInput', 'gamma')
+  await DiffView.handleInput('gamma')
   await Command.execute('DiffView.insertLineBreak')
 
   await expect(afterRows).toHaveText('gamma\nBeta')

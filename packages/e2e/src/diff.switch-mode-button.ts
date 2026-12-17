@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.switch-mode-button'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
     `${tmpDir}/before.txt`,
@@ -16,7 +16,7 @@ shared`,
 after
 shared`,
   )
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 
@@ -30,14 +30,14 @@ shared`,
   await expect(diffEditorHorizontal).toBeVisible()
   await expect(modeToggle).toHaveText('Inline')
 
-  await Command.execute('DiffView.toggleDiffMode')
+  await DiffView.toggleDiffMode()
 
   await expect(inlineDiffEditor).toBeVisible()
   await expect(inlineDiffEditorRows).toContainText('- before')
   await expect(inlineDiffEditorRows).toContainText('+ after')
   await expect(modeToggle).toHaveText('Side by side')
 
-  await Command.execute('DiffView.toggleDiffMode')
+  await DiffView.toggleDiffMode()
 
   await expect(diffEditorHorizontal).toBeVisible()
   await expect(contentLeftRows).toContainText('before')

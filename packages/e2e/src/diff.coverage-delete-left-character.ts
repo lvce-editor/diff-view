@@ -2,14 +2,14 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.coverage-delete-left-character'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'pear')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'pear')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
-  await Command.execute('DiffView.setCursorPosition', 2, 0)
+  await DiffView.setCursorPosition(2, 0)
   await Command.execute('DiffView.deleteLeft')
 
   const afterRows = Locator('.DiffEditorContentRight .DiffEditorRows')

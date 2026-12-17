@@ -4,11 +4,11 @@ export const name = 'viewlet.diff-editor-undo-redo'
 // Requires the integrated diff view and the editor workers that render its two sides.
 export const skip = 1
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoard, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, KeyBoard, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'start')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'start')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 
@@ -16,8 +16,8 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoa
   const input = Locator('.DiffEditorInput')
 
   await expect(input).toHaveCount(1)
-  await Command.execute('DiffView.handleInput', 'A')
-  await Command.execute('DiffView.handleInput', 'B')
+  await DiffView.handleInput('A')
+  await DiffView.handleInput('B')
 
   await expect(afterRows).toHaveText('startAB')
 

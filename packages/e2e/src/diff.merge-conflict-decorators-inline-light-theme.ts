@@ -5,7 +5,7 @@ export const name = 'diff.merge-conflict-decorators-inline-light-theme'
 // Requires the integrated diff view and the editor workers that render its two sides.
 export const skip = 1
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ ColorTheme, DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const content = `<<<<<<< HEAD
 body { color: green; }
@@ -15,11 +15,11 @@ body { color: blue; }
 
   await FileSystem.writeFile(`${tmpDir}/before.css`, content)
   await FileSystem.writeFile(`${tmpDir}/after.css`, content)
-  await Command.execute('Workspace.setUri', tmpDir)
-  await Command.execute('ColorTheme.setColorTheme', 'ayu')
+  await Workspace.setUri(tmpDir)
+  await ColorTheme.setColorTheme('ayu')
 
   await DiffView.open(`${tmpDir}/before.css`, `${tmpDir}/after.css`)
-  await Command.execute('DiffView.setDiffMode', 'inline')
+  await DiffView.setDiffMode('inline')
 
   const main = Locator('.Main')
   const gitButtons = Locator('.InlineDiffEditor .DiffEditorRows .EditorRow.GitButtons')

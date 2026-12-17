@@ -2,9 +2,9 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.extension-blob-file-system-provider'
 
-export const test: Test = async ({ Command, DiffView, expect, Extension, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, Extension, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
   await Extension.addWebExtension(import.meta.resolve('../fixtures/blob-file-system'))
   await DiffView.open('data://before content', 'blob-fixture:///workspace/file.txt')
 

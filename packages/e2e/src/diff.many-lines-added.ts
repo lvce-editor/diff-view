@@ -10,13 +10,13 @@ const getAddedContent = (): string => {
 
 export const name = 'diff.many-lines-added'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const addedContent = getAddedContent()
 
   await FileSystem.writeFile(`${tmpDir}/file-1.txt`, ``)
   await FileSystem.writeFile(`${tmpDir}/file-2.txt`, addedContent)
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/file-1.txt`, `${tmpDir}/file-2.txt`)
 
@@ -28,7 +28,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   await expect(expectedLocator0).toHaveCount(1)
   await expect(afterPane).toContainText('added line 1')
 
-  await Command.execute('DiffView.handleWheel', 0, 9999)
+  await DiffView.handleWheel(0, 9999)
 
   await expect(afterPane).toContainText('added line 63')
 }

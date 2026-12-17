@@ -5,7 +5,7 @@ export const name = 'diff.search-inline-mode'
 // Requires the integrated diff view and the editor workers that render its two sides.
 export const skip = 1
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoard, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoard, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
     `${tmpDir}/before.txt`,
@@ -19,10 +19,10 @@ alpha removed`,
 shared
 alpha added`,
   )
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
-  await Command.execute('DiffView.setDiffMode', 'inline')
+  await DiffView.setDiffMode('inline')
 
   await KeyBoard.press('Control+f')
 
@@ -39,7 +39,7 @@ alpha added`,
   await expect(inlineMatches).toHaveCount(4)
   await expect(currentMatch).toHaveCount(1)
 
-  await Command.execute('DiffView.setDiffMode', 'side-by-side')
+  await DiffView.setDiffMode('side-by-side')
   await expect(matchCount).toHaveText('1 of 4')
   await expect(horizontalMatches).toHaveCount(4)
 }

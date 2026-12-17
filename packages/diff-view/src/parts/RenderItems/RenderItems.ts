@@ -3,7 +3,10 @@ import { ViewletCommand } from '@lvce-editor/constants'
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import * as GetDiffEditorDom from '../GetDiffEditorVirtualDom/GetDiffEditorVirtualDom.ts'
 
-export const renderItems = (oldState: DiffViewState, newState: DiffViewState): readonly [typeof ViewletCommand.SetDom2, number, readonly VirtualDomNode[]] => {
+export const renderItems = (
+  oldState: DiffViewState,
+  newState: DiffViewState,
+): readonly [typeof ViewletCommand.SetDom2, number, readonly VirtualDomNode[]] => {
   const { id, initial } = newState
   if (initial) {
     return [ViewletCommand.SetDom2, id, []]

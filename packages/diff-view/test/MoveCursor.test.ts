@@ -1,6 +1,13 @@
 import { expect, test } from '@jest/globals'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
-import { moveCursorDown, moveCursorLeft, moveCursorRight, moveCursorToEndOfLine, moveCursorToStartOfLine, moveCursorUp } from '../src/parts/MoveCursor/MoveCursor.ts'
+import {
+  moveCursorDown,
+  moveCursorLeft,
+  moveCursorRight,
+  moveCursorToEndOfLine,
+  moveCursorToStartOfLine,
+  moveCursorUp,
+} from '../src/parts/MoveCursor/MoveCursor.ts'
 
 test('moveCursorLeft moves left within a line', (): void => {
   const state = {

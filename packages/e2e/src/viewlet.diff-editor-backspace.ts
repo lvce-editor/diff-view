@@ -4,11 +4,11 @@ export const name = 'viewlet.diff-editor-backspace'
 // Requires the integrated diff view and the editor workers that render its two sides.
 export const skip = 1
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'alpha')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'gamma beta')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 
@@ -17,7 +17,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
 
   await expect(input).toHaveCount(1)
   // simulate existing input buffer "gamma " and backspace
-  await Command.execute('DiffView.handleInput', 'gamma ')
+  await DiffView.handleInput('gamma ')
   await Command.execute('DiffView.deleteLeft')
 
   await expect(afterRows).toHaveText('gammabeta')

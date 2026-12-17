@@ -96,12 +96,12 @@ const getPackageLockContent = (side: 'left' | 'right'): string => {
 
 export const name = 'diff.package-lock-json-thousand-lines'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
 
   await FileSystem.writeFile(`${tmpDir}/left/package-lock.json`, getPackageLockContent('left'))
   await FileSystem.writeFile(`${tmpDir}/right/package-lock.json`, getPackageLockContent('right'))
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/left/package-lock.json`, `${tmpDir}/right/package-lock.json`)
 

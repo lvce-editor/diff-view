@@ -4,7 +4,10 @@ import { defaultAllowedLinkSchemes } from '../AllowedLinkSchemes/AllowedLinkSche
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import { getErrorStackLineDom } from './GetErrorStackLineDom/GetErrorStackLineDom.ts'
 
-export const getErrorStackDom = (errorStack: string, allowedLinkSchemes: readonly string[] = defaultAllowedLinkSchemes): readonly VirtualDomNode[] => {
+export const getErrorStackDom = (
+  errorStack: string,
+  allowedLinkSchemes: readonly string[] = defaultAllowedLinkSchemes,
+): readonly VirtualDomNode[] => {
   if (!errorStack) {
     return []
   }

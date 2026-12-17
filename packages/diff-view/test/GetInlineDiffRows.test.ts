@@ -190,7 +190,9 @@ test('getInlineDiffRows uses lookahead rows for inserted lines', (): void => {
 })
 
 test('getInlineDiffRows inserts decorator rows for merge conflict markers', (): void => {
-  expect(getInlineDiffRows('<<<<<<< HEAD\ncurrent\n=======\nincoming\n>>>>>>> branch', '<<<<<<< HEAD\ncurrent\n=======\nincoming\n>>>>>>> branch')).toEqual([
+  expect(
+    getInlineDiffRows('<<<<<<< HEAD\ncurrent\n=======\nincoming\n>>>>>>> branch', '<<<<<<< HEAD\ncurrent\n=======\nincoming\n>>>>>>> branch'),
+  ).toEqual([
     {
       lineNumberLeft: null,
       lineNumberRight: null,

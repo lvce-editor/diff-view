@@ -9,7 +9,12 @@ import * as InputSource from '../InputSource/InputSource.ts'
 import { loadSyntaxHighlighting } from '../LoadSyntaxHighlighting/LoadSyntaxHighlighting.ts'
 
 export const applyEditInput = async (state: DiffViewState, inputValue: string): Promise<DiffViewState> => {
-  if (inputValue === state.inputValue || state.renderModeRight !== 'text' || state.errorRightMessage || getLineCount(inputValue) > state.maxInputLines) {
+  if (
+    inputValue === state.inputValue ||
+    state.renderModeRight !== 'text' ||
+    state.errorRightMessage ||
+    getLineCount(inputValue) > state.maxInputLines
+  ) {
     return state
   }
 

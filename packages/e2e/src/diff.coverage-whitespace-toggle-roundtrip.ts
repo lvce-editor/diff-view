@@ -2,18 +2,18 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.coverage-whitespace-toggle-roundtrip'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'before value')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'after value')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 
   const activeToggle = Locator('.DiffEditorWhitespaceToggleActive')
   await expect(activeToggle).toHaveCount(0)
-  await Command.execute('DiffView.toggleWhitespace')
+  await DiffView.toggleWhitespace()
   await expect(activeToggle).toHaveCount(1)
-  await Command.execute('DiffView.toggleWhitespace')
+  await DiffView.toggleWhitespace()
   await expect(activeToggle).toHaveCount(0)
 }

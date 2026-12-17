@@ -10,11 +10,15 @@ const getContent = (lineCount: number): string => {
   return `${'x\n'.repeat(lineCount - 1)}x`
 }
 
-const expectGutterWidth = async ({ Command, DiffView, expect, FileSystem, Locator }: TestContext, lineCount: number, expectedWidth: string): Promise<void> => {
+const expectGutterWidth = async (
+  { DiffView, expect, FileSystem, Locator, Workspace }: TestContext,
+  lineCount: number,
+  expectedWidth: string,
+): Promise<void> => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before-${lineCount}.txt`, '')
   await FileSystem.writeFile(`${tmpDir}/after-${lineCount}.txt`, getContent(lineCount))
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before-${lineCount}.txt`, `${tmpDir}/after-${lineCount}.txt`)
 

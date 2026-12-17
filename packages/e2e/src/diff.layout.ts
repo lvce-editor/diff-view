@@ -5,12 +5,12 @@ export const name = 'diff.layout'
 // Requires the integrated diff view and the editor workers that render its two sides.
 export const skip = 1
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/file-1.txt`, `const value = cat`)
   await FileSystem.writeFile(`${tmpDir}/file-2.txt`, `const value = cut`)
-  await Command.execute('Workspace.setUri', tmpDir)
-  await Command.execute('DiffView.setLayout', 'horizontal')
+  await Workspace.setUri(tmpDir)
+  await DiffView.setLayout('horizontal')
 
   await DiffView.open(`${tmpDir}/file-1.txt`, `${tmpDir}/file-2.txt`)
 
@@ -20,7 +20,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   await expect(horizontalRoot).toBeVisible()
   await expect(horizontalSash).toHaveCount(1)
 
-  await Command.execute('DiffView.setLayout', 'vertical')
+  await DiffView.setLayout('vertical')
 
   const verticalRoot = Locator('.DiffPrototypeLayout--vertical')
   const verticalSash = Locator('.SashHorizontal')

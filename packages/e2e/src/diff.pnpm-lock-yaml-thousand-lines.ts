@@ -86,11 +86,11 @@ const getPackageLockContent = (side: 'left' | 'right'): string => {
 
 export const name = 'diff.pnpm-lock-yaml-thousand-lines'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/left/pnpm-lock.yaml`, getPackageLockContent('left'))
   await FileSystem.writeFile(`${tmpDir}/right/pnpm-lock.yaml`, getPackageLockContent('right'))
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/left/pnpm-lock.yaml`, `${tmpDir}/right/pnpm-lock.yaml`)
 

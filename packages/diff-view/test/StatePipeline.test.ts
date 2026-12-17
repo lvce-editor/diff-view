@@ -45,7 +45,13 @@ test('diff2 returns the diff modules selected for the stored state pair', (): vo
   DiffViewStates.set(uid, oldState, newState)
 
   expect(diff2(uid)).toEqual(Diff.diff(oldState, newState))
-  expect(diff2(uid)).toEqual([DiffType.RenderIncremental, DiffType.RenderValue, DiffType.RenderCss, DiffType.RenderFocus, DiffType.RenderFocusContext])
+  expect(diff2(uid)).toEqual([
+    DiffType.RenderIncremental,
+    DiffType.RenderValue,
+    DiffType.RenderCss,
+    DiffType.RenderFocus,
+    DiffType.RenderFocusContext,
+  ])
 })
 
 test('diff includes item render when search visibility changes', (): void => {

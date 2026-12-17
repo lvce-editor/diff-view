@@ -2,16 +2,16 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.inline-scroll-after-edit'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const before = Array.from({ length: 120 }, (_, index) => `old line ${index}`).join('\n')
   const after = Array.from({ length: 120 }, (_, index) => `new line ${index}`).join('\n')
   await FileSystem.writeFile(`${tmpDir}/before.txt`, before)
   await FileSystem.writeFile(`${tmpDir}/after.txt`, after)
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
-  await Command.execute('DiffView.setDiffMode', 'inline')
-  await Command.execute('DiffView.setCursorPosition', 0, 0)
+  await DiffView.setDiffMode('inline')
+  await DiffView.setCursorPosition(0, 0)
   await Command.execute('DiffView.insertLineBreak')
 
   const rows = Locator('.InlineDiffEditor .DiffEditorRows')

@@ -14,25 +14,25 @@ const getLargeFileContent = (changedLine: string): string => {
   return lines.join('\n')
 }
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, getLargeFileContent('bottom before'))
   await FileSystem.writeFile(`${tmpDir}/after.txt`, getLargeFileContent('bottom after'))
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
-  await Command.execute('DiffView.handleWheel', 9, 9_999_999)
+  await DiffView.handleWheel(9, 9_999_999)
 
   const bottomLineNumber = Locator('.DiffEditorContentLeft .DiffEditorLineNumber', { hasText: '1600' })
   await expect(bottomLineNumber).toBeVisible()
 
-  await Command.execute('DiffView.setDiffMode', 'inline')
+  await DiffView.setDiffMode('inline')
 
   const inlineRows = Locator('.InlineDiffEditor .DiffEditorRows')
   await expect(inlineRows).toContainText('- bottom before')
   await expect(inlineRows).toContainText('+ bottom after')
 
-  await Command.execute('DiffView.setDiffMode', 'side-by-side')
+  await DiffView.setDiffMode('side-by-side')
 
   const leftRows = Locator('.DiffEditorContentLeft .DiffEditorRows')
   const rightRows = Locator('.DiffEditorContentRight .DiffEditorRows')

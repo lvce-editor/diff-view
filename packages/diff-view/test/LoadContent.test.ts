@@ -402,8 +402,18 @@ test('loadContent resolves language ids and tokenizes both panes when syntax met
   ])
   expect(syntaxHighlightingWorkerRpc.invocations).toEqual([
     ['Tokenizer.load', 'typescript', '/remote/extensions/builtin.language-basics-typescript/src/tokenizeTypeScript.js'],
-    ['Tokenizer.tokenizeCodeBlock', 'const left = 1', 'typescript', '/remote/extensions/builtin.language-basics-typescript/src/tokenizeTypeScript.js'],
-    ['Tokenizer.tokenizeCodeBlock', 'const right = 2', 'typescript', '/remote/extensions/builtin.language-basics-typescript/src/tokenizeTypeScript.js'],
+    [
+      'Tokenizer.tokenizeCodeBlock',
+      'const left = 1',
+      'typescript',
+      '/remote/extensions/builtin.language-basics-typescript/src/tokenizeTypeScript.js',
+    ],
+    [
+      'Tokenizer.tokenizeCodeBlock',
+      'const right = 2',
+      'typescript',
+      '/remote/extensions/builtin.language-basics-typescript/src/tokenizeTypeScript.js',
+    ],
   ])
   expect(result).toMatchObject({
     languageIdLeft: 'typescript',

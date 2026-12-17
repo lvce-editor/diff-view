@@ -35,7 +35,10 @@ const getEmptyLineNumberHeights = (visibleLines: readonly VisibleLine[], itemHei
 }
 
 const getEmptyLineNumberCss = (visibleLinesLeft: readonly VisibleLine[], visibleLinesRight: readonly VisibleLine[], itemHeight: number): string => {
-  const heights = new Set<number>([...getEmptyLineNumberHeights(visibleLinesLeft, itemHeight), ...getEmptyLineNumberHeights(visibleLinesRight, itemHeight)])
+  const heights = new Set<number>([
+    ...getEmptyLineNumberHeights(visibleLinesLeft, itemHeight),
+    ...getEmptyLineNumberHeights(visibleLinesRight, itemHeight),
+  ])
 
   return [...heights]
     .toSorted((a, b) => a - b)
@@ -68,7 +71,8 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   const inlineGutterExtraWidth = 9 + gutterPaddingWidth
   const showLineNumbers = lineNumbers && renderModeLeft === 'text' && renderModeRight === 'text'
   const rightCursorGutterWidth = showLineNumbers ? gutterWidthVariable + CursorConstants.GutterPaddingWidth : 0
-  const rightCursorLeft = rightCursorGutterWidth + CursorConstants.RowPaddingLeft + rightEditor.cursorColumnIndex * CursorConstants.getCharWidth(newState)
+  const rightCursorLeft =
+    rightCursorGutterWidth + CursorConstants.RowPaddingLeft + rightEditor.cursorColumnIndex * CursorConstants.getCharWidth(newState)
   const displayRowIndex = getDiffRowMap(newState).right.documentToDisplay[rightEditor.cursorRowIndex] ?? rightEditor.cursorRowIndex
   const rightCursorTop = (displayRowIndex - minLineY) * CursorConstants.LineHeight
   const css = `

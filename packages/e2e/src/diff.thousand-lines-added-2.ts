@@ -144,6 +144,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/left.tsx`, getComponentContent('before'))
   await FileSystem.writeFile(`${tmpDir}/right.tsx`, getComponentContent('after'))
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/left.tsx`, `${tmpDir}/right.tsx`)
@@ -158,6 +159,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   await expect(beforePane).toContainText('legacy React section 1')
   await expect(afterPane).toContainText('modern React section 1')
 
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('DiffView.handleWheel', 0, 100_000)
 
   await expect(beforePane).toContainText('Audit timeline')

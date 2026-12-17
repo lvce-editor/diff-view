@@ -26,6 +26,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
 <h1>Hello ${openBrace}name}</h1>
 `,
   )
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/left.svelte`, `${tmpDir}/right.svelte`)

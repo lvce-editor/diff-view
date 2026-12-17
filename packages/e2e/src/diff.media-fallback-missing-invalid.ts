@@ -9,6 +9,7 @@ const svgDataUriRegex = /^data:image\/svg\+xml;/
 
 export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   await FileSystem.writeFile(`${tmpDir}/right.svg`, '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"></svg>')

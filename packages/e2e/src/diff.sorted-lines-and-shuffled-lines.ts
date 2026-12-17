@@ -42,6 +42,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, Main })
 
   await FileSystem.writeFile(`${tmpDir}/file-1.txt`, `${sortedLines.join('\n')}\n`)
   await FileSystem.writeFile(`${tmpDir}/file-2.txt`, `${shuffledLines.join('\n')}\n`)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   await Main.openUri(`diff://${tmpDir}/file-1.txt<->${tmpDir}/file-2.txt`)

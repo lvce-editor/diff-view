@@ -9,7 +9,12 @@ import * as InputSource from '../InputSource/InputSource.ts'
 import { loadSyntaxHighlighting } from '../LoadSyntaxHighlighting/LoadSyntaxHighlighting.ts'
 
 export const applyEditInput = async (state: DiffViewState, inputValue: string): Promise<DiffViewState> => {
-  if (inputValue === state.inputValue || state.renderModeRight !== 'text' || state.errorRightMessage || getLineCount(inputValue) > state.maxInputLines) {
+  if (
+    inputValue === state.inputValue ||
+    state.renderModeRight !== 'text' ||
+    state.errorRightMessage ||
+    getLineCount(inputValue) > state.maxInputLines
+  ) {
     return state
   }
 
@@ -35,23 +40,29 @@ export const applyEditInput = async (state: DiffViewState, inputValue: string): 
         totalLineCount: Math.max(totalLineCountLeft, totalLineCountRight),
       }
   const scrollState = getScrollState(state.height, state.itemHeight, totalLineCount, state.minimumSliderSize, state.deltaY)
-  const syntaxHighlightingState =
-    state.renderModeRight === 'text' && !state.errorRightMessage
-      ? await loadSyntaxHighlighting(state.contentLeft, contentRight, state.uriLeft, state.uriRight, state.platform, state.assetDir)
-      : undefined
+  // The early return above guarantees a text editor without error on the right side.
+  const syntaxHighlightingState = await loadSyntaxHighlighting(
+    state.contentLeft,
+    contentRight,
+    state.uriLeft,
+    state.uriRight,
+    state.platform,
+    state.assetDir,
+  )
   const nextState = {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- commands run through ViewletRegistry.wrapCommand, which only passes the captured state; moving to a latest-state API is a separate refactor
     ...state,
     contentRight,
     gutterWidthVariable: getGutterWidthVariable(Math.max(totalLineCountLeft, totalLineCountRight)),
     inlineChanges,
     inputSource: InputSource.User,
     inputValue,
-    languageIdLeft: syntaxHighlightingState?.languageIdLeft || state.languageIdLeft,
-    languageIdRight: syntaxHighlightingState?.languageIdRight || state.languageIdRight,
+    languageIdLeft: syntaxHighlightingState.languageIdLeft || state.languageIdLeft,
+    languageIdRight: syntaxHighlightingState.languageIdRight || state.languageIdRight,
     rightEditor,
     scrollBarBackgroundImage: getScrollBarBackgroundImage(inlineChanges, totalLineCount),
-    tokenizedLinesLeft: syntaxHighlightingState?.tokenizedLinesLeft || state.tokenizedLinesLeft,
-    tokenizedLinesRight: syntaxHighlightingState?.tokenizedLinesRight || [],
+    tokenizedLinesLeft: syntaxHighlightingState.tokenizedLinesLeft,
+    tokenizedLinesRight: syntaxHighlightingState.tokenizedLinesRight,
     totalLineCount,
     totalLineCountLeft,
     totalLineCountRight,

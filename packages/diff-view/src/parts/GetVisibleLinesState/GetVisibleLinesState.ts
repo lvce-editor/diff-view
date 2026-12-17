@@ -33,6 +33,15 @@ export const getVisibleLinesState = ({
 }: VisibleLinesStateInput): VisibleLinesStateOutput => {
   return {
     visibleLinesLeft: getVisibleLines(contentLeft, contentRight, totalLineCountLeft, inlineChanges, minLineY, maxLineY, 'left', tokenizedLinesLeft),
-    visibleLinesRight: getVisibleLines(contentRight, contentLeft, totalLineCountRight, inlineChanges, minLineY, maxLineY, 'right', tokenizedLinesRight),
+    visibleLinesRight: getVisibleLines(
+      contentRight,
+      contentLeft,
+      totalLineCountRight,
+      inlineChanges,
+      minLineY,
+      maxLineY,
+      'right',
+      tokenizedLinesRight,
+    ),
   }
 }

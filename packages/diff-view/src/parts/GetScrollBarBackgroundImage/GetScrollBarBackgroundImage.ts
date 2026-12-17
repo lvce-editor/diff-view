@@ -34,7 +34,11 @@ const getScrollBarMarkerColor = (type: ScrollBarMarkerType): string => {
   return DeletedColor
 }
 
-const getScrollBarMarkersForSide = (rows: ReturnType<typeof getVisibleInlineDiffRows>, side: 'left' | 'right', totalLineCount: number): readonly ScrollBarMarker[] => {
+const getScrollBarMarkersForSide = (
+  rows: ReturnType<typeof getVisibleInlineDiffRows>,
+  side: 'left' | 'right',
+  totalLineCount: number,
+): readonly ScrollBarMarker[] => {
   const markers: ScrollBarMarker[] = []
   let start = 0
   let activeType: ScrollBarMarkerType | '' = ''

@@ -22,6 +22,7 @@ def main
 end
 `,
   )
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/script.lua`, `${tmpDir}/script.rb`)

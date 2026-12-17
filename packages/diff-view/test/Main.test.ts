@@ -6,7 +6,7 @@ import * as Main from '../src/parts/Main/Main.ts'
 
 test('main calls listen', async () => {
   RendererWorker.registerMockRpc(CommandMap.commandMap)
-  await expect(Main.main()).rejects.toThrow()
+  await expect(Main.main()).rejects.toThrow('module is not in web worker scope')
   const commandIds = getCommandIds()
   expect(commandIds.length).toBeGreaterThan(0)
   expect(commandIds).toContain('showSearch')
@@ -15,5 +15,5 @@ test('main calls listen', async () => {
 
 test('handles listen error', async () => {
   RendererWorker.registerMockRpc(CommandMap.commandMap)
-  await expect(Main.main()).rejects.toThrow()
+  await expect(Main.main()).rejects.toThrow('module is not in web worker scope')
 })

@@ -1,7 +1,7 @@
 import { TextMeasurementWorker } from '@lvce-editor/rpc-registry'
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import { createTextMeasurementWorkerRpc } from '../CreateTextMeasurementWorkerRpc/CreateTextMeasurementWorkerRpc.ts'
-import { getKeys, get as getDiffViewState, set as setDiffViewState } from '../DiffViewStates/DiffViewStates.ts'
+import { getKeys, getOptional as getDiffViewState, set as setDiffViewState } from '../DiffViewStates/DiffViewStates.ts'
 import { initializeDiffWorker } from '../InitializeDiffWorker/InitializeDiffWorker.ts'
 import { initializeErrorWorker } from '../InitializeErrorWorker/InitializeErrorWorker.ts'
 import { initializeExtensionManagementWorker } from '../InitializeExtensionManagementWorker/InitializeExtensionManagementWorker.ts'
@@ -38,9 +38,6 @@ export const initialize = async (): Promise<void> => {
     initializeTextMeasurementWorker(),
   ])
 
-  if (!TextMeasurementWorker || typeof TextMeasurementWorker.invoke !== 'function') {
-    return
-  }
   const ids = getKeys()
   for (const id of ids) {
     const stateTuple = getDiffViewState(id)

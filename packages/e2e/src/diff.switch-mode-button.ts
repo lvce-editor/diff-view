@@ -16,6 +16,7 @@ shared`,
 after
 shared`,
   )
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
@@ -30,6 +31,7 @@ shared`,
   await expect(diffEditorHorizontal).toBeVisible()
   await expect(modeToggle).toHaveText('Inline')
 
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('DiffView.toggleDiffMode')
 
   await expect(inlineDiffEditor).toBeVisible()
@@ -37,6 +39,7 @@ shared`,
   await expect(inlineDiffEditorRows).toContainText('+ after')
   await expect(modeToggle).toHaveText('Side by side')
 
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('DiffView.toggleDiffMode')
 
   await expect(diffEditorHorizontal).toBeVisible()

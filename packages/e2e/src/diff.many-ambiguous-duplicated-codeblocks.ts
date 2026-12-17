@@ -2,7 +2,11 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.many-ambiguous-duplicated-codeblocks'
 
-const expectRowsToHaveText = async (expect: Parameters<Test>[0]['expect'], rows: ReturnType<Parameters<Test>[0]['Locator']>, texts: readonly string[]): Promise<void> => {
+const expectRowsToHaveText = async (
+  expect: Parameters<Test>[0]['expect'],
+  rows: ReturnType<Parameters<Test>[0]['Locator']>,
+  texts: readonly string[],
+): Promise<void> => {
   for (let index = 0; index < texts.length; index += 1) {
     const expectedLocator0 = rows.nth(index)
     await expect(expectedLocator0).toHaveText(texts[index])
@@ -50,7 +54,12 @@ const createFileContent = (blockCount: number): string => {
   return ['const beforeAnchor = true', ...repeatText(block, blockCount), 'const afterAnchor = true'].join('\n')
 }
 
-const createExpectedRightRows = (blankBlockPosition: number, visibleBlockCount: number, deletedBlockCount: number, blockLines: readonly string[]): readonly string[] => {
+const createExpectedRightRows = (
+  blankBlockPosition: number,
+  visibleBlockCount: number,
+  deletedBlockCount: number,
+  blockLines: readonly string[],
+): readonly string[] => {
   const rows = ['const beforeAnchor = true']
   for (let index = 0; index < visibleBlockCount; index += 1) {
     if (index === blankBlockPosition) {
@@ -92,6 +101,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
 
   await FileSystem.writeFile(`${tmpDir}/before.ts`, createFileContent(beforeBlockCount))
   await FileSystem.writeFile(`${tmpDir}/after.ts`, createFileContent(afterBlockCount))
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.ts`, `${tmpDir}/after.ts`)
@@ -120,12 +130,14 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
 
   await expectOneOf(
     possibleBlankBlockPositions.map((blankBlockPosition) => {
-      return (): Promise<void> => expectRowsToHaveText(expect, rightRows, createExpectedRightRows(blankBlockPosition, afterBlockCount, deletedBlockCount, blockLines))
+      return (): Promise<void> =>
+        expectRowsToHaveText(expect, rightRows, createExpectedRightRows(blankBlockPosition, afterBlockCount, deletedBlockCount, blockLines))
     }),
   )
   await expectOneOf(
     possibleBlankBlockPositions.map((blankBlockPosition) => {
-      return (): Promise<void> => expectRowsToHaveText(expect, rightGutterItems, createExpectedRightGutterItems(blankBlockPosition, afterBlockCount, blockLines))
+      return (): Promise<void> =>
+        expectRowsToHaveText(expect, rightGutterItems, createExpectedRightGutterItems(blankBlockPosition, afterBlockCount, blockLines))
     }),
   )
   const expectedLocator1 = rightEmptyLineNumbers.nth(0)

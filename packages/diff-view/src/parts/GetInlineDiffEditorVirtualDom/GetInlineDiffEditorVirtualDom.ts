@@ -64,7 +64,10 @@ export const getInlineDiffEditorVirtualDom = (
       type: VirtualDomElements.Div,
     },
     ...visibleRows.flatMap((row) =>
-      getInlineDiffRowDom(row, row.lineNumberRight === null ? tokenizedLinesLeft[row.lineNumberLeft! - 1] : tokenizedLinesRight[row.lineNumberRight - 1]),
+      getInlineDiffRowDom(
+        row,
+        row.lineNumberRight === null ? tokenizedLinesLeft[row.lineNumberLeft! - 1] : tokenizedLinesRight[row.lineNumberRight - 1],
+      ),
     ),
     ...buttonsDom,
     ...scrollBarDom,

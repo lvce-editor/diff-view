@@ -35,7 +35,14 @@ import { insertLineBreak } from '../InsertLineBreak/InsertLineBreak.ts'
 import { jumpToNextChange } from '../JumpToNextChange/JumpToNextChange.ts'
 import { jumpToPreviousChange } from '../JumpToPreviousChange/JumpToPreviousChange.ts'
 import { loadContent } from '../LoadContent/LoadContent.ts'
-import { moveCursorDown, moveCursorLeft, moveCursorRight, moveCursorToEndOfLine, moveCursorToStartOfLine, moveCursorUp } from '../MoveCursor/MoveCursor.ts'
+import {
+  moveCursorDown,
+  moveCursorLeft,
+  moveCursorRight,
+  moveCursorToEndOfLine,
+  moveCursorToStartOfLine,
+  moveCursorUp,
+} from '../MoveCursor/MoveCursor.ts'
 import { render2 } from '../Render2/Render2.ts'
 import { renderEventListeners } from '../RenderEventListeners/RenderEventListeners.ts'
 import { saveState } from '../SaveState/SaveState.ts'
@@ -47,7 +54,8 @@ import { showSearch } from '../ShowSearch/ShowSearch.ts'
 import { toggleDiffMode } from '../ToggleDiffMode/ToggleDiffMode.ts'
 import { toggleWhitespace } from '../ToggleWhitespace/ToggleWhitespace.ts'
 
-const handleDirectMessagePort = (port: MessagePort, setAsRendererProcess = true): Promise<void> => handleMessagePort(port, commandMap, setAsRendererProcess)
+const handleDirectMessagePort = (port: MessagePort, setAsRendererProcess = true): Promise<void> =>
+  handleMessagePort(port, commandMap, setAsRendererProcess)
 
 export const commandMap = {
   'Diff.getCommandIds': getCommandIds,

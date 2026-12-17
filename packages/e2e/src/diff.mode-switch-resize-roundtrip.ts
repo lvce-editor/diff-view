@@ -19,10 +19,13 @@ shared`,
 after
 shared`,
   )
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('DiffView.setDiffMode', 'inline')
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('DiffView.handleResize', 420, 180)
 
   const inlineEditor = Locator('.InlineDiffEditor')
@@ -31,6 +34,7 @@ shared`,
   await expect(inlineRows).toContainText('- before')
   await expect(inlineRows).toContainText('+ after')
 
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('DiffView.setDiffMode', 'side-by-side')
 
   const horizontalEditor = Locator('.DiffEditorHorizontal')
@@ -40,6 +44,7 @@ shared`,
   await expect(leftRows).toContainText('before')
   await expect(rightRows).toContainText('after')
 
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('DiffView.setDiffMode', 'inline')
 
   await expect(inlineEditor).toBeVisible()

@@ -93,7 +93,8 @@ const getSubsequenceLengths = (diffChars: readonly string[], diffOtherChars: rea
   const lengths = Array.from({ length: rowCount }, (): number[] => Array(columnCount).fill(0))
   for (let row = diffChars.length - 1; row >= 0; row--) {
     for (let column = diffOtherChars.length - 1; column >= 0; column--) {
-      lengths[row][column] = diffChars[row] === diffOtherChars[column] ? lengths[row + 1][column + 1] + 1 : Math.max(lengths[row + 1][column], lengths[row][column + 1])
+      lengths[row][column] =
+        diffChars[row] === diffOtherChars[column] ? lengths[row + 1][column + 1] + 1 : Math.max(lengths[row + 1][column], lengths[row][column + 1])
     }
   }
   return lengths
@@ -204,7 +205,13 @@ const skipFinishedRanges = (ranges: readonly CharacterRange[], rangeIndex: numbe
   return nextRangeIndex
 }
 
-const applyRangeToToken = (token: VisibleLineToken, tokenStart: number, tokenEnd: number, range: CharacterRange, cursor: number): TokenSegmentState => {
+const applyRangeToToken = (
+  token: VisibleLineToken,
+  tokenStart: number,
+  tokenEnd: number,
+  range: CharacterRange,
+  cursor: number,
+): TokenSegmentState => {
   const changedStart = Math.max(range.start, tokenStart)
   const changedEnd = Math.min(range.end, tokenEnd)
   const tokens: VisibleLineToken[] = []
@@ -220,7 +227,13 @@ const applyRangeToToken = (token: VisibleLineToken, tokenStart: number, tokenEnd
   }
 }
 
-const applyRangesToToken = (token: VisibleLineToken, tokenStart: number, tokenEnd: number, rangeIndex: number, ranges: readonly CharacterRange[]): TokenRangeState => {
+const applyRangesToToken = (
+  token: VisibleLineToken,
+  tokenStart: number,
+  tokenEnd: number,
+  rangeIndex: number,
+  ranges: readonly CharacterRange[],
+): TokenRangeState => {
   let cursor = tokenStart
   let nextRangeIndex = rangeIndex
   let tokens: readonly VisibleLineToken[] = []

@@ -1,3 +1,4 @@
+import type { StateTuple } from '@lvce-editor/viewlet-registry'
 import * as ViewletRegistry from '@lvce-editor/viewlet-registry'
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 
@@ -9,3 +10,14 @@ export const { getKeys } = registry
 export const { registerCommands } = registry
 export const { set } = registry
 export const { wrapCommand } = registry
+
+export const clear = (): void => {
+  registry.clear()
+}
+
+/**
+The registry types `get` as always defined, but it returns undefined for unknown or disposed uids.
+*/
+export const getOptional = (uid: number): StateTuple<DiffViewState> | undefined => {
+  return registry.get(uid)
+}

@@ -35,7 +35,10 @@ export const loadSyntaxHighlighting = async (
     const languageRight = detectedLanguageRight
     const uniqueLanguages = getUniqueLanguages(languageLeft, languageRight)
     await Promise.all(uniqueLanguages.map(loadTokenizer))
-    const [tokenizedLinesLeft, tokenizedLinesRight] = await Promise.all([tokenizeCodeBlock(contentLeft, languageLeft), tokenizeCodeBlock(contentRight, languageRight)])
+    const [tokenizedLinesLeft, tokenizedLinesRight] = await Promise.all([
+      tokenizeCodeBlock(contentLeft, languageLeft),
+      tokenizeCodeBlock(contentRight, languageRight),
+    ])
     return {
       languageIdLeft: languageLeft.languageId,
       languageIdRight: languageRight.languageId,

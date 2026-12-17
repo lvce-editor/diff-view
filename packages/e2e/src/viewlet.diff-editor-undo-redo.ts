@@ -8,6 +8,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoa
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'start')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'start')
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
@@ -16,7 +17,9 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoa
   const input = Locator('.DiffEditorInput')
 
   await expect(input).toHaveCount(1)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('DiffView.handleInput', 'A')
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('DiffView.handleInput', 'B')
 
   await expect(afterRows).toHaveText('startAB')

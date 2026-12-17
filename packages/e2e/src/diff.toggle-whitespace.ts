@@ -16,6 +16,7 @@ shared`,
 after
 shared`,
   )
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
@@ -26,6 +27,7 @@ shared`,
   await expect(whitespaceToggle).toBeVisible()
   await expect(activeWhitespaceToggle).toHaveCount(0)
 
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('DiffView.toggleWhitespace')
   await expect(activeWhitespaceToggle).toHaveCount(1)
 }

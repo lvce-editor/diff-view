@@ -1,17 +1,19 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
+import { getInitialDiffMode } from '../GetInitialDiffMode/GetInitialDiffMode.ts'
 import { getInlineDiffUris } from '../GetInlineDiffUris/GetInlineDiffUris.ts'
 import { getMinLineY } from '../GetMinLineY/GetMinLineY.ts'
 import { loadFileContents } from '../LoadFileContents/LoadFileContents.ts'
 import { reloadContent } from '../ReloadContent/ReloadContent.ts'
 
 export const loadContent = async (state: DiffViewState, savedState: unknown): Promise<DiffViewState> => {
-  const { uri } = state
+  const { diffMode, uri, width } = state
   const [uriLeft, uriRight] = getInlineDiffUris(uri)
   const { contentLeft, contentRight, errorLeftCodeFrame, errorLeftMessage, errorLeftStack, errorRightCodeFrame, errorRightMessage, errorRightStack } =
     await loadFileContents(uriLeft, uriRight)
   const minLineY = getMinLineY(savedState)
+  const initialDiffMode = getInitialDiffMode(uri, width, diffMode)
   return reloadContent(
-    { ...state, minLineY, uriLeft, uriRight },
+    { ...state, diffMode: initialDiffMode, minLineY, uriLeft, uriRight },
     contentLeft,
     contentRight,
     errorLeftMessage,

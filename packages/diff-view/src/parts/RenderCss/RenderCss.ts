@@ -89,6 +89,8 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   --DiffInsertionBackground: rgba(46, 160, 67, 0.22);
   --DiffInsertionForeground: #b7f7c0;
   --DiffInsertionAccent: #3fb950;
+  --DiffOverviewInsertedForeground: var(--DiffEditorOverviewInsertedForeground, rgba(46, 160, 67, 0.72));
+  --DiffOverviewRemovedForeground: var(--DiffEditorOverviewRemovedForeground, rgba(248, 81, 73, 0.72));
   --ItemHeight: ${itemHeight}px;
   --LeftWidth: ${leftWidth}px;
   --RightWidth: ${rightWidth}px;

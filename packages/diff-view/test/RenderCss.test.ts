@@ -178,3 +178,16 @@ test('renderCss includes inline diff styling hooks', (): void => {
   expect(result[2]).toContain('.Insertion {')
   expect(result[2]).toContain('.Deletion {')
 })
+
+test('renderCss maps overview ruler markers to theme colors with built-in fallbacks', (): void => {
+  const oldState = createDefaultState()
+  const newState = {
+    ...oldState,
+    id: 1,
+  }
+
+  const result = renderCss(oldState, newState)
+
+  expect(result[2]).toContain('--DiffOverviewInsertedForeground: var(--DiffEditorOverviewInsertedForeground, rgba(46, 160, 67, 0.72));')
+  expect(result[2]).toContain('--DiffOverviewRemovedForeground: var(--DiffEditorOverviewRemovedForeground, rgba(248, 81, 73, 0.72));')
+})

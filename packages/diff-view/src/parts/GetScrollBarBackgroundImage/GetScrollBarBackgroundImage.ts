@@ -2,8 +2,10 @@ import type { InlineDiffChange } from '../InlineDiffChange/InlineDiffChange.ts'
 import { getVisibleInlineDiffRows } from '../GetVisibleInlineDiffRows/GetVisibleInlineDiffRows.ts'
 import * as InlineDiffChangeType from '../InlineDiffChangeType/InlineDiffChangeType.ts'
 
-const AddedColor = 'rgba(46, 160, 67, 0.72)'
-const DeletedColor = 'rgba(248, 81, 73, 0.72)'
+// Resolved at render time from the --DiffOverview* variables declared in RenderCss,
+// which read the theme's overview ruler colors and fall back to the built-in colors.
+const AddedColor = 'var(--DiffOverviewInsertedForeground)'
+const DeletedColor = 'var(--DiffOverviewRemovedForeground)'
 
 type ScrollBarMarkerType = 'added' | 'deleted'
 

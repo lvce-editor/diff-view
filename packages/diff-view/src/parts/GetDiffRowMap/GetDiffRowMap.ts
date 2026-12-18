@@ -24,9 +24,9 @@ const createSideMap = (displayToDocument: readonly (number | null)[]): SideRowMa
 }
 
 export const getDiffRowMap = (state: DiffViewState): DiffRowMap => {
-  const { contentLeft, contentRight, diffMode, inlineChanges, totalLineCountLeft, totalLineCountRight } = state
+  const { contentLeft, contentRight, diffMode, hideUnchangedRegions, inlineChanges, totalLineCountLeft, totalLineCountRight } = state
   if (diffMode === 'inline') {
-    const rows = getInlineDiffRows(contentLeft, contentRight)
+    const rows = getInlineDiffRows(contentLeft, contentRight, hideUnchangedRegions)
     return {
       left: createSideMap(rows.map((row) => (row.lineNumberLeft === null ? null : row.lineNumberLeft - 1))),
       right: createSideMap(rows.map((row) => (row.lineNumberRight === null ? null : row.lineNumberRight - 1))),
@@ -38,7 +38,7 @@ export const getDiffRowMap = (state: DiffViewState): DiffRowMap => {
       right: createSideMap(Array.from({ length: totalLineCountRight }, (_, index) => index)),
     }
   }
-  const rows = getVisibleInlineDiffRows(inlineChanges)
+  const rows = getVisibleInlineDiffRows(inlineChanges, hideUnchangedRegions)
   return {
     left: createSideMap(rows.map((row) => row.leftChange?.leftIndex ?? null)),
     right: createSideMap(rows.map((row) => row.rightChange?.rightIndex ?? null)),

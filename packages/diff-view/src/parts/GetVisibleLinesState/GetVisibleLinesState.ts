@@ -6,6 +6,7 @@ import { getVisibleLines } from '../GetVisibleLines/GetVisibleLines.ts'
 interface VisibleLinesStateInput {
   readonly contentLeft: string
   readonly contentRight: string
+  readonly hideUnchangedRegions?: boolean
   readonly inlineChanges: readonly InlineDiffChange[]
   readonly maxLineY: number
   readonly minLineY: number
@@ -23,6 +24,7 @@ interface VisibleLinesStateOutput {
 export const getVisibleLinesState = ({
   contentLeft,
   contentRight,
+  hideUnchangedRegions = false,
   inlineChanges,
   maxLineY,
   minLineY,
@@ -32,7 +34,17 @@ export const getVisibleLinesState = ({
   totalLineCountRight,
 }: VisibleLinesStateInput): VisibleLinesStateOutput => {
   return {
-    visibleLinesLeft: getVisibleLines(contentLeft, contentRight, totalLineCountLeft, inlineChanges, minLineY, maxLineY, 'left', tokenizedLinesLeft),
+    visibleLinesLeft: getVisibleLines(
+      contentLeft,
+      contentRight,
+      totalLineCountLeft,
+      inlineChanges,
+      minLineY,
+      maxLineY,
+      'left',
+      tokenizedLinesLeft,
+      hideUnchangedRegions,
+    ),
     visibleLinesRight: getVisibleLines(
       contentRight,
       contentLeft,
@@ -42,6 +54,7 @@ export const getVisibleLinesState = ({
       maxLineY,
       'right',
       tokenizedLinesRight,
+      hideUnchangedRegions,
     ),
   }
 }

@@ -81,12 +81,16 @@ const getScrollBarMarkerBackgroundImage = ({ color, end, start }: ScrollBarMarke
   return `linear-gradient(to bottom, transparent ${formattedStart}%, ${color} ${formattedStart}%, ${color} ${formattedEnd}%, transparent ${formattedEnd}%)`
 }
 
-export const getScrollBarBackgroundImage = (inlineChanges: readonly InlineDiffChange[], totalLineCount: number): string => {
+export const getScrollBarBackgroundImage = (
+  inlineChanges: readonly InlineDiffChange[],
+  totalLineCount: number,
+  hideUnchangedRegions = false,
+): string => {
   if (totalLineCount === 0 || inlineChanges.length === 0) {
     return 'none'
   }
 
-  const rows = getVisibleInlineDiffRows(inlineChanges)
+  const rows = getVisibleInlineDiffRows(inlineChanges, hideUnchangedRegions)
   const markers = [...getScrollBarMarkersForSide(rows, 'left', totalLineCount), ...getScrollBarMarkersForSide(rows, 'right', totalLineCount)]
 
   if (markers.length === 0) {

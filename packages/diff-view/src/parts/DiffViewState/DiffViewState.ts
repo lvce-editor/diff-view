@@ -35,6 +35,7 @@ export interface DiffViewState {
   readonly handleOffset: number
   readonly headerHeight: number
   readonly height: number
+  readonly hideUnchangedRegions: boolean
   readonly id: number
   readonly imageSrcLeft: string
   readonly imageSrcRight: string

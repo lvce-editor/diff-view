@@ -35,7 +35,19 @@ export const reloadContent = async (
   errorRightCodeFrame: string,
   errorRightStack: string,
 ): Promise<DiffViewState> => {
-  const { assetDir, diffMode, height, itemHeight, knownImageExtensions, minimumSliderSize, minLineY, platform, uriLeft, uriRight } = state
+  const {
+    assetDir,
+    diffMode,
+    height,
+    hideUnchangedRegions,
+    itemHeight,
+    knownImageExtensions,
+    minimumSliderSize,
+    minLineY,
+    platform,
+    uriLeft,
+    uriRight,
+  } = state
   const renderModeLeft = getRenderMode(uriLeft, knownImageExtensions)
   const renderModeRight = getRenderMode(uriRight, knownImageExtensions)
   const displayedContentLeft = getDisplayedContent(contentLeft, errorLeftMessage, errorLeftCodeFrame, errorLeftStack)
@@ -45,7 +57,7 @@ export const reloadContent = async (
   const gutterWidthVariable = getGutterWidthVariable(Math.max(totalLineCountLeft, totalLineCountRight))
   const canComputeInlineDiff = renderModeLeft === 'text' && renderModeRight === 'text' && !errorLeftMessage && !errorRightMessage
   const { inlineChanges, totalLineCount } = canComputeInlineDiff
-    ? await getInlineDiffState(contentLeft, contentRight, diffMode)
+    ? await getInlineDiffState(contentLeft, contentRight, diffMode, hideUnchangedRegions)
     : {
         inlineChanges: [],
         totalLineCount: Math.max(totalLineCountLeft, totalLineCountRight),
@@ -55,7 +67,7 @@ export const reloadContent = async (
   const syntaxHighlightingState =
     canHighlightLeft || canHighlightRight ? await loadSyntaxHighlighting(contentLeft, contentRight, uriLeft, uriRight, platform, assetDir) : undefined
   const [imageSrcLeft, imageSrcRight] = await loadImages(renderModeLeft, renderModeRight, errorLeftMessage, errorRightMessage, uriLeft, uriRight)
-  const scrollBarBackgroundImage = getScrollBarBackgroundImage(inlineChanges, totalLineCount)
+  const scrollBarBackgroundImage = getScrollBarBackgroundImage(inlineChanges, totalLineCount, hideUnchangedRegions)
 
   const nextState = {
     // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- commands run through ViewletRegistry.wrapCommand, which only passes the captured state; moving to a latest-state API is a separate refactor
@@ -89,6 +101,7 @@ export const reloadContent = async (
   const { visibleLinesLeft, visibleLinesRight } = getVisibleLinesState({
     contentLeft: nextState.contentLeft,
     contentRight: nextState.contentRight,
+    hideUnchangedRegions: nextState.hideUnchangedRegions,
     inlineChanges: nextState.inlineChanges,
     maxLineY: nextState.maxLineY,
     minLineY: nextState.minLineY,

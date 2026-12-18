@@ -16,6 +16,7 @@ export const handleScrollBarPointerMove = (state: DiffViewState, clientY: number
     ...getVisibleLinesState({
       contentLeft: state.contentLeft,
       contentRight: state.contentRight,
+      hideUnchangedRegions: state.hideUnchangedRegions,
       inlineChanges: state.inlineChanges,
       maxLineY: scrollState.maxLineY,
       minLineY: scrollState.minLineY,

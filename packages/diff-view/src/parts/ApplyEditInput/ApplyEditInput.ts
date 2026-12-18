@@ -34,7 +34,7 @@ export const applyEditInput = async (state: DiffViewState, inputValue: string): 
   const totalLineCountRight = getLineCount(contentRight)
   const canComputeInlineDiff = state.renderModeLeft === 'text' && !state.errorLeftMessage
   const { inlineChanges, totalLineCount } = canComputeInlineDiff
-    ? await getInlineDiffState(state.contentLeft, contentRight, state.diffMode)
+    ? await getInlineDiffState(state.contentLeft, contentRight, state.diffMode, state.hideUnchangedRegions)
     : {
         inlineChanges: [],
         totalLineCount: Math.max(totalLineCountLeft, totalLineCountRight),
@@ -60,7 +60,7 @@ export const applyEditInput = async (state: DiffViewState, inputValue: string): 
     languageIdLeft: syntaxHighlightingState.languageIdLeft || state.languageIdLeft,
     languageIdRight: syntaxHighlightingState.languageIdRight || state.languageIdRight,
     rightEditor,
-    scrollBarBackgroundImage: getScrollBarBackgroundImage(inlineChanges, totalLineCount),
+    scrollBarBackgroundImage: getScrollBarBackgroundImage(inlineChanges, totalLineCount, state.hideUnchangedRegions),
     tokenizedLinesLeft: syntaxHighlightingState.tokenizedLinesLeft,
     tokenizedLinesRight: syntaxHighlightingState.tokenizedLinesRight,
     totalLineCount,
@@ -74,6 +74,7 @@ export const applyEditInput = async (state: DiffViewState, inputValue: string): 
     ...getVisibleLinesState({
       contentLeft: nextState.contentLeft,
       contentRight: nextState.contentRight,
+      hideUnchangedRegions: nextState.hideUnchangedRegions,
       inlineChanges: nextState.inlineChanges,
       maxLineY: nextState.maxLineY,
       minLineY: nextState.minLineY,

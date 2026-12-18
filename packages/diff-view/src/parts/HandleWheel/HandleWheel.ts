@@ -12,6 +12,7 @@ export const handleWheel = (state: DiffViewState, deltaMode: number, eventDeltaY
     contentRight,
     deltaY,
     height,
+    hideUnchangedRegions,
     inlineChanges,
     itemHeight,
     minimumSliderSize,
@@ -26,6 +27,7 @@ export const handleWheel = (state: DiffViewState, deltaMode: number, eventDeltaY
   const { visibleLinesLeft, visibleLinesRight } = getVisibleLinesState({
     contentLeft,
     contentRight,
+    hideUnchangedRegions,
     inlineChanges,
     maxLineY: scrollState.maxLineY,
     minLineY: scrollState.minLineY,

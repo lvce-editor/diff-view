@@ -24,6 +24,7 @@ const applyRevert = async (state: DiffViewState, hunks: readonly Hunk[]): Promis
     errorLeftMessage,
     errorRightMessage,
     height,
+    hideUnchangedRegions,
     itemHeight,
     languageIdLeft,
     languageIdRight,
@@ -52,7 +53,7 @@ const applyRevert = async (state: DiffViewState, hunks: readonly Hunk[]): Promis
   const totalLineCountRight = getLineCount(contentRight)
   const canComputeInlineDiff = renderModeLeft === 'text' && !errorLeftMessage
   const { inlineChanges, totalLineCount } = canComputeInlineDiff
-    ? await getInlineDiffState(contentLeft, contentRight, diffMode)
+    ? await getInlineDiffState(contentLeft, contentRight, diffMode, hideUnchangedRegions)
     : {
         inlineChanges: [],
         totalLineCount: Math.max(totalLineCountLeft, totalLineCountRight),
@@ -70,7 +71,7 @@ const applyRevert = async (state: DiffViewState, hunks: readonly Hunk[]): Promis
     languageIdLeft: syntaxHighlightingState.languageIdLeft || languageIdLeft,
     languageIdRight: syntaxHighlightingState.languageIdRight || languageIdRight,
     rightEditor: nextRightEditor,
-    scrollBarBackgroundImage: getScrollBarBackgroundImage(inlineChanges, totalLineCount),
+    scrollBarBackgroundImage: getScrollBarBackgroundImage(inlineChanges, totalLineCount, hideUnchangedRegions),
     tokenizedLinesLeft: syntaxHighlightingState.tokenizedLinesLeft,
     tokenizedLinesRight: syntaxHighlightingState.tokenizedLinesRight,
     totalLineCount,
@@ -84,6 +85,7 @@ const applyRevert = async (state: DiffViewState, hunks: readonly Hunk[]): Promis
     ...getVisibleLinesState({
       contentLeft: nextState.contentLeft,
       contentRight: nextState.contentRight,
+      hideUnchangedRegions: nextState.hideUnchangedRegions,
       inlineChanges: nextState.inlineChanges,
       maxLineY: nextState.maxLineY,
       minLineY: nextState.minLineY,

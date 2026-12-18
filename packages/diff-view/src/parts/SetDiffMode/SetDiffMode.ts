@@ -21,9 +21,11 @@ export const setDiffMode = (state: DiffViewState, diffMode: DiffMode): DiffViewS
     state.errorRightStack,
     state.renderModeLeft,
     state.renderModeRight,
+    state.inlineChanges,
+    state.hideUnchangedRegions,
   )
   const scrollState = getScrollState(state.height, state.itemHeight, totalLineCount, state.minimumSliderSize, state.deltaY)
-  const scrollBarBackgroundImage = getScrollBarBackgroundImage(state.inlineChanges, totalLineCount)
+  const scrollBarBackgroundImage = getScrollBarBackgroundImage(state.inlineChanges, totalLineCount, state.hideUnchangedRegions)
   const nextState = {
     ...state,
     diffMode,
@@ -37,6 +39,7 @@ export const setDiffMode = (state: DiffViewState, diffMode: DiffMode): DiffViewS
     ...getVisibleLinesState({
       contentLeft: nextState.contentLeft,
       contentRight: nextState.contentRight,
+      hideUnchangedRegions: nextState.hideUnchangedRegions,
       inlineChanges: nextState.inlineChanges,
       maxLineY: nextState.maxLineY,
       minLineY: nextState.minLineY,

@@ -1,10 +1,16 @@
-import { expect, jest, test } from '@jest/globals'
+import { beforeEach, expect, jest, test } from '@jest/globals'
 import { RpcId } from '@lvce-editor/constants'
-import { DiffWorker, ExtensionManagementWorker, FileSystemWorker, SyntaxHighlightingWorker } from '@lvce-editor/rpc-registry'
+import { DiffWorker, ExtensionManagementWorker, FileSystemWorker, RendererWorker, SyntaxHighlightingWorker } from '@lvce-editor/rpc-registry'
 import { registerMockRpc } from '@lvce-editor/rpc-registry'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { loadContent } from '../src/parts/LoadContent/LoadContent.ts'
 import { VisibleLineType } from '../src/parts/VisibleLine/VisibleLine.ts'
+
+beforeEach(() => {
+  RendererWorker.registerMockRpc({
+    'Preferences.get': async (): Promise<undefined> => undefined,
+  })
+})
 
 test('loadContent loads both sides of an inline diff uri', async (): Promise<void> => {
   const fileSystemWorkerRpc = FileSystemWorker.registerMockRpc({
@@ -454,4 +460,40 @@ test.each([
   const result = await loadContent(state, undefined)
 
   expect(result.diffMode).toBe(expectedDiffMode)
+})
+
+test('loadContent collapses unchanged regions when diffEditor.hideUnchangedRegions.enabled is set', async (): Promise<void> => {
+  const before = Array.from({ length: 20 }, (_, index) => `line ${index + 1}`)
+  const after = before.map((line, index) => (index === 9 ? 'changed' : line))
+  using rendererWorkerRpc = RendererWorker.registerMockRpc({
+    'Preferences.get': async (key: string): Promise<boolean> => key === 'diffEditor.hideUnchangedRegions.enabled',
+  })
+  using _fileSystemWorkerRpc = FileSystemWorker.registerMockRpc({
+    'FileSystem.readFile': async (): Promise<string> => after.join('\n'),
+  })
+  using _diffWorkerRpc = DiffWorker.registerMockRpc({
+    'Diff.diffInline': async (): Promise<readonly unknown[]> => [
+      ...Array.from({ length: 9 }, (_, index) => ({ leftIndex: index, rightIndex: index, type: 0 })),
+      { leftIndex: 9, rightIndex: 9, type: 2 },
+      { leftIndex: 9, rightIndex: 9, type: 1 },
+      ...Array.from({ length: 10 }, (_, index) => ({ leftIndex: index + 10, rightIndex: index + 10, type: 0 })),
+    ],
+  })
+
+  const state = {
+    ...createDefaultState(),
+    height: 400,
+    itemHeight: 20,
+    uri: `inline-diff://data://${before.join('\n')}<->/tmp/after.txt`,
+  }
+
+  const result = await loadContent(state, undefined)
+
+  expect(rendererWorkerRpc.invocations).toEqual([['Preferences.get', 'diffEditor.hideUnchangedRegions.enabled']])
+  expect(result.hideUnchangedRegions).toBe(true)
+  // 6 hidden + 3 context + 1 changed row + 3 context + 7 hidden
+  expect(result.totalLineCount).toBe(9)
+  expect(result.visibleLinesRight.map((line) => line.lineNumber)).toEqual([-1, 7, 8, 9, 10, 11, 12, 13, -1])
+  expect(result.visibleLinesRight[0]).toEqual({ lineNumber: -1, tokens: [{ text: '6 hidden lines', type: '' }], type: VisibleLineType.Hidden })
+  expect(result.visibleLinesRight[8].tokens).toEqual([{ text: '7 hidden lines', type: '' }])
 })

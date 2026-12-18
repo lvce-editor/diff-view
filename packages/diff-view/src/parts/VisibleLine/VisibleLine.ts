@@ -1,5 +1,6 @@
 export const VisibleLineType = {
   Added: 3,
+  Hidden: 4,
   Normal: 1,
   Removed: 2,
 } as const

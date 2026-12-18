@@ -29,15 +29,16 @@ export const getInlineDiffEditorVirtualDom = (
   tokenizedLinesLeft: readonly TokenizedLine[],
   tokenizedLinesRight: readonly TokenizedLine[],
   hunks: readonly Hunk[] = [],
+  hideUnchangedRegions = false,
 ): readonly VirtualDomNode[] => {
-  const rows = getInlineDiffRows(contentLeft, contentRight)
+  const rows = getInlineDiffRows(contentLeft, contentRight, hideUnchangedRegions)
   const visibleRows = rows.slice(minLineY, maxLineY)
   const revertRows = getInlineRevertRows(visibleRows, hunks)
   // The indicator column is always rendered, even without line numbers.
   const contentChildCount = (lineNumbers ? 1 : 0) + 2
   const scrollBarActive = visibleRows.length < rows.length
   const rowsChildCount = visibleRows.length
-  const buttonsDom = getDiffEditorButtonsDom('inline', showWhitespace)
+  const buttonsDom = getDiffEditorButtonsDom('inline', showWhitespace, hideUnchangedRegions)
   const lineNumberDom = lineNumbers
     ? [
         {

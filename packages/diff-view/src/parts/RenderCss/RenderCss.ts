@@ -161,6 +161,7 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   z-index: 2;
 }
 
+.DiffEditorCollapseUnchangedToggle,
 .DiffEditorModeToggle,
 .DiffEditorOpenFile,
 .DiffEditorWhitespaceToggle {
@@ -176,12 +177,14 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   padding: 0 10px;
 }
 
+.DiffEditorCollapseUnchangedToggle:hover,
 .DiffEditorModeToggle:hover,
 .DiffEditorOpenFile:hover,
 .DiffEditorWhitespaceToggle:hover {
   background: rgba(255, 255, 255, 0.14);
 }
 
+.DiffEditorCollapseUnchangedToggleActive,
 .DiffEditorWhitespaceToggleActive {
   background: rgba(74, 144, 226, 0.24);
   border-color: rgba(116, 178, 255, 0.58);
@@ -451,6 +454,16 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
   background-color: var(--DiffMissingLineBackground);
   background-image: repeating-linear-gradient(135deg, transparent 0, transparent 5px, rgba(255, 255, 255, 0.06) 5px, rgba(255, 255, 255, 0.06) 6px);
   box-shadow: none;
+}
+
+.DiffEditor .DiffEditorHiddenLines {
+  background: rgba(116, 178, 255, 0.1);
+  border-bottom: 1px solid rgba(116, 178, 255, 0.24);
+  border-top: 1px solid rgba(116, 178, 255, 0.24);
+  color: rgba(255, 255, 255, 0.6);
+  font: 12px system-ui, sans-serif;
+  line-height: calc(var(--ItemHeight) - 2px);
+  user-select: none;
 }
 
 .ImageContent {

@@ -1,6 +1,7 @@
 import { expect, test } from '@jest/globals'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { getCursorPositionFromCoordinates } from '../src/parts/GetCursorPositionFromCoordinates/GetCursorPositionFromCoordinates.ts'
+import { createHorizontalScrollState } from './HorizontalScrollTestState/HorizontalScrollTestState.ts'
 
 test('getCursorPositionFromCoordinates computes cursor position in horizontal layout', (): void => {
   const state = {
@@ -98,5 +99,17 @@ test('getCursorPositionFromCoordinates clamps columns to the line length', (): v
   expect(result).toEqual({
     cursorColumnIndex: 3,
     cursorRowIndex: 0,
+  })
+})
+
+test('getCursorPositionFromCoordinates accounts for the horizontal scroll offset of the right pane', (): void => {
+  const state = createHorizontalScrollState({ deltaXLeft: 300, deltaXRight: 500 })
+
+  // 5px past the row padding of the visible text, plus the 500px offset, is column 50.
+  const result = getCursorPositionFromCoordinates(state, 300 + 37 + 12 + 5, 20)
+
+  expect(result).toEqual({
+    cursorColumnIndex: 50,
+    cursorRowIndex: 1,
   })
 })

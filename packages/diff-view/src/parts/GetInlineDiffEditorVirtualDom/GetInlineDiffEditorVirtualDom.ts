@@ -7,6 +7,7 @@ import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import { getDiffEditorButtonsDom } from '../GetDiffEditorButtonsDom/GetDiffEditorButtonsDom.ts'
 import { getDiffSearchHeaderDom } from '../GetDiffSearchHeaderDom/GetDiffSearchHeaderDom.ts'
+import { getHorizontalScrollBarDom } from '../GetHorizontalScrollBarDom/GetHorizontalScrollBarDom.ts'
 import { getInlineDiffIndicatorDom } from '../GetInlineDiffIndicatorDom/GetInlineDiffIndicatorDom.ts'
 import { getInlineDiffLineNumberDom } from '../GetInlineDiffLineNumberDom/GetInlineDiffLineNumberDom.ts'
 import { getInlineDiffRowDom } from '../GetInlineDiffRowDom/GetInlineDiffRowDom.ts'
@@ -42,7 +43,8 @@ export const getInlineDiffEditorVirtualDom = (
   const visibleRows = rows.slice(minLineY, maxLineY)
   const revertRows = getInlineRevertRows(visibleRows, hunks)
   // The indicator column is always rendered, even without line numbers.
-  const contentChildCount = (lineNumbers ? 1 : 0) + 2
+  // Line numbers, indicators, rows and the horizontal scroll bar.
+  const contentChildCount = (lineNumbers ? 1 : 0) + 3
   const scrollBarActive = visibleRows.length < rows.length
   const rowsChildCount = visibleRows.length
   const buttonsDom = getDiffEditorButtonsDom('inline', showWhitespace, hideUnchangedRegions)
@@ -81,6 +83,7 @@ export const getInlineDiffEditorVirtualDom = (
     {
       childCount: contentChildCount,
       className: inlineDiffEditorContentClassName,
+      onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
     },
     ...lineNumberDom,
@@ -98,6 +101,7 @@ export const getInlineDiffEditorVirtualDom = (
         searchRanges[index],
       ),
     ),
+    ...getHorizontalScrollBarDom('right'),
     ...buttonsDom,
     ...scrollBarDom,
   ]

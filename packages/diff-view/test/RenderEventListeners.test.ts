@@ -8,7 +8,7 @@ test('renderEventListeners registers tracked sash pointer listeners', (): void =
 
   expect(result).toContainEqual({
     name: DomEventListenerFunctions.HandleWheel,
-    params: ['handleWheel', EventExpression.DeltaMode, EventExpression.DeltaY],
+    params: ['handleWheel', EventExpression.DeltaMode, EventExpression.DeltaY, EventExpression.ShiftKey],
     passive: true,
   })
   expect(result).toContainEqual({
@@ -47,7 +47,7 @@ test('renderEventListeners registers tracked sash pointer listeners', (): void =
   })
   expect(result).toContainEqual({
     name: DomEventListenerFunctions.HandleClickRightSide,
-    params: ['handleClickRightSide', EventExpression.ClientX, EventExpression.ClientY],
+    params: ['handleClickRightSide', EventExpression.ClientX, EventExpression.ClientY, EventExpression.EventTargetClassName],
   })
   expect(result).toContainEqual({
     name: DomEventListenerFunctions.HandleInput,
@@ -59,5 +59,28 @@ test('renderEventListeners registers the search input listener', (): void => {
   expect(renderEventListeners()).toContainEqual({
     name: DomEventListenerFunctions.HandleSearchInput,
     params: ['handleSearchInput', EventExpression.TargetValue],
+  })
+})
+
+test('renderEventListeners registers per-pane horizontal wheel and scroll bar listeners', (): void => {
+  const result = renderEventListeners()
+
+  expect(result).toContainEqual({
+    name: DomEventListenerFunctions.HandleHorizontalWheelLeft,
+    params: ['handleHorizontalWheel', 'left', EventExpression.DeltaMode, 'event.deltaX', EventExpression.DeltaY, EventExpression.ShiftKey],
+    passive: true,
+  })
+  expect(result).toContainEqual({
+    name: DomEventListenerFunctions.HandleHorizontalWheelRight,
+    params: ['handleHorizontalWheel', 'right', EventExpression.DeltaMode, 'event.deltaX', EventExpression.DeltaY, EventExpression.ShiftKey],
+    passive: true,
+  })
+  expect(result).toContainEqual({
+    name: DomEventListenerFunctions.HandleHorizontalScrollBarPointerDownRight,
+    params: ['handleHorizontalScrollBarPointerDown', 'right', EventExpression.ClientX],
+    trackPointerEvents: [
+      DomEventListenerFunctions.HandleHorizontalScrollBarPointerMove,
+      DomEventListenerFunctions.HandleHorizontalScrollBarPointerUp,
+    ],
   })
 })

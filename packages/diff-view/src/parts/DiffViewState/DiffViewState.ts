@@ -1,3 +1,4 @@
+import type { HorizontalScrollPane } from '../HorizontalScrollPane/HorizontalScrollPane.ts'
 import type { InlineDiffChange } from '../InlineDiffChange/InlineDiffChange.ts'
 import type { TokenizedLine } from '../TokenizedLine/TokenizedLine.ts'
 import type { VisibleLine } from '../VisibleLine/VisibleLine.ts'
@@ -17,6 +18,9 @@ export interface DiffViewState {
   readonly charWidth: number
   readonly contentLeft: string
   readonly contentRight: string
+  // Horizontal scroll offsets in pixels. Inline mode uses deltaXRight.
+  readonly deltaXLeft: number
+  readonly deltaXRight: number
   readonly deltaY: number
   readonly diffMode: DiffMode
   // True once the user picks a mode; responsive resizing then keeps that mode.
@@ -40,6 +44,9 @@ export interface DiffViewState {
   readonly headerHeight: number
   readonly height: number
   readonly hideUnchangedRegions: boolean
+  readonly horizontalScrollBarDragOffsetX: number
+  // The pane whose horizontal scroll bar is being dragged, or '' when not dragging.
+  readonly horizontalScrollBarDragPane: HorizontalScrollPane | ''
   readonly id: number
   readonly imageSrcLeft: string
   readonly imageSrcRight: string

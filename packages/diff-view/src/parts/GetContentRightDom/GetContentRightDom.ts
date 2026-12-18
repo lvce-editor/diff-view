@@ -97,6 +97,7 @@ export const getContentRightDom = ({
       {
         ...content,
         onClick: DomEventListenerFunctions.HandleClickRightSide,
+        onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       },
       ...rest,
     ]
@@ -108,6 +109,7 @@ export const getContentRightDom = ({
       ...content,
       childCount: content.childCount + 2,
       onClick: DomEventListenerFunctions.HandleClickRightSide,
+      onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
     },
     ...rest,
     ...cursorDom,

@@ -6,6 +6,7 @@ import type { VisibleLine } from '../VisibleLine/VisibleLine.ts'
 import { getContentDomWithLineNumbers } from '../GetContentDomWithLineNumbers/GetContentDomWithLineNumbers.ts'
 import { getContentDomWithoutLineNumbers } from '../GetContentDomWithoutLineNumbers/GetContentDomWithoutLineNumbers.ts'
 import { getErrorDom } from '../GetErrorDom/GetErrorDom.ts'
+import { getHorizontalScrollBarDom } from '../GetHorizontalScrollBarDom/GetHorizontalScrollBarDom.ts'
 import { getVisibleLines } from '../GetVisibleLines/GetVisibleLines.ts'
 import { getVisibleLinesDom } from '../GetVisibleLinesDom/GetVisibleLinesDom.ts'
 
@@ -37,9 +38,15 @@ export const getContentDom = (
   const rows = getVisibleLinesDom(lines, revertRows, searchRanges)
   const rowsChildCount = lines.length
 
-  if (lineNumbers) {
-    return getContentDomWithLineNumbers(contentClassName, lines, rowsChildCount, rows, itemHeight)
-  }
-
-  return getContentDomWithoutLineNumbers(contentClassName, rowsChildCount, rows)
+  const [contentNode, ...rest] = lineNumbers
+    ? getContentDomWithLineNumbers(contentClassName, lines, rowsChildCount, rows, itemHeight)
+    : getContentDomWithoutLineNumbers(contentClassName, rowsChildCount, rows)
+  return [
+    {
+      ...contentNode,
+      childCount: contentNode.childCount + 1,
+    },
+    ...rest,
+    ...getHorizontalScrollBarDom(side),
+  ]
 }

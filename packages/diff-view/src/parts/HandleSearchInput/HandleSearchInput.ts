@@ -1,7 +1,7 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import type { SearchMatch } from '../SearchMatch/SearchMatch.ts'
 import { getSearchMatches } from '../GetSearchMatches/GetSearchMatches.ts'
-import { revealRow } from '../RevealSearchMatch/RevealSearchMatch.ts'
+import { revealSearchMatch } from '../RevealSearchMatch/RevealSearchMatch.ts'
 
 // Like VS Code, typing selects the first match from the current position instead of jumping back to the top.
 const getFirstMatchIndex = (matches: readonly SearchMatch[], minLineY: number): number => {
@@ -21,7 +21,7 @@ export const setSearchQuery = (state: DiffViewState, searchQuery: string): DiffV
     return nextState
   }
   const searchMatchIndex = getFirstMatchIndex(matches, minLineY)
-  return revealRow({ ...nextState, searchMatchIndex }, matches[searchMatchIndex].row)
+  return revealSearchMatch({ ...nextState, searchMatchIndex }, matches[searchMatchIndex])
 }
 
 export const handleSearchInput = async (state: DiffViewState, value: string): Promise<DiffViewState> => {

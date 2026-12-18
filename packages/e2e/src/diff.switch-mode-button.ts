@@ -35,8 +35,8 @@ shared`,
   await Command.execute('DiffView.toggleDiffMode')
 
   await expect(inlineDiffEditor).toBeVisible()
-  await expect(inlineDiffEditorRows).toContainText('- before')
-  await expect(inlineDiffEditorRows).toContainText('+ after')
+  await expect(inlineDiffEditorRows).toContainText('before')
+  await expect(inlineDiffEditorRows).toContainText('after')
   await expect(modeToggle).toHaveText('Side by side')
 
   // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call

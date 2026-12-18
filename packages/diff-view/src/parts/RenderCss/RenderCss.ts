@@ -256,6 +256,34 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   width: calc(${gutterWidth} * 2 + ${inlineGutterExtraWidth}px);
 }
 
+.DiffEditorIndicators {
+  background: var(--DiffGutterBackground);
+  border-right: 1px solid var(--DiffSeparatorColor);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  font-family: var(--DiffFontFamily, monospace);
+  overflow: hidden;
+  text-align: center;
+  user-select: none;
+  width: 3ch;
+}
+
+.DiffEditorIndicator {
+  height: var(--ItemHeight);
+  line-height: var(--ItemHeight);
+  white-space: pre;
+}
+
+.DiffEditor .DiffEditorIndicatorInsertion {
+  color: var(--DiffInsertionAccent);
+}
+
+.DiffEditor .DiffEditorIndicatorDeletion {
+  color: var(--DiffDeletionAccent);
+}
+
 .DiffEditorLineNumber {
   border-left: 2px solid transparent;
   box-sizing: border-box;

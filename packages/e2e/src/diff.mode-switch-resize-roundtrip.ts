@@ -31,8 +31,8 @@ shared`,
   const inlineEditor = Locator('.InlineDiffEditor')
   const inlineRows = Locator('.InlineDiffEditor .DiffEditorRows')
   await expect(inlineEditor).toBeVisible()
-  await expect(inlineRows).toContainText('- before')
-  await expect(inlineRows).toContainText('+ after')
+  await expect(inlineRows).toContainText('before')
+  await expect(inlineRows).toContainText('after')
 
   // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('DiffView.setDiffMode', 'side-by-side')
@@ -48,6 +48,6 @@ shared`,
   await Command.execute('DiffView.setDiffMode', 'inline')
 
   await expect(inlineEditor).toBeVisible()
-  await expect(inlineRows).toContainText('- before')
-  await expect(inlineRows).toContainText('+ after')
+  await expect(inlineRows).toContainText('before')
+  await expect(inlineRows).toContainText('after')
 }

@@ -14,5 +14,5 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   await Command.execute('DiffView.setDiffMode', 'inline')
 
   const inlineRows = Locator('.InlineDiffEditor .DiffEditorRows')
-  await expect(inlineRows).toContainText('- removed')
+  await expect(inlineRows).toContainText('removed')
 }

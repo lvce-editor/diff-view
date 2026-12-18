@@ -40,10 +40,10 @@ const value = 'incoming'
   const incomingMarkerRow = rows.nth(6)
 
   await expect(gitButtonsRow).toHaveText('Accept current change | Accept incoming change | Accept both')
-  await expect(currentMarkerRow).toHaveText('  <<<<<<< HEAD')
-  await expect(currentValueRow).toHaveText("  const value = 'current'")
-  await expect(separatorRow).toHaveText('  =======')
+  await expect(currentMarkerRow).toHaveText('<<<<<<< HEAD')
+  await expect(currentValueRow).toHaveText("const value = 'current'")
+  await expect(separatorRow).toHaveText('=======')
   await expect(incomingChangeRow).toHaveText('Incoming Change')
-  await expect(incomingValueRow).toHaveText("  const value = 'incoming'")
-  await expect(incomingMarkerRow).toHaveText('  >>>>>>> feature')
+  await expect(incomingValueRow).toHaveText("const value = 'incoming'")
+  await expect(incomingMarkerRow).toHaveText('>>>>>>> feature')
 }

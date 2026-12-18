@@ -22,8 +22,8 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
     deltaY: 9_999_999,
   } as unknown as string)
 
-  await expect(inlineRows).toContainText('- bottom before')
-  await expect(inlineRows).toContainText('+ bottom after')
+  await expect(inlineRows).toContainText('bottom before')
+  await expect(inlineRows).toContainText('bottom after')
 
   await inlineRows.dispatchEvent('wheel', {
     bubbles: true,

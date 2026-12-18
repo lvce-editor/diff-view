@@ -19,10 +19,9 @@ export const test: Test = async ({ expect, FileSystem, Locator, Main, Workspace 
 
   await Main.openUri(`diff://${tmpDir}/file-1.txt<->${tmpDir}/file-2.txt`)
 
-  const line1 = Locator('.DiffEditorContentLeft .DiffEditorLineNumber', {
-    hasText: '1',
-  })
-  await expect(line1).toBeVisible()
+  // The diff opens revealed at its first change, which is the only change on the bottom line.
+  const leftRows = Locator('.DiffEditorContentLeft .DiffEditorRows')
+  await expect(leftRows).toContainText('bottom change before')
 
   const contentRight = Locator('.DiffEditorContentRight')
   await contentRight.dispatchEvent('wheel', {

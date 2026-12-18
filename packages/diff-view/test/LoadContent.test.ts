@@ -503,3 +503,59 @@ test('loadContent collapses unchanged regions when diffEditor.hideUnchangedRegio
   expect(result.visibleLinesRight[0]).toEqual({ lineNumber: -1, tokens: [{ text: '6 hidden lines', type: '' }], type: VisibleLineType.Hidden })
   expect(result.visibleLinesRight[8].tokens).toEqual([{ text: '7 hidden lines', type: '' }])
 })
+
+const createDistantChangeFixture = (): {
+  readonly contentLeft: string
+  readonly contentRight: string
+  readonly inlineChanges: readonly { readonly leftIndex: number; readonly rightIndex: number; readonly type: number }[]
+} => {
+  const linesLeft = Array.from({ length: 100 }, (_, index) => `line ${index}`)
+  const linesRight = linesLeft.map((line, index) => (index === 50 ? 'changed 50' : line))
+  const inlineChanges = []
+  for (let index = 0; index < 50; index++) {
+    inlineChanges.push({ leftIndex: index, rightIndex: index, type: 0 })
+  }
+  inlineChanges.push({ leftIndex: 50, rightIndex: 50, type: 2 }, { leftIndex: 50, rightIndex: 50, type: 1 })
+  for (let index = 51; index < 100; index++) {
+    inlineChanges.push({ leftIndex: index, rightIndex: index, type: 0 })
+  }
+  return { contentLeft: linesLeft.join('\n'), contentRight: linesRight.join('\n'), inlineChanges }
+}
+
+const registerDistantChangeMocks = (): void => {
+  const { contentLeft, contentRight, inlineChanges } = createDistantChangeFixture()
+  FileSystemWorker.registerMockRpc({
+    'FileSystem.readFile': async (uri: string): Promise<string> => {
+      return uri.includes('after') ? contentRight : contentLeft
+    },
+  })
+  DiffWorker.registerMockRpc({
+    'Diff.diffInline': async (): Promise<readonly unknown[]> => inlineChanges,
+  })
+}
+
+test('loadContent reveals the first change of a fresh diff with context above it', async (): Promise<void> => {
+  registerDistantChangeMocks()
+  const state = {
+    ...createDefaultState(),
+    height: 100,
+    itemHeight: 20,
+    minimumSliderSize: 30,
+    uri: 'diff://file:///tmp/before.txt<->/tmp/after.txt',
+  }
+  const result = await loadContent(state, undefined)
+  expect(result).toMatchObject({ deltaY: 940, maxLineY: 52, minLineY: 47 })
+})
+
+test('loadContent keeps a restored deltaY instead of revealing the first change', async (): Promise<void> => {
+  registerDistantChangeMocks()
+  const state = {
+    ...createDefaultState(),
+    height: 100,
+    itemHeight: 20,
+    minimumSliderSize: 30,
+    uri: 'diff://file:///tmp/before.txt<->/tmp/after.txt',
+  }
+  const result = await loadContent(state, { deltaY: 200 })
+  expect(result).toMatchObject({ deltaY: 200, minLineY: 10 })
+})

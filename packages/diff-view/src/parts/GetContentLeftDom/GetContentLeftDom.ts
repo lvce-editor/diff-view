@@ -67,6 +67,7 @@ export const getContentLeftDom = ({
     {
       ...content,
       onClick: DomEventListenerFunctions.HandleClickLeftSide,
+      onWheel: DomEventListenerFunctions.HandleHorizontalWheelLeft,
     },
     ...rest,
   ]

@@ -5,6 +5,7 @@ import * as ClassNames from '../src/parts/ClassNames/ClassNames.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as DomEventListenerFunctions from '../src/parts/DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import { getDiffEditorVirtualDom } from '../src/parts/GetDiffEditorVirtualDom/GetDiffEditorVirtualDom.ts'
+import { getHorizontalScrollBarDom } from '../src/parts/GetHorizontalScrollBarDom/GetHorizontalScrollBarDom.ts'
 import * as InputName from '../src/parts/InputName/InputName.ts'
 
 test('getDiffEditorVirtualDom renders left and right lines inside EditorRow wrappers', (): void => {
@@ -27,9 +28,10 @@ test('getDiffEditorVirtualDom renders left and right lines inside EditorRow wrap
       type: VirtualDomElements.Div,
     },
     {
-      childCount: 2,
+      childCount: 3,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentLeft}`,
       onClick: DomEventListenerFunctions.HandleClickLeftSide,
+      onWheel: DomEventListenerFunctions.HandleHorizontalWheelLeft,
       type: VirtualDomElements.Div,
     },
     {
@@ -66,6 +68,7 @@ test('getDiffEditorVirtualDom renders left and right lines inside EditorRow wrap
       type: VirtualDomElements.Div,
     },
     text('second-before'),
+    ...getHorizontalScrollBarDom('left'),
     {
       childCount: 0,
       className: `${ClassNames.Sash} ${ClassNames.SashVertical}`,
@@ -74,9 +77,10 @@ test('getDiffEditorVirtualDom renders left and right lines inside EditorRow wrap
       type: VirtualDomElements.Div,
     },
     {
-      childCount: 4,
+      childCount: 5,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight}`,
       onClick: DomEventListenerFunctions.HandleClickRightSide,
+      onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
     },
     {
@@ -113,6 +117,7 @@ test('getDiffEditorVirtualDom renders left and right lines inside EditorRow wrap
       type: VirtualDomElements.Div,
     },
     text('second-after'),
+    ...getHorizontalScrollBarDom('right'),
     {
       childCount: 1,
       className: ClassNames.DiffEditorSelections,
@@ -212,9 +217,10 @@ test('getDiffEditorVirtualDom omits line number gutters when disabled in state',
       type: VirtualDomElements.Div,
     },
     {
-      childCount: 1,
+      childCount: 2,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentLeft}`,
       onClick: DomEventListenerFunctions.HandleClickLeftSide,
+      onWheel: DomEventListenerFunctions.HandleHorizontalWheelLeft,
       type: VirtualDomElements.Div,
     },
     {
@@ -223,6 +229,7 @@ test('getDiffEditorVirtualDom omits line number gutters when disabled in state',
       type: VirtualDomElements.Div,
     },
     text('before-content'),
+    ...getHorizontalScrollBarDom('left'),
     {
       childCount: 0,
       className: `${ClassNames.Sash} ${ClassNames.SashVertical}`,
@@ -231,9 +238,10 @@ test('getDiffEditorVirtualDom omits line number gutters when disabled in state',
       type: VirtualDomElements.Div,
     },
     {
-      childCount: 3,
+      childCount: 4,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight}`,
       onClick: DomEventListenerFunctions.HandleClickRightSide,
+      onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
     },
     {
@@ -242,6 +250,7 @@ test('getDiffEditorVirtualDom omits line number gutters when disabled in state',
       type: VirtualDomElements.Div,
     },
     text('after-content'),
+    ...getHorizontalScrollBarDom('right'),
     {
       childCount: 1,
       className: ClassNames.DiffEditorSelections,
@@ -463,9 +472,10 @@ test('getDiffEditorVirtualDom renders image panes when render mode is image', ()
       type: VirtualDomElements.Div,
     },
     {
-      childCount: 3,
+      childCount: 4,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight}`,
       onClick: DomEventListenerFunctions.HandleClickRightSide,
+      onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
     },
     {
@@ -474,6 +484,7 @@ test('getDiffEditorVirtualDom renders image panes when render mode is image', ()
       type: VirtualDomElements.Div,
     },
     text('after-content'),
+    ...getHorizontalScrollBarDom('right'),
     {
       childCount: 1,
       className: ClassNames.DiffEditorSelections,
@@ -565,7 +576,7 @@ test('getDiffEditorVirtualDom only renders existing gutter numbers for an empty 
     uriRight: '/tmp/after.txt',
   })
 
-  expect(result.slice(0, 9)).toEqual([
+  expect(result.slice(0, 11)).toEqual([
     {
       childCount: 4,
       className: `${ClassNames.Viewlet} ${ClassNames.DiffEditor} ${ClassNames.DiffEditorHorizontal}`,
@@ -574,9 +585,10 @@ test('getDiffEditorVirtualDom only renders existing gutter numbers for an empty 
       type: VirtualDomElements.Div,
     },
     {
-      childCount: 2,
+      childCount: 3,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentLeft}`,
       onClick: DomEventListenerFunctions.HandleClickLeftSide,
+      onWheel: DomEventListenerFunctions.HandleHorizontalWheelLeft,
       type: VirtualDomElements.Div,
     },
     {
@@ -601,6 +613,7 @@ test('getDiffEditorVirtualDom only renders existing gutter numbers for an empty 
       type: VirtualDomElements.Div,
     },
     text(''),
+    ...getHorizontalScrollBarDom('left'),
     {
       childCount: 0,
       className: `${ClassNames.Sash} ${ClassNames.SashVertical}`,
@@ -633,9 +646,10 @@ test('getDiffEditorVirtualDom renders pane errors without crashing', (): void =>
       type: VirtualDomElements.Div,
     },
     {
-      childCount: 2,
+      childCount: 3,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentLeft}`,
       onClick: DomEventListenerFunctions.HandleClickLeftSide,
+      onWheel: DomEventListenerFunctions.HandleHorizontalWheelLeft,
       type: VirtualDomElements.Div,
     },
     {
@@ -660,6 +674,7 @@ test('getDiffEditorVirtualDom renders pane errors without crashing', (): void =>
       type: VirtualDomElements.Div,
     },
     text('before-content'),
+    ...getHorizontalScrollBarDom('left'),
     {
       childCount: 0,
       className: `${ClassNames.Sash} ${ClassNames.SashVertical}`,
@@ -671,6 +686,7 @@ test('getDiffEditorVirtualDom renders pane errors without crashing', (): void =>
       childCount: 2,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight} ${ClassNames.DiffEditorError}`,
       onClick: DomEventListenerFunctions.HandleClickRightSide,
+      onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
     },
     {
@@ -769,8 +785,9 @@ test('getDiffEditorVirtualDom renders inline mode as a single combined diff pane
       type: VirtualDomElements.Div,
     },
     {
-      childCount: 3,
+      childCount: 4,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.InlineDiffEditorContent}`,
+      onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
     },
     {
@@ -860,6 +877,7 @@ test('getDiffEditorVirtualDom renders inline mode as a single combined diff pane
       type: VirtualDomElements.Div,
     },
     text('shared'),
+    ...getHorizontalScrollBarDom('right'),
     {
       childCount: 5,
       className: ClassNames.DiffEditorButtons,
@@ -955,7 +973,7 @@ test('getDiffEditorVirtualDom renders a horizontal sash for vertical layout', ()
     onWheel: DomEventListenerFunctions.HandleWheel,
     type: VirtualDomElements.Div,
   })
-  expect(result[8]).toEqual({
+  expect(result[10]).toEqual({
     childCount: 0,
     className: `${ClassNames.Sash} ${ClassNames.SashHorizontal}`,
     name: 'sash',

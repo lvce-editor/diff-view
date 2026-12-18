@@ -1,6 +1,8 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
+import type { SearchMatch } from '../SearchMatch/SearchMatch.ts'
 import { getScrollState } from '../GetScrollState/GetScrollState.ts'
 import { getVisibleLinesState } from '../GetVisibleLinesState/GetVisibleLinesState.ts'
+import { revealColumnRange } from '../RevealCursorHorizontally/RevealCursorHorizontally.ts'
 
 // Matches the height of .DiffSearchHeader, which takes space from the rows while search is visible.
 const SearchHeaderHeight = 40
@@ -12,7 +14,7 @@ const getFullyVisibleRowCount = (state: DiffViewState): number => {
 }
 
 // Scrolls a display row into view, centering it like VS Code when it is outside the viewport.
-export const revealRow = (state: DiffViewState, row: number): DiffViewState => {
+const revealRow = (state: DiffViewState, row: number): DiffViewState => {
   const { height, itemHeight, minimumSliderSize, minLineY, scrollBarActive, searchVisible, totalLineCount } = state
   if (!scrollBarActive) {
     return state
@@ -51,4 +53,11 @@ export const revealRow = (state: DiffViewState, row: number): DiffViewState => {
     ...scrollState,
     ...visibleLinesState,
   }
+}
+
+// Reveals the row of a search match and scrolls its pane horizontally to the match. Inline matches use the single inline pane.
+export const revealSearchMatch = (state: DiffViewState, match: SearchMatch): DiffViewState => {
+  const { end, row, side, start } = match
+  const pane = side === 'left' ? 'left' : 'right'
+  return revealColumnRange(revealRow(state, row), pane, start, end)
 }

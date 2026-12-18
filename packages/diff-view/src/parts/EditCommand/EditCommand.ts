@@ -2,6 +2,7 @@ import type { AsyncCommandContext } from '@lvce-editor/viewlet-registry'
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import { applyEditDecorations } from '../ApplyEditDecorations/ApplyEditDecorations.ts'
 import { getEditDecorations } from '../GetEditDecorations/GetEditDecorations.ts'
+import { revealCursorHorizontally } from '../RevealCursorHorizontally/RevealCursorHorizontally.ts'
 
 export type TextEdit<Args extends readonly unknown[]> = (state: DiffViewState, ...args: Args) => DiffViewState
 
@@ -17,7 +18,11 @@ export const runEditCommand = async <Args extends readonly unknown[]>(
   ...args: Args
 ): Promise<void> => {
   const { editVersion } = context.getState()
-  const edited = await context.updateState((state) => edit(state, ...args))
+  // Typing at the end of a long line keeps the cursor visible.
+  const edited = await context.updateState((state) => {
+    const nextState = edit(state, ...args)
+    return nextState === state ? state : revealCursorHorizontally(nextState)
+  })
   if (edited.editVersion === editVersion) {
     return
   }

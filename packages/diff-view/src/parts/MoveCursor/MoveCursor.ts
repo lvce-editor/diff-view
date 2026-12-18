@@ -1,4 +1,5 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
+import { revealCursorHorizontally } from '../RevealCursorHorizontally/RevealCursorHorizontally.ts'
 
 const getLines = (content: string): readonly string[] => {
   if (!content) {
@@ -18,14 +19,14 @@ const setCursor = (state: DiffViewState, cursorColumnIndex: number, cursorRowInd
   if (state.rightEditor.cursorColumnIndex === nextCursorColumnIndex && state.rightEditor.cursorRowIndex === nextCursorRowIndex) {
     return state
   }
-  return {
+  return revealCursorHorizontally({
     ...state,
     rightEditor: {
       ...state.rightEditor,
       cursorColumnIndex: nextCursorColumnIndex,
       cursorRowIndex: nextCursorRowIndex,
     },
-  }
+  })
 }
 
 export const moveCursorLeft = (state: DiffViewState): DiffViewState => {

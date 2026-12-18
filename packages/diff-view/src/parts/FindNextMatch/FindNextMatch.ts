@@ -1,7 +1,7 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import { getSearchMatches } from '../GetSearchMatches/GetSearchMatches.ts'
 import { getSearchMatchIndex } from '../GetSearchMatchIndex/GetSearchMatchIndex.ts'
-import { revealRow } from '../RevealSearchMatch/RevealSearchMatch.ts'
+import { revealSearchMatch } from '../RevealSearchMatch/RevealSearchMatch.ts'
 
 export const selectSearchMatch = (state: DiffViewState, getNextIndex: (currentIndex: number, matchCount: number) => number): DiffViewState => {
   const { searchMatchIndex: storedIndex } = state
@@ -11,7 +11,7 @@ export const selectSearchMatch = (state: DiffViewState, getNextIndex: (currentIn
   }
   const currentIndex = getSearchMatchIndex(storedIndex, matches.length)
   const searchMatchIndex = getNextIndex(currentIndex, matches.length)
-  return revealRow({ ...state, searchMatchIndex }, matches[searchMatchIndex].row)
+  return revealSearchMatch({ ...state, searchMatchIndex }, matches[searchMatchIndex])
 }
 
 export const findNextMatch = (state: DiffViewState): DiffViewState => {

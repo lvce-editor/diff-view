@@ -1,15 +1,17 @@
 import { ViewletCommand } from '@lvce-editor/constants'
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
+import type { HorizontalScrollMetrics } from '../GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
+import type { HorizontalScrollPane } from '../HorizontalScrollPane/HorizontalScrollPane.ts'
 import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import type { VisibleLine } from '../VisibleLine/VisibleLine.ts'
 import * as CursorConstants from '../CursorConstants/CursorConstants.ts'
 import { getDiffRowMap } from '../GetDiffRowMap/GetDiffRowMap.ts'
+import { getHorizontalScrollMetrics } from '../GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
 import { getSashWidth } from '../GetPaneWidths/GetPaneWidths.ts'
 import { getScrollBarThumbTop } from '../GetScrollBarThumbTop/GetScrollBarThumbTop.ts'
 import { getSearchMatches } from '../GetSearchMatches/GetSearchMatches.ts'
 import { getSearchScrollBarMarkers, getSearchScrollBarMarkerTop } from '../GetSearchScrollBarMarkers/GetSearchScrollBarMarkers.ts'
-
-const ScrollBarWidth = 44
+import * as ScrollBarConstants from '../ScrollBarConstants/ScrollBarConstants.ts'
 
 const getEmptyLineNumberHeights = (visibleLines: readonly VisibleLine[], itemHeight: number): readonly number[] => {
   const heights: number[] = []
@@ -54,6 +56,47 @@ const getSearchMarkerCss = (state: DiffViewState): string => {
   return markers.map((marker) => `.DiffScrollBarSearchMarker-${marker} {\n  top: ${getSearchScrollBarMarkerTop(marker)};\n}`).join('\n\n')
 }
 
+const getPaneSelector = (pane: HorizontalScrollPane): string => {
+  return pane === 'left' ? '.DiffEditorContentLeft' : '.DiffEditorContentRight, .InlineDiffEditorContent'
+}
+
+const getRowsSelector = (pane: HorizontalScrollPane): string => {
+  return pane === 'left' ? '.DiffEditorContentLeft .EditorRow' : '.DiffEditorContentRight .EditorRow,\n.InlineDiffEditorContent .EditorRow'
+}
+
+const getScrollBarSelector = (pane: HorizontalScrollPane, suffix = ''): string => {
+  return getPaneSelector(pane)
+    .split(', ')
+    .map((selector) => `${selector} > .DiffEditorHorizontalScrollBar${suffix}`)
+    .join(',\n')
+}
+
+// The rows of each pane are shifted with text-indent so that row backgrounds and hunk buttons stay in place.
+// Stylesheets of other diff views use the same selectors, so every property is always set explicitly.
+const getHorizontalScrollCss = (pane: HorizontalScrollPane, metrics: HorizontalScrollMetrics): string => {
+  const { deltaX, gutterWidth, maxDeltaX, overlayWidth, thumbLeft, thumbWidth } = metrics
+  const scrollBarCss =
+    maxDeltaX > 0
+      ? `${getScrollBarSelector(pane)} {
+  display: block;
+  left: ${gutterWidth}px;
+  right: ${overlayWidth}px;
+}
+
+${getScrollBarSelector(pane, ' > .DiffEditorHorizontalScrollBarThumb')} {
+  transform: translateX(${thumbLeft}px);
+  width: ${thumbWidth}px;
+}`
+      : `${getScrollBarSelector(pane)} {
+  display: none;
+}`
+  return `${getRowsSelector(pane)} {
+  text-indent: -${deltaX}px;
+}
+
+${scrollBarCss}`
+}
+
 export const renderCss = (oldState: DiffViewState, newState: DiffViewState): RenderCommand => {
   const {
     deltaY,
@@ -79,8 +122,14 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   const inlineGutterExtraWidth = 9 + gutterPaddingWidth
   const showLineNumbers = lineNumbers && renderModeLeft === 'text' && renderModeRight === 'text'
   const rightCursorGutterWidth = showLineNumbers ? gutterWidthVariable + CursorConstants.GutterPaddingWidth : 0
-  const rightCursorLeft =
-    rightCursorGutterWidth + CursorConstants.RowPaddingLeft + rightEditor.cursorColumnIndex * CursorConstants.getCharWidth(newState)
+  const leftHorizontalScroll = getHorizontalScrollMetrics(newState, 'left')
+  const rightHorizontalScroll = getHorizontalScrollMetrics(newState, 'right')
+  const rightCursorOffset =
+    CursorConstants.RowPaddingLeft + rightEditor.cursorColumnIndex * CursorConstants.getCharWidth(newState) - rightHorizontalScroll.deltaX
+  const rightCursorLeft = rightCursorGutterWidth + rightCursorOffset
+  // The cursor is positioned in the pane, not in the rows, so hide it when it is scrolled out of the rows area.
+  const rightCursorHidden =
+    rightCursorOffset < 0 || (rightHorizontalScroll.viewportWidth > 0 && rightCursorOffset > rightHorizontalScroll.viewportWidth)
   const displayRowIndex = getDiffRowMap(newState).right.documentToDisplay[rightEditor.cursorRowIndex] ?? rightEditor.cursorRowIndex
   const rightCursorTop = (displayRowIndex - minLineY) * itemHeight
   // The bundled static app stylesheet (ViewletDiffEditor.css) still defines an amber DiffEditor DiffToken--changed rule with a radius.
@@ -113,7 +162,7 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   --ScrollBarHeight: ${scrollBarHeight}px;
   --ScrollBarBackgroundImage: ${scrollBarBackgroundImage};
   --ScrollBarThumbTop: ${scrollBarThumbTop}px;
-  --ScrollBarWidth: ${ScrollBarWidth}px;
+  --ScrollBarWidth: ${ScrollBarConstants.ScrollBarWidth}px;
   --DiffFontFamily: ${newState.fontFamily};
   --DiffFontSize: ${newState.fontSize}px;
   --DiffLetterSpacing: ${newState.letterSpacing}px;
@@ -288,6 +337,7 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   flex-direction: row;
   height: 100%;
   overflow: hidden;
+  position: relative;
 }
 
 .DiffEditorContentLeft,
@@ -472,6 +522,12 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
   width: 12px;
 }
 
+.DiffEditorRevertBlock,
+.DiffEditorStageBlock,
+.DiffEditor .EditorRow.DiffEditorHiddenLines {
+  text-indent: 0;
+}
+
 .DiffEditorStageBlock::before {
   content: '+';
 }
@@ -511,6 +567,10 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
 
 .DiffEditor:has(.DiffEditorInput:focus) .EditorCursorRight {
   visibility: visible;
+}
+
+.DiffEditor .DiffEditorContentRight .EditorCursorRight {
+  display: ${rightCursorHidden ? 'none' : 'block'};
 }
 
 .DiffEditorInputWrapper {
@@ -691,6 +751,33 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
 }
 
 ${getSearchMarkerCss(newState)}
+
+.DiffEditorHorizontalScrollBar {
+  bottom: 0;
+  cursor: default;
+  user-select: none;
+  height: ${ScrollBarConstants.HorizontalScrollBarHeight}px;
+  left: 0;
+  position: absolute;
+  right: 0;
+  z-index: 2;
+}
+
+.DiffEditorHorizontalScrollBarThumb {
+  background: var(--ScrollBarSliderBackground, rgba(121, 121, 121, 0.4));
+  height: 100%;
+  left: 0;
+  position: absolute;
+  top: 0;
+}
+
+.DiffEditorHorizontalScrollBarThumb:hover {
+  background: var(--ScrollBarSliderHoverBackground, rgba(100, 100, 100, 0.7));
+}
+
+${getHorizontalScrollCss('left', leftHorizontalScroll)}
+
+${getHorizontalScrollCss('right', rightHorizontalScroll)}
 
 .DiffScrollBarThumb {
   background: rgba(128, 128, 128, 0.22);

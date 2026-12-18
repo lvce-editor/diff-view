@@ -27,6 +27,8 @@ test('saveState returns the persisted subset of the current state', (): void => 
   DiffViewStates.set(uid, oldState, newState)
 
   expect(saveState(uid)).toEqual({
+    deltaXLeft: 0,
+    deltaXRight: 0,
     deltaY: 12,
     inputValue: 'saved-value',
     maxLineY: 4,
@@ -94,6 +96,8 @@ test('render2 stores the latest state before applying render commands', (): void
   expect(Array.isArray(commands) && commands.length > 0).toBe(true)
   expect(DiffViewStates.get(uid).oldState).toBe(newState)
   expect(saveState(uid)).toEqual({
+    deltaXLeft: 0,
+    deltaXRight: 0,
     deltaY: 2,
     inputValue: 'rendered-value',
     maxLineY: 3,

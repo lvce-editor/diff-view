@@ -5,6 +5,7 @@ import { getHideUnchangedRegions } from '../GetHideUnchangedRegions/GetHideUncha
 import { getInitialDiffMode } from '../GetInitialDiffMode/GetInitialDiffMode.ts'
 import { getInlineDiffUris } from '../GetInlineDiffUris/GetInlineDiffUris.ts'
 import { getMinLineY } from '../GetMinLineY/GetMinLineY.ts'
+import { getSavedDeltaX } from '../GetSavedDeltaX/GetSavedDeltaX.ts'
 import { hasSavedScrollPosition } from '../HasSavedScrollPosition/HasSavedScrollPosition.ts'
 import { loadFileContents } from '../LoadFileContents/LoadFileContents.ts'
 import { reloadContent } from '../ReloadContent/ReloadContent.ts'
@@ -22,7 +23,7 @@ export const loadContent = async (state: DiffViewState, savedState: unknown): Pr
   const minLineY = getMinLineY(savedState, typographyState.itemHeight)
   const initialDiffMode = getInitialDiffMode(uri, width, diffMode)
   const loadedState = await reloadContent(
-    { ...typographyState, diffMode: initialDiffMode, hideUnchangedRegions, minLineY, uriLeft, uriRight },
+    { ...typographyState, ...getSavedDeltaX(savedState), diffMode: initialDiffMode, hideUnchangedRegions, minLineY, uriLeft, uriRight },
     contentLeft,
     contentRight,
     errorLeftMessage,

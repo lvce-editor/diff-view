@@ -1,5 +1,7 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
+import type { HorizontalScrollPane } from '../HorizontalScrollPane/HorizontalScrollPane.ts'
 import { getDiffRowMap } from '../GetDiffRowMap/GetDiffRowMap.ts'
+import { getHorizontalScrollMetrics } from '../GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
 
 const hasActiveSearch = (state: DiffViewState): boolean => {
   const { searchQuery, searchVisible } = state
@@ -22,6 +24,20 @@ const isSearchMarkerCssEqual = (oldState: DiffViewState, newState: DiffViewState
   )
 }
 
+const isHorizontalScrollCssEqual = (oldState: DiffViewState, newState: DiffViewState, pane: HorizontalScrollPane): boolean => {
+  const oldMetrics = getHorizontalScrollMetrics(oldState, pane)
+  const newMetrics = getHorizontalScrollMetrics(newState, pane)
+  return (
+    oldMetrics.deltaX === newMetrics.deltaX &&
+    oldMetrics.gutterWidth === newMetrics.gutterWidth &&
+    oldMetrics.maxDeltaX === newMetrics.maxDeltaX &&
+    oldMetrics.overlayWidth === newMetrics.overlayWidth &&
+    oldMetrics.thumbLeft === newMetrics.thumbLeft &&
+    oldMetrics.thumbWidth === newMetrics.thumbWidth &&
+    oldMetrics.viewportWidth === newMetrics.viewportWidth
+  )
+}
+
 export const isEqual = (oldState: DiffViewState, newState: DiffViewState): boolean => {
   return (
     oldState.charWidth === newState.charWidth &&
@@ -36,6 +52,8 @@ export const isEqual = (oldState: DiffViewState, newState: DiffViewState): boole
     oldState.letterSpacing === newState.letterSpacing &&
     oldState.layout === newState.layout &&
     oldState.leftWidth === newState.leftWidth &&
+    isHorizontalScrollCssEqual(oldState, newState, 'left') &&
+    isHorizontalScrollCssEqual(oldState, newState, 'right') &&
     oldState.maxLineY === newState.maxLineY &&
     oldState.minLineY === newState.minLineY &&
     oldState.rightEditor.cursorColumnIndex === newState.rightEditor.cursorColumnIndex &&

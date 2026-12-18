@@ -5,8 +5,10 @@ import * as DiffViewStates from '../DiffViewStates/DiffViewStates.ts'
 export const saveState = (uid: number): SavedState => {
   Assert.number(uid)
   const { newState } = DiffViewStates.get(uid)
-  const { deltaY, inputValue, maxLineY, minLineY, root } = newState
+  const { deltaXLeft, deltaXRight, deltaY, inputValue, maxLineY, minLineY, root } = newState
   return {
+    deltaXLeft,
+    deltaXRight,
     deltaY,
     inputValue,
     maxLineY,

@@ -17,6 +17,10 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
     // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
     await Command.execute('Workspace.setUri', tmpDir)
     await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
+    // The diff opens revealed at its first change. This test starts from the top, as it did before the reveal,
+    // so the scroll-cursor checks below run from the same position.
+    // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+    await Command.execute('DiffView.handleWheel', 0, -9_999_999)
 
     const scrollBar = Locator('.DiffScrollBar')
     const scrollBarThumb = Locator('.DiffScrollBarThumb')

@@ -86,3 +86,23 @@ test('getInlineDiffRowDom renders the revert and stage actions of a hunk row bef
   expect(result[1]).toMatchObject({ className: ClassNames.DiffEditorRevertBlock, name: 'revertBlock:3' })
   expect(result[2]).toMatchObject({ className: ClassNames.DiffEditorStageBlock, name: 'stageBlock:3' })
 })
+
+test('getInlineDiffRowDom highlights search matches', (): void => {
+  const row = { lineNumberLeft: 1, lineNumberRight: 1, text: 'one alpha', type: InlineDiffRowType.Context }
+  const result = getInlineDiffRowDom(row, undefined, undefined, [{ className: 'DiffSearchMatch', end: 9, start: 4 }])
+
+  expect(result).toEqual([
+    {
+      childCount: 2,
+      className: ClassNames.EditorRow,
+      type: VirtualDomElements.Div,
+    },
+    text('one '),
+    {
+      childCount: 1,
+      className: 'DiffSearchMatch',
+      type: VirtualDomElements.Span,
+    },
+    text('alpha'),
+  ])
+})

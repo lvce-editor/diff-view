@@ -77,6 +77,7 @@ export const switchToDiff = (label: string): string => {
   return I18nString.i18nString(UiStrings.SwitchToDiff, { PH1: label })
 }
 
-export const searchMatchCount = (total: number): string => {
-  return I18nString.i18nString(UiStrings.SearchMatchCount, { PH1: String(total), PH2: String(total) })
+// current is 1-based; it is 0 when there are no matches.
+export const searchMatchCount = (current: number, total: number): string => {
+  return I18nString.i18nString(UiStrings.SearchMatchCount, { PH1: String(current), PH2: String(total) })
 }

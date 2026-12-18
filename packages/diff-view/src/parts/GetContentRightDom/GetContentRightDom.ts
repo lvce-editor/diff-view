@@ -1,4 +1,5 @@
 import { VirtualDomElements, type VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
+import type { HighlightRange } from '../GetHighlightedTokensDom/GetHighlightedTokensDom.ts'
 import type { InlineDiffChange } from '../InlineDiffChange/InlineDiffChange.ts'
 import type { TokenizedLine } from '../TokenizedLine/TokenizedLine.ts'
 import type { VisibleLine } from '../VisibleLine/VisibleLine.ts'
@@ -23,6 +24,7 @@ interface GetContentRightDomOptions {
   readonly maxLineY?: number
   readonly minLineY?: number
   readonly revertRows?: readonly (number | undefined)[]
+  readonly searchRanges?: readonly (readonly HighlightRange[] | undefined)[]
   readonly tokenizedLines?: readonly TokenizedLine[]
   readonly totalLineCount?: number
   readonly visibleLines?: readonly VisibleLine[]
@@ -62,6 +64,7 @@ export const getContentRightDom = ({
   maxLineY,
   minLineY = 0,
   revertRows = [],
+  searchRanges,
   tokenizedLines = [],
   totalLineCount,
   visibleLines = [],
@@ -86,6 +89,7 @@ export const getContentRightDom = ({
     visibleLines,
     itemHeight,
     revertRows,
+    searchRanges,
   )
   if (!editable || errorMessage) {
     const [content, ...rest] = contentDom

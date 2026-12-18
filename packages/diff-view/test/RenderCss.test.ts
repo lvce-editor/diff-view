@@ -178,3 +178,20 @@ test('renderCss includes inline diff styling hooks', (): void => {
   expect(result[2]).toContain('.Insertion {')
   expect(result[2]).toContain('.Deletion {')
 })
+
+test('renderCss positions search scroll bar markers', (): void => {
+  const oldState = createDefaultState()
+  const newState = {
+    ...oldState,
+    contentRight: 'alpha\nbeta\nbeta\nalpha',
+    renderModeLeft: 'image' as const,
+    searchQuery: 'alpha',
+    searchVisible: true,
+    totalLineCount: 4,
+    totalLineCountRight: 4,
+  }
+  const css = renderCss(oldState, newState)[2]
+  expect(css).toContain('.DiffScrollBarSearchMarker-0 {\n  top: 0%;\n}')
+  expect(css).toContain('.DiffScrollBarSearchMarker-750 {\n  top: 75%;\n}')
+  expect(css).toContain('.DiffEditor .DiffSearchMatchCurrent {')
+})

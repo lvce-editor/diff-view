@@ -29,5 +29,8 @@ export const loadContent = async (state: DiffViewState, savedState: unknown): Pr
     errorRightStack,
   )
   // A restored session keeps its saved scroll position. Only a fresh open scrolls to the first change.
-  return hasSavedScrollPosition(savedState) ? loadedState : revealFirstChange(loadedState)
+  // DIAGNOSTIC (experiment 2): reveal disabled. Revert in a separate commit.
+  void hasSavedScrollPosition
+  void revealFirstChange
+  return loadedState
 }

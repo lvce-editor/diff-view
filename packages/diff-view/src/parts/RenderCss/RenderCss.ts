@@ -340,8 +340,17 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   height: var(--ItemHeight);
   line-height: var(--ItemHeight);
   padding: 0 10px 0 6px;
+  position: relative;
   white-space: pre;
   flex-shrink: 0;
+}
+
+.DiffEditorLineNumberIndicator {
+  position: absolute;
+  right: 2px;
+  top: 0;
+  pointer-events: none;
+  user-select: none;
 }
 
 .DiffEditor .DiffEditorLineNumber {

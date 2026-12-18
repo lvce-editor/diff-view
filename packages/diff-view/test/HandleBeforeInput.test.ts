@@ -1,6 +1,7 @@
 import { expect, test } from '@jest/globals'
 import { DiffWorker } from '@lvce-editor/rpc-registry'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
+import * as DiffEditorWhenExpression from '../src/parts/DiffEditorWhenExpression/DiffEditorWhenExpression.ts'
 import { handleBeforeInput } from '../src/parts/HandleBeforeInput/HandleBeforeInput.ts'
 
 test('handleBeforeInput applies insertText with data', async (): Promise<void> => {
@@ -33,4 +34,33 @@ test('handleBeforeInput returns state unchanged for unknown input types', async 
   const state = createDefaultState()
   const result = await handleBeforeInput(state, 'insertParagraph', '')
   expect(result).toBe(state)
+})
+
+test('handleBeforeInput with search input focused appends typed text to the search query only', async (): Promise<void> => {
+  const state = {
+    ...createDefaultState(),
+    focus: DiffEditorWhenExpression.FocusDiffSearchInput,
+    searchQuery: 'alp',
+    searchVisible: true,
+  }
+
+  const { contentRight, inputValue } = state
+  const result = await handleBeforeInput(state, 'insertText', 'ha')
+
+  expect(result.searchQuery).toBe('alpha')
+  expect(result.contentRight).toBe(contentRight)
+  expect(result.inputValue).toBe(inputValue)
+})
+
+test('handleBeforeInput with search input focused deletes the last search character on backspace', async (): Promise<void> => {
+  const state = {
+    ...createDefaultState(),
+    focus: DiffEditorWhenExpression.FocusDiffSearchInput,
+    searchQuery: 'weight',
+    searchVisible: true,
+  }
+
+  const result = await handleBeforeInput(state, 'deleteContentBackward', null)
+
+  expect(result.searchQuery).toBe('weigh')
 })

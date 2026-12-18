@@ -665,8 +665,8 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
 }
 
 .DiffScrollBar {
+  background: var(--ScrollBarBackgroundImage);
   background-color: rgba(128, 128, 128, 0.15);
-  background-image: var(--ScrollBarBackgroundImage);
   border-radius: 4px;
   cursor: default;
   height: 100%;
@@ -693,8 +693,10 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
 ${getSearchMarkerCss(newState)}
 
 .DiffScrollBarThumb {
-  background: rgba(128, 128, 128, 0.45);
-  border-radius: 4px;
+  background: rgba(128, 128, 128, 0.22);
+  border: 1px solid rgba(200, 200, 200, 0.55);
+  border-radius: 2px;
+  box-sizing: border-box;
   cursor: default;
   height: var(--ScrollBarHeight);
   position: absolute;

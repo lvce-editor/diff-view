@@ -11,6 +11,7 @@ interface ScrollBarMarker {
   readonly color: string
   readonly end: number
   readonly start: number
+  readonly type: ScrollBarMarkerType
 }
 
 const formatPercentage = (value: number): string => {
@@ -57,6 +58,7 @@ const getScrollBarMarkersForSide = (
         color: getScrollBarMarkerColor(activeType),
         end: (index / totalLineCount) * 100,
         start: (start / totalLineCount) * 100,
+        type: activeType,
       })
     }
 
@@ -69,16 +71,27 @@ const getScrollBarMarkersForSide = (
       color: getScrollBarMarkerColor(activeType),
       end: (rows.length / totalLineCount) * 100,
       start: (start / totalLineCount) * 100,
+      type: activeType,
     })
   }
 
   return markers
 }
 
-const getScrollBarMarkerBackgroundImage = ({ color, end, start }: ScrollBarMarker): string => {
+// Deleted markers occupy the left half of the scroll bar and inserted markers the right half, like the VS Code overview ruler.
+// Each layer uses the background shorthand so its own position and size travel with the gradient.
+const getScrollBarMarkerColumn = (type: ScrollBarMarkerType): 'left' | 'right' => {
+  if (type === 'added') {
+    return 'right'
+  }
+  return 'left'
+}
+
+const getScrollBarMarkerBackgroundImage = ({ color, end, start, type }: ScrollBarMarker): string => {
   const formattedStart = formatPercentage(start)
   const formattedEnd = formatPercentage(end)
-  return `linear-gradient(to bottom, transparent ${formattedStart}%, ${color} ${formattedStart}%, ${color} ${formattedEnd}%, transparent ${formattedEnd}%)`
+  const column = getScrollBarMarkerColumn(type)
+  return `linear-gradient(to bottom, transparent ${formattedStart}%, ${color} ${formattedStart}%, ${color} ${formattedEnd}%, transparent ${formattedEnd}%) ${column} top / 50% 100% no-repeat`
 }
 
 export const getScrollBarBackgroundImage = (

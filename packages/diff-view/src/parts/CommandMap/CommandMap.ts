@@ -10,7 +10,7 @@ import { findNextMatch } from '../FindNextMatch/FindNextMatch.ts'
 import { findPreviousMatch } from '../FindPreviousMatch/FindPreviousMatch.ts'
 import { getKeyBindings } from '../GetKeyBindings/GetKeyBindings.ts'
 import { getMenuEntries2 } from '../GetMenuEntries2/GetMenuEntries2.ts'
-import { getMenuEntries } from '../GetMenuEntries/GetMenuEntries.ts'
+import { getMenuEntriesForUid } from '../GetMenuEntriesForUid/GetMenuEntriesForUid.ts'
 import { getMenuIds } from '../GetMenuIds/GetMenuIds.ts'
 import { handleBeforeInput } from '../HandleBeforeInput/HandleBeforeInput.ts'
 import { handleClickAction } from '../HandleClickAction/HandleClickAction.ts'
@@ -83,7 +83,7 @@ export const commandMap = {
   'DiffView.findPreviousMatch': wrapCommand(findPreviousMatch),
   'DiffView.getCommandIds': getCommandIds,
   'DiffView.getKeyBindings': getKeyBindings,
-  'DiffView.getMenuEntries': getMenuEntries,
+  'DiffView.getMenuEntries': getMenuEntriesForUid,
   'DiffView.getMenuEntries2': getMenuEntries2,
   'DiffView.getMenuIds': getMenuIds,
   'DiffView.handleBeforeInput': wrapEditCommand(handleBeforeInput),

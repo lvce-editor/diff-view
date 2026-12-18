@@ -73,8 +73,16 @@ export const showWhitespace = (): string => {
   return I18nString.i18nString(UiStrings.ShowWhitespace)
 }
 
+export const showLeadingTrailingWhitespaceDifferences = (): string => {
+  return I18nString.i18nString(UiStrings.ShowLeadingTrailingWhitespaceDifferences)
+}
+
 export const sideBySide = (): string => {
   return I18nString.i18nString(UiStrings.SideBySide)
+}
+
+export const toggleInlineView = (): string => {
+  return I18nString.i18nString(UiStrings.ToggleInlineView)
 }
 
 export const switchToDiff = (label: string): string => {

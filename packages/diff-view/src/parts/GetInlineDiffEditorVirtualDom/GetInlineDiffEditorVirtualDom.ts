@@ -72,6 +72,7 @@ export const getInlineDiffEditorVirtualDom = (
     {
       childCount: (scrollBarActive ? 3 : 2) + (searchVisible ? 1 : 0) + (noticeDom.length > 0 ? 1 : 0),
       className: inlineDiffEditorClassName,
+      onContextMenu: DomEventListenerFunctions.HandleContextMenu,
       onWheel: DomEventListenerFunctions.HandleWheel,
       type: VirtualDomElements.Div,
     },

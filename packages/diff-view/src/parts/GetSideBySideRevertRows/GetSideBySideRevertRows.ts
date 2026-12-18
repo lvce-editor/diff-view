@@ -1,26 +1,31 @@
 import type { Hunk } from '../Hunk/Hunk.ts'
 import type { InlineDiffChange } from '../InlineDiffChange/InlineDiffChange.ts'
-import * as InlineDiffChangeType from '../InlineDiffChangeType/InlineDiffChangeType.ts'
+import { getVisibleInlineDiffRows } from '../GetVisibleInlineDiffRows/GetVisibleInlineDiffRows.ts'
 
 // Maps each side-by-side display row to the hunk it belongs to. Rows match getVisibleInlineDiffRows:
-// a deletion directly followed by an insertion shares one display row.
-export const getSideBySideRevertRows = (inlineChanges: readonly InlineDiffChange[], hunks: readonly Hunk[]): readonly (number | undefined)[] => {
-  const displayRowOfChange: number[] = []
-  let displayRow = 0
-  for (let index = 0; index < inlineChanges.length; index++) {
-    displayRowOfChange[index] = displayRow
-    const current = inlineChanges[index]
-    const next = inlineChanges.at(index + 1)
-    if (current.type === InlineDiffChangeType.Deletion && next?.type === InlineDiffChangeType.Insertion) {
-      displayRowOfChange[index + 1] = displayRow
-      index++
+// a deletion directly followed by an insertion shares one display row, and collapsed unchanged
+// regions occupy a single placeholder row.
+export const getSideBySideRevertRows = (
+  inlineChanges: readonly InlineDiffChange[],
+  hunks: readonly Hunk[],
+  hideUnchangedRegions = false,
+): readonly (number | undefined)[] => {
+  const displayRowOfChange = new Map<InlineDiffChange, number>()
+  for (const [displayRow, row] of getVisibleInlineDiffRows(inlineChanges, hideUnchangedRegions).entries()) {
+    if (row.leftChange) {
+      displayRowOfChange.set(row.leftChange, displayRow)
     }
-    displayRow++
+    if (row.rightChange) {
+      displayRowOfChange.set(row.rightChange, displayRow)
+    }
   }
   const rows: (number | undefined)[] = []
   for (const [hunkIndex, hunk] of hunks.entries()) {
     for (let index = hunk.changeStart; index < hunk.changeEnd; index++) {
-      rows[displayRowOfChange[index]] = hunkIndex
+      const displayRow = displayRowOfChange.get(inlineChanges[index])
+      if (displayRow !== undefined) {
+        rows[displayRow] = hunkIndex
+      }
     }
   }
   return rows

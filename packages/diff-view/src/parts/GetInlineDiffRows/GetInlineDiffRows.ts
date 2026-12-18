@@ -1,4 +1,5 @@
 import type { InlineDiffRow } from '../InlineDiffRow/InlineDiffRow.ts'
+import { collapseUnchangedRows } from '../CollapseUnchangedRows/CollapseUnchangedRows.ts'
 import * as DiffStrings from '../DiffStrings/DiffStrings.ts'
 import { getContextRow } from '../GetContextRow/GetContextRow.ts'
 import { getDeletionRow } from '../GetDeletionRow/GetDeletionRow.ts'
@@ -31,6 +32,19 @@ const getIncomingChangeRow = (): InlineDiffRow => {
     text: DiffStrings.incomingChange(),
     type: InlineDiffRowTypeValue.IncomingChange,
   }
+}
+
+const getHiddenRow = (hiddenLineCount: number): InlineDiffRow => {
+  return {
+    lineNumberLeft: null,
+    lineNumberRight: null,
+    text: DiffStrings.hiddenLines(hiddenLineCount),
+    type: InlineDiffRowTypeValue.Hidden,
+  }
+}
+
+const isUnchangedRow = (row: InlineDiffRow): boolean => {
+  return row.type === InlineDiffRowTypeValue.Context
 }
 
 const isConflictStart = (text: string): boolean => {
@@ -69,7 +83,7 @@ const addConflictDecoratorRows = (rows: readonly InlineDiffRow[]): readonly Inli
   return decoratedRows
 }
 
-export const getInlineDiffRows = (contentLeft: string, contentRight: string): readonly InlineDiffRow[] => {
+export const getInlineDiffRows = (contentLeft: string, contentRight: string, hideUnchangedRegions = false): readonly InlineDiffRow[] => {
   const leftLines = getLines(contentLeft)
   const rightLines = getLines(contentRight)
   const rows: InlineDiffRow[] = []
@@ -118,5 +132,9 @@ export const getInlineDiffRows = (contentLeft: string, contentRight: string): re
     rightLineNumber++
   }
 
-  return addConflictDecoratorRows(rows)
+  const decoratedRows = addConflictDecoratorRows(rows)
+  if (!hideUnchangedRegions) {
+    return decoratedRows
+  }
+  return collapseUnchangedRows(decoratedRows, isUnchangedRow, getHiddenRow)
 }

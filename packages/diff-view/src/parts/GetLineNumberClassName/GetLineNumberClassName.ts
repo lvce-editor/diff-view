@@ -16,7 +16,7 @@ export const getLineNumberClassName = (type: LineNumberType = VisibleLineType.No
   if (type === VisibleLineType.Added || type === InlineDiffRowType.Insertion) {
     return diffEditorLineNumberInsertionClassName
   }
-  if (type === InlineDiffRowType.GitButtons || type === InlineDiffRowType.IncomingChange) {
+  if (type === InlineDiffRowType.GitButtons || type === InlineDiffRowType.IncomingChange || type === InlineDiffRowType.Hidden) {
     return diffEditorLineNumberMetaClassName
   }
   return ClassNames.DiffEditorLineNumber

@@ -8,6 +8,7 @@ export const getInlineDiffState = async (
   contentLeft: string,
   contentRight: string,
   diffMode: DiffMode,
+  hideUnchangedRegions = false,
 ): Promise<{ readonly inlineChanges: readonly InlineDiffChange[]; readonly totalLineCount: number }> => {
   const linesLeft = contentLeft ? contentLeft.split('\n') : ['']
   const linesRight = contentRight ? contentRight.split('\n') : ['']
@@ -15,6 +16,8 @@ export const getInlineDiffState = async (
   return {
     inlineChanges,
     totalLineCount:
-      diffMode === 'inline' ? getInlineDiffRows(contentLeft, contentRight).length : Math.max(getVisibleInlineDiffRows(inlineChanges).length, 1),
+      diffMode === 'inline'
+        ? getInlineDiffRows(contentLeft, contentRight, hideUnchangedRegions).length
+        : Math.max(getVisibleInlineDiffRows(inlineChanges, hideUnchangedRegions).length, 1),
   }
 }

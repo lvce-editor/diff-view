@@ -31,6 +31,7 @@ export const handleResize = (state: DiffViewState, { height, width }: Readonly<D
     ...getVisibleLinesState({
       contentLeft: nextState.contentLeft,
       contentRight: nextState.contentRight,
+      hideUnchangedRegions: nextState.hideUnchangedRegions,
       inlineChanges: nextState.inlineChanges,
       maxLineY: nextState.maxLineY,
       minLineY: nextState.minLineY,

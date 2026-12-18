@@ -42,7 +42,7 @@ export const deleteLeft = async (state: DiffViewState): Promise<DiffViewState> =
   const totalLineCountRight = getLineCount(contentRight)
   const canComputeInlineDiff = state.renderModeLeft === 'text' && !state.errorLeftMessage
   const { inlineChanges, totalLineCount } = canComputeInlineDiff
-    ? await getInlineDiffState(state.contentLeft, contentRight, state.diffMode)
+    ? await getInlineDiffState(state.contentLeft, contentRight, state.diffMode, state.hideUnchangedRegions)
     : {
         inlineChanges: [],
         totalLineCount: Math.max(totalLineCountLeft, totalLineCountRight),
@@ -56,7 +56,7 @@ export const deleteLeft = async (state: DiffViewState): Promise<DiffViewState> =
     inlineChanges,
     inputSource: InputSource.User,
     inputValue: '',
-    scrollBarBackgroundImage: getScrollBarBackgroundImage(inlineChanges, totalLineCount),
+    scrollBarBackgroundImage: getScrollBarBackgroundImage(inlineChanges, totalLineCount, state.hideUnchangedRegions),
     tokenizedLinesRight: [],
     totalLineCount,
     totalLineCountLeft,
@@ -69,6 +69,7 @@ export const deleteLeft = async (state: DiffViewState): Promise<DiffViewState> =
     ...getVisibleLinesState({
       contentLeft: nextState.contentLeft,
       contentRight: nextState.contentRight,
+      hideUnchangedRegions: nextState.hideUnchangedRegions,
       inlineChanges: nextState.inlineChanges,
       maxLineY: nextState.maxLineY,
       minLineY: nextState.minLineY,

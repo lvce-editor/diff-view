@@ -6,6 +6,7 @@ export const isEqual = (oldState: DiffViewState, newState: DiffViewState): boole
     oldState.contentRight === newState.contentRight &&
     oldState.deltaY === newState.deltaY &&
     oldState.diffMode === newState.diffMode &&
+    oldState.hideUnchangedRegions === newState.hideUnchangedRegions &&
     oldState.lineNumbers === newState.lineNumbers &&
     oldState.layout === newState.layout &&
     oldState.maxLineY === newState.maxLineY &&

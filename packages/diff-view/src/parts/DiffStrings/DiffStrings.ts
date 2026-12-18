@@ -13,6 +13,18 @@ export const cut = (): string => {
   return I18nString.i18nString(UiStrings.Cut)
 }
 
+export const collapseUnchangedRegions = (): string => {
+  return I18nString.i18nString(UiStrings.CollapseUnchangedRegions)
+}
+
+export const hiddenLines = (count: number): string => {
+  return I18nString.i18nString(UiStrings.HiddenLines, { PH1: String(count) })
+}
+
+export const showUnchangedRegions = (): string => {
+  return I18nString.i18nString(UiStrings.ShowUnchangedRegions)
+}
+
 export const hideWhitespace = (): string => {
   return I18nString.i18nString(UiStrings.HideWhitespace)
 }

@@ -3,6 +3,7 @@ import type { TokenizedLine } from '../TokenizedLine/TokenizedLine.ts'
 import type { VisibleLine } from '../VisibleLine/VisibleLine.ts'
 import type { VisibleLineToken } from '../VisibleLine/VisibleLine.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
+import * as DiffStrings from '../DiffStrings/DiffStrings.ts'
 import { getVisibleInlineDiffRows } from '../GetVisibleInlineDiffRows/GetVisibleInlineDiffRows.ts'
 import { getVisibleRows } from '../GetVisibleRows/GetVisibleRows.ts'
 import * as InlineDiffChangeType from '../InlineDiffChangeType/InlineDiffChangeType.ts'
@@ -286,6 +287,7 @@ export const getVisibleLines = (
   maxLineY: number,
   side: DiffSide,
   tokenizedLines: readonly TokenizedLine[] = [],
+  hideUnchangedRegions = false,
 ): readonly VisibleLine[] => {
   if (inlineChanges.length === 0) {
     return getVisibleRows(content, totalLineCount, minLineY, maxLineY).map((line, index) => ({
@@ -297,9 +299,16 @@ export const getVisibleLines = (
 
   const lines = content ? content.split('\n') : ['']
   const otherLines = otherContent ? otherContent.split('\n') : ['']
-  return getVisibleInlineDiffRows(inlineChanges)
+  return getVisibleInlineDiffRows(inlineChanges, hideUnchangedRegions)
     .slice(minLineY, maxLineY)
-    .map((visibleRow) => {
+    .map((visibleRow): VisibleLine => {
+      if (visibleRow.hiddenLineCount !== undefined) {
+        return {
+          lineNumber: -1,
+          tokens: [{ text: DiffStrings.hiddenLines(visibleRow.hiddenLineCount), type: '' }],
+          type: VisibleLineTypeValue.Hidden,
+        }
+      }
       const inlineChange = side === 'left' ? visibleRow.leftChange : visibleRow.rightChange
       const type = inlineChange ? getVisibleLineType(inlineChange, side) : VisibleLineTypeValue.Normal
       const lineIndex = getInlineChangeLineIndex(inlineChange, side)

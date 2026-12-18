@@ -1,6 +1,8 @@
 import type { DiffMode, RenderMode } from '../DiffViewState/DiffViewState.ts'
+import type { InlineDiffChange } from '../InlineDiffChange/InlineDiffChange.ts'
 import { getInlineDiffRows } from '../GetInlineDiffRows/GetInlineDiffRows.ts'
 import { getLineCount } from '../GetLineCount/GetLineCount.ts'
+import { getVisibleInlineDiffRows } from '../GetVisibleInlineDiffRows/GetVisibleInlineDiffRows.ts'
 
 export const getDisplayedContent = (content: string, errorMessage: string, errorCodeFrame: string, errorStack: string): string => {
   if (!errorMessage) {
@@ -21,9 +23,16 @@ export const getTotalLineCount = (
   errorRightStack: string,
   renderModeLeft: RenderMode,
   renderModeRight: RenderMode,
+  inlineChanges: readonly InlineDiffChange[] = [],
+  hideUnchangedRegions = false,
 ): number => {
   if (diffMode === 'inline' && renderModeLeft === 'text' && renderModeRight === 'text' && !errorLeftMessage && !errorRightMessage) {
-    return getInlineDiffRows(contentLeft, contentRight).length
+    return getInlineDiffRows(contentLeft, contentRight, hideUnchangedRegions).length
+  }
+
+  // Matches getInlineDiffState: side-by-side text diffs have one display row per visible diff row.
+  if (inlineChanges.length > 0) {
+    return Math.max(getVisibleInlineDiffRows(inlineChanges, hideUnchangedRegions).length, 1)
   }
 
   return Math.max(

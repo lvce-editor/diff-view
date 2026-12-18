@@ -24,8 +24,9 @@ const getSideBySideVisibleRevertRows = (
   hunks: readonly Hunk[],
   minLineY: number,
   visibleLineCount: number,
+  hideUnchangedRegions: boolean,
 ): readonly (number | undefined)[] => {
-  const displayRows = getSideBySideRevertRows(inlineChanges, hunks)
+  const displayRows = getSideBySideRevertRows(inlineChanges, hunks, hideUnchangedRegions)
   return Array.from({ length: visibleLineCount }, (_, relativeRow) => displayRows[minLineY + relativeRow])
 }
 
@@ -105,6 +106,7 @@ export const getDiffEditorVirtualDom = (state: DiffViewState): readonly VirtualD
     errorRightCodeFrame,
     errorRightMessage,
     errorRightStack,
+    hideUnchangedRegions,
     imageSrcLeft,
     imageSrcRight,
     inlineChanges,
@@ -145,9 +147,10 @@ export const getDiffEditorVirtualDom = (state: DiffViewState): readonly VirtualD
       tokenizedLinesLeft,
       tokenizedLinesRight,
       hunks,
+      hideUnchangedRegions,
     )
   }
-  const revertRows = getSideBySideVisibleRevertRows(inlineChanges, hunks, minLineY, visibleLinesRight.length)
+  const revertRows = getSideBySideVisibleRevertRows(inlineChanges, hunks, minLineY, visibleLinesRight.length, hideUnchangedRegions)
 
   const showLineNumbers = lineNumbers && renderModeLeft === 'text' && renderModeRight === 'text'
   const diffEditorLayoutClass = layout === 'vertical' ? ClassNames.DiffEditorVertical : ClassNames.DiffEditorHorizontal
@@ -192,7 +195,7 @@ export const getDiffEditorVirtualDom = (state: DiffViewState): readonly VirtualD
           visibleLines: visibleLinesRight,
         })
   const scrollBarDom = scrollBarActive ? getScrollBarDom() : []
-  const buttonsDom = getDiffEditorButtonsDom(diffMode, showWhitespace)
+  const buttonsDom = getDiffEditorButtonsDom(diffMode, showWhitespace, hideUnchangedRegions)
   if (searchVisible) {
     return getDiffEditorWithSearchDom(
       diffEditorLayoutClass,

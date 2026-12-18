@@ -25,6 +25,7 @@ export const createDefaultState = (): DiffViewState => ({
   handleOffset: 0,
   headerHeight: 40,
   height: 100,
+  hideUnchangedRegions: false,
   id: 1,
   imageSrcLeft: '',
   imageSrcRight: '',

@@ -15,7 +15,8 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   await Command.execute('DiffView.setDiffMode', 'inline')
 
   const inlineRows = Locator('.InlineDiffEditor .DiffEditorRows')
-  await expect(inlineRows).toContainText('shared line 1')
+  // The diff opens revealed at its first change, so assert that change before scrolling up to the top.
+  await expect(inlineRows).toContainText('bottom before')
   await inlineRows.dispatchEvent('wheel', {
     bubbles: true,
     deltaMode: 0,

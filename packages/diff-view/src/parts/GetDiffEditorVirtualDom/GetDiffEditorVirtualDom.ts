@@ -15,6 +15,10 @@ import { getImageRightDom } from '../GetImageRightDom/GetImageRightDom.ts'
 import { getInlineDiffEditorVirtualDom } from '../GetInlineDiffEditorVirtualDom/GetInlineDiffEditorVirtualDom.ts'
 import { getSashDom } from '../GetSashDom/GetSashDom.ts'
 import { getScrollBarDom } from '../GetScrollBarDom/GetScrollBarDom.ts'
+import { getSearchMatches } from '../GetSearchMatches/GetSearchMatches.ts'
+import { getSearchMatchIndex } from '../GetSearchMatchIndex/GetSearchMatchIndex.ts'
+import { getSearchRowRanges } from '../GetSearchRowRanges/GetSearchRowRanges.ts'
+import { getSearchScrollBarMarkers } from '../GetSearchScrollBarMarkers/GetSearchScrollBarMarkers.ts'
 import { getSideBySideRevertRows } from '../GetSideBySideRevertRows/GetSideBySideRevertRows.ts'
 import { mergeClassNames } from '../MergeClassNames/MergeClassNames.ts'
 
@@ -56,16 +60,16 @@ const getDiffEditorWithSearchDom = (
   buttonsDom: readonly VirtualDomNode[],
   scrollBarDom: readonly VirtualDomNode[],
   scrollBarActive: boolean,
-  contentLeft: string,
-  contentRight: string,
   searchQuery: string,
+  searchMatchIndex: number,
+  searchMatchCount: number,
 ): readonly VirtualDomNode[] => {
   return [
     getRootDom(
       scrollBarActive ? 4 : 3,
       mergeClassNames(ClassNames.Viewlet, ClassNames.DiffEditor, diffEditorLayoutClass, ClassNames.DiffEditorWithSearch),
     ),
-    ...getDiffSearchHeaderDom(contentLeft, contentRight, searchQuery),
+    ...getDiffSearchHeaderDom(searchQuery, searchMatchIndex, searchMatchCount),
     getEditorBodyDom(diffEditorLayoutClass),
     ...leftDom,
     getSashDom(sashLayoutClass),
@@ -119,11 +123,13 @@ export const getDiffEditorVirtualDom = (state: DiffViewState): readonly VirtualD
     renderModeLeft,
     renderModeRight,
     scrollBarActive,
+    searchMatchIndex: storedSearchMatchIndex,
     searchQuery,
     searchVisible,
     showWhitespace,
     tokenizedLinesLeft,
     tokenizedLinesRight,
+    totalLineCount,
     totalLineCountLeft,
     totalLineCountRight,
     uriLeft,
@@ -132,6 +138,10 @@ export const getDiffEditorVirtualDom = (state: DiffViewState): readonly VirtualD
     visibleLinesRight,
   } = state
   const canRenderInline = diffMode === 'inline' && renderModeLeft === 'text' && renderModeRight === 'text' && !errorLeftMessage && !errorRightMessage
+  const searchMatches = getSearchMatches(state)
+  const searchMatchIndex = getSearchMatchIndex(storedSearchMatchIndex, searchMatches.length)
+  // RenderCss positions the markers using the same row count.
+  const searchMarkers = getSearchScrollBarMarkers(searchMatches, totalLineCount)
   // Revert actions are only offered when the modified side is editable text.
   const hunks = renderModeRight === 'text' && !errorRightMessage ? getHunks(inlineChanges) : []
   if (canRenderInline) {
@@ -148,6 +158,9 @@ export const getDiffEditorVirtualDom = (state: DiffViewState): readonly VirtualD
       tokenizedLinesRight,
       hunks,
       hideUnchangedRegions,
+      searchMatches,
+      searchMatchIndex,
+      searchMarkers,
     )
   }
   const revertRows = getSideBySideVisibleRevertRows(inlineChanges, hunks, minLineY, visibleLinesRight.length, hideUnchangedRegions)
@@ -169,6 +182,7 @@ export const getDiffEditorVirtualDom = (state: DiffViewState): readonly VirtualD
           lineNumbers: showLineNumbers,
           maxLineY,
           minLineY,
+          searchRanges: getSearchRowRanges(searchMatches, searchMatchIndex, 'left', minLineY, maxLineY),
           tokenizedLines: tokenizedLinesLeft,
           totalLineCount: totalLineCountLeft,
           visibleLines: visibleLinesLeft,
@@ -190,11 +204,12 @@ export const getDiffEditorVirtualDom = (state: DiffViewState): readonly VirtualD
           maxLineY,
           minLineY,
           revertRows,
+          searchRanges: getSearchRowRanges(searchMatches, searchMatchIndex, 'right', minLineY, maxLineY),
           tokenizedLines: tokenizedLinesRight,
           totalLineCount: totalLineCountRight,
           visibleLines: visibleLinesRight,
         })
-  const scrollBarDom = scrollBarActive ? getScrollBarDom() : []
+  const scrollBarDom = scrollBarActive ? getScrollBarDom(searchMarkers) : []
   const buttonsDom = getDiffEditorButtonsDom(diffMode, showWhitespace, hideUnchangedRegions)
   if (searchVisible) {
     return getDiffEditorWithSearchDom(
@@ -205,9 +220,9 @@ export const getDiffEditorVirtualDom = (state: DiffViewState): readonly VirtualD
       buttonsDom,
       scrollBarDom,
       scrollBarActive,
-      contentLeft,
-      contentRight,
       searchQuery,
+      searchMatchIndex,
+      searchMatches.length,
     )
   }
   return getDiffEditorWithoutSearchDom(diffEditorLayoutClass, sashLayoutClass, leftDom, rightDom, buttonsDom, scrollBarDom, scrollBarActive)

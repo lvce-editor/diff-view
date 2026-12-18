@@ -1,6 +1,7 @@
 import type { VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
 import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import type { Hunk } from '../Hunk/Hunk.ts'
+import type { SearchMatch } from '../SearchMatch/SearchMatch.ts'
 import type { TokenizedLine } from '../TokenizedLine/TokenizedLine.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
@@ -12,6 +13,7 @@ import { getInlineDiffRowDom } from '../GetInlineDiffRowDom/GetInlineDiffRowDom.
 import { getInlineDiffRows } from '../GetInlineDiffRows/GetInlineDiffRows.ts'
 import { getInlineRevertRows } from '../GetInlineRevertRows/GetInlineRevertRows.ts'
 import { getScrollBarDom } from '../GetScrollBarDom/GetScrollBarDom.ts'
+import { getSearchRowRanges } from '../GetSearchRowRanges/GetSearchRowRanges.ts'
 import { mergeClassNames } from '../MergeClassNames/MergeClassNames.ts'
 
 const inlineDiffEditorClassName = mergeClassNames(ClassNames.Viewlet, ClassNames.DiffEditor, ClassNames.InlineDiffEditor)
@@ -30,6 +32,9 @@ export const getInlineDiffEditorVirtualDom = (
   tokenizedLinesRight: readonly TokenizedLine[],
   hunks: readonly Hunk[] = [],
   hideUnchangedRegions = false,
+  searchMatches: readonly SearchMatch[] = [],
+  searchMatchIndex = -1,
+  searchMarkers: readonly number[] = [],
 ): readonly VirtualDomNode[] => {
   const rows = getInlineDiffRows(contentLeft, contentRight, hideUnchangedRegions)
   const visibleRows = rows.slice(minLineY, maxLineY)
@@ -57,8 +62,9 @@ export const getInlineDiffEditorVirtualDom = (
     },
     ...visibleRows.flatMap(getInlineDiffIndicatorDom),
   ]
-  const scrollBarDom = scrollBarActive ? getScrollBarDom() : []
-  const searchHeaderDom = searchVisible ? getDiffSearchHeaderDom(contentLeft, contentRight, searchQuery) : []
+  const scrollBarDom = scrollBarActive ? getScrollBarDom(searchMarkers) : []
+  const searchHeaderDom = searchVisible ? getDiffSearchHeaderDom(searchQuery, searchMatchIndex, searchMatches.length) : []
+  const searchRanges = getSearchRowRanges(searchMatches, searchMatchIndex, 'inline', minLineY, maxLineY)
   return [
     {
       childCount: (scrollBarActive ? 3 : 2) + (searchVisible ? 1 : 0),
@@ -84,6 +90,7 @@ export const getInlineDiffEditorVirtualDom = (
         row,
         row.lineNumberRight === null ? tokenizedLinesLeft[row.lineNumberLeft! - 1] : tokenizedLinesRight[row.lineNumberRight - 1],
         revertRows[index],
+        searchRanges[index],
       ),
     ),
     ...buttonsDom,

@@ -2,9 +2,6 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.search-inline-mode'
 
-// Requires the integrated diff view and the editor workers that render its two sides.
-export const skip = 1
-
 export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoard, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
@@ -26,6 +23,7 @@ alpha added`,
   // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('DiffView.setDiffMode', 'inline')
 
+  await Command.execute('DiffView.handleClickRightSide')
   await KeyBoard.press('Control+f')
 
   const inlineEditor = Locator('.InlineDiffEditor')

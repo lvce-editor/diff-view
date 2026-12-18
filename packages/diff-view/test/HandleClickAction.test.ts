@@ -1,5 +1,5 @@
 import { expect, test } from '@jest/globals'
-import { DiffWorker } from '@lvce-editor/rpc-registry'
+import { DiffWorker, RendererWorker } from '@lvce-editor/rpc-registry'
 import * as ActionName from '../src/parts/ActionName/ActionName.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { handleClickAction } from '../src/parts/HandleClickAction/HandleClickAction.ts'
@@ -11,6 +11,23 @@ test('handleClickAction toggles diff mode for the mode toggle action', async ():
   const result = await handleClickAction(state, ActionName.ToggleDiffMode)
 
   expect(result.diffMode).toBe('inline')
+})
+
+test('handleClickAction opens the modified file for the open file action', async (): Promise<void> => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'Main.openUri'() {},
+  })
+  const state = {
+    ...createDefaultState(),
+    uriRight: '/tmp/after.txt',
+  }
+
+  const result = await handleClickAction(state, ActionName.OpenFile)
+
+  expect(mockRpc.invocations).toEqual([
+    ['Main.openUri', { endColumnIndex: 0, endRowIndex: 0, focus: true, startColumnIndex: 0, startRowIndex: 0, uri: '/tmp/after.txt' }],
+  ])
+  expect(result).toBe(state)
 })
 
 test('handleClickAction toggles whitespace for the whitespace toggle action', async (): Promise<void> => {

@@ -162,6 +162,7 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
 }
 
 .DiffEditorModeToggle,
+.DiffEditorOpenFile,
 .DiffEditorWhitespaceToggle {
   align-items: center;
   background: rgba(255, 255, 255, 0.08);
@@ -176,6 +177,7 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
 }
 
 .DiffEditorModeToggle:hover,
+.DiffEditorOpenFile:hover,
 .DiffEditorWhitespaceToggle:hover {
   background: rgba(255, 255, 255, 0.14);
 }

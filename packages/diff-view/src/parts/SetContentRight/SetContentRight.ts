@@ -23,6 +23,8 @@ export const setContentRight = (state: DiffViewState, contentRight: string, inpu
     gutterWidthVariable: getGutterWidthVariable(Math.max(totalLineCountLeft, totalLineCountRight)),
     inputSource: InputSource.User,
     inputValue,
+    // The notice describes the loaded files, so any edit hides it.
+    lineEndingNotice: '',
     rightEditor: {
       ...rightEditor,
       cursorColumnIndex: cursor.cursorColumnIndex,

@@ -2,6 +2,7 @@ import type { DiffViewState, RenderMode } from '../DiffViewState/DiffViewState.t
 import { getGutterWidthVariable } from '../GetGutterWidthVariable/GetGutterWidthVariable.ts'
 import { getInlineDiffState } from '../GetInlineDiffState/GetInlineDiffState.ts'
 import { getLineCount } from '../GetLineCount/GetLineCount.ts'
+import { getLineEndingNotice } from '../GetLineEndingNotice/GetLineEndingNotice.ts'
 import { getRenderMode } from '../GetRenderMode/GetRenderMode.ts'
 import { getScrollBarBackgroundImage } from '../GetScrollBarBackgroundImage/GetScrollBarBackgroundImage.ts'
 import { getScrollState } from '../GetScrollState/GetScrollState.ts'
@@ -9,6 +10,7 @@ import { getDisplayedContent } from '../GetTotalLineCount/GetTotalLineCount.ts'
 import { getVisibleLinesState } from '../GetVisibleLinesState/GetVisibleLinesState.ts'
 import { loadImageSrc } from '../LoadImageSrc/LoadImageSrc.ts'
 import { loadSyntaxHighlighting } from '../LoadSyntaxHighlighting/LoadSyntaxHighlighting.ts'
+import { normalizeLineEndings } from '../NormalizeLineEndings/NormalizeLineEndings.ts'
 
 const loadImages = async (
   renderModeLeft: RenderMode,
@@ -26,8 +28,8 @@ const loadImages = async (
 
 export const reloadContent = async (
   state: DiffViewState,
-  contentLeft: string,
-  contentRight: string,
+  rawContentLeft: string,
+  rawContentRight: string,
   errorLeftMessage: string,
   errorLeftCodeFrame: string,
   errorLeftStack: string,
@@ -50,6 +52,13 @@ export const reloadContent = async (
   } = state
   const renderModeLeft = getRenderMode(uriLeft, knownImageExtensions)
   const renderModeRight = getRenderMode(uriRight, knownImageExtensions)
+  // Line endings are normalized before diffing and display, so CRLF and LF sides with equal text show no changes.
+  const lineEndingNotice =
+    renderModeLeft === 'text' && renderModeRight === 'text' && !errorLeftMessage && !errorRightMessage
+      ? getLineEndingNotice(rawContentLeft, rawContentRight)
+      : ''
+  const contentLeft = normalizeLineEndings(rawContentLeft)
+  const contentRight = normalizeLineEndings(rawContentRight)
   const displayedContentLeft = getDisplayedContent(contentLeft, errorLeftMessage, errorLeftCodeFrame, errorLeftStack)
   const displayedContentRight = getDisplayedContent(contentRight, errorRightMessage, errorRightCodeFrame, errorRightStack)
   const totalLineCountLeft = renderModeLeft === 'image' ? 1 : getLineCount(displayedContentLeft)
@@ -87,6 +96,7 @@ export const reloadContent = async (
     inlineChanges,
     languageIdLeft: syntaxHighlightingState?.languageIdLeft || 'unknown',
     languageIdRight: syntaxHighlightingState?.languageIdRight || 'unknown',
+    lineEndingNotice,
     renderModeLeft,
     renderModeRight,
     scrollBarBackgroundImage,

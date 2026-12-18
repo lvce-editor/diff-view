@@ -58,6 +58,8 @@ export interface DiffViewState {
   readonly leftEditor: EditorState
   readonly leftWidth: number
   readonly letterSpacing: number
+  // Shown over the diff when both sides differ only in line endings; empty otherwise.
+  readonly lineEndingNotice: string
   readonly lineNumbers: boolean
   readonly maxInputLines: number
   readonly maxLineY: number

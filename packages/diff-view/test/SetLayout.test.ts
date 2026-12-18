@@ -15,10 +15,10 @@ test('setLayout switches to vertical mode using the available height', (): void 
 
   expect(result).toMatchObject({
     layout: 'vertical',
-    leftWidth: 97,
+    leftWidth: 99,
     resizeOffsetX: 0,
     resizeOffsetY: 0,
-    rightWidth: 97,
+    rightWidth: 100,
   })
 })
 
@@ -36,7 +36,7 @@ test('setLayout switches back to horizontal mode using the available width', ():
 
   expect(result).toMatchObject({
     layout: 'horizontal',
-    leftWidth: 147,
-    rightWidth: 147,
+    leftWidth: 149,
+    rightWidth: 150,
   })
 })

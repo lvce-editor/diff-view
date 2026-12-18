@@ -612,9 +612,23 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
   width: ${getSashWidth()}px;
 }
 
+.SashVertical::before {
+  content: '';
+  inset: 0 -3px;
+  position: absolute;
+  z-index: 1;
+}
+
 .SashHorizontal {
   cursor: row-resize;
   height: ${getSashWidth()}px;
+}
+
+.SashHorizontal::before {
+  content: '';
+  inset: -3px 0;
+  position: absolute;
+  z-index: 1;
 }
 
 .DiffScrollBar {
@@ -656,17 +670,14 @@ ${getSearchMarkerCss(newState)}
   z-index: 1;
 }
 
-:root {
- --DiffSeparatorBackground: gray;
- --DiffSeparatorWidth: 6px;
-
+.DiffEditor .Sash {
+  contain: none;
+  position: relative;
+  background: var(--SashBackground, var(--DiffSeparatorColor));
 }
 
-.DiffEditor .Sash {
-  position: relative;
-  width: var(--DiffSeparatorWidth);
-  background: var(--DiffSeparatorBackground);
-
+.DiffEditor .Sash:hover {
+  background: var(--SashHoverBackground, var(--SashHoverBorder, #3d5252));
 }
 
 .DiffEditorErrorCodeFrame,

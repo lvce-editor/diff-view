@@ -1,7 +1,9 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
+import { getResponsiveDiffMode } from '../GetInitialDiffMode/GetInitialDiffMode.ts'
 import { getNextPaneSizes } from '../GetNextPaneSizes/GetNextPaneSizes.ts'
 import { getScrollState } from '../GetScrollState/GetScrollState.ts'
 import { getVisibleLinesState } from '../GetVisibleLinesState/GetVisibleLinesState.ts'
+import { setDiffMode } from '../SetDiffMode/SetDiffMode.ts'
 
 interface Dimensions {
   height: number
@@ -24,6 +26,12 @@ export const handleResize = (state: DiffViewState, { height, width }: Readonly<D
     rightWidth,
     width,
     ...scrollState,
+  }
+
+  // Unless the user chose a mode, follow the width: inline below the breakpoint, side by side at or above it.
+  const responsiveDiffMode = state.diffModeExplicit ? nextState.diffMode : getResponsiveDiffMode(nextState.uri, width, nextState.diffMode)
+  if (responsiveDiffMode !== nextState.diffMode) {
+    return setDiffMode(nextState, responsiveDiffMode)
   }
 
   return {

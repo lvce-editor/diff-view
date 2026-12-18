@@ -20,6 +20,8 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
     await expect(scrollBarThumb).toHaveCSS('cursor', 'default')
 
     const diffRows = Locator(mode === 'inline' ? '.InlineDiffEditor .DiffEditorRows' : '.DiffEditorContentLeft .DiffEditorRows')
+    // Wait for the mode's rows to render before dispatching input, so the wheel does not race the mode switch.
+    await expect(diffRows).toHaveCount(1)
     await diffRows.dispatchEvent('wheel', {
       bubbles: true,
       deltaMode: 0,

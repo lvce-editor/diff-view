@@ -42,7 +42,7 @@ Severity: **P0** wrong or missing content; **P1** major behavior gap or differen
 | 10  | [Next/previous change is a no-op](findings/10-change-navigation.md)                                          | P1       | diff-view                      |
 | 17  | [Clicking a deleted file opens nothing](findings/17-deleted-and-added-files.md)                              | P1       | source-control-view            |
 | 19  | [Ctrl+F types into the file instead of opening find](findings/19-find-in-diff.md)                            | P1       | diff-view                      |
-| 20  | [Editing in the diff](findings/20-editing-in-the-diff.md)                                                    | P1       | diff-view                      |
+| 20  | [Typing in the diff loses keystrokes](findings/20-editing-in-the-diff.md)                                    | P1       | diff-view                      |
 | 07  | [Character-level highlights](findings/07-character-level-highlights.md)                                      | P2       | diff-view                      |
 | 11  | [No "collapse unchanged regions"](findings/11-collapse-unchanged-regions.md)                                 | P2       | diff-view                      |
 | 12  | [Toolbar and actions overlay the text](findings/12-toolbar-and-actions.md)                                   | P2       | diff-view                      |

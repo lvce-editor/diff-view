@@ -67,11 +67,15 @@ export interface DiffViewState {
   readonly letterSpacing: number
   // Shown over the diff when both sides differ only in line endings; empty otherwise.
   readonly lineEndingNotice: string
+  // Line break written when the modified side is saved; the loaded file's dominant line ending.
+  readonly lineEndingRight: string
   readonly lineNumbers: boolean
   readonly maxInputLines: number
   readonly maxLineY: number
   readonly minimumSliderSize: number
   readonly minLineY: number
+  // True while the modified side differs from savedContentRight; mirrored to the tab's dirty marker.
+  readonly modified: boolean
   readonly platform: number
   readonly providerId: string
   readonly renderModeLeft: RenderMode
@@ -81,6 +85,8 @@ export interface DiffViewState {
   readonly rightEditor: EditorState
   readonly rightWidth: number
   readonly root: string
+  // Modified side as last loaded or saved, with normalized line endings.
+  readonly savedContentRight: string
   readonly scrollBarActive: boolean
   readonly scrollBarBackgroundImage: string
   readonly scrollBarDragOffsetY: number

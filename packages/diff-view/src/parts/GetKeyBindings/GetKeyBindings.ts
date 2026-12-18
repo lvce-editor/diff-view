@@ -90,6 +90,16 @@ export const getKeyBindings = (): readonly KeyBinding[] => {
       when: DiffEditorWhenExpression.FocusDiffEditorText,
     },
     {
+      command: 'DiffView.save',
+      key: KeyModifier.CtrlCmd | KeyCode.KeyS,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.save',
+      key: KeyModifier.CtrlCmd | KeyCode.KeyS,
+      when: DiffEditorWhenExpression.FocusDiffSearchInput,
+    },
+    {
       command: 'DiffView.hideSearch',
       key: KeyCode.Escape,
       when: DiffEditorWhenExpression.FocusDiffSearchInput,

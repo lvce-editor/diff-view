@@ -53,6 +53,7 @@ import { setDiffMode } from '../SetDiffMode/SetDiffMode.ts'
 import { setFontFamily } from '../SetFontFamily/SetFontFamily.ts'
 import { setLayout } from '../SetLayout/SetLayout.ts'
 import { showSearch } from '../ShowSearch/ShowSearch.ts'
+import { stageBlock, stageSelectedRanges } from '../StageBlock/StageBlock.ts'
 import { toggleCollapseUnchangedRegions } from '../ToggleCollapseUnchangedRegions/ToggleCollapseUnchangedRegions.ts'
 import { toggleDiffMode } from '../ToggleDiffMode/ToggleDiffMode.ts'
 import { toggleWhitespace } from '../ToggleWhitespace/ToggleWhitespace.ts'
@@ -116,6 +117,8 @@ export const commandMap = {
   'DiffView.setFontFamily': wrapCommand(setFontFamily),
   'DiffView.setLayout': wrapCommand(setLayout),
   'DiffView.showSearch': wrapCommand(showSearch),
+  'DiffView.stageBlock': wrapCommand(stageBlock),
+  'DiffView.stageSelectedRanges': wrapCommand(stageSelectedRanges),
   'DiffView.terminate': terminate,
   'DiffView.toggleCollapseUnchangedRegions': wrapCommand(toggleCollapseUnchangedRegions),
   'DiffView.toggleDiffMode': wrapCommand(toggleDiffMode),

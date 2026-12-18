@@ -378,6 +378,36 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
   opacity: 1;
 }
 
+.DiffEditorStageBlock {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 3px;
+  color: var(--DiffForeground);
+  cursor: pointer;
+  display: flex;
+  font: 12px system-ui, sans-serif;
+  height: var(--ItemHeight);
+  justify-content: center;
+  opacity: 0;
+  padding: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 12px;
+}
+
+.DiffEditorStageBlock::before {
+  content: '+';
+}
+
+.DiffEditor .EditorRow:hover > .DiffEditorStageBlock,
+.DiffEditorStageBlock:hover,
+.DiffEditorStageBlock:focus-visible {
+  background: rgba(255, 255, 255, 0.14);
+  opacity: 1;
+}
+
 .DiffEditorSelections {
   inset: 0;
   pointer-events: none;

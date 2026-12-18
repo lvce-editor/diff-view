@@ -1,5 +1,5 @@
 import { expect, test } from '@jest/globals'
-import { DiffWorker, RendererWorker } from '@lvce-editor/rpc-registry'
+import { DiffWorker, ExtensionManagementWorker, RendererWorker } from '@lvce-editor/rpc-registry'
 import * as ActionName from '../src/parts/ActionName/ActionName.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { handleClickAction } from '../src/parts/HandleClickAction/HandleClickAction.ts'
@@ -63,6 +63,32 @@ test('handleClickAction reverts the hunk named by a revert action', async (): Pr
 
   expect(mockRpc.invocations.length).toBeGreaterThan(0)
   expect(result.contentRight).toBe('a\nc')
+})
+
+test('handleClickAction stages the hunk named by a stage action', async (): Promise<void> => {
+  using mockRpc = ExtensionManagementWorker.registerMockRpc({
+    'Extensions.executeCommand'() {},
+  })
+  const state = {
+    ...createDefaultState(),
+    contentLeft: 'a\nc',
+    contentRight: 'a\nb\nc',
+    errorLeftMessage: '',
+    errorRightMessage: '',
+    inlineChanges: [
+      { leftIndex: 0, rightIndex: 0, type: InlineDiffChangeType.None },
+      { leftIndex: -1, rightIndex: 1, type: InlineDiffChangeType.Insertion },
+      { leftIndex: 1, rightIndex: 2, type: InlineDiffChangeType.None },
+    ],
+    renderModeLeft: 'text' as const,
+    renderModeRight: 'text' as const,
+    uriRight: '/tmp/after.txt',
+  }
+
+  const result = await handleClickAction(state, 'stageBlock:0')
+
+  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.stageRanges', '/tmp/after.txt', [{ end: 2, start: 1 }]]])
+  expect(result).toBe(state)
 })
 
 test('handleClickAction ignores unknown actions', async (): Promise<void> => {

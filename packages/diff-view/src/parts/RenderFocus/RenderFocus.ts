@@ -4,8 +4,12 @@ import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import * as DiffEditorWhenExpression from '../DiffEditorWhenExpression/DiffEditorWhenExpression.ts'
 
 export const renderFocus = (oldState: DiffViewState, newState: DiffViewState): RenderCommand | readonly [] => {
-  if (newState.focus !== DiffEditorWhenExpression.FocusDiffEditorText) {
-    return []
+  switch (newState.focus) {
+    case DiffEditorWhenExpression.FocusDiffEditorText:
+      return [ViewletCommand.FocusSelector, newState.id, '.DiffEditorInput']
+    case DiffEditorWhenExpression.FocusDiffSearchInput:
+      return [ViewletCommand.FocusSelector, newState.id, '.DiffSearchInput']
+    default:
+      return []
   }
-  return [ViewletCommand.FocusSelector, newState.id, '.DiffEditorInput']
 }

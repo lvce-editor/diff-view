@@ -1,4 +1,4 @@
-import { KeyCode } from '@lvce-editor/virtual-dom-worker'
+import { KeyCode, KeyModifier } from '@lvce-editor/virtual-dom-worker'
 import type { KeyBinding } from '../KeyBinding/KeyBinding.ts'
 import * as DiffEditorWhenExpression from '../DiffEditorWhenExpression/DiffEditorWhenExpression.ts'
 
@@ -48,6 +48,21 @@ export const getKeyBindings = (): readonly KeyBinding[] => {
       command: 'DiffView.moveCursorToEndOfLine',
       key: KeyCode.End,
       when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.showSearch',
+      key: KeyModifier.CtrlCmd | KeyCode.KeyF,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.showSearch',
+      key: KeyModifier.CtrlCmd | KeyCode.KeyF,
+      when: DiffEditorWhenExpression.FocusDiffSearchInput,
+    },
+    {
+      command: 'DiffView.hideSearch',
+      key: KeyCode.Escape,
+      when: DiffEditorWhenExpression.FocusDiffSearchInput,
     },
   ]
 }

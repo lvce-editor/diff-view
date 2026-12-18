@@ -1,9 +1,9 @@
 import { expect, test } from '@jest/globals'
-import { KeyCode } from '@lvce-editor/virtual-dom-worker'
+import { KeyCode, KeyModifier } from '@lvce-editor/virtual-dom-worker'
 import * as DiffEditorWhenExpression from '../src/parts/DiffEditorWhenExpression/DiffEditorWhenExpression.ts'
 import { getKeyBindings } from '../src/parts/GetKeyBindings/GetKeyBindings.ts'
 
-test('getKeyBindings includes diff editor editing keybindings', (): void => {
+test('getKeyBindings includes diff editor editing and search keybindings', (): void => {
   expect(getKeyBindings()).toEqual([
     {
       command: 'DiffView.insertLineBreak',
@@ -49,6 +49,21 @@ test('getKeyBindings includes diff editor editing keybindings', (): void => {
       command: 'DiffView.moveCursorToEndOfLine',
       key: KeyCode.End,
       when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.showSearch',
+      key: KeyModifier.CtrlCmd | KeyCode.KeyF,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.showSearch',
+      key: KeyModifier.CtrlCmd | KeyCode.KeyF,
+      when: DiffEditorWhenExpression.FocusDiffSearchInput,
+    },
+    {
+      command: 'DiffView.hideSearch',
+      key: KeyCode.Escape,
+      when: DiffEditorWhenExpression.FocusDiffSearchInput,
     },
   ])
 })

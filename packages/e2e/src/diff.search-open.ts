@@ -20,7 +20,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   // elements available: match count, navigation and close buttons
 
   // await expect(searchWidget).toBeVisible()
-  // await expect(searchInput).toBeFocused() // TODO
+  await expect(searchInput).toBeFocused()
   await expect(searchInput).toHaveValue('')
   // await expect(matchCount).toHaveText('0 of 0')
   // await expect(previousButton).toBeVisible()

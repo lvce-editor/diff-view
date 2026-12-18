@@ -1,0 +1,133 @@
+[
+  {
+    "file": "edge/crlf.txt",
+    "firstRowMs": 311,
+    "diffEditor": true,
+    "ok": true
+  },
+  {
+    "file": "edge/deleted-file.ts",
+    "diffEditor": false,
+    "ok": true
+  },
+  {
+    "file": "edge/long-lines.ts",
+    "firstRowMs": 297,
+    "diffEditor": true,
+    "ok": true
+  },
+  {
+    "file": "edge/moved-block.ts",
+    "firstRowMs": 333,
+    "diffEditor": true,
+    "ok": true
+  },
+  {
+    "file": "edge/trailing-newline.txt",
+    "firstRowMs": 199,
+    "diffEditor": true,
+    "ok": true
+  },
+  {
+    "file": "edge/unicode.txt",
+    "firstRowMs": 163,
+    "diffEditor": true,
+    "ok": true
+  },
+  {
+    "file": "edge/whitespace-only.ts",
+    "firstRowMs": 201,
+    "diffEditor": true,
+    "ok": true
+  },
+  {
+    "file": "large/huge.ts",
+    "firstRowMs": 740,
+    "diffEditor": true,
+    "ok": true
+  },
+  {
+    "file": "large/pipeline.py",
+    "firstRowMs": 358,
+    "diffEditor": true,
+    "ok": true
+  },
+  {
+    "file": "large/records.json",
+    "firstRowMs": 367,
+    "diffEditor": true,
+    "ok": true
+  },
+  {
+    "file": "large/renderer.ts",
+    "firstRowMs": 405,
+    "diffEditor": true,
+    "ok": true
+  },
+  {
+    "file": "medium/data.json",
+    "firstRowMs": 255,
+    "diffEditor": true,
+    "ok": true
+  },
+  {
+    "file": "medium/handlers.go",
+    "firstRowMs": 221,
+    "diffEditor": true,
+    "ok": true
+  },
+  {
+    "file": "medium/models.py",
+    "firstRowMs": 189,
+    "diffEditor": true,
+    "ok": true
+  },
+  {
+    "file": "medium/service.ts",
+    "firstRowMs": 229,
+    "diffEditor": true,
+    "ok": true
+  },
+  {
+    "file": "small/README.md",
+    "firstRowMs": 252,
+    "diffEditor": true,
+    "ok": true
+  },
+  {
+    "file": "small/button.css",
+    "firstRowMs": 310,
+    "diffEditor": true,
+    "ok": true
+  },
+  {
+    "file": "small/config.json",
+    "firstRowMs": 204,
+    "diffEditor": true,
+    "ok": true
+  },
+  {
+    "file": "small/greeter.ts",
+    "firstRowMs": 217,
+    "diffEditor": true,
+    "ok": true
+  },
+  {
+    "file": "small/inventory.py",
+    "firstRowMs": 190,
+    "diffEditor": true,
+    "ok": true
+  },
+  {
+    "file": "small/parser.rs",
+    "firstRowMs": 177,
+    "diffEditor": true,
+    "ok": true
+  },
+  {
+    "file": "small/server.go",
+    "firstRowMs": 199,
+    "diffEditor": true,
+    "ok": true
+  }
+]

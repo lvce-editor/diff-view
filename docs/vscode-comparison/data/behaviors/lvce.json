@@ -1,0 +1,38 @@
+[
+  {
+    "behavior": "whitespace",
+    "ok": true
+  },
+  {
+    "behavior": "navigation",
+    "ok": true
+  },
+  {
+    "behavior": "collapse",
+    "ok": true
+  },
+  {
+    "behavior": "narrow",
+    "ok": true
+  },
+  {
+    "behavior": "edit",
+    "notes": {
+      "1-typed-100ms-per-key": "xport const added = 42",
+      "2-typed-20ms-per-key": "xorton d =42"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "search",
+    "ok": true
+  },
+  {
+    "behavior": "truncation",
+    "ok": true
+  },
+  {
+    "behavior": "contextmenu",
+    "ok": true
+  }
+]

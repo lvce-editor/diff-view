@@ -65,7 +65,7 @@ test('renderCss renders left and right widths as css variables', (): void => {
   expect(result[2]).not.toContain('.DiffEditorContent {\n  flex: unset !important')
   expect(result[2]).toContain('user-select: text;')
   expect(result[2]).toContain(
-    '.DiffEditorRows {\n  background: var(--DiffBackground);\n  contain: layout paint style;\n  cursor: text;\n  flex: 1 1 auto;\n  font-family: var(--DiffFontFamily, monospace);\n  height: 100%;\n  min-width: 0;\n  overflow: hidden;\n}',
+    '.DiffEditorRows {\n  background: var(--DiffBackground);\n  contain: layout paint style;\n  cursor: text;\n  flex: 1 1 auto;\n  font-family: var(--DiffFontFamily, monospace);\n  font-size: var(--DiffFontSize, 12px);\n  height: 100%;\n  letter-spacing: var(--DiffLetterSpacing, 0px);\n  min-width: 0;\n  overflow: hidden;\n}',
   )
   expect(result[2]).toContain('.DiffEditorInputWrapper {\n  contain: strict;\n  height: 0;\n  position: absolute;\n  width: 0;\n  z-index: 1;\n}')
   expect(result[2]).toContain(

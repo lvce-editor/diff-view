@@ -1,6 +1,5 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 
-export const LineHeight = 20
 export const GutterPaddingWidth = 28
 export const RowPaddingLeft = 12
 

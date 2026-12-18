@@ -184,11 +184,12 @@ const getChangedRanges = (text: string, otherText: string): readonly CharacterRa
   return getMatrixChangedRanges(chars, diffChars, diffOtherChars, lengths, prefixLength)
 }
 
-const mergeChangedClassName = (className: string): string => {
+const mergeChangedClassName = (className: string, sideClassName: string): string => {
+  const changedClassName = mergeClassNames(ClassNames.DiffTokenChanged, sideClassName)
   if (!className) {
-    return ClassNames.DiffTokenChanged
+    return changedClassName
   }
-  return mergeClassNames(className, ClassNames.DiffTokenChanged)
+  return mergeClassNames(className, changedClassName)
 }
 
 const getTokenSlice = (token: VisibleLineToken, tokenStart: number, sliceStart: number, sliceEnd: number, type: string): VisibleLineToken => {
@@ -212,6 +213,7 @@ const applyRangeToToken = (
   tokenEnd: number,
   range: CharacterRange,
   cursor: number,
+  sideClassName: string,
 ): TokenSegmentState => {
   const changedStart = Math.max(range.start, tokenStart)
   const changedEnd = Math.min(range.end, tokenEnd)
@@ -220,7 +222,7 @@ const applyRangeToToken = (
     tokens.push(getTokenSlice(token, tokenStart, cursor, changedStart, token.type))
   }
   if (changedStart < changedEnd) {
-    tokens.push(getTokenSlice(token, tokenStart, changedStart, changedEnd, mergeChangedClassName(token.type)))
+    tokens.push(getTokenSlice(token, tokenStart, changedStart, changedEnd, mergeChangedClassName(token.type, sideClassName)))
   }
   return {
     cursor: changedEnd,
@@ -234,13 +236,14 @@ const applyRangesToToken = (
   tokenEnd: number,
   rangeIndex: number,
   ranges: readonly CharacterRange[],
+  sideClassName: string,
 ): TokenRangeState => {
   let cursor = tokenStart
   let nextRangeIndex = rangeIndex
   let tokens: readonly VisibleLineToken[] = []
   while (nextRangeIndex < ranges.length && ranges[nextRangeIndex].start < tokenEnd) {
     const range = ranges[nextRangeIndex]
-    const tokenSegmentState = applyRangeToToken(token, tokenStart, tokenEnd, range, cursor)
+    const tokenSegmentState = applyRangeToToken(token, tokenStart, tokenEnd, range, cursor, sideClassName)
     ;({ cursor } = tokenSegmentState)
     tokens = [...tokens, ...tokenSegmentState.tokens]
     if (range.end > tokenEnd) {
@@ -251,7 +254,11 @@ const applyRangesToToken = (
   return { cursor, nextRangeIndex, tokens }
 }
 
-const applyChangedRanges = (tokens: readonly VisibleLineToken[], ranges: readonly CharacterRange[]): readonly VisibleLineToken[] => {
+const applyChangedRanges = (
+  tokens: readonly VisibleLineToken[],
+  ranges: readonly CharacterRange[],
+  sideClassName: string,
+): readonly VisibleLineToken[] => {
   if (ranges.length === 0) {
     return tokens
   }
@@ -262,7 +269,7 @@ const applyChangedRanges = (tokens: readonly VisibleLineToken[], ranges: readonl
   for (const token of tokens) {
     const tokenEnd = tokenStart + token.text.length
     rangeIndex = skipFinishedRanges(ranges, rangeIndex, tokenStart)
-    const { cursor, nextRangeIndex, tokens } = applyRangesToToken(token, tokenStart, tokenEnd, rangeIndex, ranges)
+    const { cursor, nextRangeIndex, tokens } = applyRangesToToken(token, tokenStart, tokenEnd, rangeIndex, ranges, sideClassName)
     changedTokens.push(...tokens)
     if (cursor < tokenEnd) {
       changedTokens.push(getTokenSlice(token, tokenStart, cursor, tokenEnd, token.type))
@@ -316,7 +323,9 @@ export const getVisibleLines = (
       const tokens = inlineChange && lineIndex >= 0 ? getTokens(tokenizedLines, lineIndex, line) : []
       const otherLineIndex = side === 'left' ? visibleRow.rightChange?.rightIndex : visibleRow.leftChange?.leftIndex
       const otherLine = typeof otherLineIndex === 'number' ? getLine(otherLines, otherLineIndex) : ''
-      const visibleTokens = otherContent && isPairedChange(visibleRow) ? applyChangedRanges(tokens, getChangedRanges(line, otherLine)) : tokens
+      const sideClassName = side === 'left' ? ClassNames.DiffTokenRemoved : ClassNames.DiffTokenInserted
+      const visibleTokens =
+        otherContent && isPairedChange(visibleRow) ? applyChangedRanges(tokens, getChangedRanges(line, otherLine), sideClassName) : tokens
       return {
         lineNumber: lineIndex >= 0 ? lineIndex + 1 : -1,
         tokens: visibleTokens,

@@ -43,9 +43,9 @@ test('handleInput inserts input at the start of the right content and recomputes
       {
         lineNumber: 1,
         tokens: [
-          { text: 'g', type: 'DiffToken--changed' },
+          { text: 'g', type: 'DiffToken--changed DiffToken--inserted' },
           { text: 'a', type: '' },
-          { text: 'mma bet', type: 'DiffToken--changed' },
+          { text: 'mma bet', type: 'DiffToken--changed DiffToken--inserted' },
           { text: 'a', type: '' },
         ],
         type: VisibleLineType.Added,

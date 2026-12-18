@@ -82,7 +82,9 @@ test('renderCss renders left and right widths as css variables', (): void => {
   expect(result[2]).toContain('text-underline-offset: 2px;')
   expect(result[2]).toContain('.DiffScrollBarThumb {')
   expect(result[2]).toContain('width: var(--ScrollBarWidth);')
-  expect(result[2]).toContain('background-image: var(--ScrollBarBackgroundImage);')
+  expect(result[2]).toContain('.DiffScrollBar {\n  background: var(--ScrollBarBackgroundImage);\n')
+  expect(result[2]).toContain('.DiffScrollBarThumb {\n  background: rgba(128, 128, 128, 0.22);\n  border: 1px solid rgba(200, 200, 200, 0.55);\n')
+  expect(result[2]).toContain('box-sizing: border-box;')
 })
 
 test('renderCss uses the default separator width for sash sizing', (): void => {

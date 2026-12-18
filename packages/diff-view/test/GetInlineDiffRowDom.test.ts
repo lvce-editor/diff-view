@@ -10,11 +10,10 @@ test('getInlineDiffRowDom renders right-side syntax tokens for context rows', ()
 
   expect(result).toEqual([
     {
-      childCount: 4,
+      childCount: 3,
       className: ClassNames.EditorRow,
       type: VirtualDomElements.Div,
     },
-    text('  '),
     {
       childCount: 1,
       className: 'Token YamlPropertyName',
@@ -36,11 +35,16 @@ test('getInlineDiffRowDom renders right-side syntax tokens for context rows', ()
   ])
 })
 
-test('getInlineDiffRowDom renders left-side syntax tokens for deletions', (): void => {
+test('getInlineDiffRowDom renders left-side syntax tokens for deletions without a marker', (): void => {
   const row = { lineNumberLeft: 1, lineNumberRight: null, text: 'enabled: true', type: InlineDiffRowType.Deletion }
   const result = getInlineDiffRowDom(row, ['enabled', 'Token YamlPropertyName', ': ', 'Token Punctuation', 'true', 'Token LanguageConstant'])
 
-  expect(result[1]).toEqual(text('- '))
+  expect(result[0]).toEqual({
+    childCount: 3,
+    className: ClassNames.EditorRowDeletion,
+    type: VirtualDomElements.Div,
+  })
+  expect(result).not.toContainEqual(text('- '))
   expect(result).toContainEqual({
     childCount: 1,
     className: 'Token LanguageConstant',
@@ -48,16 +52,28 @@ test('getInlineDiffRowDom renders left-side syntax tokens for deletions', (): vo
   })
 })
 
-test('getInlineDiffRowDom renders plain text when tokenization is unavailable', (): void => {
+test('getInlineDiffRowDom renders plain text without a prefix when tokenization is unavailable', (): void => {
   const row = { lineNumberLeft: null, lineNumberRight: 2, text: 'added', type: InlineDiffRowType.Insertion }
 
   expect(getInlineDiffRowDom(row)).toEqual([
     {
-      childCount: 2,
+      childCount: 1,
       className: ClassNames.EditorRowInsertion,
       type: VirtualDomElements.Div,
     },
-    text('+ '),
     text('added'),
+  ])
+})
+
+test('getInlineDiffRowDom keeps the row text equal to the source line for context rows', (): void => {
+  const row = { lineNumberLeft: 3, lineNumberRight: 3, text: '  indented', type: InlineDiffRowType.Context }
+
+  expect(getInlineDiffRowDom(row)).toEqual([
+    {
+      childCount: 1,
+      className: ClassNames.EditorRow,
+      type: VirtualDomElements.Div,
+    },
+    text('  indented'),
   ])
 })

@@ -637,6 +637,8 @@ test('getDiffEditorVirtualDom renders pane errors without crashing', (): void =>
   ])
 })
 
+const minusSign = '\u{2212}'
+
 test('getDiffEditorVirtualDom renders inline mode as a single combined diff pane', (): void => {
   const result = getDiffEditorVirtualDom({
     ...createDefaultState(),
@@ -657,7 +659,7 @@ test('getDiffEditorVirtualDom renders inline mode as a single combined diff pane
       type: VirtualDomElements.Div,
     },
     {
-      childCount: 2,
+      childCount: 3,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.InlineDiffEditorContent}`,
       type: VirtualDomElements.Div,
     },
@@ -692,36 +694,61 @@ test('getDiffEditorVirtualDom renders inline mode as a single combined diff pane
     text('3 3'),
     {
       childCount: 4,
+      className: ClassNames.DiffEditorIndicators,
+      type: VirtualDomElements.Div,
+    },
+    {
+      childCount: 1,
+      className: ClassNames.DiffEditorIndicator,
+      type: VirtualDomElements.Div,
+    },
+    text(''),
+    {
+      childCount: 1,
+      className: `${ClassNames.DiffEditorIndicator} ${ClassNames.DiffEditorIndicatorDeletion}`,
+      type: VirtualDomElements.Div,
+    },
+    text(minusSign),
+    {
+      childCount: 1,
+      className: `${ClassNames.DiffEditorIndicator} ${ClassNames.DiffEditorIndicatorInsertion}`,
+      type: VirtualDomElements.Div,
+    },
+    text('+'),
+    {
+      childCount: 1,
+      className: ClassNames.DiffEditorIndicator,
+      type: VirtualDomElements.Div,
+    },
+    text(''),
+    {
+      childCount: 4,
       className: ClassNames.DiffEditorRows,
       type: VirtualDomElements.Div,
     },
     {
-      childCount: 2,
+      childCount: 1,
       className: ClassNames.EditorRow,
       type: VirtualDomElements.Div,
     },
-    text('  '),
     text('same'),
     {
-      childCount: 2,
+      childCount: 1,
       className: ClassNames.EditorRowDeletion,
       type: VirtualDomElements.Div,
     },
-    text('- '),
     text('before'),
     {
-      childCount: 2,
+      childCount: 1,
       className: ClassNames.EditorRowInsertion,
       type: VirtualDomElements.Div,
     },
-    text('+ '),
     text('after'),
     {
-      childCount: 2,
+      childCount: 1,
       className: ClassNames.EditorRow,
       type: VirtualDomElements.Div,
     },
-    text('  '),
     text('shared'),
     {
       childCount: 2,

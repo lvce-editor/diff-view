@@ -28,7 +28,7 @@ shared`,
   const modeToggle = Locator('.DiffEditorModeToggle')
 
   await expect(inlineDiffEditor).toBeVisible()
-  await expect(inlineDiffEditorRows).toContainText('- before')
-  await expect(inlineDiffEditorRows).toContainText('+ after')
+  await expect(inlineDiffEditorRows).toContainText('before')
+  await expect(inlineDiffEditorRows).toContainText('after')
   await expect(modeToggle).toHaveText('Side by side')
 }

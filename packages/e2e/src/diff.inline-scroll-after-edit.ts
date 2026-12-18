@@ -19,6 +19,6 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
 
   const rows = Locator('.InlineDiffEditor .DiffEditorRows')
   await rows.dispatchEvent('wheel', { bubbles: true, deltaMode: 0, deltaY: 9_999_999 } as unknown as string)
-  await expect(rows).toContainText('- old line 119')
-  await expect(rows).toContainText('+ new line 119')
+  await expect(rows).toContainText('old line 119')
+  await expect(rows).toContainText('new line 119')
 }

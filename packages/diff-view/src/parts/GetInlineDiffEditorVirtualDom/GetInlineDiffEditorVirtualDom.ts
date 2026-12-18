@@ -6,6 +6,7 @@ import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import { getDiffEditorButtonsDom } from '../GetDiffEditorButtonsDom/GetDiffEditorButtonsDom.ts'
 import { getDiffSearchHeaderDom } from '../GetDiffSearchHeaderDom/GetDiffSearchHeaderDom.ts'
+import { getInlineDiffIndicatorDom } from '../GetInlineDiffIndicatorDom/GetInlineDiffIndicatorDom.ts'
 import { getInlineDiffLineNumberDom } from '../GetInlineDiffLineNumberDom/GetInlineDiffLineNumberDom.ts'
 import { getInlineDiffRowDom } from '../GetInlineDiffRowDom/GetInlineDiffRowDom.ts'
 import { getInlineDiffRows } from '../GetInlineDiffRows/GetInlineDiffRows.ts'
@@ -32,7 +33,8 @@ export const getInlineDiffEditorVirtualDom = (
   const rows = getInlineDiffRows(contentLeft, contentRight)
   const visibleRows = rows.slice(minLineY, maxLineY)
   const revertRows = getInlineRevertRows(visibleRows, hunks)
-  const contentChildCount = lineNumbers ? 2 : 1
+  // The indicator column is always rendered, even without line numbers.
+  const contentChildCount = (lineNumbers ? 1 : 0) + 2
   const scrollBarActive = visibleRows.length < rows.length
   const rowsChildCount = visibleRows.length
   const buttonsDom = getDiffEditorButtonsDom('inline', showWhitespace)
@@ -46,6 +48,14 @@ export const getInlineDiffEditorVirtualDom = (
         ...visibleRows.flatMap(getInlineDiffLineNumberDom),
       ]
     : []
+  const indicatorDom = [
+    {
+      childCount: visibleRows.length,
+      className: ClassNames.DiffEditorIndicators,
+      type: VirtualDomElements.Div,
+    },
+    ...visibleRows.flatMap(getInlineDiffIndicatorDom),
+  ]
   const scrollBarDom = scrollBarActive ? getScrollBarDom() : []
   const searchHeaderDom = searchVisible ? getDiffSearchHeaderDom(contentLeft, contentRight, searchQuery) : []
   return [
@@ -62,6 +72,7 @@ export const getInlineDiffEditorVirtualDom = (
       type: VirtualDomElements.Div,
     },
     ...lineNumberDom,
+    ...indicatorDom,
     {
       childCount: rowsChildCount,
       className: ClassNames.DiffEditorRows,

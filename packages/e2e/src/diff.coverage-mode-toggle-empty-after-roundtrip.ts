@@ -14,7 +14,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   await Command.execute('DiffView.toggleDiffMode')
 
   const inlineRows = Locator('.InlineDiffEditor .DiffEditorRows')
-  await expect(inlineRows).toContainText('- removed')
+  await expect(inlineRows).toContainText('removed')
 
   // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('DiffView.toggleDiffMode')

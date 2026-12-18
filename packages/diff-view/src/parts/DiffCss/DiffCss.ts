@@ -24,12 +24,16 @@ const isSearchMarkerCssEqual = (oldState: DiffViewState, newState: DiffViewState
 
 export const isEqual = (oldState: DiffViewState, newState: DiffViewState): boolean => {
   return (
+    oldState.charWidth === newState.charWidth &&
     oldState.deltaY === newState.deltaY &&
     oldState.diffMode === newState.diffMode &&
     oldState.finalDeltaY === newState.finalDeltaY &&
+    oldState.fontFamily === newState.fontFamily &&
+    oldState.fontSize === newState.fontSize &&
     oldState.gutterWidthVariable === newState.gutterWidthVariable &&
     oldState.height === newState.height &&
     oldState.itemHeight === newState.itemHeight &&
+    oldState.letterSpacing === newState.letterSpacing &&
     oldState.layout === newState.layout &&
     oldState.leftWidth === newState.leftWidth &&
     oldState.maxLineY === newState.maxLineY &&

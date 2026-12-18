@@ -82,7 +82,7 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   const rightCursorLeft =
     rightCursorGutterWidth + CursorConstants.RowPaddingLeft + rightEditor.cursorColumnIndex * CursorConstants.getCharWidth(newState)
   const displayRowIndex = getDiffRowMap(newState).right.documentToDisplay[rightEditor.cursorRowIndex] ?? rightEditor.cursorRowIndex
-  const rightCursorTop = (displayRowIndex - minLineY) * CursorConstants.LineHeight
+  const rightCursorTop = (displayRowIndex - minLineY) * itemHeight
   const css = `
 :root {
   --DiffBackground: var(--MainBackground);
@@ -111,6 +111,8 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   --ScrollBarThumbTop: ${scrollBarThumbTop}px;
   --ScrollBarWidth: ${ScrollBarWidth}px;
   --DiffFontFamily: ${newState.fontFamily};
+  --DiffFontSize: ${newState.fontSize}px;
+  --DiffLetterSpacing: ${newState.letterSpacing}px;
 }
 
 
@@ -287,7 +289,9 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   flex-direction: column;
   flex-shrink: 0;
   font-family: var(--DiffFontFamily, monospace);
+  font-size: var(--DiffFontSize, 12px);
   font-variant-numeric: tabular-nums;
+  letter-spacing: var(--DiffLetterSpacing, 0px);
   overflow: hidden;
   text-align: right;
   user-select: none;
@@ -306,6 +310,8 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   flex-direction: column;
   flex-shrink: 0;
   font-family: var(--DiffFontFamily, monospace);
+  font-size: var(--DiffFontSize, 12px);
+  letter-spacing: var(--DiffLetterSpacing, 0px);
   overflow: hidden;
   text-align: center;
   user-select: none;
@@ -371,7 +377,9 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
   cursor: text;
   flex: 1 1 auto;
   font-family: var(--DiffFontFamily, monospace);
+  font-size: var(--DiffFontSize, 12px);
   height: 100%;
+  letter-spacing: var(--DiffLetterSpacing, 0px);
   min-width: 0;
   overflow: hidden;
 }

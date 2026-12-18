@@ -57,6 +57,14 @@ export const search = (): string => {
   return I18nString.i18nString(UiStrings.Search)
 }
 
+export const stageBlock = (): string => {
+  return I18nString.i18nString(UiStrings.StageBlock)
+}
+
+export const stageSelectedRanges = (): string => {
+  return I18nString.i18nString(UiStrings.StageSelectedRanges)
+}
+
 export const showWhitespace = (): string => {
   return I18nString.i18nString(UiStrings.ShowWhitespace)
 }

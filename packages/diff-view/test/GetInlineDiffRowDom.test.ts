@@ -77,3 +77,12 @@ test('getInlineDiffRowDom keeps the row text equal to the source line for contex
     text('  indented'),
   ])
 })
+
+test('getInlineDiffRowDom renders the revert and stage actions of a hunk row before its text', (): void => {
+  const row = { lineNumberLeft: null, lineNumberRight: 2, text: 'added', type: InlineDiffRowType.Insertion }
+  const result = getInlineDiffRowDom(row, undefined, 3)
+
+  expect(result[0].childCount).toBe(3)
+  expect(result[1]).toMatchObject({ className: ClassNames.DiffEditorRevertBlock, name: 'revertBlock:3' })
+  expect(result[2]).toMatchObject({ className: ClassNames.DiffEditorStageBlock, name: 'stageBlock:3' })
+})

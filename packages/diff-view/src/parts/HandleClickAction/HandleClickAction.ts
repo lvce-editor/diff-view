@@ -2,11 +2,13 @@ import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import * as ActionName from '../ActionName/ActionName.ts'
 import { openFile } from '../OpenFile/OpenFile.ts'
 import { revertBlock } from '../RevertBlock/RevertBlock.ts'
+import { stageBlock } from '../StageBlock/StageBlock.ts'
 import { toggleCollapseUnchangedRegions } from '../ToggleCollapseUnchangedRegions/ToggleCollapseUnchangedRegions.ts'
 import { toggleDiffMode } from '../ToggleDiffMode/ToggleDiffMode.ts'
 import { toggleWhitespace } from '../ToggleWhitespace/ToggleWhitespace.ts'
 
 const revertBlockPrefix = `${ActionName.RevertBlock}:`
+const stageBlockPrefix = `${ActionName.StageBlock}:`
 
 export const handleClickAction = (state: DiffViewState, targetName: string): DiffViewState | Promise<DiffViewState> => {
   if (targetName === ActionName.OpenFile) {
@@ -23,6 +25,9 @@ export const handleClickAction = (state: DiffViewState, targetName: string): Dif
   }
   if (targetName.startsWith(revertBlockPrefix)) {
     return revertBlock(state, Number(targetName.slice(revertBlockPrefix.length)))
+  }
+  if (targetName.startsWith(stageBlockPrefix)) {
+    return stageBlock(state, Number(targetName.slice(stageBlockPrefix.length)))
   }
   return state
 }

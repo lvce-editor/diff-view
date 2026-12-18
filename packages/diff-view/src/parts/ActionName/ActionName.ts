@@ -1,5 +1,6 @@
 export const OpenFile = 'openFile'
 export const RevertBlock = 'revertBlock'
+export const StageBlock = 'stageBlock'
 export const ToggleCollapseUnchangedRegions = 'toggleCollapseUnchangedRegions'
 export const ToggleDiffMode = 'toggleDiffMode'
 export const ToggleWhitespace = 'toggleWhitespace'

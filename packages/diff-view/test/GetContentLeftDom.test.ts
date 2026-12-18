@@ -172,10 +172,16 @@ test('getContentLeftDom renders paired deletion and insertion on the same row', 
     },
     text('1'),
     {
-      childCount: 1,
+      childCount: 2,
       className: `${ClassNames.DiffEditorLineNumber} ${ClassNames.DiffEditorLineNumberDeletion}`,
       type: VirtualDomElements.Div,
     },
+    {
+      childCount: 1,
+      className: ClassNames.DiffEditorLineNumberIndicator,
+      type: VirtualDomElements.Div,
+    },
+    text('−'),
     text('2'),
     {
       childCount: 2,

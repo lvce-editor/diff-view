@@ -22,5 +22,11 @@ test('getMenuEntries', (): void => {
       id: 'paste',
       label: 'Paste',
     },
+    {
+      command: 'DiffView.revertSelectedRanges',
+      flags: MenuItemFlags.RestoreFocus,
+      id: 'revertSelectedRanges',
+      label: 'Revert Selected Ranges',
+    },
   ])
 })

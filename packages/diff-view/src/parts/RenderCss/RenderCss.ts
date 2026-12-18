@@ -83,6 +83,8 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
     rightCursorGutterWidth + CursorConstants.RowPaddingLeft + rightEditor.cursorColumnIndex * CursorConstants.getCharWidth(newState)
   const displayRowIndex = getDiffRowMap(newState).right.documentToDisplay[rightEditor.cursorRowIndex] ?? rightEditor.cursorRowIndex
   const rightCursorTop = (displayRowIndex - minLineY) * itemHeight
+  // The bundled static app stylesheet (ViewletDiffEditor.css) still defines an amber DiffEditor DiffToken--changed rule with a radius.
+  // The removed/inserted rules below use a more specific selector so they win over it. Comments stay out of the CSS string.
   const css = `
 :root {
   --DiffBackground: var(--MainBackground);
@@ -542,8 +544,6 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
   font-size: 12px;
 }
 
-/* The bundled static app stylesheet (ViewletDiffEditor.css) still defines an amber .DiffEditor .DiffToken--changed rule with a radius.
-   These selectors outrank it, so inner highlights use the removed/inserted colors regardless of that stylesheet. */
 .DiffEditor .DiffToken--changed.DiffToken--removed {
   background: var(--DiffRemovedTextBackground);
   border-radius: 0;

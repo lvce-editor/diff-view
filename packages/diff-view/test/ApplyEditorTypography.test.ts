@@ -6,7 +6,7 @@ import { defaultEditorTypography } from '../src/parts/GetEditorTypography/GetEdi
 
 test('applyEditorTypography maps line height onto the row height without measuring when the font is unchanged', async (): Promise<void> => {
   using textMeasurementWorkerRpc = TextMeasurementWorker.registerMockRpc({
-    measureText: async (): Promise<number> => 90,
+    'TextMeasurement.measureTextWidth': async (): Promise<number> => 90,
   })
   const state = createDefaultState()
 
@@ -18,29 +18,19 @@ test('applyEditorTypography maps line height onto the row height without measuri
 
 test('applyEditorTypography re-measures the character width when the font size changes', async (): Promise<void> => {
   using textMeasurementWorkerRpc = TextMeasurementWorker.registerMockRpc({
-    measureText: async (): Promise<number> => 108,
+    'TextMeasurement.measureTextWidth': async (): Promise<number> => 108,
   })
   const state = createDefaultState()
 
   const result = await applyEditorTypography(state, { ...defaultEditorTypography, fontSize: 18 })
 
-  expect(textMeasurementWorkerRpc.invocations).toEqual([
-    [
-      'measureText',
-      {
-        fontFamily: 'monospace',
-        fontSize: 18,
-        letterSpacing: 0,
-        text: 'MMMMMMMMMM',
-      },
-    ],
-  ])
+  expect(textMeasurementWorkerRpc.invocations).toEqual([['TextMeasurement.measureTextWidth', 'MMMMMMMMMM', 400, 18, 'monospace', 0, false, 0]])
   expect(result).toMatchObject({ charWidth: 10.8, fontFamily: 'monospace', fontSize: 18, itemHeight: 20, letterSpacing: 0 })
 })
 
 test('applyEditorTypography keeps the previous character width when measurement fails', async (): Promise<void> => {
   using _textMeasurementWorkerRpc = TextMeasurementWorker.registerMockRpc({
-    measureText: async (): Promise<number> => {
+    'TextMeasurement.measureTextWidth': async (): Promise<number> => {
       throw new Error('measurement unavailable')
     },
   })

@@ -15,7 +15,7 @@ test('loadContent applies editor typography settings before laying out rows', as
     },
   })
   using textMeasurementWorkerRpc = TextMeasurementWorker.registerMockRpc({
-    measureText: async (): Promise<number> => 180,
+    'TextMeasurement.measureTextWidth': async (): Promise<number> => 180,
   })
   using _fileSystemWorkerRpc = FileSystemWorker.registerMockRpc({
     'FileSystem.readFile': async (): Promise<string> => 'after-content',

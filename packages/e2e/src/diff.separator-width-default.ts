@@ -13,5 +13,5 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
 
   const sash = Locator('.DiffEditor .Sash').nth(0)
 
-  await expect(sash).toHaveCSS('width', '6px')
+  await expect(sash).toHaveCSS('width', '1px')
 }

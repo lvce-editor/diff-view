@@ -29,10 +29,10 @@ test('handleResize updates scroll bounds and visible lines for a smaller viewpor
     deltaY: 20,
     finalDeltaY: 20,
     height: 40,
-    leftWidth: 127,
+    leftWidth: 129,
     maxLineY: 3,
     minLineY: 1,
-    rightWidth: 127,
+    rightWidth: 130,
     scrollBarActive: true,
     scrollBarHeight: 30,
     visibleLinesLeft: [

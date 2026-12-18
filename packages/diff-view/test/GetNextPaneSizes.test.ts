@@ -10,8 +10,8 @@ test('getNextPaneSizes preserves the current pane ratio for horizontal layout', 
   }
 
   expect(getNextPaneSizes(state, 'horizontal', 404, 100)).toEqual({
-    leftWidth: 298,
-    rightWidth: 100,
+    leftWidth: 302,
+    rightWidth: 101,
   })
 })
 
@@ -23,8 +23,8 @@ test('getNextPaneSizes uses height for vertical layout', (): void => {
   }
 
   expect(getNextPaneSizes(state, 'vertical', 404, 204)).toEqual({
-    leftWidth: 148,
-    rightWidth: 50,
+    leftWidth: 152,
+    rightWidth: 51,
   })
 })
 
@@ -36,7 +36,7 @@ test('getNextPaneSizes falls back to equal panes without existing pane sizes', (
   }
 
   expect(getNextPaneSizes(state, 'horizontal', 304, 100)).toEqual({
-    leftWidth: 149,
-    rightWidth: 149,
+    leftWidth: 151,
+    rightWidth: 152,
   })
 })

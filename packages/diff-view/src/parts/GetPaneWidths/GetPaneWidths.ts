@@ -1,6 +1,7 @@
 import { clamp } from '../Clamp/Clamp.ts'
 
-const SASH_WIDTH = 6
+// Layout width of the visible sash line. The pointer hit area is wider; see the `::before` overlay in RenderCss.
+const SASH_WIDTH = 1
 const DEFAULT_MINIMUM_PANE_WIDTH = 50
 
 const getAvailableSize = (size: number): number => {

@@ -311,7 +311,38 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
   height: var(--ItemHeight);
   line-height: var(--ItemHeight);
   padding: 0 12px;
+  position: relative;
   white-space: pre;
+}
+
+.DiffEditorRevertBlock {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 3px;
+  color: var(--DiffForeground);
+  cursor: pointer;
+  display: flex;
+  font: 12px system-ui, sans-serif;
+  height: var(--ItemHeight);
+  justify-content: center;
+  left: 0;
+  opacity: 0;
+  padding: 0;
+  position: absolute;
+  top: 0;
+  width: 12px;
+}
+
+.DiffEditorRevertBlock::before {
+  content: '→';
+}
+
+.DiffEditor .EditorRow:hover > .DiffEditorRevertBlock,
+.DiffEditorRevertBlock:hover,
+.DiffEditorRevertBlock:focus-visible {
+  background: rgba(255, 255, 255, 0.14);
+  opacity: 1;
 }
 
 .DiffEditorSelections {

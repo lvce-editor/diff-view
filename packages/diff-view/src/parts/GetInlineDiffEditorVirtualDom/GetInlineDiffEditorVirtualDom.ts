@@ -1,5 +1,6 @@
 import type { VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
 import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
+import type { Hunk } from '../Hunk/Hunk.ts'
 import type { TokenizedLine } from '../TokenizedLine/TokenizedLine.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
@@ -8,6 +9,7 @@ import { getDiffSearchHeaderDom } from '../GetDiffSearchHeaderDom/GetDiffSearchH
 import { getInlineDiffLineNumberDom } from '../GetInlineDiffLineNumberDom/GetInlineDiffLineNumberDom.ts'
 import { getInlineDiffRowDom } from '../GetInlineDiffRowDom/GetInlineDiffRowDom.ts'
 import { getInlineDiffRows } from '../GetInlineDiffRows/GetInlineDiffRows.ts'
+import { getInlineRevertRows } from '../GetInlineRevertRows/GetInlineRevertRows.ts'
 import { getScrollBarDom } from '../GetScrollBarDom/GetScrollBarDom.ts'
 import { mergeClassNames } from '../MergeClassNames/MergeClassNames.ts'
 
@@ -25,9 +27,11 @@ export const getInlineDiffEditorVirtualDom = (
   showWhitespace: boolean,
   tokenizedLinesLeft: readonly TokenizedLine[],
   tokenizedLinesRight: readonly TokenizedLine[],
+  hunks: readonly Hunk[] = [],
 ): readonly VirtualDomNode[] => {
   const rows = getInlineDiffRows(contentLeft, contentRight)
   const visibleRows = rows.slice(minLineY, maxLineY)
+  const revertRows = getInlineRevertRows(visibleRows, hunks)
   const contentChildCount = lineNumbers ? 2 : 1
   const scrollBarActive = visibleRows.length < rows.length
   const rowsChildCount = visibleRows.length
@@ -63,10 +67,11 @@ export const getInlineDiffEditorVirtualDom = (
       className: ClassNames.DiffEditorRows,
       type: VirtualDomElements.Div,
     },
-    ...visibleRows.flatMap((row) =>
+    ...visibleRows.flatMap((row, index) =>
       getInlineDiffRowDom(
         row,
         row.lineNumberRight === null ? tokenizedLinesLeft[row.lineNumberLeft! - 1] : tokenizedLinesRight[row.lineNumberRight - 1],
+        revertRows[index],
       ),
     ),
     ...buttonsDom,

@@ -22,6 +22,7 @@ interface GetContentRightDomOptions {
   readonly lineNumbers?: boolean
   readonly maxLineY?: number
   readonly minLineY?: number
+  readonly revertRows?: readonly (number | undefined)[]
   readonly tokenizedLines?: readonly TokenizedLine[]
   readonly totalLineCount?: number
   readonly visibleLines?: readonly VisibleLine[]
@@ -60,6 +61,7 @@ export const getContentRightDom = ({
   lineNumbers = true,
   maxLineY,
   minLineY = 0,
+  revertRows = [],
   tokenizedLines = [],
   totalLineCount,
   visibleLines = [],
@@ -83,6 +85,7 @@ export const getContentRightDom = ({
     tokenizedLines,
     visibleLines,
     itemHeight,
+    revertRows,
   )
   if (!editable || errorMessage) {
     const [content, ...rest] = contentDom

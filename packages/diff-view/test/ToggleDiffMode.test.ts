@@ -20,3 +20,9 @@ test('toggleDiffMode switches from inline to side-by-side', (): void => {
 
   expect(result.diffMode).toBe('side-by-side')
 })
+
+test('toggleDiffMode records that the user chose the mode', (): void => {
+  const result = toggleDiffMode(createDefaultState())
+
+  expect(result.diffModeExplicit).toBe(true)
+})

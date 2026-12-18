@@ -19,6 +19,8 @@ export interface DiffViewState {
   readonly contentRight: string
   readonly deltaY: number
   readonly diffMode: DiffMode
+  // True once the user picks a mode; responsive resizing then keeps that mode.
+  readonly diffModeExplicit: boolean
   readonly errorLeftCodeFrame: string
   readonly errorLeftMessage: string
   readonly errorLeftStack: string

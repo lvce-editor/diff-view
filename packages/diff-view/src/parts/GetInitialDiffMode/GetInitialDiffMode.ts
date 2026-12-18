@@ -11,3 +11,11 @@ export const getInitialDiffMode = (uri: string, width: number, diffMode: DiffMod
   }
   return 'inline'
 }
+
+// Mode a diff:// view should use at this width when the user has not chosen one.
+export const getResponsiveDiffMode = (uri: string, width: number, diffMode: DiffMode): DiffMode => {
+  if (!uri.startsWith(diffPrefix) || width <= 0) {
+    return diffMode
+  }
+  return width < inlineDiffModeBreakpoint ? 'inline' : 'side-by-side'
+}

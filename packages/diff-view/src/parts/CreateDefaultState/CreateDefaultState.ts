@@ -9,6 +9,7 @@ export const createDefaultState = (): DiffViewState => ({
   contentRight: '',
   deltaY: 0,
   diffMode: 'side-by-side',
+  diffModeExplicit: false,
   errorLeftCodeFrame: '',
   errorLeftMessage: '',
   errorLeftStack: '',

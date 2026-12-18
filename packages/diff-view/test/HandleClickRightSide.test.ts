@@ -42,3 +42,14 @@ test('handleClickRightSide increments focusVersion when already focused', (): vo
     },
   })
 })
+
+test('handleClickRightSide ignores clicks on the horizontal scroll bar', (): void => {
+  const state = {
+    ...createDefaultState(),
+    contentRight: 'zero\none',
+    totalLineCountRight: 2,
+  }
+
+  expect(handleClickRightSide(state, 49, 20, 'DiffEditorHorizontalScrollBarThumb')).toBe(state)
+  expect(handleClickRightSide(state, 49, 20, 'DiffEditorHorizontalScrollBar')).toBe(state)
+})

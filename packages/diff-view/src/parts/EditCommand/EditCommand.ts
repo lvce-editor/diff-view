@@ -3,6 +3,7 @@ import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import { applyEditDecorations } from '../ApplyEditDecorations/ApplyEditDecorations.ts'
 import { getEditDecorations } from '../GetEditDecorations/GetEditDecorations.ts'
 import { notifyModifiedStatus } from '../NotifyModifiedStatus/NotifyModifiedStatus.ts'
+import { revealCursorHorizontally } from '../RevealCursorHorizontally/RevealCursorHorizontally.ts'
 
 export type TextEdit<Args extends readonly unknown[]> = (state: DiffViewState, ...args: Args) => DiffViewState
 
@@ -22,7 +23,9 @@ export const runEditCommand = async <Args extends readonly unknown[]>(
   const edited = await context.updateState((state) => {
     const { modified } = state
     wasModified = modified
-    return edit(state, ...args)
+    const nextState = edit(state, ...args)
+    // Typing at the end of a long line keeps the cursor visible.
+    return nextState === state ? state : revealCursorHorizontally(nextState)
   })
   if (edited.editVersion === editVersion) {
     return

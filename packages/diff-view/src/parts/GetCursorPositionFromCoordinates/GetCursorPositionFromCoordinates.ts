@@ -1,6 +1,7 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import * as CursorConstants from '../CursorConstants/CursorConstants.ts'
 import { getDiffRowMap } from '../GetDiffRowMap/GetDiffRowMap.ts'
+import { getHorizontalScrollMetrics } from '../GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
 
 export interface CursorPosition {
   readonly cursorColumnIndex: number
@@ -12,7 +13,8 @@ export const getCursorPositionFromCoordinates = (state: DiffViewState, clientX: 
   const contentTop = state.layout === 'vertical' ? state.y + state.leftWidth : state.y
   const gutterWidth = state.lineNumbers ? state.gutterWidthVariable + CursorConstants.GutterPaddingWidth : 0
   const charWidth = CursorConstants.getCharWidth(state)
-  const rawCursorColumnIndex = Math.floor((clientX - contentLeft - gutterWidth - CursorConstants.RowPaddingLeft) / charWidth)
+  const { deltaX } = getHorizontalScrollMetrics(state, 'right')
+  const rawCursorColumnIndex = Math.floor((clientX - contentLeft - gutterWidth - CursorConstants.RowPaddingLeft + deltaX) / charWidth)
   const rawCursorRowIndex = state.minLineY + Math.floor((clientY - contentTop) / state.itemHeight)
   const maxCursorRowIndex = Math.max(state.totalLineCountRight - 1, 0)
   const { displayToDocument } = getDiffRowMap(state).right

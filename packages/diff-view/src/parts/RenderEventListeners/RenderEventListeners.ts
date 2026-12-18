@@ -2,11 +2,24 @@ import { EventExpression } from '@lvce-editor/constants'
 import type { DomEventListener } from '../DomEventListener/DomEventListener.ts'
 import * as DomEventListenersFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
 
+// Not exported by the pinned @lvce-editor/constants, but supported by the renderer.
+const DeltaX = 'event.deltaX'
+
 export const renderEventListeners = (): readonly DomEventListener[] => {
   return [
     {
       name: DomEventListenersFunctions.HandleWheel,
-      params: ['handleWheel', EventExpression.DeltaMode, EventExpression.DeltaY],
+      params: ['handleWheel', EventExpression.DeltaMode, EventExpression.DeltaY, EventExpression.ShiftKey],
+      passive: true,
+    },
+    {
+      name: DomEventListenersFunctions.HandleHorizontalWheelLeft,
+      params: ['handleHorizontalWheel', 'left', EventExpression.DeltaMode, DeltaX, EventExpression.DeltaY, EventExpression.ShiftKey],
+      passive: true,
+    },
+    {
+      name: DomEventListenersFunctions.HandleHorizontalWheelRight,
+      params: ['handleHorizontalWheel', 'right', EventExpression.DeltaMode, DeltaX, EventExpression.DeltaY, EventExpression.ShiftKey],
       passive: true,
     },
     {
@@ -19,7 +32,7 @@ export const renderEventListeners = (): readonly DomEventListener[] => {
     },
     {
       name: DomEventListenersFunctions.HandleClickRightSide,
-      params: ['handleClickRightSide', EventExpression.ClientX, EventExpression.ClientY],
+      params: ['handleClickRightSide', EventExpression.ClientX, EventExpression.ClientY, EventExpression.EventTargetClassName],
     },
     {
       name: DomEventListenersFunctions.HandleMouseOverAt,
@@ -72,6 +85,30 @@ export const renderEventListeners = (): readonly DomEventListener[] => {
       name: DomEventListenersFunctions.HandleScrollBarPointerDown,
       params: ['handleScrollBarPointerDown', EventExpression.ClientY],
       trackPointerEvents: [DomEventListenersFunctions.HandleScrollBarPointerMove, DomEventListenersFunctions.HandleScrollBarPointerUp],
+    },
+    {
+      name: DomEventListenersFunctions.HandleHorizontalScrollBarPointerDownLeft,
+      params: ['handleHorizontalScrollBarPointerDown', 'left', EventExpression.ClientX],
+      trackPointerEvents: [
+        DomEventListenersFunctions.HandleHorizontalScrollBarPointerMove,
+        DomEventListenersFunctions.HandleHorizontalScrollBarPointerUp,
+      ],
+    },
+    {
+      name: DomEventListenersFunctions.HandleHorizontalScrollBarPointerDownRight,
+      params: ['handleHorizontalScrollBarPointerDown', 'right', EventExpression.ClientX],
+      trackPointerEvents: [
+        DomEventListenersFunctions.HandleHorizontalScrollBarPointerMove,
+        DomEventListenersFunctions.HandleHorizontalScrollBarPointerUp,
+      ],
+    },
+    {
+      name: DomEventListenersFunctions.HandleHorizontalScrollBarPointerMove,
+      params: ['handleHorizontalScrollBarPointerMove', EventExpression.ClientX],
+    },
+    {
+      name: DomEventListenersFunctions.HandleHorizontalScrollBarPointerUp,
+      params: ['handleHorizontalScrollBarPointerUp', EventExpression.ClientX],
     },
     {
       name: DomEventListenersFunctions.HandleScrollBarPointerMove,

@@ -1,16 +1,28 @@
 import { TextMeasurementWorker } from '@lvce-editor/rpc-registry'
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 
-export const measureCharWidth = async (state: Pick<DiffViewState, 'fontFamily' | 'fontSize' | 'letterSpacing'>): Promise<number | undefined> => {
-  const sample = 'MMMMMMMMMM'
-  const { fontFamily, fontSize, letterSpacing } = state
+const sample = 'MMMMMMMMMM'
+const fontWeight = 400
+const RE_QUOTES = /^['"]|['"]$/g
+
+// The text measurement worker draws on an OffscreenCanvas, which only knows bundled web fonts after they are loaded there.
+// The editor worker loads Fira Code, the default editor font, the same way.
+const ensureFont = async (fontFamily: string, assetDir: string): Promise<void> => {
+  const fontName = fontFamily.replaceAll(RE_QUOTES, '')
+  if (fontName !== 'Fira Code') {
+    return
+  }
+  await TextMeasurementWorker.ensureFont(fontName, `url('${assetDir}/fonts/FiraCode-VariableFont.ttf')`)
+}
+
+export const measureCharWidth = async (
+  state: Pick<DiffViewState, 'assetDir' | 'fontFamily' | 'fontSize' | 'letterSpacing'>,
+): Promise<number | undefined> => {
+  const { assetDir, fontFamily, fontSize, letterSpacing } = state
   try {
-    const result = await TextMeasurementWorker.invoke('measureText', {
-      fontFamily,
-      fontSize,
-      letterSpacing,
-      text: sample,
-    })
+    await ensureFont(fontFamily, assetDir)
+    // isMonoSpaceFont is false, so the worker measures the text instead of multiplying a known character width.
+    const result = await TextMeasurementWorker.measureTextWidth(sample, fontWeight, fontSize, fontFamily, letterSpacing, false, 0)
     if (typeof result === 'number' && result > 0) {
       return result / sample.length
     }

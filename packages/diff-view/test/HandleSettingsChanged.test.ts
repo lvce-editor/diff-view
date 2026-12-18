@@ -16,7 +16,7 @@ test('handleSettingsChanged applies changed typography and keeps the top visible
     },
   })
   using _textMeasurementWorkerRpc = TextMeasurementWorker.registerMockRpc({
-    measureText: async (): Promise<number> => 180,
+    'TextMeasurement.measureTextWidth': async (): Promise<number> => 180,
   })
   const state = {
     ...createDefaultState(),
@@ -48,7 +48,7 @@ test('handleSettingsChanged leaves the state unchanged when settings match the c
     'Preferences.get': async (): Promise<unknown> => undefined,
   })
   using textMeasurementWorkerRpc = TextMeasurementWorker.registerMockRpc({
-    measureText: async (): Promise<number> => 90,
+    'TextMeasurement.measureTextWidth': async (): Promise<number> => 90,
   })
   const state = {
     ...createDefaultState(),

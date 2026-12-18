@@ -20,6 +20,10 @@ import { handleClickRightSide } from '../HandleClickRightSide/HandleClickRightSi
 import { handleContextMenu } from '../HandleContextMenu/HandleContextMenu.ts'
 import { handleCopy } from '../HandleCopy/HandleCopy.ts'
 import { handleCut } from '../HandleCut/HandleCut.ts'
+import { handleHorizontalScrollBarPointerDown } from '../HandleHorizontalScrollBarPointerDown/HandleHorizontalScrollBarPointerDown.ts'
+import { handleHorizontalScrollBarPointerMove } from '../HandleHorizontalScrollBarPointerMove/HandleHorizontalScrollBarPointerMove.ts'
+import { handleHorizontalScrollBarPointerUp } from '../HandleHorizontalScrollBarPointerUp/HandleHorizontalScrollBarPointerUp.ts'
+import { handleHorizontalWheel } from '../HandleHorizontalWheel/HandleHorizontalWheel.ts'
 import { handleInput } from '../HandleInput/HandleInput.ts'
 import { handleMessagePort } from '../HandleMessagePort/HandleMessagePort.ts'
 import { handlePaste } from '../HandlePaste/HandlePaste.ts'
@@ -95,6 +99,10 @@ export const commandMap = {
   'DiffView.handleContextMenu': wrapCommand(handleContextMenu),
   'DiffView.handleCopy': wrapCommand(handleCopy),
   'DiffView.handleCut': wrapCommand(handleCut),
+  'DiffView.handleHorizontalScrollBarPointerDown': wrapCommand(handleHorizontalScrollBarPointerDown),
+  'DiffView.handleHorizontalScrollBarPointerMove': wrapCommand(handleHorizontalScrollBarPointerMove),
+  'DiffView.handleHorizontalScrollBarPointerUp': wrapCommand(handleHorizontalScrollBarPointerUp),
+  'DiffView.handleHorizontalWheel': wrapCommand(handleHorizontalWheel),
   'DiffView.handleInput': wrapEditCommand(handleInput),
   'DiffView.handleMessagePort': handleDirectMessagePort,
   'DiffView.handlePaste': wrapCommand(handlePaste),

@@ -1,6 +1,27 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import { getDiffRowMap } from '../GetDiffRowMap/GetDiffRowMap.ts'
 
+const hasActiveSearch = (state: DiffViewState): boolean => {
+  const { searchQuery, searchVisible } = state
+  return searchVisible && searchQuery !== ''
+}
+
+// Search scroll bar markers are positioned through generated CSS classes.
+const isSearchMarkerCssEqual = (oldState: DiffViewState, newState: DiffViewState): boolean => {
+  if (!hasActiveSearch(oldState) && !hasActiveSearch(newState)) {
+    return true
+  }
+  return (
+    oldState.contentLeft === newState.contentLeft &&
+    oldState.contentRight === newState.contentRight &&
+    oldState.diffMode === newState.diffMode &&
+    oldState.hideUnchangedRegions === newState.hideUnchangedRegions &&
+    oldState.inlineChanges === newState.inlineChanges &&
+    oldState.searchQuery === newState.searchQuery &&
+    oldState.searchVisible === newState.searchVisible
+  )
+}
+
 export const isEqual = (oldState: DiffViewState, newState: DiffViewState): boolean => {
   return (
     oldState.deltaY === newState.deltaY &&
@@ -18,6 +39,7 @@ export const isEqual = (oldState: DiffViewState, newState: DiffViewState): boole
     oldState.rightWidth === newState.rightWidth &&
     oldState.scrollBarBackgroundImage === newState.scrollBarBackgroundImage &&
     oldState.scrollBarHeight === newState.scrollBarHeight &&
+    isSearchMarkerCssEqual(oldState, newState) &&
     oldState.totalLineCount === newState.totalLineCount &&
     getDiffRowMap(oldState).right.documentToDisplay[oldState.rightEditor.cursorRowIndex] ===
       getDiffRowMap(newState).right.documentToDisplay[newState.rightEditor.cursorRowIndex]

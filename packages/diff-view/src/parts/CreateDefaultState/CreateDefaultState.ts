@@ -68,6 +68,7 @@ export const createDefaultState = (): DiffViewState => ({
   scrollBarBackgroundImage: 'none',
   scrollBarDragOffsetY: 0,
   scrollBarHeight: 0,
+  searchMatchIndex: 0,
   searchQuery: '',
   searchVisible: false,
   showWhitespace: false,

@@ -43,6 +43,10 @@ export const renderEventListeners = (): readonly DomEventListener[] => {
       params: ['handleInput', EventExpression.TargetValue],
     },
     {
+      name: DomEventListenersFunctions.HandleSearchInput,
+      params: ['handleSearchInput', EventExpression.TargetValue],
+    },
+    {
       name: DomEventListenersFunctions.HandleContextMenu,
       params: ['handleContextMenu', EventExpression.Button, EventExpression.ClientX, EventExpression.ClientY],
       preventDefault: true,

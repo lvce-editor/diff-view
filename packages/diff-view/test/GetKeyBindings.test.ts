@@ -61,6 +61,36 @@ test('getKeyBindings includes diff editor editing and search keybindings', (): v
       when: DiffEditorWhenExpression.FocusDiffSearchInput,
     },
     {
+      command: 'DiffView.findNextMatch',
+      key: KeyCode.Enter,
+      when: DiffEditorWhenExpression.FocusDiffSearchInput,
+    },
+    {
+      command: 'DiffView.findPreviousMatch',
+      key: KeyModifier.Shift | KeyCode.Enter,
+      when: DiffEditorWhenExpression.FocusDiffSearchInput,
+    },
+    {
+      command: 'DiffView.findNextMatch',
+      key: KeyCode.F3,
+      when: DiffEditorWhenExpression.FocusDiffSearchInput,
+    },
+    {
+      command: 'DiffView.findPreviousMatch',
+      key: KeyModifier.Shift | KeyCode.F3,
+      when: DiffEditorWhenExpression.FocusDiffSearchInput,
+    },
+    {
+      command: 'DiffView.findNextMatch',
+      key: KeyCode.F3,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.findPreviousMatch',
+      key: KeyModifier.Shift | KeyCode.F3,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
       command: 'DiffView.hideSearch',
       key: KeyCode.Escape,
       when: DiffEditorWhenExpression.FocusDiffSearchInput,

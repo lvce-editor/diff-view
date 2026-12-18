@@ -4,6 +4,8 @@ import { deleteLeft } from '../DeleteLeft/DeleteLeft.ts'
 import { deleteRight } from '../DeleteRight/DeleteRight.ts'
 import { diff2 } from '../Diff2/Diff2.ts'
 import { getCommandIds, wrapCommand } from '../DiffViewStates/DiffViewStates.ts'
+import { findNextMatch } from '../FindNextMatch/FindNextMatch.ts'
+import { findPreviousMatch } from '../FindPreviousMatch/FindPreviousMatch.ts'
 import { getKeyBindings } from '../GetKeyBindings/GetKeyBindings.ts'
 import { getMenuEntries2 } from '../GetMenuEntries2/GetMenuEntries2.ts'
 import { getMenuEntries } from '../GetMenuEntries/GetMenuEntries.ts'
@@ -67,6 +69,8 @@ export const commandMap = {
   'DiffView.deleteLeft': wrapCommand(deleteLeft),
   'DiffView.deleteRight': wrapCommand(deleteRight),
   'DiffView.diff2': diff2,
+  'DiffView.findNextMatch': wrapCommand(findNextMatch),
+  'DiffView.findPreviousMatch': wrapCommand(findPreviousMatch),
   'DiffView.getCommandIds': getCommandIds,
   'DiffView.getKeyBindings': getKeyBindings,
   'DiffView.getMenuEntries': getMenuEntries,

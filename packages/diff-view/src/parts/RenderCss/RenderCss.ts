@@ -6,6 +6,8 @@ import * as CursorConstants from '../CursorConstants/CursorConstants.ts'
 import { getDiffRowMap } from '../GetDiffRowMap/GetDiffRowMap.ts'
 import { getSashWidth } from '../GetPaneWidths/GetPaneWidths.ts'
 import { getScrollBarThumbTop } from '../GetScrollBarThumbTop/GetScrollBarThumbTop.ts'
+import { getSearchMatches } from '../GetSearchMatches/GetSearchMatches.ts'
+import { getSearchScrollBarMarkers, getSearchScrollBarMarkerTop } from '../GetSearchScrollBarMarkers/GetSearchScrollBarMarkers.ts'
 
 const ScrollBarWidth = 44
 
@@ -44,6 +46,12 @@ const getEmptyLineNumberCss = (visibleLinesLeft: readonly VisibleLine[], visible
     .toSorted((a, b) => a - b)
     .map((height) => `.Height-${height} {\n  height: ${height}px;\n}`)
     .join('\n\n')
+}
+
+const getSearchMarkerCss = (state: DiffViewState): string => {
+  const { totalLineCount } = state
+  const markers = getSearchScrollBarMarkers(getSearchMatches(state), totalLineCount)
+  return markers.map((marker) => `.DiffScrollBarSearchMarker-${marker} {\n  top: ${getSearchScrollBarMarkerTop(marker)};\n}`).join('\n\n')
 }
 
 export const renderCss = (oldState: DiffViewState, newState: DiffViewState): RenderCommand => {
@@ -89,6 +97,10 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   --DiffInsertionBackground: rgba(46, 160, 67, 0.22);
   --DiffInsertionForeground: #b7f7c0;
   --DiffInsertionAccent: #3fb950;
+  --DiffSearchMatchBackground: rgba(234, 92, 0, 0.33);
+  --DiffSearchMatchCurrentBackground: rgba(81, 92, 106, 0.9);
+  --DiffSearchMatchCurrentBorder: rgba(116, 135, 159, 1);
+  --DiffSearchMatchScrollBarMarker: rgba(209, 134, 22, 0.8);
   --ItemHeight: ${itemHeight}px;
   --LeftWidth: ${leftWidth}px;
   --RightWidth: ${rightWidth}px;
@@ -149,6 +161,31 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
 
 .DiffSearchInput:focus {
   border-color: rgba(116, 178, 255, 0.72);
+}
+
+.DiffSearchWidget {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+
+.DiffSearchMatchCount {
+  font: 12px system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+.DiffSearchWidgetNoResults .DiffSearchInput {
+  border-color: rgba(248, 81, 73, 0.72);
+}
+
+.DiffEditor .DiffSearchMatch {
+  background: var(--DiffSearchMatchBackground);
+  border-radius: 2px;
+}
+
+.DiffEditor .DiffSearchMatchCurrent {
+  background: var(--DiffSearchMatchCurrentBackground);
+  outline: 1px solid var(--DiffSearchMatchCurrentBorder);
 }
 
 .DiffEditorButtons {
@@ -586,6 +623,17 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
   inset: 0;
   position: absolute;
 }
+
+.DiffScrollBarSearchMarker {
+  background: var(--DiffSearchMatchScrollBarMarker);
+  height: 2px;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+}
+
+${getSearchMarkerCss(newState)}
 
 .DiffScrollBarThumb {
   background: rgba(128, 128, 128, 0.45);

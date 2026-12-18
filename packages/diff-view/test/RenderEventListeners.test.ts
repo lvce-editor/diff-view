@@ -54,3 +54,10 @@ test('renderEventListeners registers tracked sash pointer listeners', (): void =
     params: ['handleInput', EventExpression.TargetValue],
   })
 })
+
+test('renderEventListeners registers the search input listener', (): void => {
+  expect(renderEventListeners()).toContainEqual({
+    name: DomEventListenerFunctions.HandleSearchInput,
+    params: ['handleSearchInput', EventExpression.TargetValue],
+  })
+})

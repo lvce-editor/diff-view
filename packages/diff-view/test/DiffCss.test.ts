@@ -34,3 +34,13 @@ test('isEqual invalidates cursor layout when the alignment changes without movin
   expect(isEqual(state, { ...state, contentLeft: 'changed' })).toBe(true)
   expect(isEqual(state, { ...state, contentRight: 'changed' })).toBe(true)
 })
+
+test('isEqual invalidates search scroll bar markers only while search is active', () => {
+  const state = createDefaultState()
+  const searchState = { ...state, searchQuery: 'alpha', searchVisible: true }
+  expect(isEqual(state, { ...state, searchQuery: 'alpha' })).toBe(true)
+  expect(isEqual(state, searchState)).toBe(false)
+  expect(isEqual(searchState, { ...searchState, contentRight: 'changed' })).toBe(false)
+  expect(isEqual(searchState, { ...searchState, searchQuery: 'beta' })).toBe(false)
+  expect(isEqual(searchState, { ...searchState })).toBe(true)
+})

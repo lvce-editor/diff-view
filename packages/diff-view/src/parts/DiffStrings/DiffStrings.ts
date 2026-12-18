@@ -41,6 +41,10 @@ export const openFile = (): string => {
   return I18nString.i18nString(UiStrings.OpenFile)
 }
 
+export const swapSides = (): string => {
+  return I18nString.i18nString(UiStrings.SwapSides)
+}
+
 export const revertBlock = (): string => {
   return I18nString.i18nString(UiStrings.RevertBlock)
 }

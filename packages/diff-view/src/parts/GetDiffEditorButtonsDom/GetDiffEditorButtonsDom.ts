@@ -5,10 +5,11 @@ import * as ClassNames from '../ClassNames/ClassNames.ts'
 import { getCollapseUnchangedToggleDom } from '../GetCollapseUnchangedToggleDom/GetCollapseUnchangedToggleDom.ts'
 import { getDiffModeToggleDom } from '../GetDiffModeToggleDom/GetDiffModeToggleDom.ts'
 import { getOpenFileButtonDom } from '../GetOpenFileButtonDom/GetOpenFileButtonDom.ts'
+import { getSwapSidesButtonDom } from '../GetSwapSidesButtonDom/GetSwapSidesButtonDom.ts'
 import { getWhitespaceToggleDom } from '../GetWhitespaceToggleDom/GetWhitespaceToggleDom.ts'
 
 const diffEditorButtonsNode: VirtualDomNode = {
-  childCount: 4,
+  childCount: 5,
   className: ClassNames.DiffEditorButtons,
   type: VirtualDomElements.Div,
 }
@@ -17,6 +18,7 @@ export const getDiffEditorButtonsDom = (diffMode: DiffMode, showWhitespace: bool
   return [
     diffEditorButtonsNode,
     ...getOpenFileButtonDom(),
+    ...getSwapSidesButtonDom(),
     ...getCollapseUnchangedToggleDom(hideUnchangedRegions),
     ...getWhitespaceToggleDom(showWhitespace),
     ...getDiffModeToggleDom(diffMode),

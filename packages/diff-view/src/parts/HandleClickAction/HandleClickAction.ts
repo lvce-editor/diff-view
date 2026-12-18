@@ -1,5 +1,6 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import * as ActionName from '../ActionName/ActionName.ts'
+import { openFile } from '../OpenFile/OpenFile.ts'
 import { revertBlock } from '../RevertBlock/RevertBlock.ts'
 import { toggleDiffMode } from '../ToggleDiffMode/ToggleDiffMode.ts'
 import { toggleWhitespace } from '../ToggleWhitespace/ToggleWhitespace.ts'
@@ -7,6 +8,9 @@ import { toggleWhitespace } from '../ToggleWhitespace/ToggleWhitespace.ts'
 const revertBlockPrefix = `${ActionName.RevertBlock}:`
 
 export const handleClickAction = (state: DiffViewState, targetName: string): DiffViewState | Promise<DiffViewState> => {
+  if (targetName === ActionName.OpenFile) {
+    return openFile(state)
+  }
   if (targetName === ActionName.ToggleDiffMode) {
     return toggleDiffMode(state)
   }

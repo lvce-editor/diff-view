@@ -43,6 +43,7 @@ import {
   moveCursorToStartOfLine,
   moveCursorUp,
 } from '../MoveCursor/MoveCursor.ts'
+import { openFile } from '../OpenFile/OpenFile.ts'
 import { render2 } from '../Render2/Render2.ts'
 import { renderEventListeners } from '../RenderEventListeners/RenderEventListeners.ts'
 import { revertBlock, revertSelectedRanges } from '../RevertBlock/RevertBlock.ts'
@@ -102,6 +103,7 @@ export const commandMap = {
   'DiffView.moveCursorToEndOfLine': wrapCommand(moveCursorToEndOfLine),
   'DiffView.moveCursorToStartOfLine': wrapCommand(moveCursorToStartOfLine),
   'DiffView.moveCursorUp': wrapCommand(moveCursorUp),
+  'DiffView.openFile': wrapCommand(openFile),
   'DiffView.render2': render2,
   'DiffView.renderEventListeners': renderEventListeners,
   'DiffView.resize': wrapCommand(handleResize),

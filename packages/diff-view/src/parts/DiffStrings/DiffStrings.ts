@@ -25,6 +25,10 @@ export const inline = (): string => {
   return I18nString.i18nString(UiStrings.Inline)
 }
 
+export const openFile = (): string => {
+  return I18nString.i18nString(UiStrings.OpenFile)
+}
+
 export const revertBlock = (): string => {
   return I18nString.i18nString(UiStrings.RevertBlock)
 }

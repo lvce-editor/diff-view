@@ -5,6 +5,12 @@ import * as MenuItemFlags from '../src/parts/MenuItemFlags/MenuItemFlags.ts'
 test('getMenuEntries', (): void => {
   expect(getMenuEntries()).toEqual([
     {
+      command: 'DiffView.openFile',
+      flags: MenuItemFlags.None,
+      id: 'openFile',
+      label: 'Open File',
+    },
+    {
       command: 'DiffView.handleCut',
       flags: MenuItemFlags.RestoreFocus,
       id: 'cut',

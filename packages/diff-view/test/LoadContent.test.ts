@@ -489,7 +489,13 @@ test('loadContent collapses unchanged regions when diffEditor.hideUnchangedRegio
 
   const result = await loadContent(state, undefined)
 
-  expect(rendererWorkerRpc.invocations).toEqual([['Preferences.get', 'diffEditor.hideUnchangedRegions.enabled']])
+  expect(rendererWorkerRpc.invocations).toEqual([
+    ['Preferences.get', 'diffEditor.hideUnchangedRegions.enabled'],
+    ['Preferences.get', 'editor.fontFamily'],
+    ['Preferences.get', 'editor.fontSize'],
+    ['Preferences.get', 'editor.letterSpacing'],
+    ['Preferences.get', 'editor.lineHeight'],
+  ])
   expect(result.hideUnchangedRegions).toBe(true)
   // 6 hidden + 3 context + 1 changed row + 3 context + 7 hidden
   expect(result.totalLineCount).toBe(9)

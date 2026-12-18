@@ -1,4 +1,6 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
+import { applyEditorTypography } from '../ApplyEditorTypography/ApplyEditorTypography.ts'
+import { getEditorTypography } from '../GetEditorTypography/GetEditorTypography.ts'
 import { getHideUnchangedRegions } from '../GetHideUnchangedRegions/GetHideUnchangedRegions.ts'
 import { getInitialDiffMode } from '../GetInitialDiffMode/GetInitialDiffMode.ts'
 import { getInlineDiffUris } from '../GetInlineDiffUris/GetInlineDiffUris.ts'
@@ -9,16 +11,18 @@ import { reloadContent } from '../ReloadContent/ReloadContent.ts'
 import { revealFirstChange } from '../RevealFirstChange/RevealFirstChange.ts'
 
 export const loadContent = async (state: DiffViewState, savedState: unknown): Promise<DiffViewState> => {
-  const { diffMode, itemHeight, uri, width } = state
+  const { diffMode, uri, width } = state
   const [uriLeft, uriRight] = getInlineDiffUris(uri)
   const [
     { contentLeft, contentRight, errorLeftCodeFrame, errorLeftMessage, errorLeftStack, errorRightCodeFrame, errorRightMessage, errorRightStack },
     hideUnchangedRegions,
-  ] = await Promise.all([loadFileContents(uriLeft, uriRight), getHideUnchangedRegions()])
-  const minLineY = getMinLineY(savedState, itemHeight)
+    typography,
+  ] = await Promise.all([loadFileContents(uriLeft, uriRight), getHideUnchangedRegions(), getEditorTypography()])
+  const typographyState = await applyEditorTypography(state, typography)
+  const minLineY = getMinLineY(savedState, typographyState.itemHeight)
   const initialDiffMode = getInitialDiffMode(uri, width, diffMode)
   const loadedState = await reloadContent(
-    { ...state, diffMode: initialDiffMode, hideUnchangedRegions, minLineY, uriLeft, uriRight },
+    { ...typographyState, diffMode: initialDiffMode, hideUnchangedRegions, minLineY, uriLeft, uriRight },
     contentLeft,
     contentRight,
     errorLeftMessage,

@@ -29,6 +29,7 @@ import { handleScrollBarPointerDown } from '../HandleScrollBarPointerDown/Handle
 import { handleScrollBarPointerMove } from '../HandleScrollBarPointerMove/HandleScrollBarPointerMove.ts'
 import { handleScrollBarPointerUp } from '../HandleScrollBarPointerUp/HandleScrollBarPointerUp.ts'
 import { handleSearchInput } from '../HandleSearchInput/HandleSearchInput.ts'
+import { handleSettingsChanged } from '../HandleSettingsChanged/HandleSettingsChanged.ts'
 import { handleWheel } from '../HandleWheel/HandleWheel.ts'
 import { handleWorkspaceChange } from '../HandleWorkspaceChange/HandleWorkspaceChange.ts'
 import { hideSearch } from '../HideSearch/HideSearch.ts'
@@ -95,6 +96,7 @@ export const commandMap = {
   'DiffView.handleScrollBarPointerMove': wrapCommand(handleScrollBarPointerMove),
   'DiffView.handleScrollBarPointerUp': wrapCommand(handleScrollBarPointerUp),
   'DiffView.handleSearchInput': wrapCommand(handleSearchInput),
+  'DiffView.handleSettingsChanged': wrapCommand(handleSettingsChanged),
   'DiffView.handleWheel': wrapCommand(handleWheel),
   'DiffView.handleWorkspaceChange': wrapCommand(handleWorkspaceChange),
   'DiffView.hideSearch': wrapCommand(hideSearch),

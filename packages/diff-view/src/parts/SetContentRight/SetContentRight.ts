@@ -14,7 +14,7 @@ syntax highlighting are updated later by applyEditDecorations, which only
 accepts results computed for this editVersion.
 */
 export const setContentRight = (state: DiffViewState, contentRight: string, inputValue: string, cursor: CursorPosition): DiffViewState => {
-  const { editVersion, rightEditor, totalLineCountLeft } = state
+  const { editVersion, rightEditor, savedContentRight, totalLineCountLeft } = state
   const totalLineCountRight = getLineCount(contentRight)
   return {
     ...state,
@@ -25,6 +25,7 @@ export const setContentRight = (state: DiffViewState, contentRight: string, inpu
     inputValue,
     // The notice describes the loaded files, so any edit hides it.
     lineEndingNotice: '',
+    modified: contentRight !== savedContentRight,
     rightEditor: {
       ...rightEditor,
       cursorColumnIndex: cursor.cursorColumnIndex,

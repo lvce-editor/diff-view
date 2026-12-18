@@ -15,11 +15,11 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   await expect(revertButtons).toHaveCount(1)
   await Command.execute('DiffView.handleClickAction', 'revertBlock:0')
 
-  // The dirty marker is owned by the host editor, which this test cannot observe. Unit tests assert
-  // that a revert sets inputSource to User, the same signal typing sends.
-
   const rows = Locator('.DiffEditorContentRight .EditorRow')
   await expect(rows).toHaveCount(1)
   const row0 = rows.nth(0)
   await expect(row0).toHaveText('alpha')
+  // The reverted text is not saved yet, so the tab shows unsaved changes.
+  const dirtyTab = Locator('.MainTabSelected.MainTabModified')
+  await expect(dirtyTab).toHaveCount(1)
 }

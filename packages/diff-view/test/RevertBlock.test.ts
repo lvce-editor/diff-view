@@ -43,6 +43,7 @@ test('revertBlock removes an inserted block and marks the document as edited', a
 
   expect(mockRpc.invocations.length).toBeGreaterThan(0)
   expect(result.contentRight).toBe('a\nc')
+  expect(result.modified).toBe(true)
   expect(result.inputSource).toBe(InputSource.User)
   expect(result.inputValue).toBe('')
   expect(result.rightEditor.cursorRowIndex).toBe(1)

@@ -2,6 +2,7 @@ import type { AsyncCommandContext } from '@lvce-editor/viewlet-registry'
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import { applyEditDecorations } from '../ApplyEditDecorations/ApplyEditDecorations.ts'
 import { getEditDecorations } from '../GetEditDecorations/GetEditDecorations.ts'
+import { notifyModifiedStatus } from '../NotifyModifiedStatus/NotifyModifiedStatus.ts'
 
 export type TextEdit<Args extends readonly unknown[]> = (state: DiffViewState, ...args: Args) => DiffViewState
 
@@ -17,10 +18,16 @@ export const runEditCommand = async <Args extends readonly unknown[]>(
   ...args: Args
 ): Promise<void> => {
   const { editVersion } = context.getState()
-  const edited = await context.updateState((state) => edit(state, ...args))
+  let wasModified = false
+  const edited = await context.updateState((state) => {
+    const { modified } = state
+    wasModified = modified
+    return edit(state, ...args)
+  })
   if (edited.editVersion === editVersion) {
     return
   }
+  await notifyModifiedStatus(wasModified, edited)
   const decorations = await getEditDecorations(edited)
   await context.updateState((latest) => applyEditDecorations(latest, edited, decorations))
 }

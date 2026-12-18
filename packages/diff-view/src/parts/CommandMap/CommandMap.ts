@@ -48,10 +48,12 @@ import {
   moveCursorToStartOfLine,
   moveCursorUp,
 } from '../MoveCursor/MoveCursor.ts'
+import { withModifiedStatus } from '../NotifyModifiedStatus/NotifyModifiedStatus.ts'
 import { openFile } from '../OpenFile/OpenFile.ts'
 import { render2 } from '../Render2/Render2.ts'
 import { renderEventListeners } from '../RenderEventListeners/RenderEventListeners.ts'
 import { revertBlock, revertSelectedRanges } from '../RevertBlock/RevertBlock.ts'
+import { save } from '../Save/Save.ts'
 import { saveState } from '../SaveState/SaveState.ts'
 import { selectDiffMode } from '../SelectDiffMode/SelectDiffMode.ts'
 import { setCursorPosition } from '../SetCursorPosition/SetCursorPosition.ts'
@@ -85,7 +87,8 @@ export const commandMap = {
   'DiffView.getMenuEntries2': getMenuEntries2,
   'DiffView.getMenuIds': getMenuIds,
   'DiffView.handleBeforeInput': wrapEditCommand(handleBeforeInput),
-  'DiffView.handleClickAction': wrapCommand(handleClickAction),
+  // Click actions include revert block and swap sides, which change the modified side.
+  'DiffView.handleClickAction': wrapCommand(withModifiedStatus(handleClickAction)),
   'DiffView.handleClickAt': wrapCommand(handleClickAt),
   'DiffView.handleClickLeftSide': wrapCommand(handleClickLeftSide),
   'DiffView.handleClickRightSide': wrapCommand(handleClickRightSide),
@@ -105,7 +108,7 @@ export const commandMap = {
   'DiffView.handleSearchInput': wrapCommand(handleSearchInput),
   'DiffView.handleSettingsChanged': wrapCommand(handleSettingsChanged),
   'DiffView.handleWheel': wrapCommand(handleWheel),
-  'DiffView.handleWorkspaceChange': wrapCommand(handleWorkspaceChange),
+  'DiffView.handleWorkspaceChange': wrapCommand(withModifiedStatus(handleWorkspaceChange)),
   'DiffView.hideSearch': wrapCommand(hideSearch),
   'DiffView.initialize': Initialize.initialize,
   'DiffView.insertLineBreak': wrapEditCommand(insertLineBreak),
@@ -122,8 +125,9 @@ export const commandMap = {
   'DiffView.render2': render2,
   'DiffView.renderEventListeners': renderEventListeners,
   'DiffView.resize': wrapCommand(handleResize),
-  'DiffView.revertBlock': wrapCommand(revertBlock),
-  'DiffView.revertSelectedRanges': wrapCommand(revertSelectedRanges),
+  'DiffView.revertBlock': wrapCommand(withModifiedStatus(revertBlock)),
+  'DiffView.revertSelectedRanges': wrapCommand(withModifiedStatus(revertSelectedRanges)),
+  'DiffView.save': wrapAsyncCommand(save),
   'DiffView.saveState': saveState,
   'DiffView.setCursorPosition': wrapCommand(setCursorPosition),
   'DiffView.setDiffMode': wrapCommand(selectDiffMode),
@@ -132,7 +136,7 @@ export const commandMap = {
   'DiffView.showSearch': wrapCommand(showSearch),
   'DiffView.stageBlock': wrapCommand(stageBlock),
   'DiffView.stageSelectedRanges': wrapCommand(stageSelectedRanges),
-  'DiffView.swapSides': wrapCommand(swapSides),
+  'DiffView.swapSides': wrapCommand(withModifiedStatus(swapSides)),
   'DiffView.terminate': terminate,
   'DiffView.toggleCollapseUnchangedRegions': wrapCommand(toggleCollapseUnchangedRegions),
   'DiffView.toggleDiffMode': wrapCommand(toggleDiffMode),

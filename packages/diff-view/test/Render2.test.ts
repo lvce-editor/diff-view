@@ -39,3 +39,21 @@ test('render2 skips queueCommands when there are no renderer process commands', 
   expect(queueCommands).not.toHaveBeenCalled()
   expect(result).toEqual([[ViewletCommand.SetFocusContext, uid, 3]])
 })
+
+test('render2 also renders state changes made after diff2 computed its result', async () => {
+  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 29)
+  RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
+  const uid = 3
+  const oldState = { ...createDefaultState(), id: uid }
+  const newState = { ...oldState, focus: 3, inputValue: 'typed while diffing' }
+  DiffViewStates.set(uid, oldState, newState)
+
+  // diff2 ran before the input value changed, so its result only contains the focus change.
+  const result = await Render2.render2(uid, [DiffType.RenderFocusContext])
+
+  expect(queueCommands).toHaveBeenCalledWith(uid, [[ViewletCommand.SetValueByName, uid, InputName.DiffEditorInput, 'typed while diffing']])
+  expect(result).toEqual([
+    [ViewletCommand.SetFocusContext, uid, 3],
+    ['Viewlet.commitPending', uid, 29],
+  ])
+})

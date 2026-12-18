@@ -1,0 +1,26 @@
+import type { AsyncCommandContext } from '@lvce-editor/viewlet-registry'
+import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
+import { applyEditDecorations } from '../ApplyEditDecorations/ApplyEditDecorations.ts'
+import { getEditDecorations } from '../GetEditDecorations/GetEditDecorations.ts'
+
+export type TextEdit<Args extends readonly unknown[]> = (state: DiffViewState, ...args: Args) => DiffViewState
+
+/**
+Runs a text edit against the latest state, so edits that arrive while an
+earlier re-diff is still running build on each other instead of on a stale
+snapshot. The diff and highlighting are computed afterwards and only applied
+when no newer edit has happened in the meantime.
+*/
+export const runEditCommand = async <Args extends readonly unknown[]>(
+  context: AsyncCommandContext<DiffViewState>,
+  edit: TextEdit<Args>,
+  ...args: Args
+): Promise<void> => {
+  const { editVersion } = context.getState()
+  const edited = await context.updateState((state) => edit(state, ...args))
+  if (edited.editVersion === editVersion) {
+    return
+  }
+  const decorations = await getEditDecorations(edited)
+  await context.updateState((latest) => applyEditDecorations(latest, edited, decorations))
+}

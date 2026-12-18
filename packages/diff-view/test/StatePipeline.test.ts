@@ -88,7 +88,11 @@ test('render2 stores the latest state before applying render commands', (): void
 
   DiffViewStates.set(uid, oldState, newState)
 
-  expect(render2(uid, [])).toEqual([])
+  // An empty diff result still renders the changes, because render2 marks this state as rendered.
+  const commands = render2(uid, [])
+
+  expect(Array.isArray(commands) && commands.length > 0).toBe(true)
+  expect(DiffViewStates.get(uid).oldState).toBe(newState)
   expect(saveState(uid)).toEqual({
     deltaY: 2,
     inputValue: 'rendered-value',

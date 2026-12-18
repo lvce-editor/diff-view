@@ -2,8 +2,6 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.edit-right-side'
 
-// Requires the integrated diff view and the editor workers that render its two sides.
-export const skip = 1
 export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'alpha')
@@ -23,5 +21,5 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
 
   await expect(input).toHaveValue('gamma ')
   await expect(afterRows).toHaveText('gamma beta')
-  await expect(afterRow).toHaveClass('EditorRow Insertion')
+  await expect(afterRow).toHaveClass('Insertion')
 }

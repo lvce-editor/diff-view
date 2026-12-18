@@ -1,9 +1,11 @@
 import { terminate } from '@lvce-editor/viewlet-registry'
+import type { TextEdit } from '../EditCommand/EditCommand.ts'
 import * as Create2 from '../Create2/Create2.ts'
 import { deleteLeft } from '../DeleteLeft/DeleteLeft.ts'
 import { deleteRight } from '../DeleteRight/DeleteRight.ts'
 import { diff2 } from '../Diff2/Diff2.ts'
-import { getCommandIds, wrapCommand } from '../DiffViewStates/DiffViewStates.ts'
+import { getCommandIds, wrapAsyncCommand, wrapCommand } from '../DiffViewStates/DiffViewStates.ts'
+import { runEditCommand } from '../EditCommand/EditCommand.ts'
 import { findNextMatch } from '../FindNextMatch/FindNextMatch.ts'
 import { findPreviousMatch } from '../FindPreviousMatch/FindPreviousMatch.ts'
 import { getKeyBindings } from '../GetKeyBindings/GetKeyBindings.ts'
@@ -61,14 +63,18 @@ import { toggleCollapseUnchangedRegions } from '../ToggleCollapseUnchangedRegion
 import { toggleDiffMode } from '../ToggleDiffMode/ToggleDiffMode.ts'
 import { toggleWhitespace } from '../ToggleWhitespace/ToggleWhitespace.ts'
 
+// Text edits run against the latest state; see runEditCommand.
+const wrapEditCommand = <Args extends readonly unknown[]>(edit: TextEdit<Args>): ReturnType<typeof wrapAsyncCommand> =>
+  wrapAsyncCommand((context, ...args) => runEditCommand(context, edit, ...(args as unknown as Args)))
+
 const handleDirectMessagePort = (port: MessagePort, setAsRendererProcess = true): Promise<void> =>
   handleMessagePort(port, commandMap, setAsRendererProcess)
 
 export const commandMap = {
   'Diff.getCommandIds': getCommandIds,
   'DiffView.create': Create2.create2,
-  'DiffView.deleteLeft': wrapCommand(deleteLeft),
-  'DiffView.deleteRight': wrapCommand(deleteRight),
+  'DiffView.deleteLeft': wrapEditCommand(deleteLeft),
+  'DiffView.deleteRight': wrapEditCommand(deleteRight),
   'DiffView.diff2': diff2,
   'DiffView.findNextMatch': wrapCommand(findNextMatch),
   'DiffView.findPreviousMatch': wrapCommand(findPreviousMatch),
@@ -77,7 +83,7 @@ export const commandMap = {
   'DiffView.getMenuEntries': getMenuEntries,
   'DiffView.getMenuEntries2': getMenuEntries2,
   'DiffView.getMenuIds': getMenuIds,
-  'DiffView.handleBeforeInput': wrapCommand(handleBeforeInput),
+  'DiffView.handleBeforeInput': wrapEditCommand(handleBeforeInput),
   'DiffView.handleClickAction': wrapCommand(handleClickAction),
   'DiffView.handleClickAt': wrapCommand(handleClickAt),
   'DiffView.handleClickLeftSide': wrapCommand(handleClickLeftSide),
@@ -85,7 +91,7 @@ export const commandMap = {
   'DiffView.handleContextMenu': wrapCommand(handleContextMenu),
   'DiffView.handleCopy': wrapCommand(handleCopy),
   'DiffView.handleCut': wrapCommand(handleCut),
-  'DiffView.handleInput': wrapCommand(handleInput),
+  'DiffView.handleInput': wrapEditCommand(handleInput),
   'DiffView.handleMessagePort': handleDirectMessagePort,
   'DiffView.handlePaste': wrapCommand(handlePaste),
   'DiffView.handleResize': wrapCommand(handleResize),
@@ -101,7 +107,7 @@ export const commandMap = {
   'DiffView.handleWorkspaceChange': wrapCommand(handleWorkspaceChange),
   'DiffView.hideSearch': wrapCommand(hideSearch),
   'DiffView.initialize': Initialize.initialize,
-  'DiffView.insertLineBreak': wrapCommand(insertLineBreak),
+  'DiffView.insertLineBreak': wrapEditCommand(insertLineBreak),
   'DiffView.jumpToNextChange': wrapCommand(jumpToNextChange),
   'DiffView.jumpToPreviousChange': wrapCommand(jumpToPreviousChange),
   'DiffView.loadContent': wrapCommand(loadContent),

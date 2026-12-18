@@ -22,7 +22,7 @@ test('typing inserts characters at the cursor position', async (): Promise<void>
     totalLineCountRight: 1,
   }
 
-  const result = await applyEditInput(state, ' ')
+  const result = applyEditInput(state, ' ')
 
   expect(diffWorkerRpc.invocations.length).toBeGreaterThanOrEqual(0)
   expect(result.contentRight).toBe('hello World')
@@ -51,9 +51,9 @@ test('typing multiple input events replaces the previous input buffer', async ()
     totalLineCountRight: 1,
   }
 
-  const afterFirstInput = await applyEditInput(state, ' ')
-  const afterSecondInput = await applyEditInput(afterFirstInput, ' a')
-  const result = await applyEditInput(afterSecondInput, ' abc')
+  const afterFirstInput = applyEditInput(state, ' ')
+  const afterSecondInput = applyEditInput(afterFirstInput, ' a')
+  const result = applyEditInput(afterSecondInput, ' abc')
 
   expect(diffWorkerRpc.invocations.length).toBeGreaterThanOrEqual(0)
   expect(result.contentRight).toBe('helloWorld abc')
@@ -82,7 +82,7 @@ test('insertLineBreak at cursor splits the line', async (): Promise<void> => {
     totalLineCountRight: 1,
   }
 
-  const result = await insertLineBreak(state)
+  const result = insertLineBreak(state)
 
   expect(diffWorkerRpc.invocations.length).toBeGreaterThanOrEqual(0)
   expect(result.contentRight).toBe('abc\nDef')

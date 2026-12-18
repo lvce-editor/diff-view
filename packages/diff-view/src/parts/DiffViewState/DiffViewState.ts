@@ -21,6 +21,8 @@ export interface DiffViewState {
   readonly diffMode: DiffMode
   // True once the user picks a mode; responsive resizing then keeps that mode.
   readonly diffModeExplicit: boolean
+  // Incremented by every text edit; diff results computed for an older version are dropped.
+  readonly editVersion: number
   readonly errorLeftCodeFrame: string
   readonly errorLeftMessage: string
   readonly errorLeftStack: string

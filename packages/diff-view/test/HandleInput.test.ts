@@ -3,6 +3,7 @@ import { DiffWorker } from '@lvce-editor/rpc-registry'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { handleInput } from '../src/parts/HandleInput/HandleInput.ts'
 import { VisibleLineType } from '../src/parts/VisibleLine/VisibleLine.ts'
+import { runEdit } from './RunEdit/RunEdit.ts'
 
 test('handleInput inserts input at the start of the right content and recomputes the diff', async (): Promise<void> => {
   const diffWorkerRpc = DiffWorker.registerMockRpc({
@@ -27,7 +28,7 @@ test('handleInput inserts input at the start of the right content and recomputes
     totalLineCountRight: 1,
   }
 
-  const result = await handleInput(state, 'gamma ')
+  const result = await runEdit(state, handleInput, 'gamma ')
 
   expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['alpha'], ['gamma beta']]])
   expect(result).toMatchObject({
@@ -76,7 +77,7 @@ test('handleInput applies the hidden input value before the stable right content
     totalLineCountRight: 1,
   }
 
-  const result = await handleInput(state, 'gamma !')
+  const result = await runEdit(state, handleInput, 'gamma !')
 
   expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['alpha'], ['gamma !beta']]])
   expect(result.contentRight).toBe('gamma !beta')
@@ -103,7 +104,7 @@ test('handleInput supports shrinking the hidden input value', async (): Promise<
     totalLineCountRight: 1,
   }
 
-  const result = await handleInput(state, 'gamma')
+  const result = await runEdit(state, handleInput, 'gamma')
 
   expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['alpha'], ['gammaBeta']]])
   expect(result.contentRight).toBe('gammaBeta')
@@ -121,7 +122,7 @@ test('handleInput returns the same state for unchanged input value', async (): P
     inputValue: 'gamma ',
   }
 
-  const result = await handleInput(state, 'gamma ')
+  const result = await runEdit(state, handleInput, 'gamma ')
 
   expect(diffWorkerRpc.invocations).toEqual([])
   expect(result).toBe(state)

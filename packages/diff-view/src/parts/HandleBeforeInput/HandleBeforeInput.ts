@@ -15,7 +15,7 @@ const handleSearchBeforeInput = (state: DiffViewState, inputType: string, data: 
   }
 }
 
-export const handleBeforeInput = async (state: DiffViewState, inputType: string, data: string | null = ''): Promise<DiffViewState> => {
+export const handleBeforeInput = (state: DiffViewState, inputType: string, data: string | null = ''): DiffViewState => {
   if (state.focus === DiffEditorWhenExpression.FocusDiffSearchInput) {
     return handleSearchBeforeInput(state, inputType, data)
   }

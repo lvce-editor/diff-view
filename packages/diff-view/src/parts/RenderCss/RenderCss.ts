@@ -97,6 +97,8 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   --DiffInsertionBackground: rgba(46, 160, 67, 0.22);
   --DiffInsertionForeground: #b7f7c0;
   --DiffInsertionAccent: #3fb950;
+  --DiffRemovedTextBackground: rgba(248, 81, 73, 0.4);
+  --DiffInsertedTextBackground: rgba(46, 160, 67, 0.45);
   --DiffSearchMatchBackground: rgba(234, 92, 0, 0.33);
   --DiffSearchMatchCurrentBackground: rgba(81, 92, 106, 0.9);
   --DiffSearchMatchCurrentBorder: rgba(116, 135, 159, 1);
@@ -531,9 +533,16 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
   font-size: 12px;
 }
 
-.DiffToken--changed {
-  background: rgba(245, 158, 11, 0.22);
-  border-radius: 4px;
+/* The bundled static app stylesheet (ViewletDiffEditor.css) still defines an amber .DiffEditor .DiffToken--changed rule with a radius.
+   These selectors outrank it, so inner highlights use the removed/inserted colors regardless of that stylesheet. */
+.DiffEditor .DiffToken--changed.DiffToken--removed {
+  background: var(--DiffRemovedTextBackground);
+  border-radius: 0;
+}
+
+.DiffEditor .DiffToken--changed.DiffToken--inserted {
+  background: var(--DiffInsertedTextBackground);
+  border-radius: 0;
 }
 
 .DiffEditorLineMissing {

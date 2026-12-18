@@ -77,9 +77,9 @@ test('loadContent loads both sides of an inline diff uri', async (): Promise<voi
       {
         lineNumber: 1,
         tokens: [
-          { text: 'be', type: 'DiffToken--changed' },
+          { text: 'be', type: 'DiffToken--changed DiffToken--removed' },
           { text: 'f', type: '' },
-          { text: 'or', type: 'DiffToken--changed' },
+          { text: 'or', type: 'DiffToken--changed DiffToken--removed' },
           { text: 'e-content', type: '' },
         ],
         type: VisibleLineType.Removed,
@@ -94,7 +94,7 @@ test('loadContent loads both sides of an inline diff uri', async (): Promise<voi
       {
         lineNumber: 1,
         tokens: [
-          { text: 'aft', type: 'DiffToken--changed' },
+          { text: 'aft', type: 'DiffToken--changed DiffToken--inserted' },
           { text: 'er-content', type: '' },
         ],
         type: VisibleLineType.Added,
@@ -298,9 +298,9 @@ test('loadContent expands total line count for inline mode when replacements spl
       {
         lineNumber: 2,
         tokens: [
-          { text: 'be', type: 'DiffToken--changed' },
+          { text: 'be', type: 'DiffToken--changed DiffToken--removed' },
           { text: 'f', type: '' },
-          { text: 'or', type: 'DiffToken--changed' },
+          { text: 'or', type: 'DiffToken--changed DiffToken--removed' },
           { text: 'e', type: '' },
         ],
         type: VisibleLineType.Removed,
@@ -320,7 +320,7 @@ test('loadContent expands total line count for inline mode when replacements spl
       {
         lineNumber: 2,
         tokens: [
-          { text: 'aft', type: 'DiffToken--changed' },
+          { text: 'aft', type: 'DiffToken--changed DiffToken--inserted' },
           { text: 'er', type: '' },
         ],
         type: VisibleLineType.Added,

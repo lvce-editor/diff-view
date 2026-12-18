@@ -429,6 +429,15 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
   --CursorTop: ${rightCursorTop}px;
 }
 
+/* The caret is drawn only while the diff text input owns DOM focus. */
+.DiffEditor .EditorCursorRight {
+  visibility: hidden;
+}
+
+.DiffEditor:has(.DiffEditorInput:focus) .EditorCursorRight {
+  visibility: visible;
+}
+
 .DiffEditorInputWrapper {
   contain: strict;
   height: 0;

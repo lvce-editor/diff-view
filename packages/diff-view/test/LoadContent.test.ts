@@ -422,3 +422,36 @@ test('loadContent resolves language ids and tokenizes both panes when syntax met
     tokenizedLinesRight: [['const', 'Token Keyword', ' right = 2', 'Token Text']],
   })
 })
+
+test.each([
+  [600, 'inline'],
+  [1200, 'side-by-side'],
+] as const)('loadContent opens a diff uri at editor width %i in %s mode', async (width, expectedDiffMode): Promise<void> => {
+  using _fileSystemWorkerRpc = FileSystemWorker.registerMockRpc({
+    'FileSystem.readFile': async (uri: string): Promise<string> => {
+      if (uri === 'file:///tmp/after.txt') {
+        return 'after-content'
+      }
+      throw new Error(`unexpected params: ${uri}`)
+    },
+  })
+  using _diffWorkerRpc = DiffWorker.registerMockRpc({
+    'Diff.diffInline': async (): Promise<readonly unknown[]> => [
+      { leftIndex: 0, rightIndex: 0, type: 2 },
+      { leftIndex: 0, rightIndex: 0, type: 1 },
+    ],
+  })
+
+  const state = {
+    ...createDefaultState(),
+    height: 60,
+    itemHeight: 20,
+    minimumSliderSize: 30,
+    uri: 'diff://data://before-content<->/tmp/after.txt',
+    width,
+  }
+
+  const result = await loadContent(state, undefined)
+
+  expect(result.diffMode).toBe(expectedDiffMode)
+})

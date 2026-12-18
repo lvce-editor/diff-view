@@ -98,8 +98,10 @@ test('renderCss uses the default separator width for sash sizing', (): void => {
   expect(result[2]).toContain('.SashHorizontal {\n  cursor: row-resize;\n  height: 1px;\n}')
   expect(result[2]).toContain(".SashVertical::before {\n  content: '';\n  inset: 0 -3px;")
   expect(result[2]).toContain(".SashHorizontal::before {\n  content: '';\n  inset: -3px 0;")
-  expect(result[2]).toContain('.DiffEditor .Sash {\n  position: relative;\n  background: var(--SashBackground, var(--DiffSeparatorColor));\n}')
-  expect(result[2]).toContain('.DiffEditor .Sash:hover {\n  background: var(--SashHoverBackground, #0078d4);\n}')
+  expect(result[2]).toContain(
+    '.DiffEditor .Sash {\n  contain: none;\n  position: relative;\n  background: var(--SashBackground, var(--DiffSeparatorColor));\n}',
+  )
+  expect(result[2]).toContain('.DiffEditor .Sash:hover {\n  background: var(--SashHoverBackground, var(--SashHoverBorder, #3d5252));\n}')
   expect(result[2]).not.toContain('gray')
   expect(result[2]).not.toContain('--DiffSeparatorWidth')
 })

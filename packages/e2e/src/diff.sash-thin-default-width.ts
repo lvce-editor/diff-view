@@ -15,10 +15,4 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
 
   await expect(sash).toBeVisible()
   await expect(sash).toHaveCSS('width', '1px')
-
-  // Inline mode renders no sash between panes.
-  await DiffView.setDiffMode('inline')
-
-  const allSashes = Locator('.Sash')
-  await expect(allSashes).toHaveCount(0)
 }

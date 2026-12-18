@@ -669,12 +669,13 @@ ${getSearchMarkerCss(newState)}
 }
 
 .DiffEditor .Sash {
+  contain: none;
   position: relative;
   background: var(--SashBackground, var(--DiffSeparatorColor));
 }
 
 .DiffEditor .Sash:hover {
-  background: var(--SashHoverBackground, #0078d4);
+  background: var(--SashHoverBackground, var(--SashHoverBorder, #3d5252));
 }
 
 .DiffEditorErrorCodeFrame,

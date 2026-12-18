@@ -2,6 +2,8 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.sash-hover-color'
 
+// The test fixture's hover() dispatches only a synthetic mouseenter, so CSS :hover is not applied here.
+// The :hover rule is covered by the RenderCss unit test. This test checks the sash colour comes from the theme variable.
 export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'a')
@@ -13,10 +15,8 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
 
   const sashes = Locator('.DiffEditor .SashVertical')
   await expect(sashes).toHaveCount(1)
+
+  // Host app theme defines --SashBackground as rgba(204, 204, 204, 0.13).
   const sash = sashes.nth(0)
-
-  // Fallback hover colour from RenderCss, used when the theme does not define --SashHoverBackground.
-  await sash.hover()
-
-  await expect(sash).toHaveCSS('background-color', 'rgb(0, 120, 212)')
+  await expect(sash).toHaveCSS('background-color', 'rgba(204, 204, 204, 0.13)')
 }

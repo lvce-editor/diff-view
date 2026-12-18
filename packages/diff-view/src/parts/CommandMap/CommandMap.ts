@@ -45,6 +45,7 @@ import {
 } from '../MoveCursor/MoveCursor.ts'
 import { render2 } from '../Render2/Render2.ts'
 import { renderEventListeners } from '../RenderEventListeners/RenderEventListeners.ts'
+import { revertBlock, revertSelectedRanges } from '../RevertBlock/RevertBlock.ts'
 import { saveState } from '../SaveState/SaveState.ts'
 import { setCursorPosition } from '../SetCursorPosition/SetCursorPosition.ts'
 import { setDiffMode } from '../SetDiffMode/SetDiffMode.ts'
@@ -104,6 +105,8 @@ export const commandMap = {
   'DiffView.render2': render2,
   'DiffView.renderEventListeners': renderEventListeners,
   'DiffView.resize': wrapCommand(handleResize),
+  'DiffView.revertBlock': wrapCommand(revertBlock),
+  'DiffView.revertSelectedRanges': wrapCommand(revertSelectedRanges),
   'DiffView.saveState': saveState,
   'DiffView.setCursorPosition': wrapCommand(setCursorPosition),
   'DiffView.setDiffMode': wrapCommand(setDiffMode),

@@ -23,6 +23,13 @@ const menuEntryPaste: MenuEntry = {
   label: DiffStrings.paste(),
 }
 
+const menuEntryRevertSelectedRanges: MenuEntry = {
+  command: 'DiffView.revertSelectedRanges',
+  flags: MenuItemFlags.RestoreFocus,
+  id: 'revertSelectedRanges',
+  label: DiffStrings.revertSelectedRanges(),
+}
+
 export const getMenuEntries = (): readonly MenuEntry[] => {
-  return [menuEntryCut, menuEntryCopy, menuEntryPaste]
+  return [menuEntryCut, menuEntryCopy, menuEntryPaste, menuEntryRevertSelectedRanges]
 }

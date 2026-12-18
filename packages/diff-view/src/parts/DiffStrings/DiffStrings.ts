@@ -25,6 +25,14 @@ export const inline = (): string => {
   return I18nString.i18nString(UiStrings.Inline)
 }
 
+export const revertBlock = (): string => {
+  return I18nString.i18nString(UiStrings.RevertBlock)
+}
+
+export const revertSelectedRanges = (): string => {
+  return I18nString.i18nString(UiStrings.RevertSelectedRanges)
+}
+
 export const paste = (): string => {
   return I18nString.i18nString(UiStrings.Paste)
 }

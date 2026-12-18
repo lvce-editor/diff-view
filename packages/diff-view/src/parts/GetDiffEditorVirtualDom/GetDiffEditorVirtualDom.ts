@@ -1,18 +1,33 @@
 import type { VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
 import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
+import type { Hunk } from '../Hunk/Hunk.ts'
+import type { InlineDiffChange } from '../InlineDiffChange/InlineDiffChange.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import { getContentLeftDom } from '../GetContentLeftDom/GetContentLeftDom.ts'
 import { getContentRightDom } from '../GetContentRightDom/GetContentRightDom.ts'
 import { getDiffEditorButtonsDom } from '../GetDiffEditorButtonsDom/GetDiffEditorButtonsDom.ts'
 import { getDiffSearchHeaderDom } from '../GetDiffSearchHeaderDom/GetDiffSearchHeaderDom.ts'
+import { getHunks } from '../GetHunks/GetHunks.ts'
 import { getImageLeftDom } from '../GetImageLeftDom/GetImageLeftDom.ts'
 import { getImageRightDom } from '../GetImageRightDom/GetImageRightDom.ts'
 import { getInlineDiffEditorVirtualDom } from '../GetInlineDiffEditorVirtualDom/GetInlineDiffEditorVirtualDom.ts'
 import { getSashDom } from '../GetSashDom/GetSashDom.ts'
 import { getScrollBarDom } from '../GetScrollBarDom/GetScrollBarDom.ts'
+import { getSideBySideRevertRows } from '../GetSideBySideRevertRows/GetSideBySideRevertRows.ts'
 import { mergeClassNames } from '../MergeClassNames/MergeClassNames.ts'
+
+// Display rows are absolute; the visible window starts at minLineY.
+const getSideBySideVisibleRevertRows = (
+  inlineChanges: readonly InlineDiffChange[],
+  hunks: readonly Hunk[],
+  minLineY: number,
+  visibleLineCount: number,
+): readonly (number | undefined)[] => {
+  const displayRows = getSideBySideRevertRows(inlineChanges, hunks)
+  return Array.from({ length: visibleLineCount }, (_, relativeRow) => displayRows[minLineY + relativeRow])
+}
 
 const getRootDom = (childCount: number, className: string): VirtualDomNode => {
   return {
@@ -115,6 +130,8 @@ export const getDiffEditorVirtualDom = (state: DiffViewState): readonly VirtualD
     visibleLinesRight,
   } = state
   const canRenderInline = diffMode === 'inline' && renderModeLeft === 'text' && renderModeRight === 'text' && !errorLeftMessage && !errorRightMessage
+  // Revert actions are only offered when the modified side is editable text.
+  const hunks = renderModeRight === 'text' && !errorRightMessage ? getHunks(inlineChanges) : []
   if (canRenderInline) {
     return getInlineDiffEditorVirtualDom(
       contentLeft,
@@ -127,8 +144,10 @@ export const getDiffEditorVirtualDom = (state: DiffViewState): readonly VirtualD
       showWhitespace,
       tokenizedLinesLeft,
       tokenizedLinesRight,
+      hunks,
     )
   }
+  const revertRows = getSideBySideVisibleRevertRows(inlineChanges, hunks, minLineY, visibleLinesRight.length)
 
   const showLineNumbers = lineNumbers && renderModeLeft === 'text' && renderModeRight === 'text'
   const diffEditorLayoutClass = layout === 'vertical' ? ClassNames.DiffEditorVertical : ClassNames.DiffEditorHorizontal
@@ -167,6 +186,7 @@ export const getDiffEditorVirtualDom = (state: DiffViewState): readonly VirtualD
           lineNumbers: showLineNumbers,
           maxLineY,
           minLineY,
+          revertRows,
           tokenizedLines: tokenizedLinesRight,
           totalLineCount: totalLineCountRight,
           visibleLines: visibleLinesRight,

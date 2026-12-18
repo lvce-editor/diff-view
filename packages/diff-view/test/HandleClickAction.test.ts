@@ -1,28 +1,57 @@
 import { expect, test } from '@jest/globals'
+import { DiffWorker } from '@lvce-editor/rpc-registry'
 import * as ActionName from '../src/parts/ActionName/ActionName.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { handleClickAction } from '../src/parts/HandleClickAction/HandleClickAction.ts'
+import * as InlineDiffChangeType from '../src/parts/InlineDiffChangeType/InlineDiffChangeType.ts'
 
-test('handleClickAction toggles diff mode for the mode toggle action', (): void => {
+test('handleClickAction toggles diff mode for the mode toggle action', async (): Promise<void> => {
   const state = createDefaultState()
 
-  const result = handleClickAction(state, ActionName.ToggleDiffMode)
+  const result = await handleClickAction(state, ActionName.ToggleDiffMode)
 
   expect(result.diffMode).toBe('inline')
 })
 
-test('handleClickAction toggles whitespace for the whitespace toggle action', (): void => {
+test('handleClickAction toggles whitespace for the whitespace toggle action', async (): Promise<void> => {
   const state = createDefaultState()
 
-  const result = handleClickAction(state, ActionName.ToggleWhitespace)
+  const result = await handleClickAction(state, ActionName.ToggleWhitespace)
 
   expect(result.showWhitespace).toBe(true)
 })
 
-test('handleClickAction ignores unknown actions', (): void => {
+test('handleClickAction reverts the hunk named by a revert action', async (): Promise<void> => {
+  using mockRpc = DiffWorker.registerMockRpc({
+    'Diff.diffInline': async (): Promise<readonly unknown[]> => {
+      return []
+    },
+  })
+  const state = {
+    ...createDefaultState(),
+    contentLeft: 'a\nc',
+    contentRight: 'a\nb\nc',
+    errorLeftMessage: '',
+    errorRightMessage: '',
+    inlineChanges: [
+      { leftIndex: 0, rightIndex: 0, type: InlineDiffChangeType.None },
+      { leftIndex: -1, rightIndex: 1, type: InlineDiffChangeType.Insertion },
+      { leftIndex: 1, rightIndex: 2, type: InlineDiffChangeType.None },
+    ],
+    renderModeLeft: 'text' as const,
+    renderModeRight: 'text' as const,
+  }
+
+  const result = await handleClickAction(state, 'revertBlock:0')
+
+  expect(mockRpc.invocations.length).toBeGreaterThan(0)
+  expect(result.contentRight).toBe('a\nc')
+})
+
+test('handleClickAction ignores unknown actions', async (): Promise<void> => {
   const state = createDefaultState()
 
-  const result = handleClickAction(state, 'unknown')
+  const result = await handleClickAction(state, 'unknown')
 
   expect(result).toBe(state)
 })

@@ -1,0 +1,18 @@
+import { expect, test } from '@jest/globals'
+import { getHunks } from '../src/parts/GetHunks/GetHunks.ts'
+import { getSideBySideRevertRows } from '../src/parts/GetSideBySideRevertRows/GetSideBySideRevertRows.ts'
+import * as InlineDiffChangeType from '../src/parts/InlineDiffChangeType/InlineDiffChangeType.ts'
+
+test('getSideBySideRevertRows maps display rows to hunks, sharing a row for a replacement', (): void => {
+  const inlineChanges = [
+    { leftIndex: 0, rightIndex: 0, type: InlineDiffChangeType.None },
+    { leftIndex: 1, rightIndex: -1, type: InlineDiffChangeType.Deletion },
+    { leftIndex: -1, rightIndex: 1, type: InlineDiffChangeType.Insertion },
+    { leftIndex: 2, rightIndex: 2, type: InlineDiffChangeType.None },
+    { leftIndex: -1, rightIndex: 3, type: InlineDiffChangeType.Insertion },
+  ]
+
+  const rows = getSideBySideRevertRows(inlineChanges, getHunks(inlineChanges))
+
+  expect(rows).toEqual([undefined, 0, undefined, 1])
+})

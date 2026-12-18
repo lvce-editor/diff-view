@@ -3,6 +3,7 @@ import * as ActionName from '../ActionName/ActionName.ts'
 import { openFile } from '../OpenFile/OpenFile.ts'
 import { revertBlock } from '../RevertBlock/RevertBlock.ts'
 import { stageBlock } from '../StageBlock/StageBlock.ts'
+import { swapSides } from '../SwapSides/SwapSides.ts'
 import { toggleCollapseUnchangedRegions } from '../ToggleCollapseUnchangedRegions/ToggleCollapseUnchangedRegions.ts'
 import { toggleDiffMode } from '../ToggleDiffMode/ToggleDiffMode.ts'
 import { toggleWhitespace } from '../ToggleWhitespace/ToggleWhitespace.ts'
@@ -22,6 +23,9 @@ export const handleClickAction = (state: DiffViewState, targetName: string): Dif
   }
   if (targetName === ActionName.ToggleWhitespace) {
     return toggleWhitespace(state)
+  }
+  if (targetName === ActionName.SwapSides) {
+    return swapSides(state)
   }
   if (targetName.startsWith(revertBlockPrefix)) {
     return revertBlock(state, Number(targetName.slice(revertBlockPrefix.length)))

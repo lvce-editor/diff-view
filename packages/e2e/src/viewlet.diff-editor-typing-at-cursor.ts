@@ -1,5 +1,9 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
+// In WebKit the text measurement worker cannot load Fira Code ("Failed to load font Fira Code: NetworkError"),
+// so the diff view keeps its fallback character width and the cursor pixel positions below do not apply there.
+export const skip = ['webkit']
+
 export const name = 'viewlet.diff-editor-typing-at-cursor'
 export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Settings }) => {
   const tmpDir = await FileSystem.getTmpDir()

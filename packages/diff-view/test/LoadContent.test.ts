@@ -528,7 +528,7 @@ const registerDistantChangeMocks = (): void => {
   })
 }
 
-test.skip('loadContent reveals the first change of a fresh diff with context above it', async (): Promise<void> => {
+test('loadContent reveals the first change of a fresh diff with context above it', async (): Promise<void> => {
   registerDistantChangeMocks()
   const state = {
     ...createDefaultState(),

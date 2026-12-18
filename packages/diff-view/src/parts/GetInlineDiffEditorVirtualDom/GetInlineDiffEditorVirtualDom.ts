@@ -12,6 +12,7 @@ import { getInlineDiffLineNumberDom } from '../GetInlineDiffLineNumberDom/GetInl
 import { getInlineDiffRowDom } from '../GetInlineDiffRowDom/GetInlineDiffRowDom.ts'
 import { getInlineDiffRows } from '../GetInlineDiffRows/GetInlineDiffRows.ts'
 import { getInlineRevertRows } from '../GetInlineRevertRows/GetInlineRevertRows.ts'
+import { getLineEndingNoticeDom } from '../GetLineEndingNoticeDom/GetLineEndingNoticeDom.ts'
 import { getScrollBarDom } from '../GetScrollBarDom/GetScrollBarDom.ts'
 import { getSearchRowRanges } from '../GetSearchRowRanges/GetSearchRowRanges.ts'
 import { mergeClassNames } from '../MergeClassNames/MergeClassNames.ts'
@@ -35,6 +36,7 @@ export const getInlineDiffEditorVirtualDom = (
   searchMatches: readonly SearchMatch[] = [],
   searchMatchIndex = -1,
   searchMarkers: readonly number[] = [],
+  lineEndingNotice = '',
 ): readonly VirtualDomNode[] => {
   const rows = getInlineDiffRows(contentLeft, contentRight, hideUnchangedRegions)
   const visibleRows = rows.slice(minLineY, maxLineY)
@@ -65,13 +67,15 @@ export const getInlineDiffEditorVirtualDom = (
   const scrollBarDom = scrollBarActive ? getScrollBarDom(searchMarkers) : []
   const searchHeaderDom = searchVisible ? getDiffSearchHeaderDom(searchQuery, searchMatchIndex, searchMatches.length) : []
   const searchRanges = getSearchRowRanges(searchMatches, searchMatchIndex, 'inline', minLineY, maxLineY)
+  const noticeDom = lineEndingNotice ? getLineEndingNoticeDom(lineEndingNotice) : []
   return [
     {
-      childCount: (scrollBarActive ? 3 : 2) + (searchVisible ? 1 : 0),
+      childCount: (scrollBarActive ? 3 : 2) + (searchVisible ? 1 : 0) + (noticeDom.length > 0 ? 1 : 0),
       className: inlineDiffEditorClassName,
       onWheel: DomEventListenerFunctions.HandleWheel,
       type: VirtualDomElements.Div,
     },
+    ...noticeDom,
     ...searchHeaderDom,
     {
       childCount: contentChildCount,

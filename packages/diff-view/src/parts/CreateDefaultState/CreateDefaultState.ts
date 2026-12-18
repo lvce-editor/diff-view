@@ -49,6 +49,7 @@ export const createDefaultState = (): DiffViewState => ({
   },
   leftWidth: 48,
   letterSpacing: 0,
+  lineEndingNotice: '',
   lineNumbers: true,
   maxInputLines: 5,
   maxLineY: 0,

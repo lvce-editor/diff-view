@@ -139,6 +139,21 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   min-width: 0;
 }
 
+.DiffLineEndingNotice {
+  background: var(--DiffGutterBackground);
+  border: 1px solid var(--DiffSeparatorColor);
+  border-radius: 4px;
+  font: 12px system-ui, sans-serif;
+  left: 50%;
+  padding: 4px 8px;
+  pointer-events: none;
+  position: absolute;
+  top: 8px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  z-index: 10;
+}
+
 .DiffSearchHeader {
   align-items: center;
   background: var(--DiffGutterBackground);

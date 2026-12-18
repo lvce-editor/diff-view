@@ -4,6 +4,7 @@ import { getInlineDiffState } from '../GetInlineDiffState/GetInlineDiffState.ts'
 import { getLineCount } from '../GetLineCount/GetLineCount.ts'
 import { getLineEndingNotice } from '../GetLineEndingNotice/GetLineEndingNotice.ts'
 import { getRenderMode } from '../GetRenderMode/GetRenderMode.ts'
+import { getSaveLineEnding } from '../GetSaveLineEnding/GetSaveLineEnding.ts'
 import { getScrollBarBackgroundImage } from '../GetScrollBarBackgroundImage/GetScrollBarBackgroundImage.ts'
 import { getScrollState } from '../GetScrollState/GetScrollState.ts'
 import { getDisplayedContent } from '../GetTotalLineCount/GetTotalLineCount.ts'
@@ -97,8 +98,12 @@ export const reloadContent = async (
     languageIdLeft: syntaxHighlightingState?.languageIdLeft || 'unknown',
     languageIdRight: syntaxHighlightingState?.languageIdRight || 'unknown',
     lineEndingNotice,
+    lineEndingRight: getSaveLineEnding(rawContentRight),
+    // Freshly loaded content matches its source, so nothing is unsaved.
+    modified: false,
     renderModeLeft,
     renderModeRight,
+    savedContentRight: contentRight,
     scrollBarBackgroundImage,
     tokenizedLinesLeft: syntaxHighlightingState?.tokenizedLinesLeft || [],
     tokenizedLinesRight: syntaxHighlightingState?.tokenizedLinesRight || [],

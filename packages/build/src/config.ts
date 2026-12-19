@@ -2,7 +2,7 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { root } from './root.ts'
 
-export const threshold = 628_800
+export const threshold = 630_200
 
 export const instantiations = 8600
 

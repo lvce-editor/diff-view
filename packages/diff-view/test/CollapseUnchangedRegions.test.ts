@@ -220,7 +220,7 @@ test('placeholder rows render with the hidden lines class and no line number', (
   expect(node.className).toBe(`${ClassNames.EditorRow} ${ClassNames.DiffEditorHiddenLines}`)
   const hiddenRow = { lineNumberLeft: null, lineNumberRight: null, text: '6 hidden lines', type: InlineDiffRowType.Hidden }
   expect(getInlineDiffRowClassName(hiddenRow)).toBe(`${ClassNames.EditorRow} ${ClassNames.DiffEditorHiddenLines}`)
-  expect(getInlineDiffLineNumberText(hiddenRow)).toBe('')
+  expect(getInlineDiffLineNumberText(hiddenRow)).toEqual({ left: '', right: '' })
 })
 
 test('getDiffEditorVirtualDom renders placeholder rows and an active collapse toggle', () => {

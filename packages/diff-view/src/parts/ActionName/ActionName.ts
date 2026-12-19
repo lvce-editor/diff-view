@@ -1,3 +1,4 @@
+export const ComputeDiffAnyway = 'computeDiffAnyway'
 export const OpenFile = 'openFile'
 export const RevertBlock = 'revertBlock'
 export const StageBlock = 'stageBlock'

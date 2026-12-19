@@ -1,5 +1,6 @@
 import type { DiffViewState as DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import { defaultAllowedLinkSchemes } from '../AllowedLinkSchemes/AllowedLinkSchemes.ts'
+import { defaultDiffLimits } from '../GetDiffLimits/GetDiffLimits.ts'
 
 export const createDefaultState = (): DiffViewState => ({
   allowedLinkSchemes: defaultAllowedLinkSchemes,
@@ -10,8 +11,10 @@ export const createDefaultState = (): DiffViewState => ({
   deltaXLeft: 0,
   deltaXRight: 0,
   deltaY: 0,
+  diffLimitsIgnored: false,
   diffMode: 'side-by-side',
   diffModeExplicit: false,
+  diffNotice: '',
   editVersion: 0,
   errorLeftCodeFrame: '',
   errorLeftMessage: '',
@@ -56,6 +59,8 @@ export const createDefaultState = (): DiffViewState => ({
   lineEndingNotice: '',
   lineEndingRight: '\n',
   lineNumbers: true,
+  maxComputationTime: defaultDiffLimits.maxComputationTime,
+  maxFileSize: defaultDiffLimits.maxFileSize,
   maxInputLines: 5,
   maxLineY: 0,
   minimumSliderSize: 30,

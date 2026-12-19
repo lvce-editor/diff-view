@@ -1,5 +1,6 @@
 import { terminate } from '@lvce-editor/viewlet-registry'
 import type { TextEdit } from '../EditCommand/EditCommand.ts'
+import { computeDiffAnyway } from '../ComputeDiffAnyway/ComputeDiffAnyway.ts'
 import * as Create2 from '../Create2/Create2.ts'
 import { deleteLeft } from '../DeleteLeft/DeleteLeft.ts'
 import { deleteRight } from '../DeleteRight/DeleteRight.ts'
@@ -79,6 +80,7 @@ const handleDirectMessagePort = (port: MessagePort, setAsRendererProcess = true)
 
 export const commandMap = {
   'Diff.getCommandIds': getCommandIds,
+  'DiffView.computeDiffAnyway': wrapCommand(computeDiffAnyway),
   'DiffView.create': Create2.create2,
   'DiffView.deleteLeft': wrapEditCommand(deleteLeft),
   'DiffView.deleteRight': wrapEditCommand(deleteRight),

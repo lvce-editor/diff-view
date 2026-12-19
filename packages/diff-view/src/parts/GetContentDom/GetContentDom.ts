@@ -28,6 +28,7 @@ export const getContentDom = (
   itemHeight = 20,
   revertRows: readonly (number | undefined)[] = [],
   searchRanges: readonly (readonly HighlightRange[] | undefined)[] = [],
+  renderIndicators = true,
 ): readonly VirtualDomNode[] => {
   if (errorMessage) {
     return getErrorDom(contentClassName, errorMessage, errorCodeFrame, errorStack, allowedLinkSchemes)
@@ -39,7 +40,7 @@ export const getContentDom = (
   const rowsChildCount = lines.length
 
   const [contentNode, ...rest] = lineNumbers
-    ? getContentDomWithLineNumbers(contentClassName, lines, rowsChildCount, rows, itemHeight)
+    ? getContentDomWithLineNumbers(contentClassName, lines, rowsChildCount, rows, itemHeight, renderIndicators)
     : getContentDomWithoutLineNumbers(contentClassName, rowsChildCount, rows)
   return [
     {

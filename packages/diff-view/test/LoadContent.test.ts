@@ -533,7 +533,10 @@ test('loadContent collapses unchanged regions when diffEditor.hideUnchangedRegio
     ['Preferences.get', 'editor.lineHeight'],
     ['Preferences.get', 'diffEditor.maxFileSize'],
     ['Preferences.get', 'diffEditor.maxComputationTime'],
+    ['Preferences.get', 'diffEditor.renderIndicators'],
     ['Preferences.get', 'diffEditor.renderSideBySide'],
+    ['Preferences.get', 'diffEditor.wordWrap'],
+    ['Preferences.get', 'editor.wordWrap'],
   ])
   expect(result.hideUnchangedRegions).toBe(true)
   // 6 hidden + 3 context + 1 changed row + 3 context + 7 hidden

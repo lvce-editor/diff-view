@@ -130,6 +130,7 @@ const getComputedDiffVirtualDom = (state: DiffViewState): readonly VirtualDomNod
     lineNumbers,
     maxLineY,
     minLineY,
+    renderIndicators = true,
     renderModeLeft,
     renderModeRight,
     scrollBarActive,
@@ -173,6 +174,7 @@ const getComputedDiffVirtualDom = (state: DiffViewState): readonly VirtualDomNod
       searchMatchIndex,
       searchMarkers,
       lineEndingNotice,
+      renderIndicators,
     )
   }
   const revertRows = getSideBySideVisibleRevertRows(inlineChanges, hunks, minLineY, visibleLinesRight.length, hideUnchangedRegions)
@@ -194,6 +196,7 @@ const getComputedDiffVirtualDom = (state: DiffViewState): readonly VirtualDomNod
           lineNumbers: showLineNumbers,
           maxLineY,
           minLineY,
+          renderIndicators,
           searchRanges: getSearchRowRanges(searchMatches, searchMatchIndex, 'left', minLineY, maxLineY),
           tokenizedLines: tokenizedLinesLeft,
           totalLineCount: totalLineCountLeft,
@@ -215,6 +218,7 @@ const getComputedDiffVirtualDom = (state: DiffViewState): readonly VirtualDomNod
           lineNumbers: showLineNumbers,
           maxLineY,
           minLineY,
+          renderIndicators,
           revertRows,
           searchRanges: getSearchRowRanges(searchMatches, searchMatchIndex, 'right', minLineY, maxLineY),
           tokenizedLines: tokenizedLinesRight,

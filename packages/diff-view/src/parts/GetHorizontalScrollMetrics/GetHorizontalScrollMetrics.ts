@@ -67,9 +67,11 @@ interface PaneGeometry {
 }
 
 const getInlineGeometry = (state: DiffViewState): PaneGeometry => {
-  const { charWidth, contentLeft, contentRight, gutterWidthVariable, lineNumbers, width, x } = state
+  const { charWidth, contentLeft, contentRight, gutterWidthVariable, lineNumbers, renderIndicators = true, width, x } = state
   const lineNumberWidth = lineNumbers ? gutterWidthVariable * 2 + InlineGutterExtraWidth + CursorConstants.GutterPaddingWidth : 0
-  const gutterWidth = lineNumberWidth + InlineIndicatorColumnCount * charWidth
+  // Hidden indicators (diffEditor.renderIndicators: false) take no columns.
+  const indicatorWidth = renderIndicators ? InlineIndicatorColumnCount * charWidth : 0
+  const gutterWidth = lineNumberWidth + indicatorWidth
   return {
     clientLeft: x + gutterWidth,
     contentColumnCount: Math.max(getLongestLineColumnCount(contentLeft), getLongestLineColumnCount(contentRight)),

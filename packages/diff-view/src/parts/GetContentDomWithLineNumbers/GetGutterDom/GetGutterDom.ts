@@ -5,7 +5,7 @@ import * as ClassNames from '../../ClassNames/ClassNames.ts'
 import { getEmptyLineNumberDom } from '../../GetEmptyLineNumberDom/GetEmptyLineNumberDom.ts'
 import { getLineNumberDom } from '../../GetLineNumberDom/GetLineNumberDom.ts'
 
-export const getGutterDom = (visibleLines: readonly VisibleLine[], itemHeight: number): readonly VirtualDomNode[] => {
+export const getGutterDom = (visibleLines: readonly VisibleLine[], itemHeight: number, renderIndicators = true): readonly VirtualDomNode[] => {
   const children: VirtualDomNode[] = []
   let childCount = 0
   let emptyLineCount = 0
@@ -20,7 +20,7 @@ export const getGutterDom = (visibleLines: readonly VisibleLine[], itemHeight: n
       childCount++
       emptyLineCount = 0
     }
-    children.push(...getLineNumberDom(line.lineNumber, line.type))
+    children.push(...getLineNumberDom(line.lineNumber, line.type, renderIndicators))
     childCount++
   }
 

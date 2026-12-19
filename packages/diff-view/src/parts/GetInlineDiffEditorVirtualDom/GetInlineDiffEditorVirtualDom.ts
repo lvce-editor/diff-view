@@ -39,14 +39,15 @@ export const getInlineDiffEditorVirtualDom = (
   searchMatchIndex = -1,
   searchMarkers: readonly number[] = [],
   lineEndingNotice = '',
+  renderIndicators = true,
 ): readonly VirtualDomNode[] => {
   const rows = getInlineDiffRows(contentLeft, contentRight, hideUnchangedRegions)
   const visibleRows = rows.slice(minLineY, maxLineY)
   const visiblePairedTexts = getInlinePairedTexts(rows).slice(minLineY, maxLineY)
   const revertRows = getInlineRevertRows(visibleRows, hunks)
-  // The indicator column is always rendered, even without line numbers.
+  // The indicator column is rendered unless diffEditor.renderIndicators is false, even without line numbers.
   // Line numbers, indicators, rows and the horizontal scroll bar.
-  const contentChildCount = (lineNumbers ? 1 : 0) + 3
+  const contentChildCount = (lineNumbers ? 1 : 0) + (renderIndicators ? 3 : 2)
   const scrollBarActive = visibleRows.length < rows.length
   const rowsChildCount = visibleRows.length
   const buttonsDom = getDiffEditorButtonsDom('inline', showWhitespace, hideUnchangedRegions)
@@ -60,14 +61,16 @@ export const getInlineDiffEditorVirtualDom = (
         ...visibleRows.flatMap(getInlineDiffLineNumberDom),
       ]
     : []
-  const indicatorDom = [
-    {
-      childCount: visibleRows.length,
-      className: ClassNames.DiffEditorIndicators,
-      type: VirtualDomElements.Div,
-    },
-    ...visibleRows.flatMap(getInlineDiffIndicatorDom),
-  ]
+  const indicatorDom = renderIndicators
+    ? [
+        {
+          childCount: visibleRows.length,
+          className: ClassNames.DiffEditorIndicators,
+          type: VirtualDomElements.Div,
+        },
+        ...visibleRows.flatMap(getInlineDiffIndicatorDom),
+      ]
+    : []
   const scrollBarDom = scrollBarActive ? getScrollBarDom(searchMarkers) : []
   const searchHeaderDom = searchVisible ? getDiffSearchHeaderDom(searchQuery, searchMatchIndex, searchMatches.length) : []
   const searchRanges = getSearchRowRanges(searchMatches, searchMatchIndex, 'inline', minLineY, maxLineY)

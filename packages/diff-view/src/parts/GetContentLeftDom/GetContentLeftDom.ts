@@ -19,6 +19,7 @@ interface GetContentLeftDomOptions {
   readonly lineNumbers?: boolean
   readonly maxLineY?: number
   readonly minLineY?: number
+  readonly renderIndicators?: boolean
   readonly searchRanges?: readonly (readonly HighlightRange[] | undefined)[]
   readonly tokenizedLines?: readonly TokenizedLine[]
   readonly totalLineCount?: number
@@ -36,6 +37,7 @@ export const getContentLeftDom = ({
   lineNumbers = true,
   maxLineY,
   minLineY = 0,
+  renderIndicators = true,
   searchRanges,
   tokenizedLines = [],
   totalLineCount,
@@ -62,6 +64,7 @@ export const getContentLeftDom = ({
     itemHeight,
     [],
     searchRanges,
+    renderIndicators,
   )
   return [
     {

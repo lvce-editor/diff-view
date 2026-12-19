@@ -89,6 +89,8 @@ export interface DiffViewState {
   readonly modified: boolean
   readonly platform: number
   readonly providerId: string
+  // diffEditor.renderIndicators: false hides the +/- indicators in side-by-side and inline mode.
+  readonly renderIndicators: boolean
   readonly renderModeLeft: RenderMode
   readonly renderModeRight: RenderMode
   readonly resizeOffsetX: number

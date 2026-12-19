@@ -1,11 +1,13 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import { applyEditorTypography } from '../ApplyEditorTypography/ApplyEditorTypography.ts'
+import { getDiffEditorWordWrap } from '../GetDiffEditorWordWrap/GetDiffEditorWordWrap.ts'
 import { getDiffLimits } from '../GetDiffLimits/GetDiffLimits.ts'
 import { getEditorTypography } from '../GetEditorTypography/GetEditorTypography.ts'
 import { getHideUnchangedRegions } from '../GetHideUnchangedRegions/GetHideUnchangedRegions.ts'
 import { getInitialDiffMode } from '../GetInitialDiffMode/GetInitialDiffMode.ts'
 import { getInlineDiffUris } from '../GetInlineDiffUris/GetInlineDiffUris.ts'
 import { getMinLineY } from '../GetMinLineY/GetMinLineY.ts'
+import { getRenderIndicators } from '../GetRenderIndicators/GetRenderIndicators.ts'
 import { getSavedDeltaX } from '../GetSavedDeltaX/GetSavedDeltaX.ts'
 import { hasSavedScrollPosition } from '../HasSavedScrollPosition/HasSavedScrollPosition.ts'
 import { loadFileContents } from '../LoadFileContents/LoadFileContents.ts'
@@ -21,13 +23,17 @@ export const loadContent = async (state: DiffViewState, savedState: unknown): Pr
     hideUnchangedRegions,
     typography,
     { maxComputationTime, maxFileSize },
+    renderIndicators,
     renderSideBySide,
+    wordWrap,
   ] = await Promise.all([
     loadFileContents(uriLeft, uriRight),
     getHideUnchangedRegions(),
     getEditorTypography(),
     getDiffLimits(),
+    getRenderIndicators(),
     getRenderSideBySide(),
+    getDiffEditorWordWrap(),
   ])
   const typographyState = await applyEditorTypography(state, typography)
   const minLineY = getMinLineY(savedState, typographyState.itemHeight)
@@ -44,8 +50,10 @@ export const loadContent = async (state: DiffViewState, savedState: unknown): Pr
       maxComputationTime,
       maxFileSize,
       minLineY,
+      renderIndicators,
       uriLeft,
       uriRight,
+      wordWrap,
     },
     contentLeft,
     contentRight,

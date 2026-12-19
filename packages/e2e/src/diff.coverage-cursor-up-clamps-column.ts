@@ -1,8 +1,7 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-// Chromium measures Fira Code at 8px per character at the default 13px font size, while Firefox and WebKit measure
-// its exact 7.8px advance, so the cursor pixel positions below are Chromium's.
-export const skip = ['firefox', 'webkit']
+// WebKit measures Fira Code at 15px as 8.9999px instead of 9px, so the cursor pixel positions below are a fraction off there.
+export const skip = ['webkit']
 
 export const name = 'diff.coverage-cursor-up-clamps-column'
 
@@ -13,9 +12,10 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
-  // Cursor positions follow the measured character width. Fira Code at 13px is 8px wide in every browser,
-  // plus the default letter spacing of 0.5px. Earlier tests reset the font settings.
-  await Settings.update({ 'editor.fontFamily': "'Fira Code'", 'editor.fontSize': 13 })
+  // Cursor positions follow the measured character width. Fira Code at 15px is 9px wide, plus the default letter spacing
+  // of 0.5px. At 13px its 7.8px advance is rounded to 8px on Linux Chromium only, so this size keeps the positions
+  // the same across platforms. Earlier tests reset the font settings.
+  await Settings.update({ 'editor.fontFamily': "'Fira Code'", 'editor.fontSize': 15 })
   try {
     await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
     // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
@@ -23,7 +23,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
     await Command.execute('DiffView.moveCursorUp')
 
     const cursor = Locator('.EditorCursorRight')
-    await expect(cursor).toHaveCSS('left', '57.5px')
+    await expect(cursor).toHaveCSS('left', '58.5px')
     await expect(cursor).toHaveCSS('top', '0px')
   } finally {
     await Settings.update({ 'editor.fontFamily': undefined, 'editor.fontSize': undefined })

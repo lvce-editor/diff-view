@@ -8,7 +8,7 @@ const defaultHeight = 720
 
 const getLongContent = (firstLine: string): string => {
   const lines = [firstLine]
-  for (let index = 1; index < 400; index++) {
+  for (let index = 1; index < 448; index++) {
     lines.push(`shared line ${index}`)
   }
   return lines.join('\n')
@@ -27,9 +27,10 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
 
     // Height is the visible fraction of the track (track height squared over total content height, with a minimum slider size).
     // The harness cannot compare two measurements in one test, so this pins the measured value for this pinned layout;
-    // the GetScrollBarHeight unit tests cover the formula itself.
+    // the GetScrollBarHeight unit tests cover the formula itself. The 642px track and 448 rows of 20px give 642 * 642 / 8960 = 46.0004px,
+    // which every browser reports as 46px despite their different sub-pixel rounding.
     const thumb = Locator('.DiffScrollBarThumb')
-    await expect(thumb).toHaveCSS('height', '52px')
+    await expect(thumb).toHaveCSS('height', '46px')
   } finally {
     await Command.execute('Layout.handleResize', defaultWidth, defaultHeight)
   }

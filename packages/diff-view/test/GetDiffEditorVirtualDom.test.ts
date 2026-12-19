@@ -1,6 +1,5 @@
 import { expect, test } from '@jest/globals'
 import { text, VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
-import * as ActionName from '../src/parts/ActionName/ActionName.ts'
 import * as ClassNames from '../src/parts/ClassNames/ClassNames.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as DomEventListenerFunctions from '../src/parts/DomEventListenerFunctions/DomEventListenerFunctions.ts'
@@ -21,7 +20,7 @@ test('getDiffEditorVirtualDom renders left and right lines inside EditorRow wrap
 
   expect(result).toEqual([
     {
-      childCount: 4,
+      childCount: 3,
       className: `${ClassNames.Viewlet} ${ClassNames.DiffEditor} ${ClassNames.DiffEditorHorizontal}`,
       onContextMenu: DomEventListenerFunctions.HandleContextMenu,
       onWheel: DomEventListenerFunctions.HandleWheel,
@@ -143,56 +142,6 @@ test('getDiffEditorVirtualDom renders left and right lines inside EditorRow wrap
       type: VirtualDomElements.TextArea,
       value: '',
     },
-    {
-      childCount: 5,
-      className: ClassNames.DiffEditorButtons,
-      type: VirtualDomElements.Div,
-    },
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorOpenFile,
-      name: ActionName.OpenFile,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Open File',
-      type: VirtualDomElements.Button,
-    },
-    text('Open File'),
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorSwapSides,
-      name: ActionName.SwapSides,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Swap Sides',
-      type: VirtualDomElements.Button,
-    },
-    text('Swap Sides'),
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorCollapseUnchangedToggle,
-      name: ActionName.ToggleCollapseUnchangedRegions,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Collapse unchanged regions',
-      type: VirtualDomElements.Button,
-    },
-    text('Collapse unchanged regions'),
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorWhitespaceToggle,
-      name: ActionName.ToggleWhitespace,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Show whitespace',
-      type: VirtualDomElements.Button,
-    },
-    text('Show whitespace'),
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorModeToggle,
-      name: ActionName.ToggleDiffMode,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Switch to Inline diff',
-      type: VirtualDomElements.Button,
-    },
-    text('Inline'),
   ])
 })
 
@@ -210,7 +159,7 @@ test('getDiffEditorVirtualDom omits line number gutters when disabled in state',
 
   expect(result).toEqual([
     {
-      childCount: 4,
+      childCount: 3,
       className: `${ClassNames.Viewlet} ${ClassNames.DiffEditor} ${ClassNames.DiffEditorHorizontal}`,
       onContextMenu: DomEventListenerFunctions.HandleContextMenu,
       onWheel: DomEventListenerFunctions.HandleWheel,
@@ -276,56 +225,6 @@ test('getDiffEditorVirtualDom omits line number gutters when disabled in state',
       type: VirtualDomElements.TextArea,
       value: '',
     },
-    {
-      childCount: 5,
-      className: ClassNames.DiffEditorButtons,
-      type: VirtualDomElements.Div,
-    },
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorOpenFile,
-      name: ActionName.OpenFile,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Open File',
-      type: VirtualDomElements.Button,
-    },
-    text('Open File'),
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorSwapSides,
-      name: ActionName.SwapSides,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Swap Sides',
-      type: VirtualDomElements.Button,
-    },
-    text('Swap Sides'),
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorCollapseUnchangedToggle,
-      name: ActionName.ToggleCollapseUnchangedRegions,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Collapse unchanged regions',
-      type: VirtualDomElements.Button,
-    },
-    text('Collapse unchanged regions'),
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorWhitespaceToggle,
-      name: ActionName.ToggleWhitespace,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Show whitespace',
-      type: VirtualDomElements.Button,
-    },
-    text('Show whitespace'),
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorModeToggle,
-      name: ActionName.ToggleDiffMode,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Switch to Inline diff',
-      type: VirtualDomElements.Button,
-    },
-    text('Inline'),
   ])
 })
 
@@ -382,7 +281,7 @@ test('getDiffEditorVirtualDom renders search when visible', (): void => {
   })
 
   expect(result[0]).toEqual({
-    childCount: 3,
+    childCount: 2,
     className: `${ClassNames.Viewlet} ${ClassNames.DiffEditor} ${ClassNames.DiffEditorHorizontal} ${ClassNames.DiffEditorWithSearch}`,
     onContextMenu: DomEventListenerFunctions.HandleContextMenu,
     onWheel: DomEventListenerFunctions.HandleWheel,
@@ -409,20 +308,14 @@ test('getDiffEditorVirtualDom renders search when visible', (): void => {
   })
 })
 
-test('getDiffEditorVirtualDom marks the whitespace toggle active when showWhitespace is true', (): void => {
-  const result = getDiffEditorVirtualDom({
-    ...createDefaultState(),
-    showWhitespace: true,
-  })
+test('getDiffEditorVirtualDom does not render actions over the text area', (): void => {
+  const sideBySide = getDiffEditorVirtualDom(createDefaultState())
+  const inline = getDiffEditorVirtualDom({ ...createDefaultState(), diffMode: 'inline' })
 
-  expect(result).toContainEqual({
-    childCount: 1,
-    className: `${ClassNames.DiffEditorWhitespaceToggle} ${ClassNames.DiffEditorWhitespaceToggleActive}`,
-    name: ActionName.ToggleWhitespace,
-    onClick: DomEventListenerFunctions.HandleClickAction,
-    title: 'Hide whitespace',
-    type: VirtualDomElements.Button,
-  })
+  for (const dom of [sideBySide, inline]) {
+    expect(dom.some((node) => node.type === VirtualDomElements.Button && node.onClick === DomEventListenerFunctions.HandleClickAction)).toBe(false)
+    expect(dom.some((node) => node.className?.includes(ClassNames.DiffEditorActions))).toBe(false)
+  }
 })
 
 test('getDiffEditorVirtualDom renders image panes when render mode is image', (): void => {
@@ -440,7 +333,7 @@ test('getDiffEditorVirtualDom renders image panes when render mode is image', ()
 
   expect(result).toEqual([
     {
-      childCount: 4,
+      childCount: 3,
       className: `${ClassNames.Viewlet} ${ClassNames.DiffEditor} ${ClassNames.DiffEditorHorizontal}`,
       onContextMenu: DomEventListenerFunctions.HandleContextMenu,
       onWheel: DomEventListenerFunctions.HandleWheel,
@@ -510,56 +403,6 @@ test('getDiffEditorVirtualDom renders image panes when render mode is image', ()
       type: VirtualDomElements.TextArea,
       value: '',
     },
-    {
-      childCount: 5,
-      className: ClassNames.DiffEditorButtons,
-      type: VirtualDomElements.Div,
-    },
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorOpenFile,
-      name: ActionName.OpenFile,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Open File',
-      type: VirtualDomElements.Button,
-    },
-    text('Open File'),
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorSwapSides,
-      name: ActionName.SwapSides,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Swap Sides',
-      type: VirtualDomElements.Button,
-    },
-    text('Swap Sides'),
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorCollapseUnchangedToggle,
-      name: ActionName.ToggleCollapseUnchangedRegions,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Collapse unchanged regions',
-      type: VirtualDomElements.Button,
-    },
-    text('Collapse unchanged regions'),
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorWhitespaceToggle,
-      name: ActionName.ToggleWhitespace,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Show whitespace',
-      type: VirtualDomElements.Button,
-    },
-    text('Show whitespace'),
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorModeToggle,
-      name: ActionName.ToggleDiffMode,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Switch to Inline diff',
-      type: VirtualDomElements.Button,
-    },
-    text('Inline'),
   ])
 })
 
@@ -578,7 +421,7 @@ test('getDiffEditorVirtualDom only renders existing gutter numbers for an empty 
 
   expect(result.slice(0, 11)).toEqual([
     {
-      childCount: 4,
+      childCount: 3,
       className: `${ClassNames.Viewlet} ${ClassNames.DiffEditor} ${ClassNames.DiffEditorHorizontal}`,
       onContextMenu: DomEventListenerFunctions.HandleContextMenu,
       onWheel: DomEventListenerFunctions.HandleWheel,
@@ -639,7 +482,7 @@ test('getDiffEditorVirtualDom renders pane errors without crashing', (): void =>
 
   expect(result).toEqual([
     {
-      childCount: 4,
+      childCount: 3,
       className: `${ClassNames.Viewlet} ${ClassNames.DiffEditor} ${ClassNames.DiffEditorHorizontal}`,
       onContextMenu: DomEventListenerFunctions.HandleContextMenu,
       onWheel: DomEventListenerFunctions.HandleWheel,
@@ -710,56 +553,6 @@ test('getDiffEditorVirtualDom renders pane errors without crashing', (): void =>
       type: VirtualDomElements.Div,
     },
     text('    at read missing file'),
-    {
-      childCount: 5,
-      className: ClassNames.DiffEditorButtons,
-      type: VirtualDomElements.Div,
-    },
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorOpenFile,
-      name: ActionName.OpenFile,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Open File',
-      type: VirtualDomElements.Button,
-    },
-    text('Open File'),
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorSwapSides,
-      name: ActionName.SwapSides,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Swap Sides',
-      type: VirtualDomElements.Button,
-    },
-    text('Swap Sides'),
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorCollapseUnchangedToggle,
-      name: ActionName.ToggleCollapseUnchangedRegions,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Collapse unchanged regions',
-      type: VirtualDomElements.Button,
-    },
-    text('Collapse unchanged regions'),
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorWhitespaceToggle,
-      name: ActionName.ToggleWhitespace,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Show whitespace',
-      type: VirtualDomElements.Button,
-    },
-    text('Show whitespace'),
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorModeToggle,
-      name: ActionName.ToggleDiffMode,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Switch to Inline diff',
-      type: VirtualDomElements.Button,
-    },
-    text('Inline'),
   ])
 })
 
@@ -779,7 +572,7 @@ test('getDiffEditorVirtualDom renders inline mode as a single combined diff pane
 
   expect(result).toEqual([
     {
-      childCount: 2,
+      childCount: 1,
       className: `${ClassNames.Viewlet} ${ClassNames.DiffEditor} ${ClassNames.InlineDiffEditor}`,
       onContextMenu: DomEventListenerFunctions.HandleContextMenu,
       onWheel: DomEventListenerFunctions.HandleWheel,
@@ -943,56 +736,6 @@ test('getDiffEditorVirtualDom renders inline mode as a single combined diff pane
     },
     text('shared'),
     ...getHorizontalScrollBarDom('right'),
-    {
-      childCount: 5,
-      className: ClassNames.DiffEditorButtons,
-      type: VirtualDomElements.Div,
-    },
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorOpenFile,
-      name: ActionName.OpenFile,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Open File',
-      type: VirtualDomElements.Button,
-    },
-    text('Open File'),
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorSwapSides,
-      name: ActionName.SwapSides,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Swap Sides',
-      type: VirtualDomElements.Button,
-    },
-    text('Swap Sides'),
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorCollapseUnchangedToggle,
-      name: ActionName.ToggleCollapseUnchangedRegions,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Collapse unchanged regions',
-      type: VirtualDomElements.Button,
-    },
-    text('Collapse unchanged regions'),
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorWhitespaceToggle,
-      name: ActionName.ToggleWhitespace,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Show whitespace',
-      type: VirtualDomElements.Button,
-    },
-    text('Show whitespace'),
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorModeToggle,
-      name: ActionName.ToggleDiffMode,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Switch to Side by side diff',
-      type: VirtualDomElements.Button,
-    },
-    text('Side by side'),
   ])
 })
 
@@ -1041,7 +784,7 @@ test('getDiffEditorVirtualDom renders a horizontal sash for vertical layout', ()
   })
 
   expect(result[0]).toEqual({
-    childCount: 4,
+    childCount: 3,
     className: `${ClassNames.Viewlet} ${ClassNames.DiffEditor} ${ClassNames.DiffEditorVertical}`,
     onContextMenu: DomEventListenerFunctions.HandleContextMenu,
     onWheel: DomEventListenerFunctions.HandleWheel,

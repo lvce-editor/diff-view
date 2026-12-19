@@ -19,20 +19,20 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 
-  const toggle = Locator('.DiffEditorCollapseUnchangedToggle')
-  const activeToggle = Locator('.DiffEditorCollapseUnchangedToggleActive')
+  const toggle = Locator('.EditorGroupHeader .DiffEditorActions .DiffEditorCollapseUnchangedToggle')
+  const activeToggle = Locator('.EditorGroupHeader .DiffEditorActions .DiffEditorCollapseUnchangedToggleActive')
   const hiddenBars = Locator('.DiffEditorContentRight .DiffEditorHiddenLines')
   const firstRightRow = Locator('.DiffEditorContentRight .EditorRow').nth(0)
   const firstRightLineNumber = Locator('.DiffEditorContentRight .DiffEditorLineNumber').nth(0)
 
   await expect(hiddenBars).toHaveCount(0)
   await expect(activeToggle).toHaveCount(0)
-  await expect(toggle).toHaveText('Collapse unchanged regions')
+  await expect(toggle).toHaveAttribute('title', 'Collapse unchanged regions')
 
   // Same action the toolbar button dispatches.
   await Command.execute('DiffView.handleClickAction', 'toggleCollapseUnchangedRegions')
   await expect(activeToggle).toHaveCount(1)
-  await expect(toggle).toHaveText('Show unchanged regions')
+  await expect(toggle).toHaveAttribute('title', 'Show unchanged regions')
   await expect(hiddenBars).toHaveCount(2)
   await expect(firstRightRow).toHaveText('16 hidden lines')
 

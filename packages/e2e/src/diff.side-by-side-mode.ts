@@ -24,10 +24,10 @@ shared`,
   const diffEditorHorizontal = Locator('.DiffEditorHorizontal')
   const contentLeftRows = Locator('.DiffEditorContentLeft .DiffEditorRows')
   const contentRightRows = Locator('.DiffEditorContentRight .DiffEditorRows')
-  const modeToggle = Locator('.DiffEditorModeToggle')
+  const modeToggle = Locator('.EditorGroupHeader .DiffEditorActions .DiffEditorModeToggle')
 
   await expect(diffEditorHorizontal).toBeVisible()
   await expect(contentLeftRows).toContainText('before')
   await expect(contentRightRows).toContainText('after')
-  await expect(modeToggle).toHaveText('Inline')
+  await expect(modeToggle).toHaveAttribute('title', 'Switch to Inline diff')
 }

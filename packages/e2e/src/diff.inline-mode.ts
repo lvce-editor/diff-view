@@ -25,10 +25,10 @@ shared`,
 
   const inlineDiffEditor = Locator('.InlineDiffEditor')
   const inlineDiffEditorRows = Locator('.InlineDiffEditor .DiffEditorRows')
-  const modeToggle = Locator('.DiffEditorModeToggle')
+  const modeToggle = Locator('.EditorGroupHeader .DiffEditorActions .DiffEditorModeToggle')
 
   await expect(inlineDiffEditor).toBeVisible()
   await expect(inlineDiffEditorRows).toContainText('before')
   await expect(inlineDiffEditorRows).toContainText('after')
-  await expect(modeToggle).toHaveText('Side by side')
+  await expect(modeToggle).toHaveAttribute('title', 'Switch to Side by side diff')
 }

@@ -13,6 +13,11 @@ import { getSearchMatches } from '../GetSearchMatches/GetSearchMatches.ts'
 import { getSearchScrollBarMarkers, getSearchScrollBarMarkerTop } from '../GetSearchScrollBarMarkers/GetSearchScrollBarMarkers.ts'
 import * as ScrollBarConstants from '../ScrollBarConstants/ScrollBarConstants.ts'
 
+const getIconMaskUrl = (path: string): string => {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill-rule="evenodd" d="${path}"/></svg>`
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`
+}
+
 const getEmptyLineNumberHeights = (visibleLines: readonly VisibleLine[], itemHeight: number): readonly number[] => {
   const heights: number[] = []
   let emptyLineCount = 0
@@ -289,45 +294,28 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   outline: 1px solid var(--DiffSearchMatchCurrentBorder);
 }
 
-.DiffEditorButtons {
-  align-items: center;
-  display: inline-flex;
-  gap: 8px;
-  position: absolute;
-  right: 14px;
-  top: 8px;
-  z-index: 2;
-}
-
-.DiffEditorCollapseUnchangedToggle,
-.DiffEditorModeToggle,
-.DiffEditorOpenFile,
-.DiffEditorSwapSides,
-.DiffEditorWhitespaceToggle {
-  align-items: center;
-  background: var(--DiffButtonBackground);
-  border: 1px solid var(--DiffButtonBorder);
-  border-radius: 4px;
-  color: var(--DiffButtonForeground);
-  cursor: pointer;
-  display: inline-flex;
-  font: 12px system-ui, sans-serif;
-  height: 28px;
-  padding: 0 10px;
-}
-
-.DiffEditorCollapseUnchangedToggle:hover,
-.DiffEditorModeToggle:hover,
-.DiffEditorOpenFile:hover,
-.DiffEditorSwapSides:hover,
-.DiffEditorWhitespaceToggle:hover {
-  background: var(--DiffButtonHoverBackground);
+.DiffEditorActions {
+  gap: 2px;
+  padding: 0 4px;
 }
 
 .DiffEditorCollapseUnchangedToggleActive,
 .DiffEditorWhitespaceToggleActive {
   background: var(--DiffButtonActiveBackground);
-  border-color: var(--DiffButtonActiveBorder);
+  outline: 1px solid var(--DiffButtonActiveBorder);
+  outline-offset: -1px;
+}
+
+.DiffEditorIconInline {
+  mask-image: ${getIconMaskUrl('M2 2h12v12H2zm1 1v10h10V3zm1 1h8v1H4zm0 3h8v1H4zm0 3h8v1H4z')};
+}
+
+.DiffEditorIconSwapSides {
+  mask-image: ${getIconMaskUrl('M2 5h9.3L9.6 3.3l.7-.7L13.2 5.5l-2.9 2.9-.7-.7L11.3 6H2zm12 6H4.7l1.7 1.7-.7.7-2.9-2.9 2.9-2.9.7.7L4.7 10H14z')};
+}
+
+.DiffEditorIconWhitespace {
+  mask-image: ${getIconMaskUrl('M6.5 2a3.5 3.5 0 0 0 0 7H7v5h1V3h2v11h1V3h2V2z')};
 }
 
 .DiffEditorHorizontal {

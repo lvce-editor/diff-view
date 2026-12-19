@@ -56,6 +56,7 @@ import {
 import { withModifiedStatus } from '../NotifyModifiedStatus/NotifyModifiedStatus.ts'
 import { openFile } from '../OpenFile/OpenFile.ts'
 import { render2 } from '../Render2/Render2.ts'
+import { renderActions2 } from '../RenderActions/RenderActions.ts'
 import { renderEventListeners } from '../RenderEventListeners/RenderEventListeners.ts'
 import { revertBlock, revertSelectedRanges } from '../RevertBlock/RevertBlock.ts'
 import { save } from '../Save/Save.ts'
@@ -133,6 +134,7 @@ export const commandMap = {
   'DiffView.moveCursorUp': wrapCommand(moveCursorUp),
   'DiffView.openFile': wrapCommand(openFile),
   'DiffView.render2': render2,
+  'DiffView.renderActions2': renderActions2,
   'DiffView.renderEventListeners': renderEventListeners,
   'DiffView.resize': wrapCommand(handleResize),
   'DiffView.revertBlock': wrapCommand(withModifiedStatus(revertBlock)),

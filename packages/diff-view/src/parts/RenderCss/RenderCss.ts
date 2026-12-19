@@ -373,6 +373,21 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   width: calc(${gutterWidth} * 2 + ${inlineGutterExtraWidth}px);
 }
 
+.InlineDiffEditor .DiffEditorLineNumberRow {
+  display: flex;
+  padding: 0;
+}
+
+.DiffEditorLineNumberColumn {
+  box-sizing: border-box;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0 6px;
+  text-align: right;
+  white-space: pre;
+}
+
 .DiffEditorIndicators {
   background: var(--DiffGutterBackground);
   border-right: 1px solid var(--DiffSeparatorColor);

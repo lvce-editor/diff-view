@@ -10,25 +10,36 @@ import { getSavedDeltaX } from '../GetSavedDeltaX/GetSavedDeltaX.ts'
 import { hasSavedScrollPosition } from '../HasSavedScrollPosition/HasSavedScrollPosition.ts'
 import { loadFileContents } from '../LoadFileContents/LoadFileContents.ts'
 import { reloadContent } from '../ReloadContent/ReloadContent.ts'
+import { getRenderSideBySide } from '../RenderSideBySide/RenderSideBySide.ts'
 import { revealFirstChange } from '../RevealFirstChange/RevealFirstChange.ts'
 
 export const loadContent = async (state: DiffViewState, savedState: unknown): Promise<DiffViewState> => {
-  const { diffMode, uri, width } = state
+  const { diffMode, diffModeExplicit, uri, width } = state
   const [uriLeft, uriRight] = getInlineDiffUris(uri)
   const [
     { contentLeft, contentRight, errorLeftCodeFrame, errorLeftMessage, errorLeftStack, errorRightCodeFrame, errorRightMessage, errorRightStack },
     hideUnchangedRegions,
     typography,
     { maxComputationTime, maxFileSize },
-  ] = await Promise.all([loadFileContents(uriLeft, uriRight), getHideUnchangedRegions(), getEditorTypography(), getDiffLimits()])
+    renderSideBySide,
+  ] = await Promise.all([
+    loadFileContents(uriLeft, uriRight),
+    getHideUnchangedRegions(),
+    getEditorTypography(),
+    getDiffLimits(),
+    getRenderSideBySide(),
+  ])
   const typographyState = await applyEditorTypography(state, typography)
   const minLineY = getMinLineY(savedState, typographyState.itemHeight)
-  const initialDiffMode = getInitialDiffMode(uri, width, diffMode)
+  // diffEditor.renderSideBySide: false always opens inline, and resizing keeps it inline like an explicit choice.
+  // Otherwise a diff:// view opens side by side unless the editor is too narrow.
+  const initialDiffMode = renderSideBySide ? getInitialDiffMode(uri, width, diffMode) : 'inline'
   const loadedState = await reloadContent(
     {
       ...typographyState,
       ...getSavedDeltaX(savedState),
       diffMode: initialDiffMode,
+      diffModeExplicit: diffModeExplicit || !renderSideBySide,
       hideUnchangedRegions,
       maxComputationTime,
       maxFileSize,

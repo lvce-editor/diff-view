@@ -462,11 +462,47 @@ test.each([
   expect(result.diffMode).toBe(expectedDiffMode)
 })
 
+test.each([
+  [undefined, 'side-by-side', false],
+  [true, 'side-by-side', false],
+  [false, 'inline', true],
+] as const)(
+  'loadContent opens a wide diff with diffEditor.renderSideBySide %p in %s mode',
+  async (renderSideBySide, expectedDiffMode, expectedDiffModeExplicit): Promise<void> => {
+    using _rendererWorkerRpc = RendererWorker.registerMockRpc({
+      'Preferences.get': async (key: string): Promise<unknown> => (key === 'diffEditor.renderSideBySide' ? renderSideBySide : undefined),
+    })
+    using _fileSystemWorkerRpc = FileSystemWorker.registerMockRpc({
+      'FileSystem.readFile': async (): Promise<string> => 'after-content',
+    })
+    using _diffWorkerRpc = DiffWorker.registerMockRpc({
+      'Diff.diffInline': async (): Promise<readonly unknown[]> => [
+        { leftIndex: 0, rightIndex: 0, type: 2 },
+        { leftIndex: 0, rightIndex: 0, type: 1 },
+      ],
+    })
+
+    const state = {
+      ...createDefaultState(),
+      height: 60,
+      itemHeight: 20,
+      minimumSliderSize: 30,
+      uri: 'diff://data://before-content<->/tmp/after.txt',
+      width: 1600,
+    }
+
+    const result = await loadContent(state, undefined)
+
+    expect(result.diffMode).toBe(expectedDiffMode)
+    expect(result.diffModeExplicit).toBe(expectedDiffModeExplicit)
+  },
+)
+
 test('loadContent collapses unchanged regions when diffEditor.hideUnchangedRegions.enabled is set', async (): Promise<void> => {
   const before = Array.from({ length: 20 }, (_, index) => `line ${index + 1}`)
   const after = before.map((line, index) => (index === 9 ? 'changed' : line))
   using rendererWorkerRpc = RendererWorker.registerMockRpc({
-    'Preferences.get': async (key: string): Promise<boolean> => key === 'diffEditor.hideUnchangedRegions.enabled',
+    'Preferences.get': async (key: string): Promise<boolean | undefined> => (key === 'diffEditor.hideUnchangedRegions.enabled' ? true : undefined),
   })
   using _fileSystemWorkerRpc = FileSystemWorker.registerMockRpc({
     'FileSystem.readFile': async (): Promise<string> => after.join('\n'),
@@ -497,6 +533,7 @@ test('loadContent collapses unchanged regions when diffEditor.hideUnchangedRegio
     ['Preferences.get', 'editor.lineHeight'],
     ['Preferences.get', 'diffEditor.maxFileSize'],
     ['Preferences.get', 'diffEditor.maxComputationTime'],
+    ['Preferences.get', 'diffEditor.renderSideBySide'],
   ])
   expect(result.hideUnchangedRegions).toBe(true)
   // 6 hidden + 3 context + 1 changed row + 3 context + 7 hidden

@@ -65,6 +65,7 @@ import { selectDiffMode } from '../SelectDiffMode/SelectDiffMode.ts'
 import { setCursorPosition } from '../SetCursorPosition/SetCursorPosition.ts'
 import { setFontFamily } from '../SetFontFamily/SetFontFamily.ts'
 import { setLayout } from '../SetLayout/SetLayout.ts'
+import { setWordWrap } from '../SetWordWrap/SetWordWrap.ts'
 import { showSearch } from '../ShowSearch/ShowSearch.ts'
 import { stageBlock, stageSelectedRanges } from '../StageBlock/StageBlock.ts'
 import { swapSides } from '../SwapSides/SwapSides.ts'
@@ -145,6 +146,7 @@ export const commandMap = {
   'DiffView.setDiffMode': wrapCommand(selectDiffMode),
   'DiffView.setFontFamily': wrapCommand(setFontFamily),
   'DiffView.setLayout': wrapCommand(setLayout),
+  'DiffView.setWordWrap': wrapCommand(setWordWrap),
   'DiffView.showSearch': wrapCommand(showSearch),
   'DiffView.stageBlock': wrapCommand(stageBlock),
   'DiffView.stageSelectedRanges': wrapCommand(stageSelectedRanges),

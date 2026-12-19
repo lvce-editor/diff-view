@@ -24,8 +24,12 @@ const getIndicatorText = (type: VisibleLine['type']): string | undefined => {
   return undefined
 }
 
-export const getLineNumberDom = (lineNumber: number, type: VisibleLine['type'] = VisibleLineType.Normal): readonly VirtualDomNode[] => {
-  const indicatorText = lineNumber === -1 ? undefined : getIndicatorText(type)
+export const getLineNumberDom = (
+  lineNumber: number,
+  type: VisibleLine['type'] = VisibleLineType.Normal,
+  renderIndicators = true,
+): readonly VirtualDomNode[] => {
+  const indicatorText = lineNumber === -1 || !renderIndicators ? undefined : getIndicatorText(type)
 
   if (indicatorText === undefined) {
     return [

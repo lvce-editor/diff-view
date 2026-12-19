@@ -38,6 +38,25 @@ const isHorizontalScrollCssEqual = (oldState: DiffViewState, newState: DiffViewS
   )
 }
 
+// Wrapped row heights and the wrapped cursor position depend on the row text and the pane widths.
+const isWordWrapCssEqual = (oldState: DiffViewState, newState: DiffViewState): boolean => {
+  if (!oldState.wordWrap && !newState.wordWrap) {
+    return true
+  }
+  return (
+    oldState.wordWrap === newState.wordWrap &&
+    oldState.contentLeft === newState.contentLeft &&
+    oldState.contentRight === newState.contentRight &&
+    oldState.hideUnchangedRegions === newState.hideUnchangedRegions &&
+    oldState.inlineChanges === newState.inlineChanges &&
+    oldState.lineNumbers === newState.lineNumbers &&
+    oldState.renderIndicators === newState.renderIndicators &&
+    oldState.visibleLinesLeft === newState.visibleLinesLeft &&
+    oldState.visibleLinesRight === newState.visibleLinesRight &&
+    oldState.width === newState.width
+  )
+}
+
 export const isEqual = (oldState: DiffViewState, newState: DiffViewState): boolean => {
   return (
     oldState.charWidth === newState.charWidth &&
@@ -63,6 +82,7 @@ export const isEqual = (oldState: DiffViewState, newState: DiffViewState): boole
     oldState.scrollBarHeight === newState.scrollBarHeight &&
     isSearchMarkerCssEqual(oldState, newState) &&
     oldState.totalLineCount === newState.totalLineCount &&
+    isWordWrapCssEqual(oldState, newState) &&
     getDiffRowMap(oldState).right.documentToDisplay[oldState.rightEditor.cursorRowIndex] ===
       getDiffRowMap(newState).right.documentToDisplay[newState.rightEditor.cursorRowIndex]
   )

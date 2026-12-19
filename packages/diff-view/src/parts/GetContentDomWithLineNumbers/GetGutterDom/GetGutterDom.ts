@@ -4,15 +4,24 @@ import type { VisibleLine } from '../../VisibleLine/VisibleLine.ts'
 import * as ClassNames from '../../ClassNames/ClassNames.ts'
 import { getEmptyLineNumberDom } from '../../GetEmptyLineNumberDom/GetEmptyLineNumberDom.ts'
 import { getLineNumberDom } from '../../GetLineNumberDom/GetLineNumberDom.ts'
+import { getRowLinesClassName } from '../../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
+import { mergeClassNames } from '../../MergeClassNames/MergeClassNames.ts'
 
-export const getGutterDom = (visibleLines: readonly VisibleLine[], itemHeight: number): readonly VirtualDomNode[] => {
+// rowLineCounts holds the visual line counts of wrapped rows; it is empty without word wrap.
+export const getGutterDom = (
+  visibleLines: readonly VisibleLine[],
+  itemHeight: number,
+  renderIndicators = true,
+  rowLineCounts: readonly number[] = [],
+): readonly VirtualDomNode[] => {
   const children: VirtualDomNode[] = []
   let childCount = 0
   let emptyLineCount = 0
 
-  for (const line of visibleLines) {
+  for (const [index, line] of visibleLines.entries()) {
+    const lineCount = rowLineCounts[index] ?? 1
     if (line.lineNumber === -1) {
-      emptyLineCount++
+      emptyLineCount += lineCount
       continue
     }
     if (emptyLineCount > 0) {
@@ -20,7 +29,8 @@ export const getGutterDom = (visibleLines: readonly VisibleLine[], itemHeight: n
       childCount++
       emptyLineCount = 0
     }
-    children.push(...getLineNumberDom(line.lineNumber, line.type))
+    const [lineNumberNode, ...lineNumberChildren] = getLineNumberDom(line.lineNumber, line.type, renderIndicators)
+    children.push({ ...lineNumberNode, className: mergeClassNames(lineNumberNode.className, getRowLinesClassName(lineCount)) }, ...lineNumberChildren)
     childCount++
   }
 

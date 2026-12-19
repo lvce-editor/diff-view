@@ -37,6 +37,7 @@ export const DiffEditorHorizontalScrollBarThumb = 'DiffEditorHorizontalScrollBar
 export const DiffEditorSelections = 'DiffEditorSelections'
 export const DiffEditorVertical = 'DiffEditorVertical'
 export const DiffEditorWithSearch = 'DiffEditorWithSearch'
+export const DiffEditorWordWrap = 'DiffEditorWordWrap'
 export const DiffLineEndingNotice = 'DiffLineEndingNotice'
 export const DiffComputationNotice = 'DiffComputationNotice'
 export const DiffComputationNoticeMessage = 'DiffComputationNoticeMessage'

@@ -3,6 +3,7 @@ import { getResponsiveDiffMode } from '../GetInitialDiffMode/GetInitialDiffMode.
 import { getNextPaneSizes } from '../GetNextPaneSizes/GetNextPaneSizes.ts'
 import { getScrollState } from '../GetScrollState/GetScrollState.ts'
 import { getVisibleLinesState } from '../GetVisibleLinesState/GetVisibleLinesState.ts'
+import { getScrollLineCount } from '../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
 import { setDiffMode } from '../SetDiffMode/SetDiffMode.ts'
 
 interface Dimensions {
@@ -17,7 +18,13 @@ export const handleResize = (state: DiffViewState, { height, width }: Readonly<D
   }
 
   const { leftWidth, rightWidth } = getNextPaneSizes(state, state.layout, width, height)
-  const scrollState = getScrollState(height, state.itemHeight, state.totalLineCount, state.minimumSliderSize, state.deltaY)
+  const scrollState = getScrollState(
+    height,
+    state.itemHeight,
+    getScrollLineCount({ ...state, height, leftWidth, rightWidth, width }),
+    state.minimumSliderSize,
+    state.deltaY,
+  )
 
   const nextState = {
     ...state,

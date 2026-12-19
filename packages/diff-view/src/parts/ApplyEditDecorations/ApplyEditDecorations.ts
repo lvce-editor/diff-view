@@ -3,6 +3,7 @@ import type { EditDecorations } from '../GetEditDecorations/GetEditDecorations.t
 import { getScrollBarBackgroundImage } from '../GetScrollBarBackgroundImage/GetScrollBarBackgroundImage.ts'
 import { getScrollState } from '../GetScrollState/GetScrollState.ts'
 import { getVisibleLinesState } from '../GetVisibleLinesState/GetVisibleLinesState.ts'
+import { getScrollLineCount } from '../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
 
 const isSameEdit = (latest: DiffViewState, edited: DiffViewState): boolean => {
   return (
@@ -23,8 +24,7 @@ export const applyEditDecorations = (latest: DiffViewState, edited: DiffViewStat
     return latest
   }
   const { inlineChanges, totalLineCount } = decorations
-  const scrollState = getScrollState(latest.height, latest.itemHeight, totalLineCount, latest.minimumSliderSize, latest.deltaY)
-  const nextState: DiffViewState = {
+  const decoratedState: DiffViewState = {
     ...latest,
     inlineChanges,
     languageIdLeft: decorations.languageIdLeft || latest.languageIdLeft,
@@ -33,7 +33,10 @@ export const applyEditDecorations = (latest: DiffViewState, edited: DiffViewStat
     tokenizedLinesLeft: decorations.tokenizedLinesLeft,
     tokenizedLinesRight: decorations.tokenizedLinesRight,
     totalLineCount,
-    ...scrollState,
+  }
+  const nextState: DiffViewState = {
+    ...decoratedState,
+    ...getScrollState(latest.height, latest.itemHeight, getScrollLineCount(decoratedState, totalLineCount), latest.minimumSliderSize, latest.deltaY),
   }
   return {
     ...nextState,

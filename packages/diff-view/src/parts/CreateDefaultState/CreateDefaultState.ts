@@ -69,6 +69,7 @@ export const createDefaultState = (): DiffViewState => ({
   modified: false,
   platform: 0,
   providerId: '',
+  renderIndicators: true,
   renderModeLeft: 'text',
   renderModeRight: 'text',
   resizeOffsetX: 0,

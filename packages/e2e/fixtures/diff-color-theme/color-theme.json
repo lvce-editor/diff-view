@@ -1,0 +1,9 @@
+{
+  "type": "dark",
+  "colors": {
+    "MainBackground": "#1e2324",
+    "DiffEditorInsertedLineBackground": "rgb(10, 120, 30)",
+    "DiffEditorRemovedLineBackground": "rgb(140, 20, 30)",
+    "DiffEditorDiagonalFill": "rgb(200, 100, 0)"
+  }
+}

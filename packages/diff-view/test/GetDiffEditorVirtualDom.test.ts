@@ -860,18 +860,38 @@ test('getDiffEditorVirtualDom renders inline mode as a single combined diff pane
       type: VirtualDomElements.Div,
     },
     text('same'),
+    // Paired deleted and inserted rows highlight their changed characters, like the side-by-side panes.
     {
-      childCount: 1,
+      childCount: 4,
       className: ClassNames.EditorRowDeletion,
       type: VirtualDomElements.Div,
     },
-    text('before'),
     {
       childCount: 1,
+      className: `${ClassNames.DiffTokenChanged} ${ClassNames.DiffTokenRemoved}`,
+      type: VirtualDomElements.Span,
+    },
+    text('be'),
+    text('f'),
+    {
+      childCount: 1,
+      className: `${ClassNames.DiffTokenChanged} ${ClassNames.DiffTokenRemoved}`,
+      type: VirtualDomElements.Span,
+    },
+    text('or'),
+    text('e'),
+    {
+      childCount: 2,
       className: ClassNames.EditorRowInsertion,
       type: VirtualDomElements.Div,
     },
-    text('after'),
+    {
+      childCount: 1,
+      className: `${ClassNames.DiffTokenChanged} ${ClassNames.DiffTokenInserted}`,
+      type: VirtualDomElements.Span,
+    },
+    text('aft'),
+    text('er'),
     {
       childCount: 1,
       className: ClassNames.EditorRow,
@@ -951,8 +971,17 @@ test('getDiffEditorVirtualDom renders syntax highlighting in inline mode', (): v
     className: 'Token YamlPropertyName',
     type: VirtualDomElements.Span,
   })
-  expect(result).toContainEqual(text('Before'))
-  expect(result).toContainEqual(text('After'))
+  expect(result).toContainEqual({
+    childCount: 1,
+    className: 'Token YamlPropertyValueString DiffToken--changed DiffToken--removed',
+    type: VirtualDomElements.Span,
+  })
+  expect(result).toContainEqual({
+    childCount: 1,
+    className: 'Token YamlPropertyValueString DiffToken--changed DiffToken--inserted',
+    type: VirtualDomElements.Span,
+  })
+  expect(result).toContainEqual(text('name'))
 })
 
 test('getDiffEditorVirtualDom renders a horizontal sash for vertical layout', (): void => {

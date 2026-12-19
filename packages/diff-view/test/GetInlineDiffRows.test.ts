@@ -1,4 +1,5 @@
 import { expect, test } from '@jest/globals'
+import type { InlineDiffRow } from '../src/parts/GetInlineDiffRows/GetInlineDiffRows.ts'
 import { findLookAheadMatch } from '../src/parts/FindLookAheadMatch/FindLookAheadMatch.ts'
 import { getContextRow } from '../src/parts/GetContextRow/GetContextRow.ts'
 import { getDeletionRow } from '../src/parts/GetDeletionRow/GetDeletionRow.ts'
@@ -235,5 +236,58 @@ test('getInlineDiffRows inserts decorator rows for merge conflict markers', (): 
       text: '>>>>>>> branch',
       type: InlineDiffRowType.Context,
     },
+  ])
+})
+
+const summarizeRows = (rows: readonly InlineDiffRow[]): readonly (readonly [InlineDiffRowType, number | null, number | null, string])[] => {
+  return rows.map((row) => [row.type, row.lineNumberLeft, row.lineNumberRight, row.text])
+}
+
+test('getInlineDiffRows shows all deletions before insertions for a 5 line replacement', (): void => {
+  const rows = getInlineDiffRows('a\no1\no2\no3\no4\no5\nz', 'a\nn1\nn2\nn3\nn4\nn5\nz')
+  expect(summarizeRows(rows)).toEqual([
+    [InlineDiffRowType.Context, 1, 1, 'a'],
+    [InlineDiffRowType.Deletion, 2, null, 'o1'],
+    [InlineDiffRowType.Deletion, 3, null, 'o2'],
+    [InlineDiffRowType.Deletion, 4, null, 'o3'],
+    [InlineDiffRowType.Deletion, 5, null, 'o4'],
+    [InlineDiffRowType.Deletion, 6, null, 'o5'],
+    [InlineDiffRowType.Insertion, null, 2, 'n1'],
+    [InlineDiffRowType.Insertion, null, 3, 'n2'],
+    [InlineDiffRowType.Insertion, null, 4, 'n3'],
+    [InlineDiffRowType.Insertion, null, 5, 'n4'],
+    [InlineDiffRowType.Insertion, null, 6, 'n5'],
+    [InlineDiffRowType.Context, 7, 7, 'z'],
+  ])
+})
+
+test('getInlineDiffRows orders deletions before insertions separately for each replaced block', (): void => {
+  const rows = getInlineDiffRows('a\no1\no2\nb\np1\nc', 'a\nn1\nn2\nb\nq1\nc')
+  expect(summarizeRows(rows)).toEqual([
+    [InlineDiffRowType.Context, 1, 1, 'a'],
+    [InlineDiffRowType.Deletion, 2, null, 'o1'],
+    [InlineDiffRowType.Deletion, 3, null, 'o2'],
+    [InlineDiffRowType.Insertion, null, 2, 'n1'],
+    [InlineDiffRowType.Insertion, null, 3, 'n2'],
+    [InlineDiffRowType.Context, 4, 4, 'b'],
+    [InlineDiffRowType.Deletion, 5, null, 'p1'],
+    [InlineDiffRowType.Insertion, null, 5, 'q1'],
+    [InlineDiffRowType.Context, 6, 6, 'c'],
+  ])
+})
+
+test('getInlineDiffRows orders deletions before insertions for an uneven replacement of 3 deleted and 5 inserted lines', (): void => {
+  const rows = getInlineDiffRows('a\no1\no2\no3\nz', 'a\nn1\nn2\nn3\nn4\nn5\nz')
+  expect(summarizeRows(rows)).toEqual([
+    [InlineDiffRowType.Context, 1, 1, 'a'],
+    [InlineDiffRowType.Deletion, 2, null, 'o1'],
+    [InlineDiffRowType.Deletion, 3, null, 'o2'],
+    [InlineDiffRowType.Deletion, 4, null, 'o3'],
+    [InlineDiffRowType.Insertion, null, 2, 'n1'],
+    [InlineDiffRowType.Insertion, null, 3, 'n2'],
+    [InlineDiffRowType.Insertion, null, 4, 'n3'],
+    [InlineDiffRowType.Insertion, null, 5, 'n4'],
+    [InlineDiffRowType.Insertion, null, 6, 'n5'],
+    [InlineDiffRowType.Context, 5, 7, 'z'],
   ])
 })

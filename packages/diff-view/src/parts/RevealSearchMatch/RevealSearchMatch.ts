@@ -2,6 +2,7 @@ import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import type { SearchMatch } from '../SearchMatch/SearchMatch.ts'
 import { getScrollState } from '../GetScrollState/GetScrollState.ts'
 import { getVisibleLinesState } from '../GetVisibleLinesState/GetVisibleLinesState.ts'
+import { getScrollLineCount } from '../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
 import { revealColumnRange } from '../RevealCursorHorizontally/RevealCursorHorizontally.ts'
 
 // Matches the height of .DiffSearchHeader, which takes space from the rows while search is visible.
@@ -25,7 +26,7 @@ const revealRow = (state: DiffViewState, row: number): DiffViewState => {
   }
   const rowsHeight = height - (searchVisible ? SearchHeaderHeight : 0)
   const nextDeltaY = row * itemHeight - Math.floor((rowsHeight - itemHeight) / 2)
-  const scrollState = getScrollState(height, itemHeight, totalLineCount, minimumSliderSize, nextDeltaY)
+  const scrollState = getScrollState(height, itemHeight, getScrollLineCount(state, totalLineCount), minimumSliderSize, nextDeltaY)
   const {
     contentLeft,
     contentRight,

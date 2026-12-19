@@ -25,6 +25,8 @@ interface GetContentRightDomOptions {
   readonly minLineY?: number
   readonly renderIndicators?: boolean
   readonly revertRows?: readonly (number | undefined)[]
+  // Visual line counts of wrapped rows, indexed like visibleLines. Empty without word wrap.
+  readonly rowLineCounts?: readonly number[]
   readonly searchRanges?: readonly (readonly HighlightRange[] | undefined)[]
   readonly tokenizedLines?: readonly TokenizedLine[]
   readonly totalLineCount?: number
@@ -66,6 +68,7 @@ export const getContentRightDom = ({
   minLineY = 0,
   renderIndicators = true,
   revertRows = [],
+  rowLineCounts = [],
   searchRanges,
   tokenizedLines = [],
   totalLineCount,
@@ -93,6 +96,7 @@ export const getContentRightDom = ({
     revertRows,
     searchRanges,
     renderIndicators,
+    rowLineCounts,
   )
   if (!editable || errorMessage) {
     const [content, ...rest] = contentDom

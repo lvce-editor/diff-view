@@ -17,9 +17,21 @@ import { getInlineRevertRows } from '../GetInlineRevertRows/GetInlineRevertRows.
 import { getLineEndingNoticeDom } from '../GetLineEndingNoticeDom/GetLineEndingNoticeDom.ts'
 import { getScrollBarDom } from '../GetScrollBarDom/GetScrollBarDom.ts'
 import { getSearchRowRanges } from '../GetSearchRowRanges/GetSearchRowRanges.ts'
+import { getRowLinesClassName } from '../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
 import { mergeClassNames } from '../MergeClassNames/MergeClassNames.ts'
 
 const inlineDiffEditorClassName = mergeClassNames(ClassNames.Viewlet, ClassNames.DiffEditor, ClassNames.InlineDiffEditor)
+const inlineDiffEditorWordWrapClassName = mergeClassNames(inlineDiffEditorClassName, ClassNames.DiffEditorWordWrap)
+
+// Adds the height class of a wrapped row to the first node of a row.
+const withRowLines = (dom: readonly VirtualDomNode[], lineCount: number | undefined): readonly VirtualDomNode[] => {
+  const rowLinesClassName = getRowLinesClassName(lineCount)
+  if (!rowLinesClassName) {
+    return dom
+  }
+  const [node, ...rest] = dom
+  return [{ ...node, className: mergeClassNames(node.className, rowLinesClassName) }, ...rest]
+}
 const inlineDiffEditorContentClassName = mergeClassNames(ClassNames.DiffEditorContent, ClassNames.InlineDiffEditorContent)
 
 export const getInlineDiffEditorVirtualDom = (
@@ -40,6 +52,9 @@ export const getInlineDiffEditorVirtualDom = (
   searchMarkers: readonly number[] = [],
   lineEndingNotice = '',
   renderIndicators = true,
+  // Visual line counts of wrapped rows, indexed like the visible rows. Empty without word wrap.
+  rowLineCounts: readonly number[] = [],
+  wordWrap = false,
 ): readonly VirtualDomNode[] => {
   const rows = getInlineDiffRows(contentLeft, contentRight, hideUnchangedRegions)
   const visibleRows = rows.slice(minLineY, maxLineY)
@@ -58,7 +73,7 @@ export const getInlineDiffEditorVirtualDom = (
           className: ClassNames.DiffEditorGutter,
           type: VirtualDomElements.Div,
         },
-        ...visibleRows.flatMap(getInlineDiffLineNumberDom),
+        ...visibleRows.flatMap((row, index) => withRowLines(getInlineDiffLineNumberDom(row), rowLineCounts[index])),
       ]
     : []
   const indicatorDom = renderIndicators
@@ -68,7 +83,7 @@ export const getInlineDiffEditorVirtualDom = (
           className: ClassNames.DiffEditorIndicators,
           type: VirtualDomElements.Div,
         },
-        ...visibleRows.flatMap(getInlineDiffIndicatorDom),
+        ...visibleRows.flatMap((row, index) => withRowLines(getInlineDiffIndicatorDom(row), rowLineCounts[index])),
       ]
     : []
   const scrollBarDom = scrollBarActive ? getScrollBarDom(searchMarkers) : []
@@ -78,7 +93,7 @@ export const getInlineDiffEditorVirtualDom = (
   return [
     {
       childCount: (scrollBarActive ? 3 : 2) + (searchVisible ? 1 : 0) + (noticeDom.length > 0 ? 1 : 0),
-      className: inlineDiffEditorClassName,
+      className: wordWrap ? inlineDiffEditorWordWrapClassName : inlineDiffEditorClassName,
       onContextMenu: DomEventListenerFunctions.HandleContextMenu,
       onWheel: DomEventListenerFunctions.HandleWheel,
       type: VirtualDomElements.Div,
@@ -99,12 +114,15 @@ export const getInlineDiffEditorVirtualDom = (
       type: VirtualDomElements.Div,
     },
     ...visibleRows.flatMap((row, index) =>
-      getInlineDiffRowDom(
-        row,
-        row.lineNumberRight === null ? tokenizedLinesLeft[row.lineNumberLeft! - 1] : tokenizedLinesRight[row.lineNumberRight - 1],
-        revertRows[index],
-        searchRanges[index],
-        visiblePairedTexts[index],
+      withRowLines(
+        getInlineDiffRowDom(
+          row,
+          row.lineNumberRight === null ? tokenizedLinesLeft[row.lineNumberLeft! - 1] : tokenizedLinesRight[row.lineNumberRight - 1],
+          revertRows[index],
+          searchRanges[index],
+          visiblePairedTexts[index],
+        ),
+        rowLineCounts[index],
       ),
     ),
     ...getHorizontalScrollBarDom('right'),

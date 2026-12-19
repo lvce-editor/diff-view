@@ -1,17 +1,20 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import { applyEditorTypography } from '../ApplyEditorTypography/ApplyEditorTypography.ts'
+import { getDiffEditorWordWrap } from '../GetDiffEditorWordWrap/GetDiffEditorWordWrap.ts'
 import { getEditorTypography } from '../GetEditorTypography/GetEditorTypography.ts'
+import { getRenderIndicators } from '../GetRenderIndicators/GetRenderIndicators.ts'
 import { getScrollState } from '../GetScrollState/GetScrollState.ts'
 import { getVisibleLinesState } from '../GetVisibleLinesState/GetVisibleLinesState.ts'
+import { getScrollLineCount } from '../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
 
-// Re-reads the editor typography settings for an open diff. Row height changes keep the top visible row in place.
+// Re-reads the editor typography and diff editor settings for an open diff. Row height changes keep the top visible row in place.
 export const handleSettingsChanged = async (state: DiffViewState): Promise<DiffViewState> => {
-  const typography = await getEditorTypography()
-  const typographyState = await applyEditorTypography(state, typography)
+  const [typography, renderIndicators, wordWrap] = await Promise.all([getEditorTypography(), getRenderIndicators(), getDiffEditorWordWrap()])
+  const typographyState = { ...(await applyEditorTypography(state, typography)), renderIndicators, wordWrap }
   const scrollState = getScrollState(
     typographyState.height,
     typographyState.itemHeight,
-    typographyState.totalLineCount,
+    getScrollLineCount(typographyState),
     typographyState.minimumSliderSize,
     typographyState.minLineY * typographyState.itemHeight,
   )

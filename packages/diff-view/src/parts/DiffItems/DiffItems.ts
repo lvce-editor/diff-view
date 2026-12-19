@@ -1,5 +1,19 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 
+// Wrapped rows carry height classes, which change with the pane widths and the font.
+const isWordWrapLayoutEqual = (oldState: DiffViewState, newState: DiffViewState): boolean => {
+  if (!oldState.wordWrap && !newState.wordWrap) {
+    return true
+  }
+  return (
+    oldState.charWidth === newState.charWidth &&
+    oldState.gutterWidthVariable === newState.gutterWidthVariable &&
+    oldState.leftWidth === newState.leftWidth &&
+    oldState.rightWidth === newState.rightWidth &&
+    oldState.width === newState.width
+  )
+}
+
 export const isEqual = (oldState: DiffViewState, newState: DiffViewState): boolean => {
   return (
     oldState.contentLeft === newState.contentLeft &&
@@ -13,6 +27,7 @@ export const isEqual = (oldState: DiffViewState, newState: DiffViewState): boole
     oldState.layout === newState.layout &&
     oldState.maxLineY === newState.maxLineY &&
     oldState.minLineY === newState.minLineY &&
+    oldState.renderIndicators === newState.renderIndicators &&
     oldState.searchMatchIndex === newState.searchMatchIndex &&
     oldState.searchQuery === newState.searchQuery &&
     oldState.searchVisible === newState.searchVisible &&
@@ -20,6 +35,8 @@ export const isEqual = (oldState: DiffViewState, newState: DiffViewState): boole
     oldState.tokenizedLinesLeft === newState.tokenizedLinesLeft &&
     oldState.tokenizedLinesRight === newState.tokenizedLinesRight &&
     oldState.visibleLinesLeft === newState.visibleLinesLeft &&
-    oldState.visibleLinesRight === newState.visibleLinesRight
+    oldState.visibleLinesRight === newState.visibleLinesRight &&
+    oldState.wordWrap === newState.wordWrap &&
+    isWordWrapLayoutEqual(oldState, newState)
   )
 }

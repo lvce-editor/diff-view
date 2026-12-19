@@ -6,20 +6,32 @@ import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import type { VisibleLine } from '../VisibleLine/VisibleLine.ts'
 import * as CursorConstants from '../CursorConstants/CursorConstants.ts'
 import { getDiffRowMap } from '../GetDiffRowMap/GetDiffRowMap.ts'
-import { getHorizontalScrollMetrics } from '../GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
+import {
+  getHorizontalScrollMetrics,
+  getWrapColumnCount,
+  InlineRowPaddingLeft,
+  WordWrapScrollBarSpace,
+} from '../GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
+import { getLines } from '../GetLines/GetLines.ts'
 import { getSashWidth } from '../GetPaneWidths/GetPaneWidths.ts'
 import { getScrollBarThumbTop } from '../GetScrollBarThumbTop/GetScrollBarThumbTop.ts'
 import { getSearchMatches } from '../GetSearchMatches/GetSearchMatches.ts'
 import { getSearchScrollBarMarkers, getSearchScrollBarMarkerTop } from '../GetSearchScrollBarMarkers/GetSearchScrollBarMarkers.ts'
+import {
+  getRowLinesClassName,
+  getVisibleRowLineCounts,
+  getVisualLineOffset,
+  getWrappedPosition,
+} from '../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
 import * as ScrollBarConstants from '../ScrollBarConstants/ScrollBarConstants.ts'
 
-const getEmptyLineNumberHeights = (visibleLines: readonly VisibleLine[], itemHeight: number): readonly number[] => {
+const getEmptyLineNumberHeights = (visibleLines: readonly VisibleLine[], itemHeight: number, rowLineCounts: readonly number[]): readonly number[] => {
   const heights: number[] = []
   let emptyLineCount = 0
 
-  for (const line of visibleLines) {
+  for (const [index, line] of visibleLines.entries()) {
     if (line.lineNumber === -1) {
-      emptyLineCount++
+      emptyLineCount += rowLineCounts[index] ?? 1
       continue
     }
 
@@ -38,16 +50,47 @@ const getEmptyLineNumberHeights = (visibleLines: readonly VisibleLine[], itemHei
   return heights
 }
 
-const getEmptyLineNumberCss = (visibleLinesLeft: readonly VisibleLine[], visibleLinesRight: readonly VisibleLine[], itemHeight: number): string => {
+const getEmptyLineNumberCss = (
+  visibleLinesLeft: readonly VisibleLine[],
+  visibleLinesRight: readonly VisibleLine[],
+  itemHeight: number,
+  rowLineCounts: readonly number[],
+): string => {
   const heights = new Set<number>([
-    ...getEmptyLineNumberHeights(visibleLinesLeft, itemHeight),
-    ...getEmptyLineNumberHeights(visibleLinesRight, itemHeight),
+    ...getEmptyLineNumberHeights(visibleLinesLeft, itemHeight, rowLineCounts),
+    ...getEmptyLineNumberHeights(visibleLinesRight, itemHeight, rowLineCounts),
   ])
 
   return [...heights]
     .toSorted((a, b) => a - b)
     .map((height) => `.Height-${height} {\n  height: ${height}px;\n}`)
     .join('\n\n')
+}
+
+// Wrapped rows, their line numbers and indicators are a whole number of rows tall.
+const getRowLinesCss = (rowLineCounts: readonly number[]): string => {
+  const lineCounts = new Set(rowLineCounts.filter((lineCount) => lineCount > 1))
+  return [...lineCounts]
+    .toSorted((a, b) => a - b)
+    .map((lineCount) => `.DiffEditor .${getRowLinesClassName(lineCount)} {\n  height: calc(var(--ItemHeight) * ${lineCount});\n}`)
+    .join('\n\n')
+}
+
+interface CursorPlacement {
+  readonly column: number
+  readonly row: number
+}
+
+// Row (in item heights from the top of the rows) and column at which the cursor is drawn.
+const getCursorPlacement = (state: DiffViewState, displayRowIndex: number, rowLineCounts: readonly number[]): CursorPlacement => {
+  const { contentRight, minLineY, rightEditor } = state
+  const relativeRow = displayRowIndex - minLineY
+  if (rowLineCounts.length === 0 || relativeRow < 0 || relativeRow >= rowLineCounts.length) {
+    return { column: rightEditor.cursorColumnIndex, row: relativeRow }
+  }
+  const lineText = getLines(contentRight)[rightEditor.cursorRowIndex] ?? ''
+  const { columnInLine, lineInRow } = getWrappedPosition(lineText, rightEditor.cursorColumnIndex, getWrapColumnCount(state, 'right'))
+  return { column: columnInLine, row: getVisualLineOffset(rowLineCounts, relativeRow) + lineInRow }
 }
 
 const getSearchMarkerCss = (state: DiffViewState): string => {
@@ -107,7 +150,6 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
     itemHeight,
     leftWidth,
     lineNumbers,
-    minLineY,
     renderModeLeft,
     renderModeRight,
     rightEditor,
@@ -124,14 +166,16 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   const rightCursorGutterWidth = showLineNumbers ? gutterWidthVariable + CursorConstants.GutterPaddingWidth : 0
   const leftHorizontalScroll = getHorizontalScrollMetrics(newState, 'left')
   const rightHorizontalScroll = getHorizontalScrollMetrics(newState, 'right')
+  const rowLineCounts = getVisibleRowLineCounts(newState)
+  const displayRowIndex = getDiffRowMap(newState).right.documentToDisplay[rightEditor.cursorRowIndex] ?? rightEditor.cursorRowIndex
+  const cursorPlacement = getCursorPlacement(newState, displayRowIndex, rowLineCounts)
   const rightCursorOffset =
-    CursorConstants.RowPaddingLeft + rightEditor.cursorColumnIndex * CursorConstants.getCharWidth(newState) - rightHorizontalScroll.deltaX
+    CursorConstants.RowPaddingLeft + cursorPlacement.column * CursorConstants.getCharWidth(newState) - rightHorizontalScroll.deltaX
   const rightCursorLeft = rightCursorGutterWidth + rightCursorOffset
   // The cursor is positioned in the pane, not in the rows, so hide it when it is scrolled out of the rows area.
   const rightCursorHidden =
     rightCursorOffset < 0 || (rightHorizontalScroll.viewportWidth > 0 && rightCursorOffset > rightHorizontalScroll.viewportWidth)
-  const displayRowIndex = getDiffRowMap(newState).right.documentToDisplay[rightEditor.cursorRowIndex] ?? rightEditor.cursorRowIndex
-  const rightCursorTop = (displayRowIndex - minLineY) * itemHeight
+  const rightCursorTop = cursorPlacement.row * itemHeight
   // The bundled static app stylesheet (ViewletDiffEditor.css) still defines an amber DiffEditor DiffToken--changed rule with a radius.
   // The removed/inserted rules below use a more specific selector so they win over it. Comments stay out of the CSS string.
   const css = `
@@ -495,7 +539,7 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   flex-shrink: 0;
 }
 
-${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, itemHeight)}
+${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, itemHeight, rowLineCounts)}
 
 .DiffEditorRows {
   background: var(--DiffBackground);
@@ -875,7 +919,20 @@ ${getHorizontalScrollCss('right', rightHorizontalScroll)}
   white-space: nowrap;
 }
 
+.DiffEditorWordWrap .EditorRow:not(.DiffEditorHiddenLines) {
+  line-break: anywhere;
+  overflow: hidden;
+  padding-right: ${CursorConstants.RowPaddingLeft + WordWrapScrollBarSpace}px;
+  text-indent: 0;
+  white-space: break-spaces;
+  word-break: break-all;
+}
 
+.InlineDiffEditor.DiffEditorWordWrap .EditorRow:not(.DiffEditorHiddenLines) {
+  padding-right: ${InlineRowPaddingLeft + WordWrapScrollBarSpace}px;
+}
+
+${getRowLinesCss(rowLineCounts)}
 `
   return [ViewletCommand.SetCss, id, css]
 }

@@ -8,6 +8,7 @@ import { getLineCount } from '../GetLineCount/GetLineCount.ts'
 import { getScrollBarBackgroundImage } from '../GetScrollBarBackgroundImage/GetScrollBarBackgroundImage.ts'
 import { getScrollState } from '../GetScrollState/GetScrollState.ts'
 import { getVisibleLinesState } from '../GetVisibleLinesState/GetVisibleLinesState.ts'
+import { getScrollLineCount } from '../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
 import * as InputSource from '../InputSource/InputSource.ts'
 import { loadSyntaxHighlighting } from '../LoadSyntaxHighlighting/LoadSyntaxHighlighting.ts'
 import { revertHunks } from '../RevertHunks/RevertHunks.ts'
@@ -59,9 +60,8 @@ const applyRevert = async (state: DiffViewState, hunks: readonly Hunk[]): Promis
         inlineChanges: [],
         totalLineCount: Math.max(totalLineCountLeft, totalLineCountRight),
       }
-  const scrollState = getScrollState(height, itemHeight, totalLineCount, minimumSliderSize, deltaY)
   const syntaxHighlightingState = await loadSyntaxHighlighting(contentLeft, contentRight, uriLeft, uriRight, platform, assetDir)
-  const nextState = {
+  const revertedState = {
     // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- commands run through ViewletRegistry.wrapCommand, which only passes the captured state
     ...state,
     contentRight,
@@ -79,7 +79,10 @@ const applyRevert = async (state: DiffViewState, hunks: readonly Hunk[]): Promis
     totalLineCount,
     totalLineCountLeft,
     totalLineCountRight,
-    ...scrollState,
+  }
+  const nextState = {
+    ...revertedState,
+    ...getScrollState(height, itemHeight, getScrollLineCount(revertedState, totalLineCount), minimumSliderSize, deltaY),
   }
 
   return {

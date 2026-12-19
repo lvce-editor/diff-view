@@ -7,7 +7,6 @@ import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import { getContentLeftDom } from '../GetContentLeftDom/GetContentLeftDom.ts'
 import { getContentRightDom } from '../GetContentRightDom/GetContentRightDom.ts'
-import { getDiffEditorButtonsDom } from '../GetDiffEditorButtonsDom/GetDiffEditorButtonsDom.ts'
 import { getDiffNoticeDom } from '../GetDiffNoticeDom/GetDiffNoticeDom.ts'
 import { getDiffSearchHeaderDom } from '../GetDiffSearchHeaderDom/GetDiffSearchHeaderDom.ts'
 import { getHunks } from '../GetHunks/GetHunks.ts'
@@ -59,7 +58,6 @@ const getDiffEditorWithSearchDom = (
   sashLayoutClass: string,
   leftDom: readonly VirtualDomNode[],
   rightDom: readonly VirtualDomNode[],
-  buttonsDom: readonly VirtualDomNode[],
   scrollBarDom: readonly VirtualDomNode[],
   scrollBarActive: boolean,
   searchQuery: string,
@@ -69,7 +67,7 @@ const getDiffEditorWithSearchDom = (
 ): readonly VirtualDomNode[] => {
   return [
     getRootDom(
-      (scrollBarActive ? 4 : 3) + (noticeDom.length > 0 ? 1 : 0),
+      (scrollBarActive ? 3 : 2) + (noticeDom.length > 0 ? 1 : 0),
       mergeClassNames(ClassNames.Viewlet, ClassNames.DiffEditor, diffEditorLayoutClass, ClassNames.DiffEditorWithSearch),
     ),
     ...noticeDom,
@@ -78,7 +76,6 @@ const getDiffEditorWithSearchDom = (
     ...leftDom,
     getSashDom(sashLayoutClass),
     ...rightDom,
-    ...buttonsDom,
     ...scrollBarDom,
   ]
 }
@@ -88,21 +85,19 @@ const getDiffEditorWithoutSearchDom = (
   sashLayoutClass: string,
   leftDom: readonly VirtualDomNode[],
   rightDom: readonly VirtualDomNode[],
-  buttonsDom: readonly VirtualDomNode[],
   scrollBarDom: readonly VirtualDomNode[],
   scrollBarActive: boolean,
   noticeDom: readonly VirtualDomNode[],
 ): readonly VirtualDomNode[] => {
   return [
     getRootDom(
-      (scrollBarActive ? 5 : 4) + (noticeDom.length > 0 ? 1 : 0),
+      (scrollBarActive ? 4 : 3) + (noticeDom.length > 0 ? 1 : 0),
       mergeClassNames(ClassNames.Viewlet, ClassNames.DiffEditor, diffEditorLayoutClass),
     ),
     ...noticeDom,
     ...leftDom,
     getSashDom(sashLayoutClass),
     ...rightDom,
-    ...buttonsDom,
     ...scrollBarDom,
   ]
 }
@@ -222,14 +217,12 @@ const getComputedDiffVirtualDom = (state: DiffViewState): readonly VirtualDomNod
           visibleLines: visibleLinesRight,
         })
   const scrollBarDom = scrollBarActive ? getScrollBarDom(searchMarkers) : []
-  const buttonsDom = getDiffEditorButtonsDom(diffMode, showWhitespace, hideUnchangedRegions)
   if (searchVisible) {
     return getDiffEditorWithSearchDom(
       diffEditorLayoutClass,
       sashLayoutClass,
       leftDom,
       rightDom,
-      buttonsDom,
       scrollBarDom,
       scrollBarActive,
       searchQuery,
@@ -238,16 +231,7 @@ const getComputedDiffVirtualDom = (state: DiffViewState): readonly VirtualDomNod
       noticeDom,
     )
   }
-  return getDiffEditorWithoutSearchDom(
-    diffEditorLayoutClass,
-    sashLayoutClass,
-    leftDom,
-    rightDom,
-    buttonsDom,
-    scrollBarDom,
-    scrollBarActive,
-    noticeDom,
-  )
+  return getDiffEditorWithoutSearchDom(diffEditorLayoutClass, sashLayoutClass, leftDom, rightDom, scrollBarDom, scrollBarActive, noticeDom)
 }
 
 export const getDiffEditorVirtualDom = (state: DiffViewState): readonly VirtualDomNode[] => {

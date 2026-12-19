@@ -17,9 +17,9 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
     await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 
     const inlineDiffEditor = Locator('.InlineDiffEditor')
-    const modeToggle = Locator('.DiffEditorModeToggle')
+    const modeToggle = Locator('.EditorGroupHeader .DiffEditorActions .DiffEditorModeToggle')
     await expect(inlineDiffEditor).toBeVisible()
-    await expect(modeToggle).toHaveText('Side by side')
+    await expect(modeToggle).toHaveAttribute('title', 'Switch to Side by side diff')
   } finally {
     await Command.execute('Layout.handleResize', defaultWidth, defaultHeight)
   }

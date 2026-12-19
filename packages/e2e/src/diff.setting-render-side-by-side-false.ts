@@ -13,7 +13,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   const contentRightRows = Locator('.DiffEditorContentRight .DiffEditorRows')
   const inlineDiffEditor = Locator('.InlineDiffEditor')
   const inlineDiffEditorRows = Locator('.InlineDiffEditor .DiffEditorRows')
-  const modeToggle = Locator('.DiffEditorModeToggle')
+  const modeToggle = Locator('.EditorGroupHeader .DiffEditorActions .DiffEditorModeToggle')
 
   await Settings.update({ 'diffEditor.renderSideBySide': false })
   try {
@@ -23,14 +23,14 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
     await expect(inlineDiffEditorRows).toContainText('old line')
     await expect(inlineDiffEditorRows).toContainText('new line')
     await expect(horizontalEditor).toHaveCount(0)
-    await expect(modeToggle).toHaveText('Side by side')
+    await expect(modeToggle).toHaveAttribute('title', 'Switch to Side by side diff')
 
     // The toggle still switches this diff to side by side.
     // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
     await Command.execute('DiffView.toggleDiffMode')
     await expect(horizontalEditor).toBeVisible()
     await expect(contentRightRows).toContainText('new line')
-    await expect(modeToggle).toHaveText('Inline')
+    await expect(modeToggle).toHaveAttribute('title', 'Switch to Inline diff')
   } finally {
     await Settings.update({ 'diffEditor.renderSideBySide': undefined })
   }

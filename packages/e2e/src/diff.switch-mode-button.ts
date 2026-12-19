@@ -28,10 +28,11 @@ shared`,
     const inlineDiffEditorRows = Locator('.InlineDiffEditor .DiffEditorRows')
     const contentLeftRows = Locator('.DiffEditorContentLeft .DiffEditorRows')
     const contentRightRows = Locator('.DiffEditorContentRight .DiffEditorRows')
-    const modeToggle = Locator('.DiffEditorModeToggle')
+    const modeToggle = Locator('.EditorGroupHeader .DiffEditorActions .DiffEditorModeToggle')
 
     await expect(diffEditorHorizontal).toBeVisible()
-    await expect(modeToggle).toHaveText('Inline')
+    await expect(modeToggle).toHaveAttribute('title', 'Switch to Inline diff')
+    await expect(modeToggle).toHaveAttribute('aria-label', 'Switch to Inline diff')
 
     // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
     await Command.execute('DiffView.toggleDiffMode')
@@ -39,7 +40,7 @@ shared`,
     await expect(inlineDiffEditor).toBeVisible()
     await expect(inlineDiffEditorRows).toContainText('before')
     await expect(inlineDiffEditorRows).toContainText('after')
-    await expect(modeToggle).toHaveText('Side by side')
+    await expect(modeToggle).toHaveAttribute('title', 'Switch to Side by side diff')
 
     // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
     await Command.execute('DiffView.toggleDiffMode')
@@ -47,7 +48,7 @@ shared`,
     await expect(diffEditorHorizontal).toBeVisible()
     await expect(contentLeftRows).toContainText('before')
     await expect(contentRightRows).toContainText('after')
-    await expect(modeToggle).toHaveText('Inline')
+    await expect(modeToggle).toHaveAttribute('title', 'Switch to Inline diff')
   } finally {
     await Settings.update({ 'diffEditor.renderSideBySide': undefined })
   }

@@ -11,8 +11,8 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 
-  const swapButton = Locator('.DiffEditorSwapSides')
-  await expect(swapButton).toHaveText('Swap Sides')
+  const swapButton = Locator('.EditorGroupHeader .DiffEditorActions .DiffEditorSwapSides')
+  await expect(swapButton).toHaveAttribute('title', 'Swap Sides')
 
   const leftDeletedRows = Locator('.DiffEditorContentLeft .EditorRow.Deletion')
   const rightInsertedRows = Locator('.DiffEditorContentRight .EditorRow.Insertion')

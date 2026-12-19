@@ -223,10 +223,9 @@ test('placeholder rows render with the hidden lines class and no line number', (
   expect(getInlineDiffLineNumberText(hiddenRow)).toEqual({ left: '', right: '' })
 })
 
-test('getDiffEditorVirtualDom renders placeholder rows and an active collapse toggle', () => {
+test('getDiffEditorVirtualDom renders placeholder rows when unchanged regions are collapsed', () => {
   const sideBySide = getDiffEditorVirtualDom(toggleCollapseUnchangedRegions(createState()))
   expect(sideBySide.filter((node) => node.className === `${ClassNames.EditorRow} ${ClassNames.DiffEditorHiddenLines}`)).toHaveLength(4)
-  expect(sideBySide.some((node) => node.className?.includes(ClassNames.DiffEditorCollapseUnchangedToggleActive))).toBe(true)
   expect(sideBySide.some((node) => node.name === `${ActionName.RevertBlock}:0`)).toBe(true)
 
   const inline = getDiffEditorVirtualDom(toggleCollapseUnchangedRegions(createState({ diffMode: 'inline' })))

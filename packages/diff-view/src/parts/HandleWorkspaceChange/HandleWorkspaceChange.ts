@@ -1,5 +1,7 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
+import { getSaveLineEnding } from '../GetSaveLineEnding/GetSaveLineEnding.ts'
 import { loadFileContents } from '../LoadFileContents/LoadFileContents.ts'
+import { normalizeLineEndings } from '../NormalizeLineEndings/NormalizeLineEndings.ts'
 import { reloadContent } from '../ReloadContent/ReloadContent.ts'
 
 const hasFileChanged = (
@@ -13,9 +15,13 @@ const hasFileChanged = (
   errorRightCodeFrame: string,
   errorRightStack: string,
 ): boolean => {
+  // State contents are LF-normalized, so loaded contents are compared after normalizing, plus their
+  // line endings; comparing raw CRLF contents would report every workspace change as a file change.
   return (
-    state.contentLeft !== contentLeft ||
-    state.contentRight !== contentRight ||
+    state.contentLeft !== normalizeLineEndings(contentLeft) ||
+    state.contentRight !== normalizeLineEndings(contentRight) ||
+    state.lineEndingLeft !== getSaveLineEnding(contentLeft) ||
+    state.lineEndingRight !== getSaveLineEnding(contentRight) ||
     state.errorLeftMessage !== errorLeftMessage ||
     state.errorLeftCodeFrame !== errorLeftCodeFrame ||
     state.errorLeftStack !== errorLeftStack ||

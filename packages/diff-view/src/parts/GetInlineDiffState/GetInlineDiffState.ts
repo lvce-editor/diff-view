@@ -2,9 +2,10 @@ import type { DiffMode } from '../DiffViewState/DiffViewState.ts'
 import type { InlineDiffChange } from '../InlineDiffChange/InlineDiffChange.ts'
 import { getInlineDiffChanges } from '../GetInlineDiffChanges/GetInlineDiffChanges.ts'
 import { getInlineDiffTotalLineCount } from '../GetInlineDiffTotalLineCount/GetInlineDiffTotalLineCount.ts'
+import { getLines } from '../GetLines/GetLines.ts'
 
 export const getDiffLines = (content: string): readonly string[] => {
-  return content ? content.split('\n') : ['']
+  return getLines(content)
 }
 
 export const getInlineDiffState = async (

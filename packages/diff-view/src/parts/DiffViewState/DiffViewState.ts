@@ -70,6 +70,8 @@ export interface DiffViewState {
   readonly leftEditor: EditorState
   readonly leftWidth: number
   readonly letterSpacing: number
+  // The original side's dominant line break, kept so swapping sides preserves it.
+  readonly lineEndingLeft: string
   // Shown over the diff when both sides differ only in line endings; empty otherwise.
   readonly lineEndingNotice: string
   // Line break written when the modified side is saved; the loaded file's dominant line ending.

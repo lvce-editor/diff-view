@@ -203,3 +203,30 @@ test('renderCss positions search scroll bar markers', (): void => {
   expect(css).toContain('.DiffScrollBarSearchMarker-750 {\n  top: 75%;\n}')
   expect(css).toContain('.DiffEditor .DiffSearchMatchCurrent {')
 })
+
+test('renderCss maps diff colors to VS Code named theme colors with dark fallbacks', (): void => {
+  const oldState = createDefaultState()
+  const newState = {
+    ...oldState,
+    id: 1,
+  }
+
+  const result = renderCss(oldState, newState)
+  const css = result[2]
+
+  expect(css).toContain('--DiffInsertionBackground: var(--DiffEditorInsertedLineBackground, rgba(46, 160, 67, 0.22));')
+  expect(css).toContain('--DiffDeletionBackground: var(--DiffEditorRemovedLineBackground, rgba(248, 81, 73, 0.2));')
+  expect(css).toContain('--DiffInsertedTextBackground: var(--DiffEditorInsertedTextBackground, rgba(46, 160, 67, 0.45));')
+  expect(css).toContain('--DiffRemovedTextBackground: var(--DiffEditorRemovedTextBackground, rgba(248, 81, 73, 0.4));')
+  expect(css).toContain('--DiffDiagonalFill: var(--DiffEditorDiagonalFill, color-mix(in srgb, currentColor 6%, transparent));')
+  expect(css).toContain('--DiffGutterInsertedLineBackground: var(--DiffEditorGutterInsertedLineBackground, var(--DiffInsertionBackground));')
+  expect(css).toContain('--DiffGutterRemovedLineBackground: var(--DiffEditorGutterRemovedLineBackground, var(--DiffDeletionBackground));')
+  expect(css).toContain('--DiffInsertionForeground: var(--DiffEditorInsertedLineForeground, currentColor);')
+  expect(css).toContain('--DiffDeletionForeground: var(--DiffEditorRemovedLineForeground, currentColor);')
+  expect(css).toContain('var(--DiffDiagonalFill) 5px, var(--DiffDiagonalFill) 6px')
+  expect(css).toContain('.DiffEditor .DiffEditorLineNumberInsertion {\n  background: var(--DiffGutterInsertedLineBackground);')
+  expect(css).toContain('.DiffEditor .DiffEditorLineNumberDeletion {\n  background: var(--DiffGutterRemovedLineBackground);')
+  expect(css).not.toContain('#b7f7c0')
+  expect(css).not.toContain('#ffb3ad')
+  expect(css).not.toContain('rgba(255, 255, 255, 0.06) 5px')
+})

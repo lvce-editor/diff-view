@@ -141,15 +141,24 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   --DiffGutterBackground: var(--SideBarBackground);
   --DiffGutterForeground: var(--SideBarForeground);
   --DiffSeparatorColor: var(--SideBarBorder);
-  --DiffMissingLineBackground: rgba(255, 255, 255, 0.035);
-  --DiffDeletionBackground: rgba(248, 81, 73, 0.2);
-  --DiffDeletionForeground: #ffb3ad;
-  --DiffDeletionAccent: #ff5f6d;
-  --DiffInsertionBackground: rgba(46, 160, 67, 0.22);
-  --DiffInsertionForeground: #b7f7c0;
-  --DiffInsertionAccent: #3fb950;
-  --DiffRemovedTextBackground: rgba(248, 81, 73, 0.4);
-  --DiffInsertedTextBackground: rgba(46, 160, 67, 0.45);
+  --DiffMissingLineBackground: color-mix(in srgb, currentColor 3.5%, transparent);
+  --DiffDiagonalFill: var(--DiffEditorDiagonalFill, color-mix(in srgb, currentColor 6%, transparent));
+  --DiffDeletionBackground: var(--DiffEditorRemovedLineBackground, rgba(248, 81, 73, 0.2));
+  --DiffDeletionForeground: var(--DiffEditorRemovedLineForeground, currentColor);
+  --DiffDeletionAccent: var(--DiffEditorRemovedLineAccent, #ff5f6d);
+  --DiffInsertionBackground: var(--DiffEditorInsertedLineBackground, rgba(46, 160, 67, 0.22));
+  --DiffInsertionForeground: var(--DiffEditorInsertedLineForeground, currentColor);
+  --DiffInsertionAccent: var(--DiffEditorInsertedLineAccent, #3fb950);
+  --DiffRemovedTextBackground: var(--DiffEditorRemovedTextBackground, rgba(248, 81, 73, 0.4));
+  --DiffInsertedTextBackground: var(--DiffEditorInsertedTextBackground, rgba(46, 160, 67, 0.45));
+  --DiffGutterRemovedLineBackground: var(--DiffEditorGutterRemovedLineBackground, var(--DiffDeletionBackground));
+  --DiffGutterInsertedLineBackground: var(--DiffEditorGutterInsertedLineBackground, var(--DiffInsertionBackground));
+  --DiffButtonBackground: var(--ButtonSecondaryBackground, color-mix(in srgb, currentColor 8%, transparent));
+  --DiffButtonForeground: var(--ButtonSecondaryForeground, var(--DiffForeground));
+  --DiffButtonBorder: color-mix(in srgb, currentColor 16%, transparent);
+  --DiffButtonHoverBackground: var(--ButtonSecondaryHoverBackground, color-mix(in srgb, currentColor 14%, transparent));
+  --DiffButtonActiveBackground: var(--InputOptionActiveBackground, rgba(74, 144, 226, 0.24));
+  --DiffButtonActiveBorder: var(--InputOptionActiveBorder, rgba(116, 178, 255, 0.58));
   --DiffSearchMatchBackground: rgba(234, 92, 0, 0.33);
   --DiffSearchMatchCurrentBackground: rgba(81, 92, 106, 0.9);
   --DiffSearchMatchCurrentBorder: rgba(116, 135, 159, 1);
@@ -296,10 +305,10 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
 .DiffEditorSwapSides,
 .DiffEditorWhitespaceToggle {
   align-items: center;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: var(--DiffButtonBackground);
+  border: 1px solid var(--DiffButtonBorder);
   border-radius: 4px;
-  color: var(--DiffForeground);
+  color: var(--DiffButtonForeground);
   cursor: pointer;
   display: inline-flex;
   font: 12px system-ui, sans-serif;
@@ -312,13 +321,13 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
 .DiffEditorOpenFile:hover,
 .DiffEditorSwapSides:hover,
 .DiffEditorWhitespaceToggle:hover {
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--DiffButtonHoverBackground);
 }
 
 .DiffEditorCollapseUnchangedToggleActive,
 .DiffEditorWhitespaceToggleActive {
-  background: rgba(74, 144, 226, 0.24);
-  border-color: rgba(116, 178, 255, 0.58);
+  background: var(--DiffButtonActiveBackground);
+  border-color: var(--DiffButtonActiveBorder);
 }
 
 .DiffEditorHorizontal {
@@ -464,24 +473,24 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
 }
 
 .DiffEditor .DiffEditorLineNumberDeletion {
-  background: var(--DiffDeletionBackground);
+  background: var(--DiffGutterRemovedLineBackground);
   border-left-color: var(--DiffDeletionAccent);
   color: var(--DiffDeletionAccent);
 }
 
 .DiffEditor .DiffEditorLineNumberInsertion {
-  background: var(--DiffInsertionBackground);
+  background: var(--DiffGutterInsertedLineBackground);
   border-left-color: var(--DiffInsertionAccent);
   color: var(--DiffInsertionAccent);
 }
 
 .DiffEditor .DiffEditorLineNumberMeta {
-  color: rgba(255, 255, 255, 0.4);
+  color: color-mix(in srgb, currentColor 40%, transparent);
 }
 
 .DiffEditorLineNumberEmpty {
   background-color: var(--DiffMissingLineBackground);
-  background-image: repeating-linear-gradient(135deg, transparent 0, transparent 5px, rgba(255, 255, 255, 0.06) 5px, rgba(255, 255, 255, 0.06) 6px);
+  background-image: repeating-linear-gradient(135deg, transparent 0, transparent 5px, var(--DiffDiagonalFill) 5px, var(--DiffDiagonalFill) 6px);
   box-sizing: border-box;
   flex-shrink: 0;
 }
@@ -536,7 +545,7 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
 .DiffEditor .EditorRow:hover > .DiffEditorRevertBlock,
 .DiffEditorRevertBlock:hover,
 .DiffEditorRevertBlock:focus-visible {
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--DiffButtonHoverBackground);
   opacity: 1;
 }
 
@@ -572,7 +581,7 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
 .DiffEditor .EditorRow:hover > .DiffEditorStageBlock,
 .DiffEditorStageBlock:hover,
 .DiffEditorStageBlock:focus-visible {
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--DiffButtonHoverBackground);
   opacity: 1;
 }
 
@@ -643,16 +652,16 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
 }
 
 .DiffEditor .GitButtons {
-  background: rgba(255, 255, 255, 0.06);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.75);
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  color: color-mix(in srgb, currentColor 75%, transparent);
   font-size: 12px;
 }
 
 .DiffEditor .IncomingChange {
-  background: rgba(46, 160, 67, 0.16);
+  background: var(--DiffInsertionBackground);
   box-shadow: inset 3px 0 var(--DiffInsertionAccent);
-  color: rgba(183, 247, 192, 0.95);
+  color: var(--DiffInsertionForeground);
   font-size: 12px;
 }
 
@@ -668,15 +677,15 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
 
 .DiffEditorLineMissing {
   background-color: var(--DiffMissingLineBackground);
-  background-image: repeating-linear-gradient(135deg, transparent 0, transparent 5px, rgba(255, 255, 255, 0.06) 5px, rgba(255, 255, 255, 0.06) 6px);
+  background-image: repeating-linear-gradient(135deg, transparent 0, transparent 5px, var(--DiffDiagonalFill) 5px, var(--DiffDiagonalFill) 6px);
   box-shadow: none;
 }
 
 .DiffEditor .DiffEditorHiddenLines {
-  background: rgba(116, 178, 255, 0.1);
+  background: var(--DiffEditorUnchangedRegionBackground, rgba(116, 178, 255, 0.1));
   border-bottom: 1px solid rgba(116, 178, 255, 0.24);
   border-top: 1px solid rgba(116, 178, 255, 0.24);
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--DiffEditorUnchangedRegionForeground, color-mix(in srgb, currentColor 60%, transparent));
   font: 12px system-ui, sans-serif;
   line-height: calc(var(--ItemHeight) - 2px);
   user-select: none;
@@ -701,11 +710,11 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
 }
 
 .Insertion {
-  background: rgba(46, 160, 67, 0.18);
+  background: var(--DiffInsertionBackground);
 }
 
 .Deletion {
-  background: rgba(248, 81, 73, 0.18);
+  background: var(--DiffDeletionBackground);
 }
 
 .ImageElement {

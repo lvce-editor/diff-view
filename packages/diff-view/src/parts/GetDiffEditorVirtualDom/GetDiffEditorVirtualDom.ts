@@ -8,6 +8,7 @@ import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEven
 import { getContentLeftDom } from '../GetContentLeftDom/GetContentLeftDom.ts'
 import { getContentRightDom } from '../GetContentRightDom/GetContentRightDom.ts'
 import { getDiffEditorButtonsDom } from '../GetDiffEditorButtonsDom/GetDiffEditorButtonsDom.ts'
+import { getDiffNoticeDom } from '../GetDiffNoticeDom/GetDiffNoticeDom.ts'
 import { getDiffSearchHeaderDom } from '../GetDiffSearchHeaderDom/GetDiffSearchHeaderDom.ts'
 import { getHunks } from '../GetHunks/GetHunks.ts'
 import { getImageLeftDom } from '../GetImageLeftDom/GetImageLeftDom.ts'
@@ -106,7 +107,7 @@ const getDiffEditorWithoutSearchDom = (
   ]
 }
 
-export const getDiffEditorVirtualDom = (state: DiffViewState): readonly VirtualDomNode[] => {
+const getComputedDiffVirtualDom = (state: DiffViewState): readonly VirtualDomNode[] => {
   const {
     allowedLinkSchemes,
     contentLeft,
@@ -247,4 +248,17 @@ export const getDiffEditorVirtualDom = (state: DiffViewState): readonly VirtualD
     scrollBarActive,
     noticeDom,
   )
+}
+
+export const getDiffEditorVirtualDom = (state: DiffViewState): readonly VirtualDomNode[] => {
+  const { diffNotice, layout, maxComputationTime, maxFileSize } = state
+  if (!diffNotice) {
+    return getComputedDiffVirtualDom(state)
+  }
+  // A stopped diff shows only the notice, never a partial or wrong diff, in both diff modes.
+  const diffEditorLayoutClass = layout === 'vertical' ? ClassNames.DiffEditorVertical : ClassNames.DiffEditorHorizontal
+  return [
+    getRootDom(1, mergeClassNames(ClassNames.Viewlet, ClassNames.DiffEditor, diffEditorLayoutClass)),
+    ...getDiffNoticeDom(diffNotice, maxFileSize, maxComputationTime),
+  ]
 }

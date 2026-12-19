@@ -1,6 +1,11 @@
-import type { DiffViewState, RenderMode } from '../DiffViewState/DiffViewState.ts'
+import type { DiffNotice } from '../DiffNotice/DiffNotice.ts'
+import type { DiffMode, DiffViewState, RenderMode } from '../DiffViewState/DiffViewState.ts'
+import type { InlineDiffChange } from '../InlineDiffChange/InlineDiffChange.ts'
+import { getDiffNotice } from '../GetDiffNotice/GetDiffNotice.ts'
 import { getGutterWidthVariable } from '../GetGutterWidthVariable/GetGutterWidthVariable.ts'
-import { getInlineDiffState } from '../GetInlineDiffState/GetInlineDiffState.ts'
+import { getInlineDiffChangesWithTimeout } from '../GetInlineDiffChangesWithTimeout/GetInlineDiffChangesWithTimeout.ts'
+import { getDiffLines } from '../GetInlineDiffState/GetInlineDiffState.ts'
+import { getInlineDiffTotalLineCount } from '../GetInlineDiffTotalLineCount/GetInlineDiffTotalLineCount.ts'
 import { getLineCount } from '../GetLineCount/GetLineCount.ts'
 import { getLineEndingNotice } from '../GetLineEndingNotice/GetLineEndingNotice.ts'
 import { getRenderMode } from '../GetRenderMode/GetRenderMode.ts'
@@ -27,6 +32,37 @@ const loadImages = async (
   ])
 }
 
+interface LimitedInlineDiffState {
+  readonly diffNotice: DiffNotice
+  readonly inlineChanges: readonly InlineDiffChange[]
+  readonly totalLineCount: number
+}
+
+// Computes the diff unless it exceeds the size limit or takes longer than the time limit. A stopped diff
+// has no changes, so no partial or wrong diff is shown; the view shows a notice instead.
+const getLimitedInlineDiffState = async (
+  contentLeft: string,
+  contentRight: string,
+  diffMode: DiffMode,
+  hideUnchangedRegions: boolean,
+  initialDiffNotice: DiffNotice,
+  maxComputationTime: number,
+  fallbackTotalLineCount: number,
+): Promise<LimitedInlineDiffState> => {
+  if (initialDiffNotice) {
+    return { diffNotice: initialDiffNotice, inlineChanges: [], totalLineCount: fallbackTotalLineCount }
+  }
+  const inlineChanges = await getInlineDiffChangesWithTimeout(getDiffLines(contentLeft), getDiffLines(contentRight), maxComputationTime)
+  if (!inlineChanges) {
+    return { diffNotice: 'timeout', inlineChanges: [], totalLineCount: fallbackTotalLineCount }
+  }
+  return {
+    diffNotice: '',
+    inlineChanges,
+    totalLineCount: getInlineDiffTotalLineCount(contentLeft, contentRight, diffMode, hideUnchangedRegions, inlineChanges),
+  }
+}
+
 export const reloadContent = async (
   state: DiffViewState,
   rawContentLeft: string,
@@ -40,11 +76,14 @@ export const reloadContent = async (
 ): Promise<DiffViewState> => {
   const {
     assetDir,
+    diffLimitsIgnored,
     diffMode,
     height,
     hideUnchangedRegions,
     itemHeight,
     knownImageExtensions,
+    maxComputationTime,
+    maxFileSize,
     minimumSliderSize,
     minLineY,
     platform,
@@ -65,15 +104,29 @@ export const reloadContent = async (
   const totalLineCountLeft = renderModeLeft === 'image' ? 1 : getLineCount(displayedContentLeft)
   const totalLineCountRight = renderModeRight === 'image' ? 1 : getLineCount(displayedContentRight)
   const gutterWidthVariable = getGutterWidthVariable(Math.max(totalLineCountLeft, totalLineCountRight))
-  const canComputeInlineDiff = renderModeLeft === 'text' && renderModeRight === 'text' && !errorLeftMessage && !errorRightMessage
-  const { inlineChanges, totalLineCount } = canComputeInlineDiff
-    ? await getInlineDiffState(contentLeft, contentRight, diffMode, hideUnchangedRegions)
+  const fallbackTotalLineCount = Math.max(totalLineCountLeft, totalLineCountRight)
+  const initialDiffNotice = getDiffNotice(contentLeft, contentRight, errorLeftMessage, errorRightMessage, maxFileSize, diffLimitsIgnored)
+  const effectiveMaxComputationTime = diffLimitsIgnored ? 0 : maxComputationTime
+  const canComputeInlineDiff =
+    renderModeLeft === 'text' && renderModeRight === 'text' && ((!errorLeftMessage && !errorRightMessage) || initialDiffNotice === 'providerTooLarge')
+  const { diffNotice, inlineChanges, totalLineCount } = canComputeInlineDiff
+    ? await getLimitedInlineDiffState(
+        contentLeft,
+        contentRight,
+        diffMode,
+        hideUnchangedRegions,
+        initialDiffNotice,
+        effectiveMaxComputationTime,
+        fallbackTotalLineCount,
+      )
     : {
+        diffNotice: '' as const,
         inlineChanges: [],
-        totalLineCount: Math.max(totalLineCountLeft, totalLineCountRight),
+        totalLineCount: fallbackTotalLineCount,
       }
-  const canHighlightLeft = renderModeLeft === 'text' && !errorLeftMessage
-  const canHighlightRight = renderModeRight === 'text' && !errorRightMessage
+  // A stopped diff is not shown, so its sides are not highlighted either.
+  const canHighlightLeft = renderModeLeft === 'text' && !errorLeftMessage && !diffNotice
+  const canHighlightRight = renderModeRight === 'text' && !errorRightMessage && !diffNotice
   const syntaxHighlightingState =
     canHighlightLeft || canHighlightRight ? await loadSyntaxHighlighting(contentLeft, contentRight, uriLeft, uriRight, platform, assetDir) : undefined
   const [imageSrcLeft, imageSrcRight] = await loadImages(renderModeLeft, renderModeRight, errorLeftMessage, errorRightMessage, uriLeft, uriRight)
@@ -84,6 +137,7 @@ export const reloadContent = async (
     ...state,
     contentLeft,
     contentRight,
+    diffNotice,
     errorLeftCodeFrame,
     errorLeftMessage,
     errorLeftStack,

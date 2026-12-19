@@ -203,6 +203,28 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   z-index: 10;
 }
 
+.DiffComputationNotice {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  font: 13px system-ui, sans-serif;
+  gap: 12px;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+}
+
+.DiffComputationNoticeButton {
+  background: var(--DiffGutterBackground);
+  border: 1px solid var(--DiffSeparatorColor);
+  border-radius: 4px;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  padding: 4px 12px;
+}
+
 .DiffSearchHeader {
   align-items: center;
   background: var(--DiffGutterBackground);

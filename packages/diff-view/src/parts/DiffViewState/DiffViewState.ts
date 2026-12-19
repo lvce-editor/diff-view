@@ -1,3 +1,4 @@
+import type { DiffNotice } from '../DiffNotice/DiffNotice.ts'
 import type { HorizontalScrollPane } from '../HorizontalScrollPane/HorizontalScrollPane.ts'
 import type { InlineDiffChange } from '../InlineDiffChange/InlineDiffChange.ts'
 import type { TokenizedLine } from '../TokenizedLine/TokenizedLine.ts'
@@ -22,9 +23,13 @@ export interface DiffViewState {
   readonly deltaXLeft: number
   readonly deltaXRight: number
   readonly deltaY: number
+  // True after "Compute Anyway": the size and time limits no longer apply to this diff.
+  readonly diffLimitsIgnored: boolean
   readonly diffMode: DiffMode
   // True once the user picks a mode; responsive resizing then keeps that mode.
   readonly diffModeExplicit: boolean
+  // Shown instead of the diff when it was not computed; see DiffNotice.
+  readonly diffNotice: DiffNotice
   // Incremented by every text edit; diff results computed for an older version are dropped.
   readonly editVersion: number
   readonly errorLeftCodeFrame: string
@@ -70,6 +75,10 @@ export interface DiffViewState {
   // Line break written when the modified side is saved; the loaded file's dominant line ending.
   readonly lineEndingRight: string
   readonly lineNumbers: boolean
+  // diffEditor.maxComputationTime in milliseconds; 0 disables the limit.
+  readonly maxComputationTime: number
+  // diffEditor.maxFileSize in MB; 0 disables the limit.
+  readonly maxFileSize: number
   readonly maxInputLines: number
   readonly maxLineY: number
   readonly minimumSliderSize: number

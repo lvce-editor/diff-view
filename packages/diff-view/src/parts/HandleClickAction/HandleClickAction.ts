@@ -1,5 +1,6 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import * as ActionName from '../ActionName/ActionName.ts'
+import { computeDiffAnyway } from '../ComputeDiffAnyway/ComputeDiffAnyway.ts'
 import { openFile } from '../OpenFile/OpenFile.ts'
 import { revertBlock } from '../RevertBlock/RevertBlock.ts'
 import { stageBlock } from '../StageBlock/StageBlock.ts'
@@ -12,6 +13,9 @@ const revertBlockPrefix = `${ActionName.RevertBlock}:`
 const stageBlockPrefix = `${ActionName.StageBlock}:`
 
 export const handleClickAction = (state: DiffViewState, targetName: string): DiffViewState | Promise<DiffViewState> => {
+  if (targetName === ActionName.ComputeDiffAnyway) {
+    return computeDiffAnyway(state)
+  }
   if (targetName === ActionName.OpenFile) {
     return openFile(state)
   }

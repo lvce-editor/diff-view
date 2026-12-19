@@ -8,6 +8,11 @@ export const setDiffMode = (state: DiffViewState, diffMode: DiffMode): DiffViewS
   if (state.diffMode === diffMode) {
     return state
   }
+  // A stopped diff only shows its notice, so there are no rows to recompute.
+  const { diffNotice } = state
+  if (diffNotice) {
+    return { ...state, diffMode }
+  }
 
   const totalLineCount = getTotalLineCount(
     diffMode,

@@ -20,12 +20,12 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
     const inlineDiffEditor = Locator('.InlineDiffEditor')
     const contentLeftRows = Locator('.DiffEditorContentLeft .DiffEditorRows')
     const contentRightRows = Locator('.DiffEditorContentRight .DiffEditorRows')
-    const modeToggle = Locator('.DiffEditorModeToggle')
+    const modeToggle = Locator('.EditorGroupHeader .DiffEditorActions .DiffEditorModeToggle')
     await expect(horizontalEditor).toBeVisible()
     await expect(contentLeftRows).toContainText('old line')
     await expect(contentRightRows).toContainText('new line')
     await expect(inlineDiffEditor).toHaveCount(0)
-    await expect(modeToggle).toHaveText('Inline')
+    await expect(modeToggle).toHaveAttribute('title', 'Switch to Inline diff')
   } finally {
     await Command.execute('Layout.handleResize', defaultWidth, defaultHeight)
   }

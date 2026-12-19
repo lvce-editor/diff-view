@@ -21,8 +21,8 @@ shared`,
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 
-  const whitespaceToggle = Locator('.DiffEditorWhitespaceToggle')
-  const activeWhitespaceToggle = Locator('.DiffEditorWhitespaceToggleActive')
+  const whitespaceToggle = Locator('.EditorGroupHeader .DiffEditorActions .DiffEditorWhitespaceToggle')
+  const activeWhitespaceToggle = Locator('.EditorGroupHeader .DiffEditorActions .DiffEditorWhitespaceToggleActive')
 
   await expect(whitespaceToggle).toBeVisible()
   await expect(activeWhitespaceToggle).toHaveCount(0)
@@ -30,4 +30,5 @@ shared`,
   // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('DiffView.toggleWhitespace')
   await expect(activeWhitespaceToggle).toHaveCount(1)
+  await expect(whitespaceToggle).toHaveAttribute('aria-pressed', 'true')
 }

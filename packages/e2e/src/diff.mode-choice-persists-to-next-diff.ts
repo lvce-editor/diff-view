@@ -17,7 +17,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   const contentRightRows = Locator('.DiffEditorContentRight .DiffEditorRows')
   const inlineDiffEditor = Locator('.InlineDiffEditor')
   const inlineDiffEditorRows = Locator('.InlineDiffEditor .DiffEditorRows')
-  const modeToggle = Locator('.DiffEditorModeToggle')
+  const modeToggle = Locator('.EditorGroupHeader .DiffEditorActions .DiffEditorModeToggle')
 
   try {
     await DiffView.open(`${tmpDir}/first-before.txt`, `${tmpDir}/first-after.txt`)
@@ -32,7 +32,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
     await DiffView.open(`${tmpDir}/second-before.txt`, `${tmpDir}/second-after.txt`)
     await expect(inlineDiffEditorRows).toContainText('second new')
     await expect(horizontalEditor).toHaveCount(0)
-    await expect(modeToggle).toHaveText('Side by side')
+    await expect(modeToggle).toHaveAttribute('title', 'Switch to Side by side diff')
 
     // Toggling back to side by side is remembered as well.
     // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
@@ -42,7 +42,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
     await DiffView.open(`${tmpDir}/third-before.txt`, `${tmpDir}/third-after.txt`)
     await expect(contentRightRows).toContainText('third new')
     await expect(inlineDiffEditor).toHaveCount(0)
-    await expect(modeToggle).toHaveText('Inline')
+    await expect(modeToggle).toHaveAttribute('title', 'Switch to Inline diff')
   } finally {
     await Settings.update({ 'diffEditor.renderSideBySide': undefined })
   }

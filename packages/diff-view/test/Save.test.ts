@@ -1,7 +1,9 @@
-import { expect, test } from '@jest/globals'
+import type { AsyncCommandContext } from '@lvce-editor/viewlet-registry'
+import { afterEach, expect, test } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import type { DiffViewState } from '../src/parts/DiffViewState/DiffViewState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
+import * as DiffViewStates from '../src/parts/DiffViewStates/DiffViewStates.ts'
 import { save } from '../src/parts/Save/Save.ts'
 import { createStateStore } from './RunEdit/RunEdit.ts'
 
@@ -84,4 +86,47 @@ test('save keeps the tab dirty when an edit arrives while the file is written', 
   expect(mockRpc.invocations).toEqual([['FileSystem.writeFile', '/tmp/after.txt', 'alpha\nbeta']])
   expect(store.getState().modified).toBe(true)
   expect(store.getState().savedContentRight).toBe('alpha\nbeta')
+})
+
+afterEach(() => {
+  DiffViewStates.clear()
+})
+
+const createReloadingContext = (state: DiffViewState): AsyncCommandContext<DiffViewState> => {
+  // Like the viewlet registry after the view was reloaded: updates of the old state are dropped.
+  return {
+    getState: (): DiffViewState => state,
+    updateState: async (): Promise<DiffViewState> => state,
+  }
+}
+
+test('save clears the dirty marker when the diff view was reloaded while the file was written', async (): Promise<void> => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'FileSystem.writeFile': async (): Promise<void> => {},
+    'Main.handleModifiedStatusChange': async (): Promise<void> => {},
+  })
+  const state = createModifiedState({ id: 41 })
+  DiffViewStates.set(41, state, state)
+  const reloaded = createModifiedState({ id: 41, modified: false, savedContentRight: 'alpha\nbeta' })
+  DiffViewStates.set(41, reloaded, reloaded)
+
+  await save(createReloadingContext(state))
+
+  expect(mockRpc.invocations).toEqual([
+    ['FileSystem.writeFile', '/tmp/after.txt', 'alpha\nbeta'],
+    ['Main.handleModifiedStatusChange', uri, false],
+  ])
+})
+
+test('save does not report a reloaded diff view of another file', async (): Promise<void> => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'FileSystem.writeFile': async (): Promise<void> => {},
+  })
+  const state = createModifiedState({ id: 42 })
+  const other = createModifiedState({ id: 42, modified: false, uriRight: '/tmp/other.txt' })
+  DiffViewStates.set(42, other, other)
+
+  await save(createReloadingContext(state))
+
+  expect(mockRpc.invocations).toEqual([['FileSystem.writeFile', '/tmp/after.txt', 'alpha\nbeta']])
 })

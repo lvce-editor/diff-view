@@ -5,7 +5,6 @@ import type { SearchMatch } from '../SearchMatch/SearchMatch.ts'
 import type { TokenizedLine } from '../TokenizedLine/TokenizedLine.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
-import { getDiffEditorButtonsDom } from '../GetDiffEditorButtonsDom/GetDiffEditorButtonsDom.ts'
 import { getDiffSearchHeaderDom } from '../GetDiffSearchHeaderDom/GetDiffSearchHeaderDom.ts'
 import { getHorizontalScrollBarDom } from '../GetHorizontalScrollBarDom/GetHorizontalScrollBarDom.ts'
 import { getInlineDiffIndicatorDom } from '../GetInlineDiffIndicatorDom/GetInlineDiffIndicatorDom.ts'
@@ -65,7 +64,6 @@ export const getInlineDiffEditorVirtualDom = (
   const contentChildCount = (lineNumbers ? 1 : 0) + (renderIndicators ? 3 : 2)
   const scrollBarActive = visibleRows.length < rows.length
   const rowsChildCount = visibleRows.length
-  const buttonsDom = getDiffEditorButtonsDom('inline', showWhitespace, hideUnchangedRegions)
   const lineNumberDom = lineNumbers
     ? [
         {
@@ -92,7 +90,7 @@ export const getInlineDiffEditorVirtualDom = (
   const noticeDom = lineEndingNotice ? getLineEndingNoticeDom(lineEndingNotice) : []
   return [
     {
-      childCount: (scrollBarActive ? 3 : 2) + (searchVisible ? 1 : 0) + (noticeDom.length > 0 ? 1 : 0),
+      childCount: (scrollBarActive ? 2 : 1) + (searchVisible ? 1 : 0) + (noticeDom.length > 0 ? 1 : 0),
       className: wordWrap ? inlineDiffEditorWordWrapClassName : inlineDiffEditorClassName,
       onContextMenu: DomEventListenerFunctions.HandleContextMenu,
       onWheel: DomEventListenerFunctions.HandleWheel,
@@ -126,7 +124,6 @@ export const getInlineDiffEditorVirtualDom = (
       ),
     ),
     ...getHorizontalScrollBarDom('right'),
-    ...buttonsDom,
     ...scrollBarDom,
   ]
 }

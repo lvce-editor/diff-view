@@ -11,7 +11,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 
-  const activeToggle = Locator('.DiffEditorWhitespaceToggleActive')
+  const activeToggle = Locator('.EditorGroupHeader .DiffEditorActions .DiffEditorWhitespaceToggleActive')
   await expect(activeToggle).toHaveCount(0)
   // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('DiffView.toggleWhitespace')

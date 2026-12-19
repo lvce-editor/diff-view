@@ -19,7 +19,7 @@ export const test: Test = async ({ Command, ContextMenu, DiffView, expect, FileS
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 
   const rightRows = Locator('.DiffEditorContentRight .DiffEditorRows')
-  const activeWhitespaceToggle = Locator('.DiffEditorWhitespaceToggleActive')
+  const activeWhitespaceToggle = Locator('.EditorGroupHeader .DiffEditorActions .DiffEditorWhitespaceToggleActive')
   const menu = Locator('.Menu')
   const entry = Locator('.MenuItem', { hasText: 'Show Leading/Trailing Whitespace Differences' })
   await expect(activeWhitespaceToggle).toHaveCount(0)

@@ -21,8 +21,8 @@ shared`,
 
   const leftRows = Locator('.DiffEditorContentLeft .DiffEditorRows')
   const rightRows = Locator('.DiffEditorContentRight .DiffEditorRows')
-  const modeToggle = Locator('.DiffEditorModeToggle')
+  const modeToggle = Locator('.EditorGroupHeader .DiffEditorActions .DiffEditorModeToggle')
   await expect(leftRows).toContainText('plain before')
   await expect(rightRows).toContainText('plain after')
-  await expect(modeToggle).toHaveText('Inline')
+  await expect(modeToggle).toHaveAttribute('title', 'Switch to Inline diff')
 }

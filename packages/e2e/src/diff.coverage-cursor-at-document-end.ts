@@ -1,8 +1,8 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-// In WebKit the text measurement worker cannot load Fira Code ("Failed to load font Fira Code: NetworkError"),
-// so the diff view keeps its fallback character width and the cursor pixel positions below do not apply there.
-export const skip = ['webkit']
+// Chromium measures Fira Code at 8px per character at the default 13px font size, while Firefox and WebKit measure
+// its exact 7.8px advance, so the cursor pixel positions below are Chromium's.
+export const skip = ['firefox', 'webkit']
 
 export const name = 'diff.coverage-cursor-at-document-end'
 

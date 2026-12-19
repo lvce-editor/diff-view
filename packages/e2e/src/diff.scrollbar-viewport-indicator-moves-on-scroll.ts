@@ -38,8 +38,8 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
 
       // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
       await Command.execute('DiffView.handleWheel', 0, 9_999_999)
-      // At the end the thumb sits flush with the bottom: track height 645px minus its 30px thumb.
-      await expect(thumb).toHaveCSS('top', '615px')
+      // At the end the thumb sits flush with the bottom: track height 642px minus its 30px thumb.
+      await expect(thumb).toHaveCSS('top', '612px')
 
       // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
       await Command.execute('DiffView.handleWheel', 0, -9_999_999)

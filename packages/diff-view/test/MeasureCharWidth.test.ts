@@ -1,3 +1,4 @@
+// cspell:ignore wght
 import { expect, test } from '@jest/globals'
 import { TextMeasurementWorker } from '@lvce-editor/rpc-registry'
 import { measureCharWidth } from '../src/parts/MeasureCharWidth/MeasureCharWidth.ts'
@@ -12,7 +13,7 @@ test('measureCharWidth loads the bundled Fira Code font before measuring it', as
 
   expect(result).toBe(9.5)
   expect(textMeasurementWorkerRpc.invocations).toEqual([
-    ['TextMeasurement.ensureFont', 'Fira Code', "url('/assets/fonts/FiraCode-VariableFont.ttf')"],
+    ['TextMeasurement.ensureFont', 'Fira Code', "url('/assets/fonts/files/fira-code-latin-wght-normal.woff2')"],
     ['TextMeasurement.measureTextWidth', 'MMMMMMMMMM', 400, 15, "'Fira Code'", 0.5, false, 0],
   ])
 })

@@ -26,13 +26,25 @@ const dirents = await readdir(serverStaticPath)
 const commitHash = dirents.find(isCommitHash) || ''
 const rendererWorkerMainPath = join(serverStaticPath, commitHash, 'packages', 'renderer-worker', 'dist', 'rendererWorkerMain.js')
 
-const content = await readFile(rendererWorkerMainPath, 'utf-8')
-const remoteUrl = getRemoteUrl(diffViewWorkerPath)
-if (!content.includes('// const diffViewWorkerUrl = ')) {
-  const occurrence = `const diffViewWorkerUrl = \`\${assetDir}/packages/diff-view/dist/diffViewWorkerMain.js\``
-  const replacement = `// const diffViewWorkerUrl = \`\${assetDir}/packages/diff-view/dist/diffViewWorkerMain.js\`
-const diffViewWorkerUrl = \`${remoteUrl}\``
-
-  const newContent = content.replace(occurrence, replacement)
-  await writeFile(rendererWorkerMainPath, newContent)
+const replace = async (path, occurrence, replacement) => {
+  const content = await readFile(path, 'utf8')
+  if (content.includes(replacement)) {
+    return
+  }
+  if (!content.includes(occurrence)) {
+    throw new Error(`Could not find expected diff view worker URL in ${path}`)
+  }
+  await writeFile(path, content.replace(occurrence, replacement))
 }
+
+const remoteUrl = getRemoteUrl(diffViewWorkerPath)
+await replace(
+  rendererWorkerMainPath,
+  '`${assetDir}/packages/renderer-worker/node_modules/@lvce-editor/diff-view/dist/diffViewWorkerMain.js`',
+  `\`${remoteUrl}\``,
+)
+await replace(
+  join(serverStaticPath, 'index.html'),
+  `"develop.diffViewWorkerPath": "/${commitHash}/packages/diff-view/dist/diffViewWorkerMain.js"`,
+  `"develop.diffViewWorkerPath": "${remoteUrl}"`,
+)

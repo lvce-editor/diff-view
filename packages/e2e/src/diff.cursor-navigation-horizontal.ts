@@ -1,9 +1,12 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
+// WebKit's cursor positions differ by platform: 9.5px per column on Linux, but 9px on Windows.
+export const skip = ['webkit']
+
 export const name = 'diff.cursor-navigation-horizontal'
 
-// Matches `${px}px` or a value up to 0.01px below it. macOS Chromium and WebKit measure Fira Code at 15px as 8.9999px
-// instead of 9px, so their cursor positions are a fraction of a pixel smaller.
+// Matches `${px}px` or a value up to 0.01px below it. macOS Chromium measures Fira Code at 15px as 8.9999px instead of
+// 9px, so its cursor positions are a fraction of a pixel smaller.
 const nearPx = (px: number): string => {
   const exact = String(px).replace('.', String.raw`\.`)
   const below = (px - 0.01).toFixed(2).replace('.', String.raw`\.`)

@@ -91,6 +91,26 @@ test('getKeyBindings includes diff editor editing and search keybindings', (): v
       when: DiffEditorWhenExpression.FocusDiffEditorText,
     },
     {
+      command: 'DiffView.jumpToNextChange',
+      key: KeyModifier.Alt | KeyCode.F5,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.jumpToPreviousChange',
+      key: KeyModifier.Shift | KeyModifier.Alt | KeyCode.F5,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.jumpToNextChange',
+      key: KeyCode.F7,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.jumpToPreviousChange',
+      key: KeyModifier.Shift | KeyCode.F7,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
       command: 'DiffView.save',
       key: KeyModifier.CtrlCmd | KeyCode.KeyS,
       when: DiffEditorWhenExpression.FocusDiffEditorText,

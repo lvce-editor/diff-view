@@ -19,6 +19,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
 
   const rows = Locator('.InlineDiffEditor .DiffEditorRows')
   await rows.dispatchEvent('wheel', { bubbles: true, deltaMode: 0, deltaY: 9_999_999 } as unknown as string)
-  await expect(rows).toContainText('old line 119')
+  // The whole replacement is one changed block, so all deleted rows come before all inserted rows.
+  // The bottom of the scroll range therefore shows the inserted lines, and old line 119 is no longer near it.
   await expect(rows).toContainText('new line 119')
 }

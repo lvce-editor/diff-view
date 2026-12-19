@@ -59,6 +59,77 @@ const isConflictEnd = (text: string): boolean => {
   return text.startsWith(conflictEndMarker)
 }
 
+interface Position {
+  readonly leftIndex: number
+  readonly leftLineNumber: number
+  readonly rightIndex: number
+  readonly rightLineNumber: number
+}
+
+interface ChangedRun {
+  readonly position: Position
+  readonly rows: readonly InlineDiffRow[]
+}
+
+const startPosition: Position = { leftIndex: 0, leftLineNumber: 1, rightIndex: 0, rightLineNumber: 1 }
+
+const advancePosition = (position: Position, leftCount: number, rightCount: number): Position => {
+  return {
+    leftIndex: position.leftIndex + leftCount,
+    leftLineNumber: position.leftLineNumber + leftCount,
+    rightIndex: position.rightIndex + rightCount,
+    rightLineNumber: position.rightLineNumber + rightCount,
+  }
+}
+
+const hasRemainingLines = (leftLines: readonly string[], rightLines: readonly string[], position: Position): boolean => {
+  return position.leftIndex < leftLines.length || position.rightIndex < rightLines.length
+}
+
+const isUnchangedAt = (leftLines: readonly string[], rightLines: readonly string[], position: Position): boolean => {
+  return (
+    position.leftIndex < leftLines.length &&
+    position.rightIndex < rightLines.length &&
+    leftLines[position.leftIndex] === rightLines[position.rightIndex]
+  )
+}
+
+// Consumes one changed run (the rows up to the next unchanged row or the end of the content). Within a run, all
+// deleted rows are returned before all inserted rows, so each replaced block reads as its deletions then its insertions.
+const getChangedRun = (leftLines: readonly string[], rightLines: readonly string[], start: Position): ChangedRun => {
+  const deletionRows: InlineDiffRow[] = []
+  const insertionRows: InlineDiffRow[] = []
+  let position = start
+
+  while (hasRemainingLines(leftLines, rightLines, position) && !isUnchangedAt(leftLines, rightLines, position)) {
+    const lookAheadRows =
+      position.leftIndex < leftLines.length && position.rightIndex < rightLines.length
+        ? getLookAheadRows(leftLines, rightLines, position.leftIndex, position.rightIndex, position.leftLineNumber, position.rightLineNumber)
+        : undefined
+
+    if (lookAheadRows) {
+      const targetRows = lookAheadRows.leftCount > 0 ? deletionRows : insertionRows
+      targetRows.push(...lookAheadRows.rows)
+      position = advancePosition(position, lookAheadRows.leftCount, lookAheadRows.rightCount)
+      continue
+    }
+
+    let leftCount = 0
+    let rightCount = 0
+    if (position.leftIndex < leftLines.length) {
+      deletionRows.push(getDeletionRow(position.leftLineNumber, leftLines[position.leftIndex]))
+      leftCount = 1
+    }
+    if (position.rightIndex < rightLines.length) {
+      insertionRows.push(getInsertionRow(position.rightLineNumber, rightLines[position.rightIndex]))
+      rightCount = 1
+    }
+    position = advancePosition(position, leftCount, rightCount)
+  }
+
+  return { position, rows: [...deletionRows, ...insertionRows] }
+}
+
 const addConflictDecoratorRows = (rows: readonly InlineDiffRow[]): readonly InlineDiffRow[] => {
   const decoratedRows: InlineDiffRow[] = []
   let insideConflict = false
@@ -87,49 +158,20 @@ export const getInlineDiffRows = (contentLeft: string, contentRight: string, hid
   const leftLines = getLines(contentLeft)
   const rightLines = getLines(contentRight)
   const rows: InlineDiffRow[] = []
-  let leftIndex = 0
-  let rightIndex = 0
-  let leftLineNumber = 1
-  let rightLineNumber = 1
+  let position = startPosition
 
-  while (leftIndex < leftLines.length || rightIndex < rightLines.length) {
-    const leftLine = leftLines[leftIndex]
-    const rightLine = rightLines[rightIndex]
-
-    if (leftLine === rightLine && leftIndex < leftLines.length && rightIndex < rightLines.length) {
-      rows.push(getContextRow(leftLineNumber, rightLineNumber, leftLine))
-      leftIndex++
-      rightIndex++
-      leftLineNumber++
-      rightLineNumber++
+  while (hasRemainingLines(leftLines, rightLines, position)) {
+    if (isUnchangedAt(leftLines, rightLines, position)) {
+      rows.push(getContextRow(position.leftLineNumber, position.rightLineNumber, leftLines[position.leftIndex]))
+      position = advancePosition(position, 1, 1)
       continue
     }
 
-    if (leftIndex < leftLines.length && rightIndex < rightLines.length) {
-      const lookAheadRows = getLookAheadRows(leftLines, rightLines, leftIndex, rightIndex, leftLineNumber, rightLineNumber)
-      if (lookAheadRows) {
-        rows.push(...lookAheadRows.rows)
-        leftIndex += lookAheadRows.leftCount
-        leftLineNumber += lookAheadRows.leftCount
-        rightIndex += lookAheadRows.rightCount
-        rightLineNumber += lookAheadRows.rightCount
-        continue
-      }
+    const { position: nextPosition, rows: changedRows } = getChangedRun(leftLines, rightLines, position)
+    for (const row of changedRows) {
+      rows.push(row)
     }
-
-    if (leftIndex < leftLines.length) {
-      rows.push(getDeletionRow(leftLineNumber, leftLines[leftIndex]))
-      leftIndex++
-      leftLineNumber++
-    }
-
-    if (rightIndex >= rightLines.length) {
-      continue
-    }
-
-    rows.push(getInsertionRow(rightLineNumber, rightLines[rightIndex]))
-    rightIndex++
-    rightLineNumber++
+    position = nextPosition
   }
 
   const decoratedRows = addConflictDecoratorRows(rows)

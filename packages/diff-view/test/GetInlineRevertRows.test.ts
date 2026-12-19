@@ -19,3 +19,17 @@ test('getInlineRevertRows maps deleted and inserted rows to their hunks', (): vo
 
   expect(getInlineRevertRows(rows, hunks)).toEqual([undefined, 0, 0, undefined, 1])
 })
+
+test('getInlineRevertRows maps grouped deletions and insertions of one replaced block to the same hunk', (): void => {
+  const rows: readonly InlineDiffRow[] = [
+    { lineNumberLeft: 1, lineNumberRight: 1, text: 'a', type: InlineDiffRowType.Context },
+    { lineNumberLeft: 2, lineNumberRight: null, text: 'o1', type: InlineDiffRowType.Deletion },
+    { lineNumberLeft: 3, lineNumberRight: null, text: 'o2', type: InlineDiffRowType.Deletion },
+    { lineNumberLeft: null, lineNumberRight: 2, text: 'n1', type: InlineDiffRowType.Insertion },
+    { lineNumberLeft: null, lineNumberRight: 3, text: 'n2', type: InlineDiffRowType.Insertion },
+    { lineNumberLeft: 4, lineNumberRight: 4, text: 'z', type: InlineDiffRowType.Context },
+  ]
+  const hunks: readonly Hunk[] = [{ changeEnd: 5, changeStart: 1, leftEnd: 3, leftStart: 1, rightEnd: 3, rightStart: 1 }]
+
+  expect(getInlineRevertRows(rows, hunks)).toEqual([undefined, 0, 0, 0, 0, undefined])
+})

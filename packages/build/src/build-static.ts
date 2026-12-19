@@ -35,4 +35,9 @@ const diffViewWorkerUrl = \`${remoteUrl}\``
   await writeFile(rendererWorkerPath, newContent)
 }
 
+// exportStatic copies the prebuilt diff-view worker from @lvce-editor/static-server, which is older than this
+// repository's source. Replace it with the freshly bundled worker so the static site matches local e2e runs.
+const staticDiffViewWorkerPath = join(root, 'dist', commitHash, 'packages', 'diff-view', 'dist', 'diffViewWorkerMain.js')
+await cp(workerPath, staticDiffViewWorkerPath)
+
 await cp(join(root, 'dist'), join(root, '.tmp', 'static'), { recursive: true })

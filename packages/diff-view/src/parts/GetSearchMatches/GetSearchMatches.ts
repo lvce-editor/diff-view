@@ -125,9 +125,16 @@ const computeSearchMatches = (state: DiffViewState): readonly SearchMatch[] => {
   return getSideBySideSearchMatches(state, regExp)
 }
 
+const noMatches: readonly SearchMatch[] = []
+
 // Matches are ordered by display row, then left before right, then by column.
 // Rendering asks for them several times per update, so the last result is reused.
 export const getSearchMatches = (state: DiffViewState): readonly SearchMatch[] => {
+  const { diffNotice } = state
+  // A stopped diff shows no rows to search, and its content can be too large to lay out.
+  if (diffNotice) {
+    return noMatches
+  }
   if (cache.state && isSameSearchState(cache.state, state)) {
     return cache.matches
   }

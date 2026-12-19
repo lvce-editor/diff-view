@@ -94,6 +94,22 @@ export const onlyLineEndingsDiffer = (lineEndingLeft: string, lineEndingRight: s
   return I18nString.i18nString(UiStrings.OnlyLineEndingsDiffer, { PH1: lineEndingLeft, PH2: lineEndingRight })
 }
 
+export const computeAnyway = (): string => {
+  return I18nString.i18nString(UiStrings.ComputeAnyway)
+}
+
+export const diffTooLarge = (maxFileSize: number): string => {
+  return I18nString.i18nString(UiStrings.DiffTooLarge, { PH1: String(maxFileSize) })
+}
+
+export const diffComputationStopped = (maxComputationTime: number): string => {
+  return I18nString.i18nString(UiStrings.DiffComputationStopped, { PH1: String(maxComputationTime) })
+}
+
+export const diffProviderTooLarge = (): string => {
+  return I18nString.i18nString(UiStrings.DiffProviderTooLarge)
+}
+
 export const searchMatchCount = (current: number, total: number): string => {
   return I18nString.i18nString(UiStrings.SearchMatchCount, { PH1: String(current), PH2: String(total) })
 }

@@ -31,6 +31,11 @@ export const setHideUnchangedRegions = (state: DiffViewState, hideUnchangedRegio
   if (oldHideUnchangedRegions === hideUnchangedRegions) {
     return state
   }
+  // A stopped diff only shows its notice, so there are no rows to recompute.
+  const { diffNotice } = state
+  if (diffNotice) {
+    return { ...state, hideUnchangedRegions }
+  }
   const totalLineCount = getTotalLineCount(
     diffMode,
     contentLeft,

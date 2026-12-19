@@ -5,12 +5,16 @@ import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaul
 import { handleClickAction } from '../src/parts/HandleClickAction/HandleClickAction.ts'
 import * as InlineDiffChangeType from '../src/parts/InlineDiffChangeType/InlineDiffChangeType.ts'
 
-test('handleClickAction toggles diff mode for the mode toggle action', async (): Promise<void> => {
+test('handleClickAction toggles diff mode for the mode toggle action and remembers the choice', async (): Promise<void> => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'Preferences.update'() {},
+  })
   const state = createDefaultState()
 
   const result = await handleClickAction(state, ActionName.ToggleDiffMode)
 
   expect(result.diffMode).toBe('inline')
+  expect(mockRpc.invocations).toEqual([['Preferences.update', { 'diffEditor.renderSideBySide': false }]])
 })
 
 test('handleClickAction opens the modified file for the open file action', async (): Promise<void> => {

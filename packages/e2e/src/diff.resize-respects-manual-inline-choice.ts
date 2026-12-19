@@ -6,7 +6,7 @@ export const name = 'diff.resize-respects-manual-inline-choice'
 const defaultWidth = 1280
 const defaultHeight = 720
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Settings }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'shared\nold line')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'shared\nnew line')
@@ -33,5 +33,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
     await expect(horizontalEditor).toHaveCount(0)
   } finally {
     await Command.execute('Layout.handleResize', defaultWidth, defaultHeight)
+    // Toggling saves diffEditor.renderSideBySide; reset it because e2e tests reuse one page.
+    await Settings.update({ 'diffEditor.renderSideBySide': undefined })
   }
 }

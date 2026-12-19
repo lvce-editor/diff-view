@@ -12,6 +12,7 @@ import { getInlineDiffIndicatorDom } from '../GetInlineDiffIndicatorDom/GetInlin
 import { getInlineDiffLineNumberDom } from '../GetInlineDiffLineNumberDom/GetInlineDiffLineNumberDom.ts'
 import { getInlineDiffRowDom } from '../GetInlineDiffRowDom/GetInlineDiffRowDom.ts'
 import { getInlineDiffRows } from '../GetInlineDiffRows/GetInlineDiffRows.ts'
+import { getInlinePairedTexts } from '../GetInlinePairedTexts/GetInlinePairedTexts.ts'
 import { getInlineRevertRows } from '../GetInlineRevertRows/GetInlineRevertRows.ts'
 import { getLineEndingNoticeDom } from '../GetLineEndingNoticeDom/GetLineEndingNoticeDom.ts'
 import { getScrollBarDom } from '../GetScrollBarDom/GetScrollBarDom.ts'
@@ -41,6 +42,7 @@ export const getInlineDiffEditorVirtualDom = (
 ): readonly VirtualDomNode[] => {
   const rows = getInlineDiffRows(contentLeft, contentRight, hideUnchangedRegions)
   const visibleRows = rows.slice(minLineY, maxLineY)
+  const visiblePairedTexts = getInlinePairedTexts(rows).slice(minLineY, maxLineY)
   const revertRows = getInlineRevertRows(visibleRows, hunks)
   // The indicator column is always rendered, even without line numbers.
   // Line numbers, indicators, rows and the horizontal scroll bar.
@@ -99,6 +101,7 @@ export const getInlineDiffEditorVirtualDom = (
         row.lineNumberRight === null ? tokenizedLinesLeft[row.lineNumberLeft! - 1] : tokenizedLinesRight[row.lineNumberRight - 1],
         revertRows[index],
         searchRanges[index],
+        visiblePairedTexts[index],
       ),
     ),
     ...getHorizontalScrollBarDom('right'),

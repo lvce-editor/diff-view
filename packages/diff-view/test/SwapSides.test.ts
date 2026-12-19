@@ -77,3 +77,28 @@ test('swapping twice restores the original sides', async (): Promise<void> => {
 
   expect(result).toMatchObject({ contentLeft, contentRight, leftEditor, rightEditor, uriLeft, uriRight })
 })
+
+test('swapSides keeps each side line ending and the line-ending notice', async (): Promise<void> => {
+  using diffWorkerRpc = DiffWorker.registerMockRpc({
+    'Diff.diffInline': async (): Promise<readonly unknown[]> => [],
+  })
+  const state: DiffViewState = {
+    ...createState(),
+    contentLeft: 'one\ntwo\n',
+    contentRight: 'one\ntwo\n',
+    lineEndingLeft: '\n',
+    lineEndingNotice: 'Only line endings differ (LF → CRLF)',
+    lineEndingRight: '\r\n',
+  }
+
+  const result = await swapSides(state)
+
+  expect(result).toMatchObject({
+    contentLeft: 'one\ntwo\n',
+    contentRight: 'one\ntwo\n',
+    lineEndingLeft: '\r\n',
+    lineEndingNotice: 'Only line endings differ (CRLF → LF)',
+    lineEndingRight: '\n',
+  })
+  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['one', 'two', ''], ['one', 'two', '']]])
+})

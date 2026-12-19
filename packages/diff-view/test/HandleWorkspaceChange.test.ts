@@ -59,3 +59,56 @@ test('handleWorkspaceChange takes changed content as the saved state of the modi
     savedContentRight: 'one\ntwo',
   })
 })
+
+test('handleWorkspaceChange keeps state when unchanged CRLF files are reloaded', async (): Promise<void> => {
+  using fileSystemRpc = FileSystemWorker.registerMockRpc({
+    'FileSystem.readFile': async (): Promise<string> => 'one\r\ntwo\r\n',
+  })
+  const state = {
+    ...createDefaultState(),
+    contentLeft: 'one\ntwo\n',
+    contentRight: 'one\ntwo\n',
+    errorLeftMessage: '',
+    errorRightMessage: '',
+    lineEndingLeft: '\r\n',
+    lineEndingRight: '\r\n',
+    uriLeft: '/tmp/before.txt',
+    uriRight: '/tmp/after.txt',
+  }
+
+  const result = await handleWorkspaceChange(state)
+
+  expect(fileSystemRpc.invocations).toHaveLength(2)
+  expect(result).toBe(state)
+})
+
+test('handleWorkspaceChange reloads when only the line endings of a file changed', async (): Promise<void> => {
+  using fileSystemRpc = FileSystemWorker.registerMockRpc({
+    'FileSystem.readFile': async (uri: string): Promise<string> => {
+      return uri === 'file:///tmp/after.txt' ? 'one\r\ntwo\r\n' : 'one\ntwo\n'
+    },
+  })
+  using diffWorkerRpc = DiffWorker.registerMockRpc({
+    'Diff.diffInline': async (): Promise<readonly unknown[]> => [],
+  })
+  const state = {
+    ...createDefaultState(),
+    contentLeft: 'one\ntwo\n',
+    contentRight: 'one\ntwo\n',
+    errorLeftMessage: '',
+    errorRightMessage: '',
+    uriLeft: '/tmp/before.txt',
+    uriRight: '/tmp/after.txt',
+  }
+
+  const result = await handleWorkspaceChange(state)
+
+  expect(fileSystemRpc.invocations).toHaveLength(2)
+  expect(diffWorkerRpc.invocations.length).toBeGreaterThan(0)
+  expect(result).toMatchObject({
+    contentRight: 'one\ntwo\n',
+    lineEndingLeft: '\n',
+    lineEndingNotice: 'Only line endings differ (LF → CRLF)',
+    lineEndingRight: '\r\n',
+  })
+})

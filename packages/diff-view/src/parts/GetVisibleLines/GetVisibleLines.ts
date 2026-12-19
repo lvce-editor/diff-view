@@ -5,6 +5,7 @@ import { applyChangedRanges } from '../ApplyChangedRanges/ApplyChangedRanges.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as DiffStrings from '../DiffStrings/DiffStrings.ts'
 import { getChangedRanges } from '../GetChangedRanges/GetChangedRanges.ts'
+import { getLines } from '../GetLines/GetLines.ts'
 import { getVisibleInlineDiffRows } from '../GetVisibleInlineDiffRows/GetVisibleInlineDiffRows.ts'
 import { getVisibleRows } from '../GetVisibleRows/GetVisibleRows.ts'
 import * as InlineDiffChangeType from '../InlineDiffChangeType/InlineDiffChangeType.ts'
@@ -48,8 +49,8 @@ export const getVisibleLines = (
     }))
   }
 
-  const lines = content ? content.split('\n') : ['']
-  const otherLines = otherContent ? otherContent.split('\n') : ['']
+  const lines = getLines(content)
+  const otherLines = getLines(otherContent)
   return getVisibleInlineDiffRows(inlineChanges, hideUnchangedRegions)
     .slice(minLineY, maxLineY)
     .map((visibleRow): VisibleLine => {

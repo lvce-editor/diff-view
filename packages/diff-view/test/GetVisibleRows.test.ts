@@ -12,3 +12,9 @@ test('getVisibleRows pads short sides to keep both panes aligned', (): void => {
 
   expect(result).toEqual(['', ''])
 })
+
+test('getVisibleRows does not keep a trailing \\r on CRLF rows', (): void => {
+  const result = getVisibleRows('line-1\r\nline-2\r\nline-3', 3, 0, 3)
+
+  expect(result).toEqual(['line-1', 'line-2', 'line-3'])
+})

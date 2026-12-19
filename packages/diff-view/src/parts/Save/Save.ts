@@ -2,11 +2,11 @@ import type { AsyncCommandContext } from '@lvce-editor/viewlet-registry'
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import { normalizeLineEndings } from '../NormalizeLineEndings/NormalizeLineEndings.ts'
 import { notifyModifiedStatus } from '../NotifyModifiedStatus/NotifyModifiedStatus.ts'
+import { restoreLineEndings } from '../RestoreLineEndings/RestoreLineEndings.ts'
 import { canWriteFile, writeFile } from '../WriteFile/WriteFile.ts'
 
 const toFileContent = (content: string, lineEnding: string): string => {
-  const normalized = normalizeLineEndings(content)
-  return lineEnding === '\n' ? normalized : normalized.split('\n').join(lineEnding)
+  return restoreLineEndings(normalizeLineEndings(content), lineEnding)
 }
 
 /**

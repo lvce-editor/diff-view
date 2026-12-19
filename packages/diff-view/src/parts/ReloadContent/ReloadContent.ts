@@ -151,6 +151,7 @@ export const reloadContent = async (
     inlineChanges,
     languageIdLeft: syntaxHighlightingState?.languageIdLeft || 'unknown',
     languageIdRight: syntaxHighlightingState?.languageIdRight || 'unknown',
+    lineEndingLeft: getSaveLineEnding(rawContentLeft),
     lineEndingNotice,
     lineEndingRight: getSaveLineEnding(rawContentRight),
     // Freshly loaded content matches its source, so nothing is unsaved.

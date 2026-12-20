@@ -1,0 +1,5574 @@
+[
+  {
+    "fixture": "small/greeter.ts",
+    "run": 1,
+    "baseline": {
+      "processCount": 11,
+      "processes": [
+        {
+          "name": "",
+          "pid": 400401,
+          "pss": 119121,
+          "rss": 207664,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 400572,
+          "pss": 138413,
+          "rss": 211012,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 400655,
+          "pss": 29131,
+          "rss": 31912,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 400559,
+          "pss": 118409,
+          "rss": 190640,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 400522,
+          "pss": 44365,
+          "rss": 113544,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 400521,
+          "pss": 136975,
+          "rss": 207768,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 400436,
+          "pss": 19610,
+          "rss": 75368,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 400432,
+          "pss": 86250,
+          "rss": 194048,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 400404,
+          "pss": 9253,
+          "rss": 52900,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 400490,
+          "pss": 349371,
+          "rss": 413264,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 400403,
+          "pss": 13916,
+          "rss": 52708,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1064814,
+      "rssKiB": 1750828
+    },
+    "firstContentMs": 320,
+    "openedMode": "side",
+    "open": {
+      "processCount": 14,
+      "processes": [
+        {
+          "name": "",
+          "pid": 400401,
+          "pss": 121291,
+          "rss": 210448,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 400572,
+          "pss": 136291,
+          "rss": 211412,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 400655,
+          "pss": 28056,
+          "rss": 30832,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 400559,
+          "pss": 126834,
+          "rss": 201636,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 400716,
+          "pss": 102427,
+          "rss": 170032,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 400734,
+          "pss": 43335,
+          "rss": 107692,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 400715,
+          "pss": 93617,
+          "rss": 161408,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 400522,
+          "pss": 42981,
+          "rss": 114472,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 400521,
+          "pss": 134642,
+          "rss": 207836,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 400436,
+          "pss": 18325,
+          "rss": 75372,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 400432,
+          "pss": 93179,
+          "rss": 197052,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 400404,
+          "pss": 8473,
+          "rss": 52900,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 400490,
+          "pss": 402591,
+          "rss": 467364,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 400403,
+          "pss": 13130,
+          "rss": 52708,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1365172,
+      "rssKiB": 2261164
+    },
+    "scroll": {
+      "fps": 60,
+      "framesOver50ms": 0,
+      "longestFrameMs": 17,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.7
+    },
+    "scrolled": {
+      "processCount": 14,
+      "processes": [
+        {
+          "name": "",
+          "pid": 400401,
+          "pss": 122403,
+          "rss": 211584,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 400572,
+          "pss": 136135,
+          "rss": 211256,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 400655,
+          "pss": 28055,
+          "rss": 30832,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 400559,
+          "pss": 126858,
+          "rss": 201660,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 400716,
+          "pss": 102446,
+          "rss": 170052,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 400734,
+          "pss": 43335,
+          "rss": 107692,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 400715,
+          "pss": 93617,
+          "rss": 161408,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 400522,
+          "pss": 42981,
+          "rss": 114472,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 400521,
+          "pss": 134642,
+          "rss": 207836,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 400436,
+          "pss": 18325,
+          "rss": 75372,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 400432,
+          "pss": 88503,
+          "rss": 191212,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 400404,
+          "pss": 8475,
+          "rss": 52900,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 400490,
+          "pss": 404234,
+          "rss": 467860,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 400403,
+          "pss": 13130,
+          "rss": 52708,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1363139,
+      "rssKiB": 2256844
+    },
+    "typing": {
+      "latenciesMs": [null, null, null, null, null, null, null, null, null, null],
+      "medianMs": null,
+      "missed": 10
+    },
+    "closedX10": {
+      "processCount": 14,
+      "processes": [
+        {
+          "name": "",
+          "pid": 400401,
+          "pss": 81034,
+          "rss": 170236,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 400572,
+          "pss": 119323,
+          "rss": 194540,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 400655,
+          "pss": 28055,
+          "rss": 30832,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 400559,
+          "pss": 100372,
+          "rss": 175316,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 400716,
+          "pss": 103040,
+          "rss": 170660,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 400734,
+          "pss": 43328,
+          "rss": 107692,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 400715,
+          "pss": 94061,
+          "rss": 161864,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 400522,
+          "pss": 33471,
+          "rss": 105500,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 400521,
+          "pss": 49164,
+          "rss": 122380,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 400436,
+          "pss": 18346,
+          "rss": 75456,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 400432,
+          "pss": 84504,
+          "rss": 183160,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 400404,
+          "pss": 8474,
+          "rss": 52900,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 400490,
+          "pss": 308144,
+          "rss": 367768,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 400403,
+          "pss": 13129,
+          "rss": 52708,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1084445,
+      "rssKiB": 1971012
+    },
+    "ok": true
+  },
+  {
+    "fixture": "small/greeter.ts",
+    "run": 2,
+    "baseline": {
+      "processCount": 11,
+      "processes": [
+        {
+          "name": "",
+          "pid": 401208,
+          "pss": 118205,
+          "rss": 204692,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 401410,
+          "pss": 139193,
+          "rss": 211272,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 401493,
+          "pss": 28641,
+          "rss": 31420,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 401390,
+          "pss": 118035,
+          "rss": 190064,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 401353,
+          "pss": 44351,
+          "rss": 112696,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 401352,
+          "pss": 139232,
+          "rss": 210368,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 401237,
+          "pss": 19760,
+          "rss": 75224,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 401234,
+          "pss": 91467,
+          "rss": 194420,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 401211,
+          "pss": 9184,
+          "rss": 50820,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 401290,
+          "pss": 354067,
+          "rss": 417124,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 401210,
+          "pss": 13736,
+          "rss": 50196,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1075871,
+      "rssKiB": 1748296
+    },
+    "firstContentMs": 387,
+    "openedMode": "side",
+    "open": {
+      "processCount": 14,
+      "processes": [
+        {
+          "name": "",
+          "pid": 401208,
+          "pss": 117700,
+          "rss": 206920,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 401410,
+          "pss": 138139,
+          "rss": 212800,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 401493,
+          "pss": 27884,
+          "rss": 30664,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 401390,
+          "pss": 126564,
+          "rss": 201304,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 401574,
+          "pss": 102120,
+          "rss": 169352,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 401592,
+          "pss": 43471,
+          "rss": 108168,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 401573,
+          "pss": 103020,
+          "rss": 170668,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 401353,
+          "pss": 42885,
+          "rss": 113584,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 401352,
+          "pss": 136773,
+          "rss": 210452,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 401237,
+          "pss": 18374,
+          "rss": 75256,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 401234,
+          "pss": 92994,
+          "rss": 196916,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 401211,
+          "pss": 8368,
+          "rss": 50820,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 401290,
+          "pss": 460037,
+          "rss": 524968,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 401210,
+          "pss": 12933,
+          "rss": 50196,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1431262,
+      "rssKiB": 2322068
+    },
+    "scroll": {
+      "fps": 60,
+      "framesOver50ms": 0,
+      "longestFrameMs": 33,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.7
+    },
+    "scrolled": {
+      "processCount": 14,
+      "processes": [
+        {
+          "name": "",
+          "pid": 401208,
+          "pss": 118989,
+          "rss": 208232,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 401410,
+          "pss": 137999,
+          "rss": 212660,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 401493,
+          "pss": 27884,
+          "rss": 30664,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 401390,
+          "pss": 126064,
+          "rss": 200804,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 401574,
+          "pss": 102128,
+          "rss": 169360,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 401592,
+          "pss": 43471,
+          "rss": 108168,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 401573,
+          "pss": 103020,
+          "rss": 170668,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 401353,
+          "pss": 42885,
+          "rss": 113584,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 401352,
+          "pss": 136773,
+          "rss": 210452,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 401237,
+          "pss": 18373,
+          "rss": 75256,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 401234,
+          "pss": 88528,
+          "rss": 191284,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 401211,
+          "pss": 8368,
+          "rss": 50820,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 401290,
+          "pss": 465168,
+          "rss": 528952,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 401210,
+          "pss": 12933,
+          "rss": 50196,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1432583,
+      "rssKiB": 2321100
+    },
+    "typing": {
+      "latenciesMs": [null, null, null, null, null, null, null, null, null, null],
+      "medianMs": null,
+      "missed": 10
+    },
+    "closedX10": {
+      "processCount": 14,
+      "processes": [
+        {
+          "name": "",
+          "pid": 401208,
+          "pss": 81187,
+          "rss": 170992,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 401410,
+          "pss": 120605,
+          "rss": 195376,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 401493,
+          "pss": 27877,
+          "rss": 30664,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 401390,
+          "pss": 100507,
+          "rss": 175420,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 401574,
+          "pss": 102942,
+          "rss": 170264,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 401592,
+          "pss": 43378,
+          "rss": 108168,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 401573,
+          "pss": 103206,
+          "rss": 170940,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 401353,
+          "pss": 33971,
+          "rss": 105248,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 401352,
+          "pss": 49412,
+          "rss": 123188,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 401237,
+          "pss": 18311,
+          "rss": 75400,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 401234,
+          "pss": 77561,
+          "rss": 184028,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 401211,
+          "pss": 8293,
+          "rss": 50820,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 401290,
+          "pss": 322902,
+          "rss": 383220,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 401210,
+          "pss": 12855,
+          "rss": 50196,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1103007,
+      "rssKiB": 1993924
+    },
+    "ok": true
+  },
+  {
+    "fixture": "small/greeter.ts",
+    "run": 3,
+    "baseline": {
+      "processCount": 11,
+      "processes": [
+        {
+          "name": "",
+          "pid": 402425,
+          "pss": 117314,
+          "rss": 204260,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 402952,
+          "pss": 138075,
+          "rss": 210724,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 403039,
+          "pss": 28792,
+          "rss": 31576,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 402933,
+          "pss": 124548,
+          "rss": 196972,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 402895,
+          "pss": 44363,
+          "rss": 112944,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 402894,
+          "pss": 108630,
+          "rss": 180504,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 402480,
+          "pss": 19783,
+          "rss": 75552,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 402477,
+          "pss": 87883,
+          "rss": 197416,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 402428,
+          "pss": 9297,
+          "rss": 53148,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 402540,
+          "pss": 348297,
+          "rss": 413444,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 402427,
+          "pss": 13897,
+          "rss": 52832,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1040879,
+      "rssKiB": 1729372
+    },
+    "firstContentMs": 391,
+    "openedMode": "side",
+    "open": {
+      "processCount": 14,
+      "processes": [
+        {
+          "name": "",
+          "pid": 402425,
+          "pss": 116979,
+          "rss": 206688,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 402952,
+          "pss": 137011,
+          "rss": 212284,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 403039,
+          "pss": 27936,
+          "rss": 30724,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 402933,
+          "pss": 125081,
+          "rss": 200140,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 403149,
+          "pss": 100154,
+          "rss": 167588,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 403167,
+          "pss": 43361,
+          "rss": 107956,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 403148,
+          "pss": 101031,
+          "rss": 168852,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 402895,
+          "pss": 42917,
+          "rss": 113872,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 402894,
+          "pss": 106125,
+          "rss": 180512,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 402480,
+          "pss": 18398,
+          "rss": 75592,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 402477,
+          "pss": 82801,
+          "rss": 193344,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 402428,
+          "pss": 8431,
+          "rss": 53148,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 402540,
+          "pss": 395266,
+          "rss": 459784,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 402427,
+          "pss": 13028,
+          "rss": 52832,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1318519,
+      "rssKiB": 2223316
+    },
+    "scroll": {
+      "fps": 60,
+      "framesOver50ms": 0,
+      "longestFrameMs": 33,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.8
+    },
+    "scrolled": {
+      "processCount": 14,
+      "processes": [
+        {
+          "name": "",
+          "pid": 402425,
+          "pss": 118337,
+          "rss": 208128,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 402952,
+          "pss": 136032,
+          "rss": 211316,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 403039,
+          "pss": 27937,
+          "rss": 30724,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 402933,
+          "pss": 124512,
+          "rss": 199564,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 403149,
+          "pss": 100163,
+          "rss": 167592,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 403167,
+          "pss": 43366,
+          "rss": 107956,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 403148,
+          "pss": 101035,
+          "rss": 168852,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 402895,
+          "pss": 42926,
+          "rss": 113876,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 402894,
+          "pss": 106130,
+          "rss": 180512,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 402480,
+          "pss": 18399,
+          "rss": 75592,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 402477,
+          "pss": 80175,
+          "rss": 189560,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 402428,
+          "pss": 8436,
+          "rss": 53148,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 402540,
+          "pss": 397209,
+          "rss": 460684,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 402427,
+          "pss": 13033,
+          "rss": 52832,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1317690,
+      "rssKiB": 2220336
+    },
+    "typing": {
+      "latenciesMs": [null, null, null, null, null, null, null, null, null, null],
+      "medianMs": null,
+      "missed": 10
+    },
+    "closedX10": {
+      "processCount": 14,
+      "processes": [
+        {
+          "name": "",
+          "pid": 402425,
+          "pss": 79229,
+          "rss": 170624,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 402952,
+          "pss": 119397,
+          "rss": 194792,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 403039,
+          "pss": 27935,
+          "rss": 30724,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 402933,
+          "pss": 100864,
+          "rss": 176064,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 403149,
+          "pss": 102252,
+          "rss": 169696,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 403167,
+          "pss": 43361,
+          "rss": 107956,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 403148,
+          "pss": 101282,
+          "rss": 169116,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 402895,
+          "pss": 33796,
+          "rss": 105300,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 402894,
+          "pss": 49182,
+          "rss": 123592,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 402480,
+          "pss": 18378,
+          "rss": 75712,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 402477,
+          "pss": 77235,
+          "rss": 183456,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 402428,
+          "pss": 8433,
+          "rss": 53148,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 402540,
+          "pss": 302855,
+          "rss": 364008,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 402427,
+          "pss": 13030,
+          "rss": 52832,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1077229,
+      "rssKiB": 1977020
+    },
+    "ok": true
+  },
+  {
+    "fixture": "medium/service.ts",
+    "run": 1,
+    "baseline": {
+      "processCount": 11,
+      "processes": [
+        {
+          "name": "",
+          "pid": 404175,
+          "pss": 109498,
+          "rss": 198976,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 404348,
+          "pss": 138727,
+          "rss": 211120,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 404428,
+          "pss": 29160,
+          "rss": 31928,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 404327,
+          "pss": 118119,
+          "rss": 190100,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 404290,
+          "pss": 44780,
+          "rss": 113520,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 404289,
+          "pss": 106576,
+          "rss": 177812,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 404209,
+          "pss": 19655,
+          "rss": 75072,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 404206,
+          "pss": 84007,
+          "rss": 194380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 404178,
+          "pss": 9215,
+          "rss": 52916,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 404265,
+          "pss": 377037,
+          "rss": 442048,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 404177,
+          "pss": 13808,
+          "rss": 52424,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1050582,
+      "rssKiB": 1740296
+    },
+    "firstContentMs": 843,
+    "openedMode": "side",
+    "open": {
+      "processCount": 14,
+      "processes": [
+        {
+          "name": "",
+          "pid": 404175,
+          "pss": 109400,
+          "rss": 201568,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 404348,
+          "pss": 137674,
+          "rss": 212708,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 404428,
+          "pss": 28246,
+          "rss": 31016,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 404327,
+          "pss": 127310,
+          "rss": 201924,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 404517,
+          "pss": 100338,
+          "rss": 167624,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 404535,
+          "pss": 43304,
+          "rss": 107212,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 404516,
+          "pss": 101301,
+          "rss": 169140,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 404290,
+          "pss": 43526,
+          "rss": 114588,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 404289,
+          "pss": 104170,
+          "rss": 177820,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 404209,
+          "pss": 18342,
+          "rss": 75108,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 404206,
+          "pss": 91739,
+          "rss": 204836,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 404178,
+          "pss": 8402,
+          "rss": 52916,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 404265,
+          "pss": 508656,
+          "rss": 577272,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 404177,
+          "pss": 12990,
+          "rss": 52424,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1435398,
+      "rssKiB": 2346156
+    },
+    "scroll": {
+      "fps": 60,
+      "framesOver50ms": 0,
+      "longestFrameMs": 33,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.7
+    },
+    "scrolled": {
+      "processCount": 14,
+      "processes": [
+        {
+          "name": "",
+          "pid": 404175,
+          "pss": 109897,
+          "rss": 202076,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 404348,
+          "pss": 136946,
+          "rss": 212040,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 404428,
+          "pss": 28247,
+          "rss": 31016,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 404327,
+          "pss": 126943,
+          "rss": 201552,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 404517,
+          "pss": 100693,
+          "rss": 167976,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 404535,
+          "pss": 43309,
+          "rss": 107212,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 404516,
+          "pss": 101304,
+          "rss": 169140,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 404290,
+          "pss": 43530,
+          "rss": 114588,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 404289,
+          "pss": 104172,
+          "rss": 177820,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 404209,
+          "pss": 18348,
+          "rss": 75108,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 404206,
+          "pss": 88861,
+          "rss": 206624,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 404178,
+          "pss": 8407,
+          "rss": 52916,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 404265,
+          "pss": 561521,
+          "rss": 634828,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 404177,
+          "pss": 12995,
+          "rss": 52424,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1485173,
+      "rssKiB": 2405320
+    },
+    "typing": {
+      "latenciesMs": [53, 11.7, 23, 15.3, 14, 18.6, 9.6, 20.5, 22, 9.4],
+      "medianMs": 18.6,
+      "missed": 0
+    },
+    "closedX10": {
+      "processCount": 17,
+      "processes": [
+        {
+          "name": "",
+          "pid": 404175,
+          "pss": 82518,
+          "rss": 178676,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 405051,
+          "pss": 197,
+          "rss": 2328,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 405052,
+          "pss": 161,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 405053,
+          "pss": 7677,
+          "rss": 17288,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 404348,
+          "pss": 119228,
+          "rss": 194336,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 404428,
+          "pss": 28247,
+          "rss": 31016,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 404327,
+          "pss": 96525,
+          "rss": 171268,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 404517,
+          "pss": 117202,
+          "rss": 184588,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 404535,
+          "pss": 43325,
+          "rss": 107212,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 404516,
+          "pss": 142950,
+          "rss": 211088,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 404290,
+          "pss": 33471,
+          "rss": 105004,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 404289,
+          "pss": 49383,
+          "rss": 123040,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 404209,
+          "pss": 18394,
+          "rss": 75316,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 404206,
+          "pss": 86953,
+          "rss": 197736,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 404178,
+          "pss": 8425,
+          "rss": 52916,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 404265,
+          "pss": 327360,
+          "rss": 395848,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 404177,
+          "pss": 13014,
+          "rss": 52424,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1175030,
+      "rssKiB": 2101464
+    },
+    "ok": true
+  },
+  {
+    "fixture": "medium/service.ts",
+    "run": 2,
+    "baseline": {
+      "processCount": 11,
+      "processes": [
+        {
+          "name": "",
+          "pid": 406046,
+          "pss": 114340,
+          "rss": 202744,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 406311,
+          "pss": 138694,
+          "rss": 210808,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 406420,
+          "pss": 28951,
+          "rss": 31656,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 406287,
+          "pss": 118470,
+          "rss": 191528,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 406253,
+          "pss": 44405,
+          "rss": 113520,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 406252,
+          "pss": 125887,
+          "rss": 197240,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 406081,
+          "pss": 19770,
+          "rss": 75304,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 406078,
+          "pss": 86143,
+          "rss": 194008,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 406053,
+          "pss": 9330,
+          "rss": 52972,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 406159,
+          "pss": 369046,
+          "rss": 433100,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 406052,
+          "pss": 13931,
+          "rss": 52788,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1068967,
+      "rssKiB": 1755668
+    },
+    "firstContentMs": 780,
+    "openedMode": "side",
+    "open": {
+      "processCount": 14,
+      "processes": [
+        {
+          "name": "",
+          "pid": 406046,
+          "pss": 116053,
+          "rss": 205200,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 406311,
+          "pss": 136698,
+          "rss": 211348,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 406420,
+          "pss": 28054,
+          "rss": 30756,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 406287,
+          "pss": 127782,
+          "rss": 203356,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 406598,
+          "pss": 101156,
+          "rss": 168228,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 406618,
+          "pss": 43363,
+          "rss": 107788,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 406597,
+          "pss": 102066,
+          "rss": 169872,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 406253,
+          "pss": 43039,
+          "rss": 114448,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 406252,
+          "pss": 123598,
+          "rss": 197336,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 406081,
+          "pss": 18482,
+          "rss": 75332,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 406078,
+          "pss": 99186,
+          "rss": 205216,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 406053,
+          "pss": 8524,
+          "rss": 52972,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 406159,
+          "pss": 499727,
+          "rss": 566816,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 406052,
+          "pss": 13143,
+          "rss": 52788,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1460871,
+      "rssKiB": 2361456
+    },
+    "scroll": {
+      "fps": 59,
+      "framesOver50ms": 0,
+      "longestFrameMs": 33,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.7
+    },
+    "scrolled": {
+      "processCount": 14,
+      "processes": [
+        {
+          "name": "",
+          "pid": 406046,
+          "pss": 114410,
+          "rss": 203568,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 406311,
+          "pss": 136633,
+          "rss": 211284,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 406420,
+          "pss": 28054,
+          "rss": 30756,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 406287,
+          "pss": 127052,
+          "rss": 202668,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 406598,
+          "pss": 102251,
+          "rss": 169324,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 406618,
+          "pss": 43363,
+          "rss": 107788,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 406597,
+          "pss": 102062,
+          "rss": 169872,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 406253,
+          "pss": 43039,
+          "rss": 114448,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 406252,
+          "pss": 123597,
+          "rss": 197336,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 406081,
+          "pss": 18482,
+          "rss": 75332,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 406078,
+          "pss": 96439,
+          "rss": 207140,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 406053,
+          "pss": 8523,
+          "rss": 52972,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 406159,
+          "pss": 444642,
+          "rss": 516452,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 406052,
+          "pss": 13143,
+          "rss": 52788,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1401690,
+      "rssKiB": 2311728
+    },
+    "typing": {
+      "latenciesMs": [46.3, 42.8, 29.8, 27, 20.1, 13.8, 20.3, 24.5, 11.8, 20.9],
+      "medianMs": 24.5,
+      "missed": 0
+    },
+    "closedX10": {
+      "processCount": 17,
+      "processes": [
+        {
+          "name": "",
+          "pid": 406046,
+          "pss": 85522,
+          "rss": 179312,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 408280,
+          "pss": 201,
+          "rss": 2356,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 408281,
+          "pss": 161,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 408282,
+          "pss": 7728,
+          "rss": 17284,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 406311,
+          "pss": 119108,
+          "rss": 193804,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 406420,
+          "pss": 28052,
+          "rss": 30756,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 406287,
+          "pss": 96387,
+          "rss": 172076,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 406598,
+          "pss": 118226,
+          "rss": 185416,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 406618,
+          "pss": 43356,
+          "rss": 107788,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 406597,
+          "pss": 131732,
+          "rss": 199928,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 406253,
+          "pss": 33384,
+          "rss": 105348,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 406252,
+          "pss": 48915,
+          "rss": 122680,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 406081,
+          "pss": 18316,
+          "rss": 75236,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 406078,
+          "pss": 92061,
+          "rss": 198628,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 406053,
+          "pss": 8520,
+          "rss": 52972,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 406159,
+          "pss": 324130,
+          "rss": 391744,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 406052,
+          "pss": 13140,
+          "rss": 52788,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1168939,
+      "rssKiB": 2089496
+    },
+    "ok": true
+  },
+  {
+    "fixture": "medium/service.ts",
+    "run": 3,
+    "baseline": {
+      "processCount": 11,
+      "processes": [
+        {
+          "name": "",
+          "pid": 410072,
+          "pss": 114607,
+          "rss": 201612,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 410797,
+          "pss": 138713,
+          "rss": 210752,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 410911,
+          "pss": 29125,
+          "rss": 31908,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 410767,
+          "pss": 122160,
+          "rss": 194656,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 410730,
+          "pss": 44196,
+          "rss": 112740,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 410729,
+          "pss": 134829,
+          "rss": 205740,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 410168,
+          "pss": 19822,
+          "rss": 75268,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 410159,
+          "pss": 86971,
+          "rss": 195760,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 410080,
+          "pss": 9376,
+          "rss": 53212,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 410470,
+          "pss": 341638,
+          "rss": 405608,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 410075,
+          "pss": 13881,
+          "rss": 52584,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1055318,
+      "rssKiB": 1739840
+    },
+    "firstContentMs": 739,
+    "openedMode": "side",
+    "open": {
+      "processCount": 14,
+      "processes": [
+        {
+          "name": "",
+          "pid": 410072,
+          "pss": 115216,
+          "rss": 204940,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 410797,
+          "pss": 136903,
+          "rss": 211428,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 410911,
+          "pss": 28129,
+          "rss": 30912,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 410767,
+          "pss": 127673,
+          "rss": 202732,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 411193,
+          "pss": 101424,
+          "rss": 169268,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 411210,
+          "pss": 43299,
+          "rss": 107840,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 411192,
+          "pss": 100176,
+          "rss": 167916,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 410730,
+          "pss": 42866,
+          "rss": 113736,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 410729,
+          "pss": 132286,
+          "rss": 205760,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 410168,
+          "pss": 18463,
+          "rss": 75304,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 410159,
+          "pss": 93033,
+          "rss": 204508,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 410080,
+          "pss": 8535,
+          "rss": 53212,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 410470,
+          "pss": 472665,
+          "rss": 540140,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 410075,
+          "pss": 13053,
+          "rss": 52584,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1433721,
+      "rssKiB": 2340280
+    },
+    "scroll": {
+      "fps": 58,
+      "framesOver50ms": 0,
+      "longestFrameMs": 50,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.8
+    },
+    "scrolled": {
+      "processCount": 14,
+      "processes": [
+        {
+          "name": "",
+          "pid": 410072,
+          "pss": 115647,
+          "rss": 205380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 410797,
+          "pss": 136826,
+          "rss": 211352,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 410911,
+          "pss": 28129,
+          "rss": 30912,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 410767,
+          "pss": 136673,
+          "rss": 211772,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 411193,
+          "pss": 103142,
+          "rss": 170988,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 411210,
+          "pss": 43299,
+          "rss": 107840,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 411192,
+          "pss": 100176,
+          "rss": 167916,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 410730,
+          "pss": 42869,
+          "rss": 113740,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 410729,
+          "pss": 132285,
+          "rss": 205760,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 410168,
+          "pss": 18462,
+          "rss": 75304,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 410159,
+          "pss": 92028,
+          "rss": 208312,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 410080,
+          "pss": 8534,
+          "rss": 53212,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 410470,
+          "pss": 520301,
+          "rss": 592608,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 410075,
+          "pss": 13052,
+          "rss": 52584,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1491423,
+      "rssKiB": 2407680
+    },
+    "typing": {
+      "latenciesMs": [50.2, 49.6, 26.4, 20.5, 17.2, 16.7, 13.9, 7.7, 14.2, 12.7],
+      "medianMs": 17.2,
+      "missed": 0
+    },
+    "closedX10": {
+      "processCount": 17,
+      "processes": [
+        {
+          "name": "",
+          "pid": 410072,
+          "pss": 84315,
+          "rss": 178640,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 412761,
+          "pss": 154,
+          "rss": 2336,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 412762,
+          "pss": 144,
+          "rss": 1384,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 412763,
+          "pss": 5326,
+          "rss": 17276,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 410797,
+          "pss": 119125,
+          "rss": 193720,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 410911,
+          "pss": 28128,
+          "rss": 30912,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 410767,
+          "pss": 96741,
+          "rss": 172004,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 411193,
+          "pss": 117557,
+          "rss": 185492,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 411210,
+          "pss": 43280,
+          "rss": 107840,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 411192,
+          "pss": 128665,
+          "rss": 196804,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 410730,
+          "pss": 33362,
+          "rss": 104748,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 410729,
+          "pss": 48882,
+          "rss": 122392,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 410168,
+          "pss": 18409,
+          "rss": 75340,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 410159,
+          "pss": 87505,
+          "rss": 199396,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 410080,
+          "pss": 8514,
+          "rss": 53212,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 410470,
+          "pss": 326852,
+          "rss": 394768,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 410075,
+          "pss": 13033,
+          "rss": 52584,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1159992,
+      "rssKiB": 2088848
+    },
+    "ok": true
+  },
+  {
+    "fixture": "large/renderer.ts",
+    "run": 1,
+    "baseline": {
+      "processCount": 11,
+      "processes": [
+        {
+          "name": "",
+          "pid": 415185,
+          "pss": 101296,
+          "rss": 189920,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 415414,
+          "pss": 138520,
+          "rss": 210084,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 415517,
+          "pss": 29262,
+          "rss": 31992,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 415394,
+          "pss": 118047,
+          "rss": 191064,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 415356,
+          "pss": 44551,
+          "rss": 113932,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 415355,
+          "pss": 133973,
+          "rss": 205132,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 415226,
+          "pss": 19832,
+          "rss": 75552,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 415220,
+          "pss": 86600,
+          "rss": 194688,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 415188,
+          "pss": 9290,
+          "rss": 52824,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 415291,
+          "pss": 348641,
+          "rss": 413332,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 415187,
+          "pss": 13907,
+          "rss": 52456,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1043919,
+      "rssKiB": 1730976
+    },
+    "firstContentMs": 1013,
+    "openedMode": "side",
+    "open": {
+      "processCount": 14,
+      "processes": [
+        {
+          "name": "",
+          "pid": 415185,
+          "pss": 101821,
+          "rss": 193132,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 415414,
+          "pss": 136152,
+          "rss": 210416,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 415517,
+          "pss": 28234,
+          "rss": 30964,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 415394,
+          "pss": 129509,
+          "rss": 205136,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 415639,
+          "pss": 107468,
+          "rss": 175136,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 415668,
+          "pss": 43527,
+          "rss": 108004,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 415638,
+          "pss": 123801,
+          "rss": 191868,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 415356,
+          "pss": 43107,
+          "rss": 114812,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 415355,
+          "pss": 131577,
+          "rss": 205144,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 415226,
+          "pss": 18489,
+          "rss": 75588,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 415220,
+          "pss": 89710,
+          "rss": 202616,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 415188,
+          "pss": 8459,
+          "rss": 52824,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 415291,
+          "pss": 528202,
+          "rss": 598604,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 415187,
+          "pss": 13069,
+          "rss": 52456,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1503125,
+      "rssKiB": 2416700
+    },
+    "scroll": {
+      "fps": 59,
+      "framesOver50ms": 0,
+      "longestFrameMs": 33,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.8
+    },
+    "scrolled": {
+      "processCount": 14,
+      "processes": [
+        {
+          "name": "",
+          "pid": 415185,
+          "pss": 102117,
+          "rss": 193480,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 415414,
+          "pss": 136026,
+          "rss": 210300,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 415517,
+          "pss": 28233,
+          "rss": 30964,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 415394,
+          "pss": 129551,
+          "rss": 205188,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 415639,
+          "pss": 109227,
+          "rss": 176904,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 415668,
+          "pss": 43518,
+          "rss": 108004,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 415638,
+          "pss": 123792,
+          "rss": 191868,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 415356,
+          "pss": 43104,
+          "rss": 114820,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 415355,
+          "pss": 131564,
+          "rss": 205144,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 415226,
+          "pss": 18479,
+          "rss": 75588,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 415220,
+          "pss": 91979,
+          "rss": 207880,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 415188,
+          "pss": 8449,
+          "rss": 52824,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 415291,
+          "pss": 575797,
+          "rss": 649188,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 415187,
+          "pss": 13057,
+          "rss": 52456,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1554893,
+      "rssKiB": 2474608
+    },
+    "typing": {
+      "latenciesMs": [49, 91.6, 27.7, 18.9, 24.7, 25.9, 12.6, 10.6, 18.9, 16.9],
+      "medianMs": 24.7,
+      "missed": 0
+    },
+    "closedX10": {
+      "processCount": 17,
+      "processes": [
+        {
+          "name": "",
+          "pid": 415185,
+          "pss": 83754,
+          "rss": 178392,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 416893,
+          "pss": 199,
+          "rss": 2320,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 416894,
+          "pss": 163,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 416895,
+          "pss": 7692,
+          "rss": 17460,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 415414,
+          "pss": 118984,
+          "rss": 193440,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 415517,
+          "pss": 28231,
+          "rss": 30964,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 415394,
+          "pss": 98444,
+          "rss": 174204,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 415639,
+          "pss": 148586,
+          "rss": 216360,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 415668,
+          "pss": 43486,
+          "rss": 108004,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 415638,
+          "pss": 174231,
+          "rss": 242568,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 415356,
+          "pss": 33277,
+          "rss": 105576,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 415355,
+          "pss": 48854,
+          "rss": 122484,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 415226,
+          "pss": 18277,
+          "rss": 75480,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 415220,
+          "pss": 83800,
+          "rss": 196560,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 415188,
+          "pss": 8421,
+          "rss": 52824,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 415291,
+          "pss": 338570,
+          "rss": 405696,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 415187,
+          "pss": 13030,
+          "rss": 52456,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1247999,
+      "rssKiB": 2176168
+    },
+    "ok": true
+  },
+  {
+    "fixture": "large/renderer.ts",
+    "run": 2,
+    "baseline": {
+      "processCount": 11,
+      "processes": [
+        {
+          "name": "",
+          "pid": 418600,
+          "pss": 104316,
+          "rss": 191784,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 419054,
+          "pss": 138453,
+          "rss": 211064,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 419258,
+          "pss": 29023,
+          "rss": 31812,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 419038,
+          "pss": 121058,
+          "rss": 193844,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 418927,
+          "pss": 44349,
+          "rss": 113480,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 418926,
+          "pss": 123132,
+          "rss": 194184,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 418714,
+          "pss": 19530,
+          "rss": 75316,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 418707,
+          "pss": 81134,
+          "rss": 193216,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 418607,
+          "pss": 9280,
+          "rss": 53100,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 418760,
+          "pss": 351151,
+          "rss": 413692,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 418604,
+          "pss": 13726,
+          "rss": 52328,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1035152,
+      "rssKiB": 1723820
+    },
+    "firstContentMs": 1025,
+    "openedMode": "side",
+    "open": {
+      "processCount": 14,
+      "processes": [
+        {
+          "name": "",
+          "pid": 418600,
+          "pss": 105284,
+          "rss": 195320,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 419054,
+          "pss": 136344,
+          "rss": 211508,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 419258,
+          "pss": 28053,
+          "rss": 30840,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 419038,
+          "pss": 129452,
+          "rss": 204828,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 419735,
+          "pss": 104703,
+          "rss": 172628,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 419770,
+          "pss": 43184,
+          "rss": 108052,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 419734,
+          "pss": 122986,
+          "rss": 190864,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 418927,
+          "pss": 42976,
+          "rss": 114392,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 418926,
+          "pss": 120757,
+          "rss": 194176,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 418714,
+          "pss": 18225,
+          "rss": 75348,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 418707,
+          "pss": 85980,
+          "rss": 201996,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 418607,
+          "pss": 8472,
+          "rss": 53100,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 418760,
+          "pss": 525199,
+          "rss": 593820,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 418604,
+          "pss": 12954,
+          "rss": 52328,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1484569,
+      "rssKiB": 2399200
+    },
+    "scroll": {
+      "fps": 59,
+      "framesOver50ms": 0,
+      "longestFrameMs": 33,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.8
+    },
+    "scrolled": {
+      "processCount": 14,
+      "processes": [
+        {
+          "name": "",
+          "pid": 418600,
+          "pss": 105929,
+          "rss": 195924,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 419054,
+          "pss": 136223,
+          "rss": 211364,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 419258,
+          "pss": 28055,
+          "rss": 30840,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 419038,
+          "pss": 137067,
+          "rss": 212420,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 419735,
+          "pss": 106669,
+          "rss": 174572,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 419770,
+          "pss": 43206,
+          "rss": 108052,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 419734,
+          "pss": 123007,
+          "rss": 190864,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 418927,
+          "pss": 43002,
+          "rss": 114392,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 418926,
+          "pss": 120780,
+          "rss": 194176,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 418714,
+          "pss": 18248,
+          "rss": 75348,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 418707,
+          "pss": 89260,
+          "rss": 207348,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 418607,
+          "pss": 8494,
+          "rss": 53100,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 418760,
+          "pss": 580829,
+          "rss": 653112,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 418604,
+          "pss": 12978,
+          "rss": 52328,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1553747,
+      "rssKiB": 2473840
+    },
+    "typing": {
+      "latenciesMs": [37.6, 25.2, 27.7, 14.8, 15.1, 14.7, 36.1, 11.4, 12.6, 11.6],
+      "medianMs": 15.1,
+      "missed": 0
+    },
+    "closedX10": {
+      "processCount": 17,
+      "processes": [
+        {
+          "name": "",
+          "pid": 418600,
+          "pss": 82081,
+          "rss": 178848,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 420313,
+          "pss": 158,
+          "rss": 2356,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 420317,
+          "pss": 152,
+          "rss": 1384,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 420318,
+          "pss": 5347,
+          "rss": 17160,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 419054,
+          "pss": 118888,
+          "rss": 194120,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 419258,
+          "pss": 28053,
+          "rss": 30840,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 419038,
+          "pss": 98079,
+          "rss": 173560,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 419735,
+          "pss": 150937,
+          "rss": 218956,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 419770,
+          "pss": 43187,
+          "rss": 108052,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 419734,
+          "pss": 165667,
+          "rss": 233712,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 418927,
+          "pss": 33346,
+          "rss": 105256,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 418926,
+          "pss": 49541,
+          "rss": 122972,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 418714,
+          "pss": 18251,
+          "rss": 75544,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 418707,
+          "pss": 83707,
+          "rss": 196284,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 418607,
+          "pss": 8476,
+          "rss": 53100,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 418760,
+          "pss": 341972,
+          "rss": 409828,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 418604,
+          "pss": 12960,
+          "rss": 52328,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1240802,
+      "rssKiB": 2174300
+    },
+    "ok": true
+  },
+  {
+    "fixture": "large/renderer.ts",
+    "run": 3,
+    "baseline": {
+      "processCount": 11,
+      "processes": [
+        {
+          "name": "",
+          "pid": 420896,
+          "pss": 106988,
+          "rss": 196296,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 421220,
+          "pss": 138542,
+          "rss": 210848,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 421303,
+          "pss": 28657,
+          "rss": 31444,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 421200,
+          "pss": 118499,
+          "rss": 190392,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 421163,
+          "pss": 44585,
+          "rss": 113168,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 421162,
+          "pss": 131825,
+          "rss": 202904,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 420927,
+          "pss": 19691,
+          "rss": 75068,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 420924,
+          "pss": 83814,
+          "rss": 194692,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 420899,
+          "pss": 9212,
+          "rss": 52676,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 420995,
+          "pss": 337402,
+          "rss": 401212,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 420898,
+          "pss": 13843,
+          "rss": 52448,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1033058,
+      "rssKiB": 1721148
+    },
+    "firstContentMs": 1251,
+    "openedMode": "side",
+    "open": {
+      "processCount": 14,
+      "processes": [
+        {
+          "name": "",
+          "pid": 420896,
+          "pss": 107892,
+          "rss": 200176,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 421220,
+          "pss": 136242,
+          "rss": 211184,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 421303,
+          "pss": 27779,
+          "rss": 30568,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 421200,
+          "pss": 130197,
+          "rss": 204652,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 421594,
+          "pss": 102670,
+          "rss": 170204,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 421612,
+          "pss": 43244,
+          "rss": 107716,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 421593,
+          "pss": 122517,
+          "rss": 190520,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 421163,
+          "pss": 43211,
+          "rss": 114180,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 421162,
+          "pss": 129489,
+          "rss": 203016,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 420927,
+          "pss": 18392,
+          "rss": 75104,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 420924,
+          "pss": 84637,
+          "rss": 200828,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 420899,
+          "pss": 8380,
+          "rss": 52676,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 420995,
+          "pss": 516896,
+          "rss": 586872,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 420898,
+          "pss": 13019,
+          "rss": 52448,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1484565,
+      "rssKiB": 2400144
+    },
+    "scroll": {
+      "fps": 59,
+      "framesOver50ms": 0,
+      "longestFrameMs": 33,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.8
+    },
+    "scrolled": {
+      "processCount": 14,
+      "processes": [
+        {
+          "name": "",
+          "pid": 420896,
+          "pss": 108318,
+          "rss": 200292,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 421220,
+          "pss": 136121,
+          "rss": 211036,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 421303,
+          "pss": 27780,
+          "rss": 30568,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 421200,
+          "pss": 130278,
+          "rss": 204708,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 421594,
+          "pss": 103367,
+          "rss": 170876,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 421612,
+          "pss": 43268,
+          "rss": 107716,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 421593,
+          "pss": 122541,
+          "rss": 190520,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 421163,
+          "pss": 43241,
+          "rss": 114184,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 421162,
+          "pss": 129514,
+          "rss": 203016,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 420927,
+          "pss": 18417,
+          "rss": 75104,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 420924,
+          "pss": 89465,
+          "rss": 207816,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 420899,
+          "pss": 8404,
+          "rss": 52676,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 420995,
+          "pss": 565106,
+          "rss": 638800,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 420898,
+          "pss": 13043,
+          "rss": 52448,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1538863,
+      "rssKiB": 2459760
+    },
+    "typing": {
+      "latenciesMs": [88.7, 9.6, 57.1, 162.1, 57.6, 56.7, 50, 14.3, 29.3, 25.9],
+      "medianMs": 56.7,
+      "missed": 0
+    },
+    "closedX10": {
+      "processCount": 17,
+      "processes": [
+        {
+          "name": "",
+          "pid": 420896,
+          "pss": 81670,
+          "rss": 177768,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 422015,
+          "pss": 195,
+          "rss": 2304,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 422016,
+          "pss": 153,
+          "rss": 1376,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 422017,
+          "pss": 7684,
+          "rss": 17244,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 421220,
+          "pss": 118780,
+          "rss": 193812,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 421303,
+          "pss": 27781,
+          "rss": 30568,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 421200,
+          "pss": 98615,
+          "rss": 173212,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 421594,
+          "pss": 153364,
+          "rss": 221048,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 421612,
+          "pss": 43257,
+          "rss": 107716,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 421593,
+          "pss": 156076,
+          "rss": 224344,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 421163,
+          "pss": 33408,
+          "rss": 104876,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 421162,
+          "pss": 48237,
+          "rss": 121768,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 420927,
+          "pss": 18252,
+          "rss": 75016,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 420924,
+          "pss": 83751,
+          "rss": 196564,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 420899,
+          "pss": 8396,
+          "rss": 52676,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 420995,
+          "pss": 342519,
+          "rss": 410452,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 420898,
+          "pss": 13035,
+          "rss": 52448,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1235173,
+      "rssKiB": 2163192
+    },
+    "ok": true
+  },
+  {
+    "fixture": "large/records.json",
+    "run": 1,
+    "ok": false,
+    "error": "locator.waitFor: Timeout 30000ms exceeded."
+  },
+  {
+    "fixture": "large/records.json",
+    "run": 2,
+    "baseline": {
+      "processCount": 11,
+      "processes": [
+        {
+          "name": "",
+          "pid": 424024,
+          "pss": 111582,
+          "rss": 198920,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 424525,
+          "pss": 138323,
+          "rss": 210356,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 424605,
+          "pss": 28942,
+          "rss": 31732,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 424494,
+          "pss": 117909,
+          "rss": 190440,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 424441,
+          "pss": 44507,
+          "rss": 113032,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 424440,
+          "pss": 104472,
+          "rss": 175320,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 424062,
+          "pss": 19614,
+          "rss": 75220,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 424055,
+          "pss": 84145,
+          "rss": 193788,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 424027,
+          "pss": 9240,
+          "rss": 52948,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 424129,
+          "pss": 428335,
+          "rss": 491220,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 424026,
+          "pss": 13891,
+          "rss": 52780,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1100960,
+      "rssKiB": 1785756
+    },
+    "firstContentMs": 2166,
+    "openedMode": "side",
+    "open": {
+      "processCount": 12,
+      "processes": [
+        {
+          "name": "",
+          "pid": 424024,
+          "pss": 111148,
+          "rss": 199636,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 424525,
+          "pss": 137326,
+          "rss": 210508,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 424605,
+          "pss": 28009,
+          "rss": 30800,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 424494,
+          "pss": 132436,
+          "rss": 206120,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 425405,
+          "pss": 52042,
+          "rss": 118068,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 424441,
+          "pss": 43504,
+          "rss": 113048,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 424440,
+          "pss": 103574,
+          "rss": 175440,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 424062,
+          "pss": 19110,
+          "rss": 75252,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 424055,
+          "pss": 84252,
+          "rss": 194716,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 424027,
+          "pss": 8908,
+          "rss": 52948,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 424129,
+          "pss": 416729,
+          "rss": 480904,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 424026,
+          "pss": 13563,
+          "rss": 52780,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1150601,
+      "rssKiB": 1910220
+    },
+    "scroll": {
+      "fps": 30,
+      "framesOver50ms": 20,
+      "longestFrameMs": 117,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 83.3
+    },
+    "scrolled": {
+      "processCount": 12,
+      "processes": [
+        {
+          "name": "",
+          "pid": 424024,
+          "pss": 84286,
+          "rss": 172960,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 424525,
+          "pss": 137366,
+          "rss": 210520,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 424605,
+          "pss": 28010,
+          "rss": 30800,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 424494,
+          "pss": 132489,
+          "rss": 206144,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 425405,
+          "pss": 52066,
+          "rss": 118068,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 424441,
+          "pss": 43532,
+          "rss": 113052,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 424440,
+          "pss": 103598,
+          "rss": 175440,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 424062,
+          "pss": 19154,
+          "rss": 75324,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 424055,
+          "pss": 88909,
+          "rss": 199320,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 424027,
+          "pss": 8937,
+          "rss": 52948,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 424129,
+          "pss": 432983,
+          "rss": 499768,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 424026,
+          "pss": 13588,
+          "rss": 52780,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1144918,
+      "rssKiB": 1907124
+    },
+    "typing": {
+      "latenciesMs": [63.7, 66.2, 57.2, 55, 36.3, 41.7, 77.2, 58, 35.4, 54.3],
+      "medianMs": 57.2,
+      "missed": 0
+    },
+    "closedX10": {
+      "processCount": 15,
+      "processes": [
+        {
+          "name": "",
+          "pid": 424024,
+          "pss": 84272,
+          "rss": 177464,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 425895,
+          "pss": 174,
+          "rss": 2340,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 425896,
+          "pss": 157,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 425898,
+          "pss": 7688,
+          "rss": 17200,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 424525,
+          "pss": 120347,
+          "rss": 193600,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 424605,
+          "pss": 28010,
+          "rss": 30800,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 424494,
+          "pss": 100302,
+          "rss": 173996,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 425405,
+          "pss": 111509,
+          "rss": 177720,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 424441,
+          "pss": 33545,
+          "rss": 103520,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 424440,
+          "pss": 49532,
+          "rss": 121424,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 424062,
+          "pss": 18886,
+          "rss": 75120,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 424055,
+          "pss": 83803,
+          "rss": 190824,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 424027,
+          "pss": 8935,
+          "rss": 52948,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 424129,
+          "pss": 288227,
+          "rss": 351640,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 424026,
+          "pss": 13578,
+          "rss": 52780,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 948965,
+      "rssKiB": 1722756
+    },
+    "ok": true
+  },
+  {
+    "fixture": "large/records.json",
+    "run": 3,
+    "baseline": {
+      "processCount": 11,
+      "processes": [
+        {
+          "name": "",
+          "pid": 426552,
+          "pss": 114316,
+          "rss": 201476,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 426899,
+          "pss": 138459,
+          "rss": 210404,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 426991,
+          "pss": 28860,
+          "rss": 31588,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 426876,
+          "pss": 118493,
+          "rss": 190856,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 426794,
+          "pss": 44751,
+          "rss": 113552,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 426788,
+          "pss": 101463,
+          "rss": 172132,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 426602,
+          "pss": 19726,
+          "rss": 75324,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 426599,
+          "pss": 86096,
+          "rss": 194112,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 426556,
+          "pss": 9217,
+          "rss": 52636,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 426668,
+          "pss": 437900,
+          "rss": 501732,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 426555,
+          "pss": 13825,
+          "rss": 52196,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1113106,
+      "rssKiB": 1796008
+    },
+    "firstContentMs": 974,
+    "openedMode": "side",
+    "open": {
+      "processCount": 12,
+      "processes": [
+        {
+          "name": "",
+          "pid": 426552,
+          "pss": 114203,
+          "rss": 202504,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 426899,
+          "pss": 138111,
+          "rss": 211244,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 426991,
+          "pss": 27867,
+          "rss": 30596,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 426876,
+          "pss": 138889,
+          "rss": 212568,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 427134,
+          "pss": 52339,
+          "rss": 118200,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 426794,
+          "pss": 43825,
+          "rss": 113572,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 426788,
+          "pss": 100456,
+          "rss": 172144,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 426602,
+          "pss": 19193,
+          "rss": 75332,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 426599,
+          "pss": 87095,
+          "rss": 195684,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 426556,
+          "pss": 8899,
+          "rss": 52636,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 426668,
+          "pss": 386867,
+          "rss": 451764,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 426555,
+          "pss": 13506,
+          "rss": 52196,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1131250,
+      "rssKiB": 1888440
+    },
+    "scroll": {
+      "fps": 60,
+      "framesOver50ms": 0,
+      "longestFrameMs": 17,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.7
+    },
+    "scrolled": {
+      "processCount": 12,
+      "processes": [
+        {
+          "name": "",
+          "pid": 426552,
+          "pss": 82371,
+          "rss": 170680,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 426899,
+          "pss": 137749,
+          "rss": 210876,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 426991,
+          "pss": 27870,
+          "rss": 30596,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 426876,
+          "pss": 138934,
+          "rss": 212608,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 427134,
+          "pss": 52345,
+          "rss": 118200,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 426794,
+          "pss": 43834,
+          "rss": 113576,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 426788,
+          "pss": 100461,
+          "rss": 172144,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 426602,
+          "pss": 19219,
+          "rss": 75480,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 426599,
+          "pss": 88131,
+          "rss": 198928,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 426556,
+          "pss": 8905,
+          "rss": 52636,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 426668,
+          "pss": 416656,
+          "rss": 483792,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 426555,
+          "pss": 13513,
+          "rss": 52196,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1129988,
+      "rssKiB": 1891712
+    },
+    "typing": {
+      "latenciesMs": [35, 20.5, 14.3, 15.4, 21, 9.7, 14, 11.2, 17, 11.4],
+      "medianMs": 15.4,
+      "missed": 0
+    },
+    "closedX10": {
+      "processCount": 15,
+      "processes": [
+        {
+          "name": "",
+          "pid": 426552,
+          "pss": 82726,
+          "rss": 177172,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 427341,
+          "pss": 195,
+          "rss": 2352,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 427347,
+          "pss": 155,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 427348,
+          "pss": 7782,
+          "rss": 17332,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 426899,
+          "pss": 120512,
+          "rss": 193744,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 426991,
+          "pss": 27866,
+          "rss": 30596,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 426876,
+          "pss": 99587,
+          "rss": 173328,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 427134,
+          "pss": 108643,
+          "rss": 174768,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 426794,
+          "pss": 34667,
+          "rss": 104932,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 426788,
+          "pss": 49676,
+          "rss": 121408,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 426602,
+          "pss": 18917,
+          "rss": 75256,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 426599,
+          "pss": 84418,
+          "rss": 192244,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 426556,
+          "pss": 8889,
+          "rss": 52636,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 426668,
+          "pss": 293634,
+          "rss": 358504,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 426555,
+          "pss": 13495,
+          "rss": 52196,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 951162,
+      "rssKiB": 1727848
+    },
+    "ok": true
+  },
+  {
+    "fixture": "large/huge.ts",
+    "run": 1,
+    "baseline": {
+      "processCount": 11,
+      "processes": [
+        {
+          "name": "",
+          "pid": 428120,
+          "pss": 102178,
+          "rss": 190972,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 428435,
+          "pss": 138562,
+          "rss": 210272,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 428803,
+          "pss": 29056,
+          "rss": 31840,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 428426,
+          "pss": 117694,
+          "rss": 190208,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 428387,
+          "pss": 44314,
+          "rss": 112964,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 428386,
+          "pss": 109713,
+          "rss": 181036,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 428174,
+          "pss": 19921,
+          "rss": 75160,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 428172,
+          "pss": 88854,
+          "rss": 195888,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 428123,
+          "pss": 9340,
+          "rss": 52924,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 428250,
+          "pss": 435832,
+          "rss": 499052,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 428122,
+          "pss": 13852,
+          "rss": 52300,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1109316,
+      "rssKiB": 1792616
+    },
+    "firstContentMs": 3011,
+    "openedMode": "side",
+    "open": {
+      "processCount": 14,
+      "processes": [
+        {
+          "name": "",
+          "pid": 428120,
+          "pss": 86421,
+          "rss": 178016,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 428435,
+          "pss": 136144,
+          "rss": 210484,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 428803,
+          "pss": 28129,
+          "rss": 30916,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 428426,
+          "pss": 133049,
+          "rss": 208264,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 429080,
+          "pss": 138218,
+          "rss": 206156,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 429100,
+          "pss": 43429,
+          "rss": 108272,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 429079,
+          "pss": 173208,
+          "rss": 241216,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 428387,
+          "pss": 43050,
+          "rss": 114100,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 428386,
+          "pss": 107269,
+          "rss": 181216,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 428174,
+          "pss": 18502,
+          "rss": 75168,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 428172,
+          "pss": 85394,
+          "rss": 198300,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 428123,
+          "pss": 8440,
+          "rss": 52924,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 428250,
+          "pss": 468048,
+          "rss": 535476,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 428122,
+          "pss": 12998,
+          "rss": 52300,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1482299,
+      "rssKiB": 2392808
+    },
+    "scroll": {
+      "fps": 35,
+      "framesOver50ms": 13,
+      "longestFrameMs": 83,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 66.7
+    },
+    "scrolled": {
+      "processCount": 14,
+      "processes": [
+        {
+          "name": "",
+          "pid": 428120,
+          "pss": 77860,
+          "rss": 169476,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 428435,
+          "pss": 136208,
+          "rss": 210560,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 428803,
+          "pss": 28129,
+          "rss": 30916,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 428426,
+          "pss": 132533,
+          "rss": 207752,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 429080,
+          "pss": 138756,
+          "rss": 206752,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 429100,
+          "pss": 43428,
+          "rss": 108272,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 429079,
+          "pss": 173206,
+          "rss": 241216,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 428387,
+          "pss": 43048,
+          "rss": 114100,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 428386,
+          "pss": 107266,
+          "rss": 181216,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 428174,
+          "pss": 18345,
+          "rss": 75144,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 428172,
+          "pss": 88670,
+          "rss": 206564,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 428123,
+          "pss": 8440,
+          "rss": 52924,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 428250,
+          "pss": 547388,
+          "rss": 619876,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 428122,
+          "pss": 12998,
+          "rss": 52300,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1556275,
+      "rssKiB": 2477068
+    },
+    "typing": {
+      "latenciesMs": [139.6, 70.1, 74, 110.4, 238, 122.1, 63.1, 69.5, 69.9, 30.6],
+      "medianMs": 74,
+      "missed": 0
+    },
+    "closedX10": {
+      "processCount": 17,
+      "processes": [
+        {
+          "name": "",
+          "pid": 428120,
+          "pss": 83299,
+          "rss": 177564,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 429594,
+          "pss": 192,
+          "rss": 2308,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 429595,
+          "pss": 157,
+          "rss": 1384,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 429596,
+          "pss": 7653,
+          "rss": 17180,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 428435,
+          "pss": 117166,
+          "rss": 191556,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 428803,
+          "pss": 28133,
+          "rss": 30916,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 428426,
+          "pss": 100022,
+          "rss": 175448,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 429080,
+          "pss": 191606,
+          "rss": 259660,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 429100,
+          "pss": 43435,
+          "rss": 108272,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 429079,
+          "pss": 206647,
+          "rss": 274968,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 428387,
+          "pss": 32346,
+          "rss": 103972,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 428386,
+          "pss": 47584,
+          "rss": 121560,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 428174,
+          "pss": 18125,
+          "rss": 74976,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 428172,
+          "pss": 85008,
+          "rss": 194880,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 428123,
+          "pss": 8458,
+          "rss": 52924,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 428250,
+          "pss": 363605,
+          "rss": 429588,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 428122,
+          "pss": 13014,
+          "rss": 52300,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1346450,
+      "rssKiB": 2269456
+    },
+    "ok": true
+  },
+  {
+    "fixture": "large/huge.ts",
+    "run": 2,
+    "baseline": {
+      "processCount": 11,
+      "processes": [
+        {
+          "name": "",
+          "pid": 430351,
+          "pss": 102707,
+          "rss": 189772,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 430641,
+          "pss": 138867,
+          "rss": 211500,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 430789,
+          "pss": 29073,
+          "rss": 31860,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 430550,
+          "pss": 118215,
+          "rss": 190280,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 430522,
+          "pss": 44449,
+          "rss": 113340,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 430521,
+          "pss": 128499,
+          "rss": 199348,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 430392,
+          "pss": 19764,
+          "rss": 75216,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 430385,
+          "pss": 85029,
+          "rss": 190584,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 430355,
+          "pss": 9320,
+          "rss": 52808,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 430451,
+          "pss": 409999,
+          "rss": 471500,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 430354,
+          "pss": 13926,
+          "rss": 52616,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1099848,
+      "rssKiB": 1778824
+    },
+    "firstContentMs": 3188,
+    "openedMode": "side",
+    "open": {
+      "processCount": 14,
+      "processes": [
+        {
+          "name": "",
+          "pid": 430351,
+          "pss": 102514,
+          "rss": 192256,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 430641,
+          "pss": 136531,
+          "rss": 211776,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 430789,
+          "pss": 28244,
+          "rss": 31032,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 430550,
+          "pss": 139749,
+          "rss": 214436,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 430909,
+          "pss": 126329,
+          "rss": 194348,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 430941,
+          "pss": 43371,
+          "rss": 107648,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 430908,
+          "pss": 172979,
+          "rss": 240796,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 430522,
+          "pss": 42596,
+          "rss": 113832,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 430521,
+          "pss": 130100,
+          "rss": 203460,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 430392,
+          "pss": 18417,
+          "rss": 75224,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 430385,
+          "pss": 88907,
+          "rss": 198632,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 430355,
+          "pss": 8472,
+          "rss": 52808,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 430451,
+          "pss": 467325,
+          "rss": 533800,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 430354,
+          "pss": 13097,
+          "rss": 52616,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1518631,
+      "rssKiB": 2422664
+    },
+    "scroll": {
+      "fps": 40,
+      "framesOver50ms": 9,
+      "longestFrameMs": 100,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 50.1
+    },
+    "scrolled": {
+      "processCount": 14,
+      "processes": [
+        {
+          "name": "",
+          "pid": 430351,
+          "pss": 81980,
+          "rss": 171372,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 430641,
+          "pss": 136593,
+          "rss": 211804,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 430789,
+          "pss": 28246,
+          "rss": 31032,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 430550,
+          "pss": 139354,
+          "rss": 214012,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 430909,
+          "pss": 128894,
+          "rss": 196884,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 430941,
+          "pss": 43400,
+          "rss": 107648,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 430908,
+          "pss": 172997,
+          "rss": 240796,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 430522,
+          "pss": 42627,
+          "rss": 113844,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 430521,
+          "pss": 130110,
+          "rss": 203460,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 430392,
+          "pss": 18448,
+          "rss": 75360,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 430385,
+          "pss": 95835,
+          "rss": 206032,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 430355,
+          "pss": 8482,
+          "rss": 52808,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 430451,
+          "pss": 530920,
+          "rss": 602480,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 430354,
+          "pss": 13108,
+          "rss": 52616,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1570994,
+      "rssKiB": 2480148
+    },
+    "typing": {
+      "latenciesMs": [120.8, 143.7, 45, 138.2, 18.8, 56.9, 34.8, 27.1, 39.7, 23],
+      "medianMs": 45,
+      "missed": 0
+    },
+    "closedX10": {
+      "processCount": 17,
+      "processes": [
+        {
+          "name": "",
+          "pid": 430351,
+          "pss": 83730,
+          "rss": 177904,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 431650,
+          "pss": 201,
+          "rss": 2356,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 431654,
+          "pss": 156,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 431660,
+          "pss": 7743,
+          "rss": 17332,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 430641,
+          "pss": 119331,
+          "rss": 194644,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 430789,
+          "pss": 28247,
+          "rss": 31032,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 430550,
+          "pss": 102312,
+          "rss": 177172,
+          "type": "utility"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 430909,
+          "pss": 175708,
+          "rss": 243824,
+          "type": "main"
+        },
+        {
+          "name": "lib/typingsInstaller.js",
+          "pid": 430941,
+          "pss": 43392,
+          "rss": 107648,
+          "type": "main"
+        },
+        {
+          "name": "lib/tsserver.js",
+          "pid": 430908,
+          "pss": 206271,
+          "rss": 274176,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 430522,
+          "pss": 32377,
+          "rss": 104144,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 430521,
+          "pss": 47731,
+          "rss": 121112,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 430392,
+          "pss": 18100,
+          "rss": 75056,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 430385,
+          "pss": 89306,
+          "rss": 193448,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 430355,
+          "pss": 8506,
+          "rss": 52808,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 430451,
+          "pss": 367026,
+          "rss": 432656,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 430354,
+          "pss": 13128,
+          "rss": 52616,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 1343265,
+      "rssKiB": 2259308
+    },
+    "ok": true
+  },
+  {
+    "fixture": "large/huge.ts",
+    "run": 3,
+    "ok": false,
+    "error": "locator.waitFor: Timeout 30000ms exceeded."
+  }
+]

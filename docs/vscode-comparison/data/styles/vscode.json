@@ -1,0 +1,112 @@
+{
+  "diff background": {
+    "height": 16777216,
+    "width": 16777216,
+    "backgroundColor": "rgb(18, 19, 20)"
+  },
+  "text row": {
+    "height": 19,
+    "width": 546,
+    "fontFamily": "\"Droid Sans Mono\", monospace",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "lineHeight": "19px",
+    "letterSpacing": "normal",
+    "fontFeatureSettings": "\"calt\" 0, \"liga\" 0"
+  },
+  "inserted line": {
+    "height": 19,
+    "width": 546,
+    "backgroundColor": "rgba(52, 125, 57, 0.15)",
+    "color": "rgb(187, 190, 191)",
+    "backgroundImage": "none",
+    "borderLeft": "0px none rgb(187, 190, 191)",
+    "borderRight": "0px none rgb(187, 190, 191)",
+    "outline": "rgb(187, 190, 191) none 3px"
+  },
+  "deleted line": {
+    "height": 19,
+    "width": 644,
+    "backgroundColor": "rgba(201, 60, 55, 0.15)",
+    "color": "rgb(187, 190, 191)",
+    "backgroundImage": "none",
+    "borderLeft": "0px none rgb(187, 190, 191)",
+    "borderRight": "0px none rgb(187, 190, 191)",
+    "outline": "rgb(187, 190, 191) none 3px"
+  },
+  "inserted characters": {
+    "height": 19,
+    "width": 546,
+    "backgroundColor": "rgba(87, 171, 90, 0.3)",
+    "color": "rgb(187, 190, 191)",
+    "backgroundImage": "none",
+    "borderLeft": "0px none rgb(187, 190, 191)",
+    "borderRight": "0px none rgb(187, 190, 191)",
+    "outline": "rgb(187, 190, 191) none 3px"
+  },
+  "deleted characters": {
+    "height": 19,
+    "width": 644,
+    "backgroundColor": "rgba(244, 112, 103, 0.3)",
+    "color": "rgb(187, 190, 191)",
+    "backgroundImage": "none",
+    "borderLeft": "0px none rgb(187, 190, 191)",
+    "borderRight": "0px none rgb(187, 190, 191)",
+    "outline": "rgb(187, 190, 191) none 3px"
+  },
+  "filler (missing lines)": {
+    "height": 19,
+    "width": 644,
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "color": "rgb(187, 190, 191)",
+    "backgroundImage": "linear-gradient(-45deg, rgba(204, 204, 204, 0.2) 12.5%, rgba(0, 0, 0, 0) 12.5%, rgba(0, 0, 0, 0) 50%, rgba(204, 204, 204, 0.2) 50%, rgba(204, 204, 204, 0.2) 62.5%, rgba(0, 0, 0, 0) 62.5%, rgba(0, 0, 0, 0) 100%)",
+    "borderLeft": "0px none rgb(187, 190, 191)",
+    "borderRight": "0px none rgb(187, 190, 191)",
+    "outline": "rgb(187, 190, 191) none 3px"
+  },
+  "gutter (modified)": {
+    "height": 1256,
+    "width": 60,
+    "backgroundColor": "rgb(18, 19, 20)"
+  },
+  "line number": {
+    "height": 19,
+    "width": 25,
+    "color": "rgb(133, 136, 137)",
+    "fontSize": "14px",
+    "textAlign": "right"
+  },
+  "line number (inserted line)": {
+    "height": 19,
+    "width": 60,
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "color": "rgb(187, 190, 191)",
+    "backgroundImage": "none",
+    "borderLeft": "0px none rgb(187, 190, 191)",
+    "borderRight": "0px none rgb(187, 190, 191)",
+    "outline": "rgb(187, 190, 191) none 3px"
+  },
+  "+/- indicator": {
+    "height": 19,
+    "width": 16,
+    "color": "rgb(140, 140, 140)",
+    "fontSize": "11px",
+    "text": "\"\""
+  },
+  "sash between panes": {
+    "height": 0,
+    "width": 0,
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderLeft": "0px none rgb(187, 190, 191)"
+  },
+  "vertical scroll bar": {
+    "height": 876,
+    "width": 14,
+    "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "scroll bar change marker": {
+    "height": 610,
+    "width": 30,
+    "backgroundColor": "rgba(168, 169, 170, 0.52)"
+  }
+}

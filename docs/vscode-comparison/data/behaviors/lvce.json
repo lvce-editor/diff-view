@@ -1,38 +1,771 @@
 [
   {
-    "behavior": "whitespace",
-    "ok": true
-  },
-  {
-    "behavior": "navigation",
-    "ok": true
-  },
-  {
-    "behavior": "collapse",
-    "ok": true
-  },
-  {
-    "behavior": "narrow",
-    "ok": true
-  },
-  {
-    "behavior": "edit",
+    "behavior": "open-default",
+    "fixture": "edge/many-hunks.ts",
     "notes": {
-      "1-typed-100ms-per-key": "xport const added = 42",
-      "2-typed-20ms-per-key": "xorton d =42"
+      "mode": "side",
+      "first visible line": 7,
+      "focused element": "div.ListItems.SourceControlItems",
+      "cursor": "Ln ? (caret hidden)",
+      "tabs": [
+        "many-hunks.ts {title: diff://data://export const value1 = 1\nexport const value2 = 2\nexport const value3 = 3\nexport const value4 = 4\nexport con}"
+      ],
+      "toolbar actions": ["Open File", "Swap Sides", "Collapse unchanged regions", "Show whitespace", "Switch to Inline diff"]
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 227,
+      "tab": ""
     },
     "ok": true
   },
   {
-    "behavior": "search",
+    "behavior": "reveal-first-change",
+    "fixture": "edge/change-at-end.ts",
+    "notes": {
+      "first visible line (change is at line 1950)": 1947
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 329,
+      "tab": "change-at-end.ts"
+    },
     "ok": true
   },
   {
-    "behavior": "truncation",
+    "behavior": "toolbar-more-actions",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "toolbar actions": ["Open File", "Swap Sides", "Collapse unchanged regions", "Show whitespace", "Switch to Inline diff"],
+      "more actions menu": "no \"More Actions\" button"
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 232,
+      "tab": ""
+    },
     "ok": true
   },
   {
-    "behavior": "contextmenu",
+    "behavior": "command-palette-diff",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "commands matching \"diff\"": ["No Results"],
+      "commands matching \"compare\"": [
+        "Git: Commit Staged",
+        "Developer: Open Component State",
+        "Chat 2: Copy Component State",
+        "Dev Containers: Remove Current Workspace"
+      ],
+      "commands matching \"change\"": [
+        "Chat 2: New Chat",
+        "Change Language Mode",
+        "Chat 2: Copy Component State",
+        "Git: Discard All Changes",
+        "Git: Discard Changes",
+        "Git: Stage All Merge Changes",
+        "Chat 2: Run Headless Prompt",
+        "Chat 2: Send Headless Message",
+        "Remote Server: Benchmark Connection",
+        "Developer: Crash Main Process"
+      ]
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 205,
+      "tab": "greeter.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "layout-toggle",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "mode at open": "side",
+      "mode after toggle": "inline"
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 218,
+      "tab": "greeter.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "responsive",
+    "fixture": "medium/service.ts",
+    "notes": {
+      "window 1200px": {
+        "diffWidth": 912,
+        "mode": "side"
+      },
+      "window 1000px": {
+        "diffWidth": 712,
+        "mode": "inline"
+      },
+      "window 900px": {
+        "diffWidth": 612,
+        "mode": "inline"
+      },
+      "window 760px": {
+        "diffWidth": 472,
+        "mode": "inline"
+      },
+      "window 600px": {
+        "diffWidth": 312,
+        "mode": "inline"
+      },
+      "window 1600px": {
+        "diffWidth": 1311,
+        "mode": "side"
+      }
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 296,
+      "tab": ""
+    },
+    "ok": true
+  },
+  {
+    "behavior": "navigate-alt-f5",
+    "fixture": "edge/many-hunks.ts",
+    "notes": {
+      "start": {
+        "cursor": "Ln 7 (caret visible)",
+        "first": 7
+      },
+      "after Alt+F5 x1": {
+        "cursor": "Ln 7 (caret visible)",
+        "first": 7
+      },
+      "after Alt+F5 x2": {
+        "cursor": "Ln 7 (caret visible)",
+        "first": 7
+      },
+      "after Alt+F5 x3": {
+        "cursor": "Ln 7 (caret visible)",
+        "first": 7
+      },
+      "after Shift+Alt+F5": {
+        "cursor": "Ln 7 (caret visible)",
+        "first": 7
+      },
+      "after 14 more Alt+F5 (past the last change)": {
+        "cursor": "Ln 7 (caret visible)",
+        "first": 7
+      }
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 190,
+      "tab": "many-hunks.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "navigate-toolbar",
+    "fixture": "edge/many-hunks.ts",
+    "notes": {
+      "click next change x1": {
+        "action": "no such action",
+        "cursor": "Ln ? (caret hidden)",
+        "first": 7
+      },
+      "click next change x2": {
+        "action": "no such action",
+        "cursor": "Ln ? (caret hidden)",
+        "first": 7
+      },
+      "click next change x3": {
+        "action": "no such action",
+        "cursor": "Ln ? (caret hidden)",
+        "first": 7
+      },
+      "click previous change": {
+        "action": "no such action",
+        "cursor": "Ln ? (caret hidden)",
+        "first": 7
+      }
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 300,
+      "tab": "many-hunks.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "accessible-diff-viewer",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "focused after F7": "textarea.DiffEditorInput",
+      "accessible diff viewer text": "none"
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 318,
+      "tab": "greeter.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "collapse-unchanged",
+    "fixture": "edge/many-hunks.ts",
+    "notes": {
+      "action": "Collapse unchanged regions",
+      "hidden region labels": ["13 hidden lines", "13 hidden lines", "13 hidden lines", "13 hidden lines", "13 hidden lines", "13 hidden lines"],
+      "hidden region count": 12,
+      "after clicking the first hidden region": ["13 hidden lines", "13 hidden lines", "13 hidden lines", "13 hidden lines"]
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 257,
+      "tab": "many-hunks.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "whitespace",
+    "fixture": "edge/reindent.ts",
+    "notes": {
+      "toolbar actions": ["Open File", "Swap Sides", "Collapse unchanged regions", "Show whitespace", "Switch to Inline diff"],
+      "action": "Show whitespace"
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 192,
+      "tab": "reindent.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "swap-sides",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "action": "Swap Sides",
+      "tabs": [
+        "greeter.ts {title: diff://data://import { formatName } from './format.ts'\n\nexport interface Greeting {\n  readonly name: string\n  readonly l}"
+      ]
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 185,
+      "tab": "greeter.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "open-file",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "action": "Open File",
+      "tabs": [
+        "greeter.ts {title: diff://data://import { formatName } from './format.ts'\n\nexport interface Greeting {\n  readonly name: string\n  readonly l}",
+        "greeter.ts {title: <scratch>/repos/files/small/greeter.ts}"
+      ]
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 222,
+      "tab": "greeter.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "hunk-actions-hover",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "visible buttons near the change": [
+        "Revert Block",
+        "Stage Block",
+        "Revert Block",
+        "Stage Block",
+        "Revert Block",
+        "Stage Block",
+        "Revert Block",
+        "Stage Block",
+        "Revert Block",
+        "Stage Block"
+      ]
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 184,
+      "tab": "greeter.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "revert-block",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "clicked": "revert block",
+      "git diff --numstat before": "5\t5\tlang/Main.java\n4\t4\tlang/build.sh\n7\t3\tlang/config.yaml\n6\t5\tlang/index.html\n6\t4\tlang/query.sql\n3\t6\tlang/util.cpp\n402\t382\tlarge/huge.ts\n145\t140\tlarge/pipeline.py\n363\t575\tlarge/records.json\n130\t128\tlarge/renderer.ts\n13\t19\tmedium/data.json\n13\t19\tmedium/handlers.go\n12\t15\tmedium/models.py\n15\t19\tmedium/service.ts\n3\t2\tsmall/README.md\n10\t4\tsmall/button.css\n4\t3\tsmall/config.json\n5\t7\tsmall/greeter.ts\n2\t4\tsmall/inventory.py\n3\t4\tsmall/parser.rs\n7\t2\tsmall/server.go",
+      "git diff --numstat after (working tree is saved?)": "5\t5\tlang/Main.java\n4\t4\tlang/build.sh\n7\t3\tlang/config.yaml\n6\t5\tlang/index.html\n6\t4\tlang/query.sql\n3\t6\tlang/util.cpp\n402\t382\tlarge/huge.ts\n145\t140\tlarge/pipeline.py\n363\t575\tlarge/records.json\n130\t128\tlarge/renderer.ts\n13\t19\tmedium/data.json\n13\t19\tmedium/handlers.go\n12\t15\tmedium/models.py\n15\t19\tmedium/service.ts\n3\t2\tsmall/README.md\n10\t4\tsmall/button.css\n4\t3\tsmall/config.json\n5\t7\tsmall/greeter.ts\n2\t4\tsmall/inventory.py\n3\t4\tsmall/parser.rs\n7\t2\tsmall/server.go",
+      "tabs": [
+        "greeter.ts {title: diff://data://import { formatName } from './format.ts'\n\nexport interface Greeting {\n  readonly name: string\n  readonly l} (dirty)"
+      ]
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 194,
+      "tab": "greeter.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "stage-block",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "clicked": "stage block",
+      "git diff --cached --numstat after": "1\t0\tsmall/greeter.ts"
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 264,
+      "tab": "greeter.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "edit-typing",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "modified side lines 1-4 after typing": [
+        "1 equal import { formatName } from './format.ts'",
+        "2 insert export const added = 42",
+        "3 equal export interface Greeting {",
+        "4 equal   readonly name: string"
+      ],
+      "tabs (dirty?)": [
+        "greeter.ts {title: diff://data://import { formatName } from './format.ts'\n\nexport interface Greeting {\n  readonly name: string\n  readonly l} (dirty)"
+      ],
+      "lines 1-4 after one Ctrl+Z": [
+        "1 equal import { formatName } from './format.ts'",
+        "2 insert export const added = 4",
+        "3 equal export interface Greeting {",
+        "4 equal   readonly name: string"
+      ],
+      "line 3 of the file on disk after Ctrl+S": "export interface Greeting {",
+      "tabs after save": [
+        "greeter.ts {title: diff://data://import { formatName } from './format.ts'\n\nexport interface Greeting {\n  readonly name: string\n  readonly l}"
+      ]
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 247,
+      "tab": "greeter.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "typing-speed",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "100 ms per key": "40 of 40 characters arrived: abcdefghijklmnopqrstuvwxyz0123456789ABCD",
+      "50 ms per key": "40 of 40 characters arrived: abcdefghijklmnopqrstuvwxyz0123456789ABCD",
+      "20 ms per key": "23 of 40 characters arrived: abdeghjkmnqrtux03478ABD",
+      "5 ms per key": "14 of 40 characters arrived: abcglmpux17BCD"
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 214,
+      "tab": "greeter.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "edit-original-side",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "first original line after typing \"xyz\"": "import { formatName } from './format.ts'",
+      "read-only message": "none"
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 244,
+      "tab": "greeter.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "find",
+    "fixture": "medium/service.ts",
+    "notes": {
+      "match count": "0 of 0",
+      "first visible line": 60,
+      "after Enter x2": {
+        "count": "0 of 0",
+        "first": 60
+      },
+      "focused after Escape": "textarea.DiffEditorInput",
+      "search for text that only exists in the original": "0 of 0"
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 253,
+      "tab": "service.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "go-to-line",
+    "fixture": "medium/service.ts",
+    "notes": {
+      "first visible line after Ctrl+G 250": 60,
+      "cursor": "Ln 61 (caret visible)"
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 254,
+      "tab": "service.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "copy-inline",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "clipboard after drag-select and Ctrl+C": "import { formatName } from './format.ts'\nexport interface Greeting {\n  readonly name: string\n  readonly language: string\n  readonly excited?: boolean\n}\nexport const greet = (greeting: Greeting): string => {\n  const name = formatName(greeting.name)\n  const name = formatName(greeting.name.trim())\n  const suffix = greeting.excited ? '!' : '.'\n  if (greeting.language === 'de') {\n    return `Hallo ${name}`\n    return `Hallo ${name}${suffix}`\n  }\n  return `Hello ${name}`\n",
+      "clipboard after Ctrl+A, Ctrl+C (first 200 chars)": "import { formatName } from './format.ts'\nexport interface Greeting {\n  readonly name: string\n  readonly language: string\n  readonly excited?: boolean\n}\nexport const greet = (greeting: Greeting): strin"
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 200,
+      "tab": "greeter.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "copy-side",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "clipboard after Ctrl+A, Ctrl+C in the original side (first 120 chars)": "import { formatName } from './format.ts'\nexport interface Greeting {\n  readonly name: string\n  readonly language: string"
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 191,
+      "tab": "greeter.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "context-menu",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "modified side menu": [
+        "Open File",
+        "Cut",
+        "Copy",
+        "Paste",
+        "Stage Selected Ranges",
+        "Revert Selected Ranges",
+        "Toggle Inline View",
+        "Show Leading/Trailing Whitespace Differences"
+      ],
+      "original side menu": [
+        "Open File",
+        "Copy",
+        "Stage Selected Ranges",
+        "Revert Selected Ranges",
+        "Toggle Inline View",
+        "Show Leading/Trailing Whitespace Differences"
+      ]
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 216,
+      "tab": "greeter.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "word-wrap",
+    "fixture": "edge/long-lines.ts",
+    "notes": {
+      "after Alt+Z: rendered rows and tallest row in px (a wrapped line is taller, or split into more rows)": {
+        "renderedRows": 4,
+        "tallestRow": 20
+      }
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 196,
+      "tab": "long-lines.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "keyboard-scroll",
+    "fixture": "medium/service.ts",
+    "notes": {
+      "after Ctrl+End": {
+        "cursor": "Ln 60 (caret visible)",
+        "scroll": {
+          "leftFirstLine": 60,
+          "leftScrollX": 0,
+          "rightFirstLine": 60,
+          "rightScrollX": 0
+        }
+      },
+      "after PageUp": {
+        "cursor": "Ln 60 (caret visible)",
+        "scroll": {
+          "leftFirstLine": 60,
+          "leftScrollX": 0,
+          "rightFirstLine": 60,
+          "rightScrollX": 0
+        }
+      },
+      "after Ctrl+Home": {
+        "cursor": "Ln 60 (caret visible)",
+        "scroll": {
+          "leftFirstLine": 60,
+          "leftScrollX": 0,
+          "rightFirstLine": 60,
+          "rightScrollX": 0
+        }
+      },
+      "after 12x ArrowDown": {
+        "cursor": "Ln 72 (caret visible)"
+      }
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 278,
+      "tab": "service.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "inline-caret",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "cursor at line 1, then after each ArrowDown in inline mode": [
+        "no cursor",
+        "no cursor",
+        "no cursor",
+        "no cursor",
+        "no cursor",
+        "no cursor",
+        "no cursor",
+        "no cursor",
+        "no cursor",
+        "no cursor",
+        "no cursor",
+        "no cursor",
+        "no cursor"
+      ]
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 190,
+      "tab": "greeter.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "scroll-sync",
+    "fixture": "medium/service.ts",
+    "notes": {
+      "after wheel over the original side": {
+        "leftFirstLine": 207,
+        "leftScrollX": 0,
+        "rightFirstLine": 203,
+        "rightScrollX": 0
+      }
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 297,
+      "tab": "service.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "horizontal-scroll",
+    "fixture": "edge/long-lines.ts",
+    "notes": {
+      "after horizontal wheel over the modified side": {
+        "leftFirstLine": 1,
+        "leftScrollX": 0,
+        "rightFirstLine": 1,
+        "rightScrollX": 0
+      }
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 206,
+      "tab": "long-lines.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "sash-resize",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "sash x before/after (diff width)": {
+        "after": 393,
+        "before": 655,
+        "width": 1311
+      },
+      "sash x after double click": 393
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 193,
+      "tab": "greeter.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "overview-ruler-click",
+    "fixture": "edge/change-at-end.ts",
+    "notes": {
+      "first visible line before": 1,
+      "first visible line after clicking the scroll bar at the change marker": 1939
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 349,
+      "tab": ""
+    },
+    "ok": true
+  },
+  {
+    "behavior": "theme-high-contrast",
+    "fixture": "small/greeter.ts",
+    "notes": {},
+    "opened": {
+      "kind": "diff",
+      "ms": 209,
+      "tab": "greeter.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "font-settings",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "typography with editor.fontSize 18 and editor.lineHeight 28": {
+        "fontFamily": "\"Fira Code\"",
+        "fontSize": "18px",
+        "letterSpacing": "0.5px",
+        "lineHeight": "28px",
+        "rowHeight": 28
+      }
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 188,
+      "tab": "greeter.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "diff-settings",
+    "fixture": "edge/long-lines.ts",
+    "notes": {},
+    "opened": {
+      "kind": "diff",
+      "ms": 186,
+      "tab": "long-lines.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "external-change",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "diff shows the line appended on disk after 4 s": false
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 201,
+      "tab": "greeter.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "stage-file-while-open",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "tabs after `git add` from outside": [
+        "greeter.ts {title: diff://data://import { formatName } from './format.ts'\n\nexport interface Greeting {\n  readonly name: string\n  readonly l}"
+      ],
+      "changed rows still shown": 12
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 241,
+      "tab": "greeter.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "reopen-restore",
+    "fixture": "medium/service.ts",
+    "notes": {
+      "before closing": {
+        "first": 151,
+        "mode": "inline"
+      },
+      "after reopening": {
+        "first": 60,
+        "mode": "inline"
+      }
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 241,
+      "tab": "service.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "selection-highlight",
+    "fixture": "medium/service.ts",
+    "notes": {
+      "highlighted occurrences of the selected word": 0,
+      "selection on the modified side": 1
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 309,
+      "tab": ""
+    },
+    "ok": true
+  },
+  {
+    "behavior": "accessibility",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "focused element": "textarea.DiffEditorInput",
+      "ARIA roles and labels in the diff": ["div role=- aria-label=-", "textarea role=- aria-label=-"]
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 268,
+      "tab": "greeter.ts"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "multi-cursor",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "first 3 modified lines after Shift+Alt+Down x2 and typing \"// \"": [
+        "// import { formatName } from './format.ts'",
+        "",
+        "export interface Greeting {"
+      ]
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 222,
+      "tab": "greeter.ts"
+    },
     "ok": true
   }
 ]

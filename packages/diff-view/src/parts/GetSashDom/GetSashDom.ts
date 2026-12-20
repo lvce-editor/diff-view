@@ -8,6 +8,7 @@ export const getSashDom = (sashLayoutClass: string): VirtualDomNode => ({
   childCount: 0,
   className: mergeClassNames(ClassNames.Sash, sashLayoutClass),
   name: 'sash',
+  onDblClick: DomEventListenerFunctions.HandleSashDoubleClick,
   onPointerDown: DomEventListenerFunctions.HandleSashPointerDown,
   type: VirtualDomElements.Div,
 })

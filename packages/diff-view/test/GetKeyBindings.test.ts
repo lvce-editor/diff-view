@@ -105,5 +105,20 @@ test('getKeyBindings includes diff editor editing and search keybindings', (): v
       key: KeyCode.Escape,
       when: DiffEditorWhenExpression.FocusDiffSearchInput,
     },
+    {
+      command: 'DiffView.showGoToLine',
+      key: KeyModifier.CtrlCmd | KeyCode.KeyG,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.acceptGoToLine',
+      key: KeyCode.Enter,
+      when: DiffEditorWhenExpression.FocusDiffGoToLineInput,
+    },
+    {
+      command: 'DiffView.hideGoToLine',
+      key: KeyCode.Escape,
+      when: DiffEditorWhenExpression.FocusDiffGoToLineInput,
+    },
   ])
 })

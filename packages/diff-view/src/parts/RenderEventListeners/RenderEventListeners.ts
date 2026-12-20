@@ -78,6 +78,10 @@ export const renderEventListeners = (): readonly DomEventListener[] => {
       trackPointerEvents: [DomEventListenersFunctions.HandleSashPointerMove, DomEventListenersFunctions.HandleSashPointerUp],
     },
     {
+      name: DomEventListenersFunctions.HandleSashDoubleClick,
+      params: ['handleSashDoubleClick'],
+    },
+    {
       name: DomEventListenersFunctions.HandleSashPointerMove,
       params: ['handleSashPointerMove', EventExpression.ClientX, EventExpression.ClientY],
     },

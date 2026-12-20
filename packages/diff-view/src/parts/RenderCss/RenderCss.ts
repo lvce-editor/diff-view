@@ -330,6 +330,43 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   border-color: rgba(248, 81, 73, 0.72);
 }
 
+.DiffGoToLineWidget {
+  background: var(--QuickPickBackground, var(--DiffGutterBackground));
+  border: 1px solid var(--DiffSeparatorColor);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.36);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  left: 50%;
+  max-width: calc(100% - 16px);
+  padding: 6px;
+  position: absolute;
+  top: 8px;
+  transform: translateX(-50%);
+  width: 480px;
+  z-index: 20;
+}
+
+.DiffGoToLineInput {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(116, 178, 255, 0.72);
+  border-radius: 4px;
+  box-sizing: border-box;
+  color: var(--DiffForeground);
+  font: 13px system-ui, sans-serif;
+  height: 28px;
+  outline: none;
+  padding: 0 8px;
+  width: 100%;
+}
+
+.DiffGoToLineMessage {
+  font: 12px system-ui, sans-serif;
+  padding: 0 2px;
+}
+
 .DiffEditor .DiffSearchMatch {
   background: var(--DiffSearchMatchBackground);
   border-radius: 2px;

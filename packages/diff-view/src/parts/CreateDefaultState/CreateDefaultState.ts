@@ -30,6 +30,8 @@ export const createDefaultState = (): DiffViewState => ({
   fontFamily: 'monospace',
   fontSize: 12,
   gitRoot: '',
+  goToLineValue: '',
+  goToLineVisible: false,
   gutterWidthVariable: 9,
   handleOffset: 0,
   headerHeight: 40,

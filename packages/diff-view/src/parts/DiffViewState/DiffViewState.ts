@@ -48,6 +48,9 @@ export interface DiffViewState {
   readonly fontFamily: string
   readonly fontSize: number
   readonly gitRoot: string
+  // Text typed into the go to line widget (Ctrl+G).
+  readonly goToLineValue: string
+  readonly goToLineVisible: boolean
   readonly gutterWidthVariable: number
   readonly handleOffset: number
   readonly headerHeight: number

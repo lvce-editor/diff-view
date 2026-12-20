@@ -20,6 +20,8 @@ export const isEqual = (oldState: DiffViewState, newState: DiffViewState): boole
     oldState.contentRight === newState.contentRight &&
     oldState.deltaY === newState.deltaY &&
     oldState.diffMode === newState.diffMode &&
+    oldState.goToLineValue === newState.goToLineValue &&
+    oldState.goToLineVisible === newState.goToLineVisible &&
     oldState.hideUnchangedRegions === newState.hideUnchangedRegions &&
     // Edits update the text first and the diff and highlighting later, so compare those results too.
     oldState.inlineChanges === newState.inlineChanges &&

@@ -9,6 +9,7 @@ import { getContentLeftDom } from '../GetContentLeftDom/GetContentLeftDom.ts'
 import { getContentRightDom } from '../GetContentRightDom/GetContentRightDom.ts'
 import { getDiffNoticeDom } from '../GetDiffNoticeDom/GetDiffNoticeDom.ts'
 import { getDiffSearchHeaderDom } from '../GetDiffSearchHeaderDom/GetDiffSearchHeaderDom.ts'
+import { withGoToLineWidgetDom } from '../GetGoToLineWidgetDom/GetGoToLineWidgetDom.ts'
 import { isWordWrapActive } from '../GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
 import { getHunks } from '../GetHunks/GetHunks.ts'
 import { getImageLeftDom } from '../GetImageLeftDom/GetImageLeftDom.ts'
@@ -262,7 +263,7 @@ const getComputedDiffVirtualDom = (state: DiffViewState): readonly VirtualDomNod
 export const getDiffEditorVirtualDom = (state: DiffViewState): readonly VirtualDomNode[] => {
   const { diffNotice, layout, maxComputationTime, maxFileSize } = state
   if (!diffNotice) {
-    return getComputedDiffVirtualDom(state)
+    return withGoToLineWidgetDom(state, getComputedDiffVirtualDom(state))
   }
   // A stopped diff shows only the notice, never a partial or wrong diff, in both diff modes.
   const diffEditorLayoutClass = layout === 'vertical' ? ClassNames.DiffEditorVertical : ClassNames.DiffEditorHorizontal

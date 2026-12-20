@@ -3,7 +3,6 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 export const name = 'diff.moved-block-matches-vscode'
 
 // Skipped until a diff-worker release that includes lvce-editor/diff-worker#49 reaches the packaged editor.
-export const skip = 1
 
 const movedFunction = [
   'export const formatDate = (date: Date): string => {',

@@ -1,0 +1,10 @@
+{
+  "id": "test.mock-source-control-provider",
+  "isolated": true,
+  "browser": ".tmp/main.js",
+  "sourceControlProviders": [
+    {
+      "id": "test-source-control"
+    }
+  ]
+}

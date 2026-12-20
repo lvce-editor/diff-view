@@ -26,3 +26,4 @@ export const DiffTooLarge = 'Diff not computed: the file size exceeds the limit 
 export const DiffComputationStopped = 'Diff computation stopped after {PH1} ms.'
 export const DiffProviderTooLarge = 'Diff not computed: the file is too large to read.'
 export const OnlyLineEndingsDiffer = 'Only line endings differ ({PH1} → {PH2})'
+export const OnlyByteOrderMarkDiffers = 'Only the byte order mark differs'

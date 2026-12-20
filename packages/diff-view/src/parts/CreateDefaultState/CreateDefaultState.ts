@@ -5,6 +5,8 @@ import { defaultDiffLimits } from '../GetDiffLimits/GetDiffLimits.ts'
 export const createDefaultState = (): DiffViewState => ({
   allowedLinkSchemes: defaultAllowedLinkSchemes,
   assetDir: '',
+  byteOrderMarkLeft: false,
+  byteOrderMarkRight: false,
   charWidth: 9,
   contentLeft: '',
   contentRight: '',

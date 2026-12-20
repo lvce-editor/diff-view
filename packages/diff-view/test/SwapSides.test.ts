@@ -102,3 +102,28 @@ test('swapSides keeps each side line ending and the line-ending notice', async (
   })
   expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['one', 'two', ''], ['one', 'two', '']]])
 })
+
+test('swapSides keeps each side byte order mark and the byte order mark notice', async (): Promise<void> => {
+  using diffWorkerRpc = DiffWorker.registerMockRpc({
+    'Diff.diffInline': async (): Promise<readonly unknown[]> => [],
+  })
+  const state: DiffViewState = {
+    ...createState(),
+    byteOrderMarkLeft: false,
+    byteOrderMarkRight: true,
+    contentLeft: 'one\ntwo',
+    contentRight: 'one\ntwo',
+    lineEndingNotice: 'Only the byte order mark differs',
+  }
+
+  const result = await swapSides(state)
+
+  expect(result).toMatchObject({
+    byteOrderMarkLeft: true,
+    byteOrderMarkRight: false,
+    contentLeft: 'one\ntwo',
+    contentRight: 'one\ntwo',
+    lineEndingNotice: 'Only the byte order mark differs',
+  })
+  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['one', 'two'], ['one', 'two']]])
+})

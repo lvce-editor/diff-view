@@ -94,6 +94,10 @@ export const onlyLineEndingsDiffer = (lineEndingLeft: string, lineEndingRight: s
   return I18nString.i18nString(UiStrings.OnlyLineEndingsDiffer, { PH1: lineEndingLeft, PH2: lineEndingRight })
 }
 
+export const onlyByteOrderMarkDiffers = (): string => {
+  return I18nString.i18nString(UiStrings.OnlyByteOrderMarkDiffers)
+}
+
 export const computeAnyway = (): string => {
   return I18nString.i18nString(UiStrings.ComputeAnyway)
 }

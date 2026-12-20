@@ -16,6 +16,10 @@ interface EditorState {
 export interface DiffViewState {
   readonly allowedLinkSchemes: readonly string[]
   readonly assetDir: string
+  // Whether the original side's file starts with a UTF-8 byte order mark, kept so swapping sides preserves it.
+  readonly byteOrderMarkLeft: boolean
+  // Whether the modified side's file starts with a byte order mark; saving writes it back.
+  readonly byteOrderMarkRight: boolean
   readonly charWidth: number
   readonly contentLeft: string
   readonly contentRight: string
@@ -72,7 +76,7 @@ export interface DiffViewState {
   readonly letterSpacing: number
   // The original side's dominant line break, kept so swapping sides preserves it.
   readonly lineEndingLeft: string
-  // Shown over the diff when both sides differ only in line endings; empty otherwise.
+  // Shown over the diff when both sides differ only in line endings or the byte order mark; empty otherwise.
   readonly lineEndingNotice: string
   // Line break written when the modified side is saved; the loaded file's dominant line ending.
   readonly lineEndingRight: string

@@ -50,6 +50,21 @@ export const getKeyBindings = (): readonly KeyBinding[] => {
       when: DiffEditorWhenExpression.FocusDiffEditorText,
     },
     {
+      command: 'DiffView.undo',
+      key: KeyModifier.CtrlCmd | KeyCode.KeyZ,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.redo',
+      key: KeyModifier.CtrlCmd | KeyModifier.Shift | KeyCode.KeyZ,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.redo',
+      key: KeyModifier.CtrlCmd | KeyCode.KeyY,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
       command: 'DiffView.showSearch',
       key: KeyModifier.CtrlCmd | KeyCode.KeyF,
       when: DiffEditorWhenExpression.FocusDiffEditorText,

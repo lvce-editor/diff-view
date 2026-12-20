@@ -17,6 +17,10 @@ test('renderEventListeners registers tracked sash pointer listeners', (): void =
     trackPointerEvents: [DomEventListenerFunctions.HandleSashPointerMove, DomEventListenerFunctions.HandleSashPointerUp],
   })
   expect(result).toContainEqual({
+    name: DomEventListenerFunctions.HandleSashDoubleClick,
+    params: ['handleSashDoubleClick'],
+  })
+  expect(result).toContainEqual({
     name: DomEventListenerFunctions.HandleSashPointerMove,
     params: ['handleSashPointerMove', EventExpression.ClientX, EventExpression.ClientY],
   })

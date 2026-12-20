@@ -3,6 +3,7 @@ import { applyEditInput } from '../ApplyEditInput/ApplyEditInput.ts'
 import * as DiffEditorWhenExpression from '../DiffEditorWhenExpression/DiffEditorWhenExpression.ts'
 import { handleGoToLineInput } from '../HandleGoToLineInput/HandleGoToLineInput.ts'
 import { setSearchQuery } from '../HandleSearchInput/HandleSearchInput.ts'
+import { redo, undo } from '../Undo/Undo.ts'
 
 const handleSearchBeforeInput = (state: DiffViewState, inputType: string, data: string | null): DiffViewState => {
   // beforeinput is prevented for the search input, so the query is the only source of its value.
@@ -36,6 +37,11 @@ export const handleBeforeInput = (state: DiffViewState, inputType: string, data:
     return handleGoToLineBeforeInput(state, inputType, data)
   }
   switch (inputType) {
+    // Native undo (for example the Edit menu) must use the diff view's history, not the hidden input's.
+    case 'historyRedo':
+      return redo(state)
+    case 'historyUndo':
+      return undo(state)
     case 'insertText': {
       const newInputValue = `${state.inputValue}${data ?? ''}`
       return applyEditInput(state, newInputValue)

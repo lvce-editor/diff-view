@@ -2,6 +2,7 @@ import type { DiffNotice } from '../DiffNotice/DiffNotice.ts'
 import type { HorizontalScrollPane } from '../HorizontalScrollPane/HorizontalScrollPane.ts'
 import type { InlineDiffChange } from '../InlineDiffChange/InlineDiffChange.ts'
 import type { TokenizedLine } from '../TokenizedLine/TokenizedLine.ts'
+import type { UndoHistory } from '../UndoHistory/UndoHistory.ts'
 import type { VisibleLine } from '../VisibleLine/VisibleLine.ts'
 
 export type RenderMode = 'text' | 'image'
@@ -121,6 +122,8 @@ export interface DiffViewState {
   readonly totalLineCount: number
   readonly totalLineCountLeft: number
   readonly totalLineCountRight: number
+  // Undo and redo stacks for edits on the modified side.
+  readonly undoHistory: UndoHistory
   readonly uri: string
   readonly uriLeft: string
   readonly uriRight: string

@@ -57,6 +57,22 @@ export const paste = (): string => {
   return I18nString.i18nString(UiStrings.Paste)
 }
 
+export const goToLine = (): string => {
+  return I18nString.i18nString(UiStrings.GoToLine)
+}
+
+export const goToLineHint = (line: number, character: number, lineCount: number): string => {
+  return I18nString.i18nString(UiStrings.GoToLineHint, { PH1: String(line), PH2: String(character), PH3: String(lineCount) })
+}
+
+export const goToLineTarget = (line: number): string => {
+  return I18nString.i18nString(UiStrings.GoToLineTarget, { PH1: String(line) })
+}
+
+export const goToLineAndCharacterTarget = (line: number, character: number): string => {
+  return I18nString.i18nString(UiStrings.GoToLineAndCharacterTarget, { PH1: String(line), PH2: String(character) })
+}
+
 export const search = (): string => {
   return I18nString.i18nString(UiStrings.Search)
 }

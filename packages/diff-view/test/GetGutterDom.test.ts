@@ -128,24 +128,24 @@ test('getGutterDom styles changed line numbers', (): void => {
       className: `${ClassNames.DiffEditorLineNumber} ${ClassNames.DiffEditorLineNumberDeletion}`,
       type: VirtualDomElements.Div,
     },
+    text('2'),
     {
       childCount: 1,
       className: ClassNames.DiffEditorLineNumberIndicator,
       type: VirtualDomElements.Div,
     },
     text('−'),
-    text('2'),
     {
       childCount: 2,
       className: `${ClassNames.DiffEditorLineNumber} ${ClassNames.DiffEditorLineNumberInsertion}`,
       type: VirtualDomElements.Div,
     },
+    text('3'),
     {
       childCount: 1,
       className: ClassNames.DiffEditorLineNumberIndicator,
       type: VirtualDomElements.Div,
     },
     text('+'),
-    text('3'),
   ])
 })

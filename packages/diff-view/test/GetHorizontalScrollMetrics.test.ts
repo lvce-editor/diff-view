@@ -70,13 +70,13 @@ test('getHorizontalScrollMetrics uses one pane for inline mode', (): void => {
   const state = createHorizontalScrollState({ contentLeft: 'x'.repeat(200), diffMode: 'inline', width: 500, x: 10 })
   const metrics = getHorizontalScrollMetrics(state, 'right')
 
-  // Gutter: 9 * 2 + 9 + 28 = 55px line numbers plus three 10px indicator columns.
+  // Gutter: 9 * 2 + 9 + 28 = 55px line numbers plus one 16px indicator column.
   expect(metrics).toMatchObject({
-    clientLeft: 95,
-    gutterWidth: 85,
+    clientLeft: 81,
+    gutterWidth: 71,
     // The longer left line (200 columns) and 8px row padding on both sides.
-    maxDeltaX: 2016 - 415,
-    viewportWidth: 415,
+    maxDeltaX: 2016 - 429,
+    viewportWidth: 429,
   })
   expect(getHorizontalScrollMetrics(state, 'left').maxDeltaX).toBe(0)
 })

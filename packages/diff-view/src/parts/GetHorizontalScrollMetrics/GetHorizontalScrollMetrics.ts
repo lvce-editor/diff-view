@@ -22,7 +22,6 @@ export interface HorizontalScrollMetrics {
 }
 
 export const InlineRowPaddingLeft = 8
-const InlineIndicatorColumnCount = 3
 const InlineGutterExtraWidth = 9
 
 export const isInlineDiffRendered = (state: DiffViewState): boolean => {
@@ -67,10 +66,10 @@ interface PaneGeometry {
 }
 
 const getInlineGeometry = (state: DiffViewState): PaneGeometry => {
-  const { charWidth, contentLeft, contentRight, gutterWidthVariable, lineNumbers, renderIndicators = true, width, x } = state
+  const { contentLeft, contentRight, gutterWidthVariable, lineNumbers, renderIndicators = true, width, x } = state
   const lineNumberWidth = lineNumbers ? gutterWidthVariable * 2 + InlineGutterExtraWidth + CursorConstants.GutterPaddingWidth : 0
   // Hidden indicators (diffEditor.renderIndicators: false) take no columns.
-  const indicatorWidth = renderIndicators ? InlineIndicatorColumnCount * charWidth : 0
+  const indicatorWidth = renderIndicators ? CursorConstants.IndicatorColumnWidth : 0
   const gutterWidth = lineNumberWidth + indicatorWidth
   return {
     clientLeft: x + gutterWidth,

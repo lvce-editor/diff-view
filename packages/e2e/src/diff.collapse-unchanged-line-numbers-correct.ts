@@ -30,7 +30,8 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
     await expect(lineNumbers).toHaveCount(7)
     await expect(firstLineNumber).toHaveText('497')
     // Changed rows carry a +/- indicator in the line-number cell (deleted on the left, inserted on the right).
-    await expect(changedLineNumber).toHaveText(side === 'Left' ? '−500' : '+500')
+    // The number comes first; the +/− indicator sits in its own column after it.
+    await expect(changedLineNumber).toHaveText(side === 'Left' ? '500−' : '500+')
     await expect(lineNumberAfterChange).toHaveText('501')
     await expect(lastLineNumber).toHaveText('503')
   }

@@ -189,6 +189,8 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   --DiffForeground: var(--EditorForeground);
   --DiffGutterBackground: var(--SideBarBackground);
   --DiffGutterForeground: var(--SideBarForeground);
+  --DiffLineNumberForeground: var(--DiffEditorLineNumberForeground, rgb(133, 136, 137));
+  --DiffIndicatorForeground: var(--DiffLineNumberForeground);
   --DiffSeparatorColor: var(--SideBarBorder);
   --DiffMissingLineBackground: color-mix(in srgb, currentColor 3.5%, transparent);
   --DiffDiagonalFill: var(--DiffEditorDiagonalFill, color-mix(in srgb, currentColor 6%, transparent));
@@ -464,56 +466,54 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   overflow: hidden;
   text-align: center;
   user-select: none;
-  width: 3ch;
+  width: ${CursorConstants.IndicatorColumnWidth}px;
 }
 
 .DiffEditorIndicator {
+  font-size: ${CursorConstants.IndicatorFontSize}px;
   height: var(--ItemHeight);
   line-height: var(--ItemHeight);
   white-space: pre;
 }
 
-.DiffEditor .DiffEditorIndicatorInsertion {
-  color: var(--DiffInsertionAccent);
-}
-
+.DiffEditor .DiffEditorIndicatorInsertion,
 .DiffEditor .DiffEditorIndicatorDeletion {
-  color: var(--DiffDeletionAccent);
+  color: var(--DiffIndicatorForeground);
 }
 
 .DiffEditorLineNumber {
-  border-left: 2px solid transparent;
   box-sizing: border-box;
   height: var(--ItemHeight);
   line-height: var(--ItemHeight);
-  padding: 0 10px 0 6px;
-  position: relative;
+  padding: 0 4px 0 0;
   white-space: pre;
   flex-shrink: 0;
 }
 
+.DiffEditorLineNumber:not(.DiffEditorLineNumberRow) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) ${CursorConstants.IndicatorColumnWidth}px;
+}
+
 .DiffEditorLineNumberIndicator {
-  position: absolute;
-  right: 2px;
-  top: 0;
+  color: var(--DiffIndicatorForeground);
+  font-size: ${CursorConstants.IndicatorFontSize}px;
+  grid-column: 2;
+  height: var(--ItemHeight);
+  line-height: var(--ItemHeight);
   pointer-events: none;
+  text-align: center;
   user-select: none;
 }
 
 .DiffEditor .DiffEditorLineNumber {
-  color: var(--DiffGutterForeground);
+  color: var(--DiffLineNumberForeground);
 }
 
-.DiffEditor .DiffEditorLineNumberDeletion {
-  background: var(--DiffGutterRemovedLineBackground);
-  border-left-color: var(--DiffDeletionAccent);
-  color: var(--DiffDeletionAccent);
-}
-
+.DiffEditor .DiffEditorLineNumberDeletion,
 .DiffEditor .DiffEditorLineNumberInsertion {
-  background: var(--DiffGutterInsertedLineBackground);
-  border-left-color: var(--DiffInsertionAccent);
-  color: var(--DiffInsertionAccent);
+  background: transparent;
+  color: var(--DiffLineNumberForeground);
 }
 
 .DiffEditor .DiffEditorLineNumberMeta {
@@ -878,6 +878,14 @@ ${getHorizontalScrollCss('right', rightHorizontalScroll)}
 
 .DiffEditor .Sash:hover {
   background: var(--SashHoverBackground, var(--SashHoverBorder, #3d5252));
+}
+
+.DiffEditor .Sash {
+  opacity: 0;
+}
+
+.DiffEditor .Sash:hover {
+  opacity: 1;
 }
 
 .DiffEditorErrorCodeFrame,

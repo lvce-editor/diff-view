@@ -386,6 +386,86 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   border-color: rgba(248, 81, 73, 0.72);
 }
 
+.DiffAccessibleViewer {
+  background: var(--DiffBackground);
+  border-top: 1px solid var(--DiffSeparatorColor);
+  bottom: 0;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.36);
+  box-sizing: border-box;
+  color: var(--DiffForeground);
+  font-family: var(--DiffFontFamily);
+  font-size: var(--DiffFontSize);
+  left: 0;
+  max-height: 50%;
+  overflow: auto;
+  position: absolute;
+  right: 0;
+  z-index: 15;
+}
+
+.DiffAccessibleViewerClose {
+  background: transparent;
+  border: 0;
+  border-radius: 3px;
+  color: var(--DiffForeground);
+  cursor: pointer;
+  font: 14px system-ui, sans-serif;
+  height: 22px;
+  position: absolute;
+  right: 8px;
+  top: 0;
+  width: 22px;
+  z-index: 1;
+}
+
+.DiffAccessibleViewerClose::before {
+  content: '×';
+}
+
+.DiffAccessibleViewerClose:hover,
+.DiffAccessibleViewerClose:focus-visible {
+  background: var(--DiffButtonHoverBackground);
+}
+
+.DiffAccessibleViewerRow {
+  display: flex;
+  line-height: 22px;
+  min-height: 22px;
+  padding: 0 8px;
+  white-space: pre;
+}
+
+.DiffAccessibleViewerHeaderRow {
+  background: var(--DiffGutterBackground);
+  padding-right: 38px;
+}
+
+.DiffAccessibleViewerRow:focus {
+  outline: 1px solid var(--FocusOutline, rgba(116, 178, 255, 0.72));
+  outline-offset: -1px;
+}
+
+.DiffAccessibleViewerRowDeletion {
+  background: var(--DiffDeletionBackground);
+}
+
+.DiffAccessibleViewerRowInsertion {
+  background: var(--DiffInsertionBackground);
+}
+
+.DiffAccessibleViewerLineNumber {
+  color: var(--DiffLineNumberForeground);
+  flex-shrink: 0;
+  padding-right: 1ch;
+  text-align: right;
+  width: 5ch;
+}
+
+.DiffAccessibleViewerSign {
+  flex-shrink: 0;
+  width: 2ch;
+}
+
 .DiffGoToLineWidget {
   background: var(--QuickPickBackground, var(--DiffGutterBackground));
   border: 1px solid var(--DiffSeparatorColor);

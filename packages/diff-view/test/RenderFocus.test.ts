@@ -37,6 +37,17 @@ test('renderFocus focuses the go to line input when it receives focus', (): void
   expect(renderFocus(oldState, newState)).toEqual([ViewletCommand.FocusSelector, 7, '.DiffGoToLineInput'])
 })
 
+test('renderFocus focuses the focused row of the accessible diff viewer', (): void => {
+  const oldState = createDefaultState()
+  const newState = {
+    ...oldState,
+    focus: DiffEditorWhenExpression.FocusDiffAccessibleViewer,
+    id: 7,
+  }
+
+  expect(renderFocus(oldState, newState)).toEqual([ViewletCommand.FocusSelector, 7, '.DiffAccessibleViewerRowFocused'])
+})
+
 test('renderFocus returns no command for non-editor focus', (): void => {
   const oldState = createDefaultState()
   const newState = {

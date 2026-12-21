@@ -13,12 +13,13 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
     const tmpDir = await FileSystem.getTmpDir()
     const longLeft = `${'l'.repeat(300)}LEFTEND`
     const longRight = `${'r'.repeat(300)}RIGHTEND`
-    await FileSystem.writeFile(`${tmpDir}/before.txt`, `first\n${longLeft}`)
-    await FileSystem.writeFile(`${tmpDir}/after.txt`, `first\n${longRight}`)
+    // Own file names, because a diff with the same files and content that an earlier test scrolled reopens at that position.
+    await FileSystem.writeFile(`${tmpDir}/before-left-pane.txt`, `first\n${longLeft}`)
+    await FileSystem.writeFile(`${tmpDir}/after-left-pane.txt`, `first\n${longRight}`)
     // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
     await Command.execute('Workspace.setUri', tmpDir)
 
-    await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
+    await DiffView.open(`${tmpDir}/before-left-pane.txt`, `${tmpDir}/after-left-pane.txt`)
 
     const leftRow = Locator('.DiffEditorContentLeft .EditorRow', { hasText: longLeft })
     const rightRow = Locator('.DiffEditorContentRight .EditorRow', { hasText: longRight })

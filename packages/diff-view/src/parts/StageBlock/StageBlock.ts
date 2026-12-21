@@ -4,6 +4,7 @@ import type { StageLineRange } from '../StageRanges/StageRanges.ts'
 import { getHunks } from '../GetHunks/GetHunks.ts'
 import { getHunksAtRow } from '../GetHunksAtRow/GetHunksAtRow.ts'
 import * as InputSource from '../InputSource/InputSource.ts'
+import { isSourceControlUri } from '../ParseSourceControlUri/ParseSourceControlUri.ts'
 import * as StageRanges from '../StageRanges/StageRanges.ts'
 
 const getStageRanges = (hunks: readonly Hunk[]): readonly StageLineRange[] => {
@@ -12,10 +13,18 @@ const getStageRanges = (hunks: readonly Hunk[]): readonly StageLineRange[] => {
 
 // Staging goes through the source control provider, which reads the file from disk.
 // After an edit or revert in the diff view the modified side is no longer the file on
-// disk, so its line ranges would address the wrong lines; nothing is staged then.
+// disk, so its line ranges would address the wrong lines; nothing is staged then. A staged
+// file compared with HEAD has its staged version on the modified side, which is already staged.
 const applyStage = async (state: DiffViewState, hunks: readonly Hunk[]): Promise<DiffViewState> => {
   const { errorRightMessage, inputSource, renderModeRight, uriRight } = state
-  if (!uriRight || renderModeRight !== 'text' || errorRightMessage || inputSource === InputSource.User || hunks.length === 0) {
+  if (
+    !uriRight ||
+    renderModeRight !== 'text' ||
+    errorRightMessage ||
+    inputSource === InputSource.User ||
+    hunks.length === 0 ||
+    isSourceControlUri(uriRight)
+  ) {
     return state
   }
   await StageRanges.stageRanges(uriRight, getStageRanges(hunks))

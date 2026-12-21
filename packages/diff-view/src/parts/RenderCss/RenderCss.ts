@@ -246,6 +246,8 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   --DiffInsertionBackground: var(--DiffEditorInsertedLineBackground, rgba(46, 160, 67, 0.22));
   --DiffInsertionForeground: var(--DiffEditorInsertedLineForeground, currentColor);
   --DiffInsertionAccent: var(--DiffEditorInsertedLineAccent, #3fb950);
+  --DiffOverviewInsertedForeground: var(--DiffEditorOverviewInsertedForeground, rgba(46, 160, 67, 0.72));
+  --DiffOverviewRemovedForeground: var(--DiffEditorOverviewRemovedForeground, rgba(248, 81, 73, 0.72));
   --DiffRemovedTextBackground: var(--DiffEditorRemovedTextBackground, rgba(248, 81, 73, 0.4));
   --DiffInsertedTextBackground: var(--DiffEditorInsertedTextBackground, rgba(46, 160, 67, 0.45));
   --DiffGutterRemovedLineBackground: var(--DiffEditorGutterRemovedLineBackground, var(--DiffDeletionBackground));

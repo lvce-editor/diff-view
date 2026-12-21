@@ -21,12 +21,13 @@ otherFunctions.pop()
 // Same result as VS Code's diff editor: lines 1-7 deleted on the left, lines 24-30 inserted on the right, everything else unchanged.
 export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
-  await FileSystem.writeFile(`${tmpDir}/before.txt`, [...movedFunction, ...otherFunctions].join('\n'))
-  await FileSystem.writeFile(`${tmpDir}/after.txt`, [...otherFunctions, ...movedFunction].join('\n'))
+  // Own file names, because a diff with the same files and content that an earlier test scrolled reopens at that position.
+  await FileSystem.writeFile(`${tmpDir}/before-moved-block.txt`, [...movedFunction, ...otherFunctions].join('\n'))
+  await FileSystem.writeFile(`${tmpDir}/after-moved-block.txt`, [...otherFunctions, ...movedFunction].join('\n'))
   // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
-  await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
+  await DiffView.open(`${tmpDir}/before-moved-block.txt`, `${tmpDir}/after-moved-block.txt`)
 
   const deletedRows = Locator('.DiffEditorContentLeft .EditorRow.Deletion')
   const insertedRows = Locator('.DiffEditorContentRight .EditorRow.Insertion')

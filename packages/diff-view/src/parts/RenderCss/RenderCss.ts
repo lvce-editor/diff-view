@@ -143,18 +143,24 @@ const getSecondaryCursorsCss = (state: DiffViewState, rowLineCounts: readonly nu
     .join('\n\n')
 }
 
-// Selection highlights (Shift+PageDown, Ctrl+Shift+End) are positioned by their index class.
+// Selection highlights (Shift+PageDown, Ctrl+Shift+End, pointer drags) are positioned by their index class.
 const getSelectionCss = (state: DiffViewState, rowLineCounts: readonly number[]): string => {
-  return getSelectionRects(state, rowLineCounts)
-    .map(({ left, top, width }, index) => {
-      return `.DiffEditor .DiffEditorContentRight .${getSelectionClassName(index)},
+  const right = getSelectionRects(state, rowLineCounts).map(({ left, top, width }, index) => {
+    return `.DiffEditor .DiffEditorContentRight .${getSelectionClassName(index)},
 .InlineDiffEditor .InlineDiffEditorContent .${getSelectionClassName(index)} {
   left: ${left}px;
   top: ${top}px;
   width: ${width}px;
 }`
-    })
-    .join('\n\n')
+  })
+  const left = getSelectionRects(state, rowLineCounts, 'left').map(({ left, top, width }, index) => {
+    return `.DiffEditor .DiffEditorContentLeft .${getSelectionClassName(index)} {
+  left: ${left}px;
+  top: ${top}px;
+  width: ${width}px;
+}`
+  })
+  return [...right, ...left].join('\n\n')
 }
 
 const getSearchMarkerCss = (state: DiffViewState): string => {
@@ -571,8 +577,13 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   contain: strict;
   height: 100%;
   overflow: hidden;
-  user-select: text;
+  /* Text is selected in the diff state, so copying takes it from the file rather than the rendered rows. */
+  user-select: none;
   flex-direction: row;
+}
+
+.DiffEditorContentLeft:focus {
+  outline: none;
 }
 
 .InlineDiffEditorContent {
@@ -581,6 +592,7 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   height: 100%;
   overflow: hidden;
   position: relative;
+  user-select: none;
 }
 
 .DiffEditorContentLeft,

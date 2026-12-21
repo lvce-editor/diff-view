@@ -1,12 +1,14 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
+import type { HorizontalScrollPane } from '../HorizontalScrollPane/HorizontalScrollPane.ts'
 import * as CursorConstants from '../CursorConstants/CursorConstants.ts'
 import { getDiffRowMap } from '../GetDiffRowMap/GetDiffRowMap.ts'
 import { getHorizontalScrollMetrics, getRightTextOffsets, getWrapColumnCount } from '../GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
 import { getLines } from '../GetLines/GetLines.ts'
 import { getVisualLineOffset, getWrappedLineStarts } from '../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
+import { getSelectionLeft } from '../SelectionLeft/SelectionLeft.ts'
 import { getSelectionRight, type SelectionRange } from '../SelectionRight/SelectionRight.ts'
 
-// Position in pixels in the right pane, like the cursor.
+// Position in pixels in the pane of its side; on the modified side like the cursor.
 export interface SelectionRect {
   readonly left: number
   readonly top: number
@@ -52,10 +54,18 @@ interface PaneGeometry {
   readonly viewportWidth: number
 }
 
-const getPaneGeometry = (state: DiffViewState): PaneGeometry => {
+const getTextOffsets = (state: DiffViewState, side: HorizontalScrollPane): { gutterWidth: number; rowPadding: number } => {
+  if (side === 'right') {
+    return getRightTextOffsets(state)
+  }
+  const { gutterWidth, rowPadding } = getHorizontalScrollMetrics(state, 'left')
+  return { gutterWidth, rowPadding }
+}
+
+const getPaneGeometry = (state: DiffViewState, side: HorizontalScrollPane): PaneGeometry => {
   const { itemHeight } = state
-  const { deltaX, viewportWidth } = getHorizontalScrollMetrics(state, 'right')
-  const { gutterWidth, rowPadding } = getRightTextOffsets(state)
+  const { deltaX, viewportWidth } = getHorizontalScrollMetrics(state, side)
+  const { gutterWidth, rowPadding } = getTextOffsets(state, side)
   return {
     charWidth: CursorConstants.getCharWidth(state),
     deltaX,
@@ -117,24 +127,29 @@ const getRowRects = (context: RowContext, rowIndex: number, text: string, relati
 }
 
 /**
-Rectangles that highlight the selection of the modified side in the visible rows. Like VS Code,
-a selected line break adds the width of one character at the end of its line. In inline mode, the
-selection covers the inserted and unchanged rows of the selected modified lines.
+Rectangles that highlight the selection of one side in the visible rows, the modified side by default.
+Like VS Code, a selected line break adds the width of one character at the end of its line. In inline
+mode, the selection covers the inserted and unchanged rows of the selected modified lines; the original
+side has no selection there.
 */
-export const getSelectionRects = (state: DiffViewState, rowLineCounts: readonly number[]): readonly SelectionRect[] => {
-  const selection = getSelectionRight(state)
+export const getSelectionRects = (
+  state: DiffViewState,
+  rowLineCounts: readonly number[],
+  side: HorizontalScrollPane = 'right',
+): readonly SelectionRect[] => {
+  const selection = side === 'left' ? getSelectionLeft(state) : getSelectionRight(state)
   if (!selection) {
     return []
   }
-  const { contentRight, maxLineY, minLineY } = state
+  const { contentLeft, contentRight, maxLineY, minLineY } = state
   const context: RowContext = {
-    geometry: getPaneGeometry(state),
+    geometry: getPaneGeometry(state, side),
     rowLineCounts,
     selection,
-    wrapColumnCount: rowLineCounts.length > 0 ? getWrapColumnCount(state, 'right') : 0,
+    wrapColumnCount: rowLineCounts.length > 0 ? getWrapColumnCount(state, side) : 0,
   }
-  const lines = getLines(contentRight)
-  const { documentToDisplay } = getDiffRowMap(state).right
+  const lines = getLines(side === 'left' ? contentLeft : contentRight)
+  const { documentToDisplay } = getDiffRowMap(state)[side]
   const rects: SelectionRect[] = []
   for (let rowIndex = selection.start.cursorRowIndex; rowIndex <= selection.end.cursorRowIndex; rowIndex++) {
     const displayRow = getDisplayRow(documentToDisplay, rowIndex)

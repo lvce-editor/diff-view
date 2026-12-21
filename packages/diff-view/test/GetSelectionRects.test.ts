@@ -160,3 +160,56 @@ test('changing the selection updates the rendered elements and css', (): void =>
   expect(isItemsEqual(newState, { ...newState })).toBe(true)
   expect(isCssEqual(newState, { ...newState })).toBe(true)
 })
+
+const createLeftState = (overrides: Partial<DiffViewState> = {}): DiffViewState => {
+  return createState({
+    leftEditor: { cursorColumnIndex: 2, cursorRowIndex: 1 },
+    selectionAnchorLeft: { cursorColumnIndex: 1, cursorRowIndex: 0 },
+    selectionAnchorRight: undefined,
+    ...overrides,
+  })
+}
+
+test('getSelectionRects highlights the selection of the original side in its pane', (): void => {
+  expect(getSelectionRects(createLeftState(), [], 'left')).toEqual([
+    { left: textLeft + charWidth, top: 0, width: 5 * charWidth },
+    { left: textLeft, top: 20, width: 2 * charWidth },
+  ])
+  expect(getSelectionRects(createLeftState(), [])).toEqual([])
+})
+
+test('the original side has no selection in inline mode', (): void => {
+  expect(getSelectionRects(createLeftState({ diffMode: 'inline' }), [], 'left')).toEqual([])
+})
+
+test('the selection of the original side is rendered in the original pane and positioned by css', (): void => {
+  const state = { ...createLeftState(), id: 1 }
+
+  const dom = getDiffEditorVirtualDom(state)
+  const leftContent = dom.findIndex((node) => node.className === `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentLeft}`)
+  const rightContent = dom.findIndex((node) => node.className === `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight}`)
+  const classNames = dom.map((node) => node.className ?? '')
+  const firstSelection = classNames.indexOf(`${ClassNames.DiffEditorSelection} ${ClassNames.DiffEditorSelection}-0`)
+  const lastSelection = classNames.lastIndexOf(`${ClassNames.DiffEditorSelection} ${ClassNames.DiffEditorSelection}-1`)
+  expect(classNames.filter((className) => className.startsWith(`${ClassNames.DiffEditorSelection} `))).toHaveLength(2)
+  expect(firstSelection).toBeGreaterThan(leftContent)
+  expect(lastSelection).toBeLessThan(rightContent)
+  expect(dom[leftContent].tabIndex).toBe(-1)
+
+  const css = renderCss(createDefaultState(), state)[2]
+  expect(css).toContain(
+    `.DiffEditor .DiffEditorContentLeft .DiffEditorSelection-1 {\n  left: ${textLeft}px;\n  top: 20px;\n  width: ${2 * charWidth}px;\n}`,
+  )
+})
+
+test('changing the selection of the original side updates the rendered elements and css', (): void => {
+  const oldState = createLeftState({ selectionAnchorLeft: undefined })
+  const newState = createLeftState()
+  const extended = createLeftState({ leftEditor: { cursorColumnIndex: 4, cursorRowIndex: 1 } })
+
+  expect(isItemsEqual(oldState, newState)).toBe(false)
+  expect(isCssEqual(oldState, newState)).toBe(false)
+  expect(isCssEqual(newState, extended)).toBe(false)
+  expect(isItemsEqual(newState, { ...newState })).toBe(true)
+  expect(isCssEqual(newState, { ...newState })).toBe(true)
+})

@@ -1,4 +1,5 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
+import type { HorizontalScrollPane } from '../HorizontalScrollPane/HorizontalScrollPane.ts'
 import * as CursorConstants from '../CursorConstants/CursorConstants.ts'
 import { getDiffRowMap } from '../GetDiffRowMap/GetDiffRowMap.ts'
 import { getHorizontalScrollMetrics, getWrapColumnCount, isInlineDiffRendered } from '../GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
@@ -37,28 +38,37 @@ interface TextOrigin {
   readonly top: number
 }
 
-const getTextOrigin = (state: DiffViewState): TextOrigin => {
-  if (isInlineDiffRendered(state)) {
+const getTextOrigin = (state: DiffViewState, side: HorizontalScrollPane): TextOrigin => {
+  if (side === 'right' && isInlineDiffRendered(state)) {
     // The single inline pane: line numbers and indicators, then rows with their own padding.
     const { clientLeft, rowPadding } = getHorizontalScrollMetrics(state, 'right')
     return { left: clientLeft + rowPadding, top: state.y }
   }
-  const contentLeft = state.layout === 'vertical' ? state.x : state.x + state.leftWidth
-  const contentTop = state.layout === 'vertical' ? state.y + state.leftWidth : state.y
+  // The original pane comes first: left of the modified pane, or above it in the vertical layout.
+  const contentLeft = side === 'left' || state.layout === 'vertical' ? state.x : state.x + state.leftWidth
+  const contentTop = side === 'right' && state.layout === 'vertical' ? state.y + state.leftWidth : state.y
   const gutterWidth = state.lineNumbers ? state.gutterWidthVariable + CursorConstants.GutterPaddingWidth : 0
   return { left: contentLeft + gutterWidth + CursorConstants.RowPaddingLeft, top: contentTop }
 }
 
 // In inline mode, deleted rows belong to the original side only. Like a missing row, they map to the next modified line.
-export const getCursorPositionFromCoordinates = (state: DiffViewState, clientX: number, clientY: number): CursorPosition => {
-  const { left: textLeft, top: contentTop } = getTextOrigin(state)
+// The original side (side === 'left') is only positioned in side-by-side mode, for its selection.
+export const getCursorPositionFromCoordinates = (
+  state: DiffViewState,
+  clientX: number,
+  clientY: number,
+  side: HorizontalScrollPane = 'right',
+): CursorPosition => {
+  const { left: textLeft, top: contentTop } = getTextOrigin(state, side)
   const charWidth = CursorConstants.getCharWidth(state)
-  const { deltaX } = getHorizontalScrollMetrics(state, 'right')
+  const { deltaX } = getHorizontalScrollMetrics(state, side)
   const rawCursorColumnIndex = Math.floor((clientX - textLeft + deltaX) / charWidth)
   const rowLineCounts = getVisibleRowLineCounts(state)
   const { lineInRow, rowIndex: rawCursorRowIndex } = getRowHit(state.minLineY, Math.floor((clientY - contentTop) / state.itemHeight), rowLineCounts)
-  const maxCursorRowIndex = Math.max(state.totalLineCountRight - 1, 0)
-  const { displayToDocument } = getDiffRowMap(state).right
+  const lines = (side === 'left' ? state.contentLeft : state.contentRight).split('\n')
+  const lineCount = side === 'left' ? lines.length : state.totalLineCountRight
+  const maxCursorRowIndex = Math.max(lineCount - 1, 0)
+  const { displayToDocument } = getDiffRowMap(state)[side]
   const displayRowIndex = Math.min(Math.max(rawCursorRowIndex, 0), displayToDocument.length - 1)
   // A missing row has no cursor position. Prefer the following document line,
   // or the last document line when clicking a trailing gap.
@@ -67,11 +77,11 @@ export const getCursorPositionFromCoordinates = (state: DiffViewState, clientX: 
     mappedRowIndex = displayToDocument[index]
   }
   const cursorRowIndex = Math.min(Math.max(mappedRowIndex ?? maxCursorRowIndex, 0), maxCursorRowIndex)
-  const line = state.contentRight.split('\n')[cursorRowIndex] || ''
+  const line = lines[cursorRowIndex] || ''
   if (rowLineCounts.length > 0 && mappedRowIndex === displayToDocument[displayRowIndex]) {
     // A wrapped row: the column counts from the start of the clicked visual line.
     return {
-      cursorColumnIndex: getColumnFromWrappedPosition(line, lineInRow, rawCursorColumnIndex, getWrapColumnCount(state, 'right')),
+      cursorColumnIndex: getColumnFromWrappedPosition(line, lineInRow, rawCursorColumnIndex, getWrapColumnCount(state, side)),
       cursorRowIndex,
     }
   }

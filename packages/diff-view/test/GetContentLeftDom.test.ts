@@ -20,8 +20,9 @@ test('getContentLeftDom renders each left line inside an EditorRow', (): void =>
     {
       childCount: 3,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentLeft}`,
-      onClick: DomEventListenerFunctions.HandleClickLeftSide,
+      onPointerDown: DomEventListenerFunctions.HandleClickLeftSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelLeft,
+      tabIndex: -1,
       type: VirtualDomElements.Div,
     },
     {
@@ -76,8 +77,9 @@ test('getContentLeftDom omits the gutter when line numbers are disabled', (): vo
     {
       childCount: 3,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentLeft}`,
-      onClick: DomEventListenerFunctions.HandleClickLeftSide,
+      onPointerDown: DomEventListenerFunctions.HandleClickLeftSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelLeft,
+      tabIndex: -1,
       type: VirtualDomElements.Div,
     },
     {
@@ -107,7 +109,7 @@ test('getContentLeftDom renders load errors when available', (): void => {
     {
       childCount: 2,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentLeft} ${ClassNames.DiffEditorError}`,
-      onClick: DomEventListenerFunctions.HandleClickLeftSide,
+      onPointerDown: DomEventListenerFunctions.HandleClickLeftSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelLeft,
       type: VirtualDomElements.Div,
     },
@@ -163,8 +165,9 @@ test('getContentLeftDom renders paired deletion and insertion on the same row', 
     {
       childCount: 3,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentLeft}`,
-      onClick: DomEventListenerFunctions.HandleClickLeftSide,
+      onPointerDown: DomEventListenerFunctions.HandleClickLeftSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelLeft,
+      tabIndex: -1,
       type: VirtualDomElements.Div,
     },
     {
@@ -227,8 +230,9 @@ test('getContentLeftDom renders syntax-highlighted token spans', (): void => {
     {
       childCount: 3,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentLeft}`,
-      onClick: DomEventListenerFunctions.HandleClickLeftSide,
+      onPointerDown: DomEventListenerFunctions.HandleClickLeftSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelLeft,
+      tabIndex: -1,
       type: VirtualDomElements.Div,
     },
     {

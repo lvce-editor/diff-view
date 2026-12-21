@@ -13,7 +13,7 @@ const imageContentNode: VirtualDomNode = {
 const diffEditorContentNode: VirtualDomNode = {
   childCount: 1,
   className: mergeClassNames(ClassNames.DiffEditorContent, ClassNames.DiffEditorContentLeft),
-  onClick: DomEventListenerFunctions.HandleClickLeftSide,
+  onPointerDown: DomEventListenerFunctions.HandleClickLeftSide,
   type: VirtualDomElements.Div,
 }
 

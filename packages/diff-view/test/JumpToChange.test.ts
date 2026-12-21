@@ -125,3 +125,18 @@ test('jumpToNextChange targets a deletion-only hunk at its deleted row', (): voi
   expect(result.rightEditor.cursorRowIndex).toBe(50)
   expect(result).toMatchObject({ minLineY: 47 })
 })
+
+test('jumpToNextChange announces the change it moved to', (): void => {
+  const result = jumpToNextChange(withCursor(createState(), 10))
+  expect(result.ariaAnnouncement).toBe('Change 2 of 3: original line 51, 1 lines changed, modified line 51, 1 lines changed')
+})
+
+test('jumpToPreviousChange announces the change it wrapped to', (): void => {
+  const result = jumpToPreviousChange(withCursor(createState(), 10))
+  expect(result.ariaAnnouncement).toBe('Change 3 of 3: original line 81, 1 lines changed, modified line 81, 1 lines changed')
+})
+
+test('jumpToNextChange keeps the announcement empty when there are no changes', (): void => {
+  const result = jumpToNextChange(createState([]))
+  expect(result.ariaAnnouncement).toBe('')
+})

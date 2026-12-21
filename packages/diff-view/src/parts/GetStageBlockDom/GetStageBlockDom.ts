@@ -9,6 +9,7 @@ import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEven
 // The name carries the hunk index for handleClickAction.
 export const getStageBlockDom = (hunkIndex: number): VirtualDomNode => {
   return {
+    ariaLabel: DiffStrings.stageBlock(),
     childCount: 0,
     className: ClassNames.DiffEditorStageBlock,
     name: `${ActionName.StageBlock}:${hunkIndex}`,

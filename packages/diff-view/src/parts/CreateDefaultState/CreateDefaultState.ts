@@ -5,6 +5,7 @@ import { emptyUndoHistory } from '../UndoHistory/UndoHistory.ts'
 
 export const createDefaultState = (): DiffViewState => ({
   allowedLinkSchemes: defaultAllowedLinkSchemes,
+  ariaAnnouncement: '',
   assetDir: '',
   byteOrderMarkLeft: false,
   byteOrderMarkRight: false,

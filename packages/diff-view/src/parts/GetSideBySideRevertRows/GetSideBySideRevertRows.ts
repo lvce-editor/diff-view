@@ -5,10 +5,10 @@ import { getVisibleInlineDiffRows } from '../GetVisibleInlineDiffRows/GetVisible
 // Maps each side-by-side display row to the hunk it belongs to. Rows match getVisibleInlineDiffRows:
 // a deletion directly followed by an insertion shares one display row, and collapsed unchanged
 // regions occupy a single placeholder row.
-export const getSideBySideRevertRows = (
+const computeSideBySideRevertRows = (
   inlineChanges: readonly InlineDiffChange[],
   hunks: readonly Hunk[],
-  hideUnchangedRegions = false,
+  hideUnchangedRegions: boolean,
 ): readonly (number | undefined)[] => {
   const displayRowOfChange = new Map<InlineDiffChange, number>()
   for (const [displayRow, row] of getVisibleInlineDiffRows(inlineChanges, hideUnchangedRegions).entries()) {
@@ -28,5 +28,29 @@ export const getSideBySideRevertRows = (
       }
     }
   }
+  return rows
+}
+
+interface RevertRowsCache {
+  readonly hideUnchangedRegions: boolean
+  readonly hunks: readonly Hunk[]
+  readonly inlineChanges: readonly InlineDiffChange[]
+  readonly rows: readonly (number | undefined)[]
+}
+
+// Typing renders on every key, so the rows of the last diff are reused while the diff is unchanged.
+const revertRowsCache: { last?: RevertRowsCache } = {}
+
+export const getSideBySideRevertRows = (
+  inlineChanges: readonly InlineDiffChange[],
+  hunks: readonly Hunk[],
+  hideUnchangedRegions = false,
+): readonly (number | undefined)[] => {
+  const { last } = revertRowsCache
+  if (last && last.inlineChanges === inlineChanges && last.hunks === hunks && last.hideUnchangedRegions === hideUnchangedRegions) {
+    return last.rows
+  }
+  const rows = computeSideBySideRevertRows(inlineChanges, hunks, hideUnchangedRegions)
+  revertRowsCache.last = { hideUnchangedRegions, hunks, inlineChanges, rows }
   return rows
 }

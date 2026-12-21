@@ -187,11 +187,31 @@ const getRows = (leftLines: readonly string[], rightLines: readonly string[]): r
   return getMatchedRows(leftLines, rightLines)
 }
 
-export const getInlineDiffRows = (contentLeft: string, contentRight: string, hideUnchangedRegions = false): readonly InlineDiffRow[] => {
+const computeInlineDiffRows = (contentLeft: string, contentRight: string, hideUnchangedRegions: boolean): readonly InlineDiffRow[] => {
   const rows = getRows(getLines(contentLeft), getLines(contentRight))
   const decoratedRows = addConflictDecoratorRows(rows)
   if (!hideUnchangedRegions) {
     return decoratedRows
   }
   return collapseUnchangedRows(decoratedRows, isUnchangedRow, getHiddenRow)
+}
+
+interface InlineDiffRowsCache {
+  readonly contentLeft: string
+  readonly contentRight: string
+  readonly hideUnchangedRegions: boolean
+  readonly rows: readonly InlineDiffRow[]
+}
+
+// An edit and the render that follows need the rows several times (line count, rows, row map), so the last result is kept.
+const inlineDiffRowsCache: { last?: InlineDiffRowsCache } = {}
+
+export const getInlineDiffRows = (contentLeft: string, contentRight: string, hideUnchangedRegions = false): readonly InlineDiffRow[] => {
+  const { last } = inlineDiffRowsCache
+  if (last && last.contentLeft === contentLeft && last.contentRight === contentRight && last.hideUnchangedRegions === hideUnchangedRegions) {
+    return last.rows
+  }
+  const rows = computeInlineDiffRows(contentLeft, contentRight, hideUnchangedRegions)
+  inlineDiffRowsCache.last = { contentLeft, contentRight, hideUnchangedRegions, rows }
+  return rows
 }

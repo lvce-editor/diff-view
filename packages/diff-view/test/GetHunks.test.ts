@@ -57,3 +57,12 @@ test('getHunks handles an empty modified file that loses its only line', (): voi
   ])
   expect(hunks).toEqual([{ changeEnd: 2, changeStart: 0, leftEnd: 1, leftStart: 0, rightEnd: 1, rightStart: 0 }])
 })
+
+test('getHunks returns the same hunks for the same changes', (): void => {
+  const changes = [
+    { leftIndex: 0, rightIndex: 0, type: InlineDiffChangeType.None },
+    { leftIndex: -1, rightIndex: 1, type: InlineDiffChangeType.Insertion },
+  ]
+  expect(getHunks(changes)).toBe(getHunks(changes))
+  expect(getHunks([...changes])).toEqual(getHunks(changes))
+})

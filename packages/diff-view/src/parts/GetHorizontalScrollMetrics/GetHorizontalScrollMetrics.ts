@@ -97,6 +97,22 @@ const getSideBySideGeometry = (state: DiffViewState, pane: HorizontalScrollPane)
   }
 }
 
+export interface TextOffsets {
+  // Width of the line numbers, and in inline mode the indicator column, left of the rows.
+  readonly gutterWidth: number
+  // Padding left of the row text.
+  readonly rowPadding: number
+}
+
+/**
+Where the text of the modified side starts: the right pane, or the single pane in inline mode.
+The cursor and the selection are drawn at these offsets.
+*/
+export const getRightTextOffsets = (state: DiffViewState): TextOffsets => {
+  const { gutterWidth, rowPadding } = isInlineDiffRendered(state) ? getInlineGeometry(state) : getSideBySideGeometry(state, 'right')
+  return { gutterWidth, rowPadding }
+}
+
 const emptyMetrics: HorizontalScrollMetrics = {
   clientLeft: 0,
   deltaX: 0,

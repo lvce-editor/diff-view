@@ -2,9 +2,9 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.inline-cursor-column-not-shifted'
 
-// Inline mode has no click-to-cursor path yet, so this cannot click at a column and
-// observe a cursor. It checks the DOM invariant that such a mapping depends on: the
-// row text starts at source column 0, and no marker is rendered inside the row.
+// Clicks in inline mode map a column to the row text. This checks the DOM invariant that
+// the mapping depends on: the row text starts at source column 0, and no marker is
+// rendered inside the row.
 export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, `value = 1\nbefore line\nshared`)

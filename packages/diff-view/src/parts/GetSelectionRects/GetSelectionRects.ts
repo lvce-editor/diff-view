@@ -1,7 +1,7 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import * as CursorConstants from '../CursorConstants/CursorConstants.ts'
 import { getDiffRowMap } from '../GetDiffRowMap/GetDiffRowMap.ts'
-import { getHorizontalScrollMetrics, getWrapColumnCount, isInlineDiffRendered } from '../GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
+import { getHorizontalScrollMetrics, getRightTextOffsets, getWrapColumnCount } from '../GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
 import { getLines } from '../GetLines/GetLines.ts'
 import { getVisualLineOffset, getWrappedLineStarts } from '../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
 import { getSelectionRight, type SelectionRange } from '../SelectionRight/SelectionRight.ts'
@@ -48,18 +48,20 @@ interface PaneGeometry {
   readonly deltaX: number
   readonly gutterWidth: number
   readonly itemHeight: number
+  readonly rowPadding: number
   readonly viewportWidth: number
 }
 
 const getPaneGeometry = (state: DiffViewState): PaneGeometry => {
-  const { gutterWidthVariable, itemHeight, lineNumbers, renderModeLeft, renderModeRight } = state
-  const showLineNumbers = lineNumbers && renderModeLeft === 'text' && renderModeRight === 'text'
+  const { itemHeight } = state
   const { deltaX, viewportWidth } = getHorizontalScrollMetrics(state, 'right')
+  const { gutterWidth, rowPadding } = getRightTextOffsets(state)
   return {
     charWidth: CursorConstants.getCharWidth(state),
     deltaX,
-    gutterWidth: showLineNumbers ? gutterWidthVariable + CursorConstants.GutterPaddingWidth : 0,
+    gutterWidth,
     itemHeight,
+    rowPadding,
     viewportWidth,
   }
 }
@@ -70,9 +72,9 @@ const getDisplayRow = (documentToDisplay: readonly number[], rowIndex: number): 
 
 // Parts scrolled out of the pane are cut off, so the highlight never covers the gutter.
 const getSegmentRect = (geometry: PaneGeometry, segment: Segment, visualLine: number): SelectionRect | undefined => {
-  const { charWidth, deltaX, gutterWidth, itemHeight, viewportWidth } = geometry
-  const segmentLeft = CursorConstants.RowPaddingLeft + segment.startColumn * charWidth - deltaX
-  const segmentRight = CursorConstants.RowPaddingLeft + segment.endColumn * charWidth + segment.trailingWidth - deltaX
+  const { charWidth, deltaX, gutterWidth, itemHeight, rowPadding, viewportWidth } = geometry
+  const segmentLeft = rowPadding + segment.startColumn * charWidth - deltaX
+  const segmentRight = rowPadding + segment.endColumn * charWidth + segment.trailingWidth - deltaX
   const left = Math.max(segmentLeft, 0)
   const right = viewportWidth > 0 ? Math.min(segmentRight, viewportWidth) : segmentRight
   if (right <= left) {
@@ -116,11 +118,11 @@ const getRowRects = (context: RowContext, rowIndex: number, text: string, relati
 
 /**
 Rectangles that highlight the selection of the modified side in the visible rows. Like VS Code,
-a selected line break adds the width of one character at the end of its line. Inline mode has no
-cursor and shows no selection.
+a selected line break adds the width of one character at the end of its line. In inline mode, the
+selection covers the inserted and unchanged rows of the selected modified lines.
 */
 export const getSelectionRects = (state: DiffViewState, rowLineCounts: readonly number[]): readonly SelectionRect[] => {
-  const selection = isInlineDiffRendered(state) ? undefined : getSelectionRight(state)
+  const selection = getSelectionRight(state)
   if (!selection) {
     return []
   }

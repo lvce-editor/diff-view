@@ -198,11 +198,11 @@ test('navigation without Shift, arrow keys and clicks end the selection', (): vo
   expect(setCursorPosition(selected, 0, 0).selectionAnchorRight).toBeUndefined()
 })
 
-test('selection keys in inline mode move the cursor without selecting', (): void => {
+test('selection keys in inline mode select on the modified side', (): void => {
   const result = cursorBottomSelect(createState({ diffMode: 'inline' }))
 
   expect(result.rightEditor.cursorRowIndex).toBe(499)
-  expect(result.selectionAnchorRight).toBeUndefined()
+  expect(result.selectionAnchorRight).toEqual({ cursorColumnIndex: 0, cursorRowIndex: 0 })
 })
 
 const createSmallState = (cursorRowIndex: number, cursorColumnIndex: number): DiffViewState => {

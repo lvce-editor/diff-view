@@ -198,6 +198,8 @@ const getComputedDiffVirtualDom = (state: DiffViewState): readonly VirtualDomNod
       rowLineCounts,
       wordWrap,
       ariaAnnouncement,
+      inputValue,
+      getSelectionRectCount(state),
     )
   }
   const revertRows = getSideBySideVisibleRevertRows(inlineChanges, hunks, minLineY, visibleLinesRight.length, hideUnchangedRegions)

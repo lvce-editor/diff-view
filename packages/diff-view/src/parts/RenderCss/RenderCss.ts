@@ -11,6 +11,7 @@ import { getDiffRowMap } from '../GetDiffRowMap/GetDiffRowMap.ts'
 import {
   getHorizontalScrollMetrics,
   getWrapColumnCount,
+  getRightTextOffsets,
   InlineRowPaddingLeft,
   WordWrapScrollBarSpace,
 } from '../GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
@@ -113,13 +114,12 @@ interface CursorCss {
 }
 
 const getCursorCss = (state: DiffViewState, cursor: CursorPosition, rowLineCounts: readonly number[]): CursorCss => {
-  const { gutterWidthVariable, itemHeight, lineNumbers, renderModeLeft, renderModeRight } = state
-  const showLineNumbers = lineNumbers && renderModeLeft === 'text' && renderModeRight === 'text'
-  const gutterWidth = showLineNumbers ? gutterWidthVariable + CursorConstants.GutterPaddingWidth : 0
+  const { itemHeight } = state
   const horizontalScroll = getHorizontalScrollMetrics(state, 'right')
+  const { gutterWidth, rowPadding } = getRightTextOffsets(state)
   const displayRowIndex = getDiffRowMap(state).right.documentToDisplay[cursor.cursorRowIndex] ?? cursor.cursorRowIndex
   const placement = getCursorPlacement(state, cursor, displayRowIndex, rowLineCounts)
-  const offset = CursorConstants.RowPaddingLeft + placement.column * CursorConstants.getCharWidth(state) - horizontalScroll.deltaX
+  const offset = rowPadding + placement.column * CursorConstants.getCharWidth(state) - horizontalScroll.deltaX
   return {
     // The cursor is positioned in the pane, not in the rows, so hide it when it is scrolled out of the rows area.
     hidden: offset < 0 || (horizontalScroll.viewportWidth > 0 && offset > horizontalScroll.viewportWidth),
@@ -147,7 +147,8 @@ const getSecondaryCursorsCss = (state: DiffViewState, rowLineCounts: readonly nu
 const getSelectionCss = (state: DiffViewState, rowLineCounts: readonly number[]): string => {
   return getSelectionRects(state, rowLineCounts)
     .map(({ left, top, width }, index) => {
-      return `.DiffEditor .DiffEditorContentRight .${getSelectionClassName(index)} {
+      return `.DiffEditor .DiffEditorContentRight .${getSelectionClassName(index)},
+.InlineDiffEditor .InlineDiffEditorContent .${getSelectionClassName(index)} {
   left: ${left}px;
   top: ${top}px;
   width: ${width}px;
@@ -744,7 +745,8 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
   visibility: visible;
 }
 
-.DiffEditor .DiffEditorContentRight .EditorCursorRight {
+.DiffEditor .DiffEditorContentRight .EditorCursorRight,
+.InlineDiffEditor .InlineDiffEditorContent .EditorCursorRight {
   display: ${rightCursorHidden ? 'none' : 'block'};
 }
 

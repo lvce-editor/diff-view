@@ -1,7 +1,7 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import * as CursorConstants from '../CursorConstants/CursorConstants.ts'
 import { getDiffRowMap } from '../GetDiffRowMap/GetDiffRowMap.ts'
-import { getHorizontalScrollMetrics, getWrapColumnCount } from '../GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
+import { getHorizontalScrollMetrics, getWrapColumnCount, isInlineDiffRendered } from '../GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
 import { getColumnFromWrappedPosition, getVisibleRowLineCounts } from '../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
 
 export interface CursorPosition {
@@ -30,13 +30,31 @@ const getRowHit = (minLineY: number, visualLine: number, rowLineCounts: readonly
   return { lineInRow: 0, rowIndex: minLineY + rowLineCounts.length + remaining }
 }
 
-export const getCursorPositionFromCoordinates = (state: DiffViewState, clientX: number, clientY: number): CursorPosition => {
+interface TextOrigin {
+  // Client x of column 0 before horizontal scrolling.
+  readonly left: number
+  // Client y of the first visible row.
+  readonly top: number
+}
+
+const getTextOrigin = (state: DiffViewState): TextOrigin => {
+  if (isInlineDiffRendered(state)) {
+    // The single inline pane: line numbers and indicators, then rows with their own padding.
+    const { clientLeft, rowPadding } = getHorizontalScrollMetrics(state, 'right')
+    return { left: clientLeft + rowPadding, top: state.y }
+  }
   const contentLeft = state.layout === 'vertical' ? state.x : state.x + state.leftWidth
   const contentTop = state.layout === 'vertical' ? state.y + state.leftWidth : state.y
   const gutterWidth = state.lineNumbers ? state.gutterWidthVariable + CursorConstants.GutterPaddingWidth : 0
+  return { left: contentLeft + gutterWidth + CursorConstants.RowPaddingLeft, top: contentTop }
+}
+
+// In inline mode, deleted rows belong to the original side only. Like a missing row, they map to the next modified line.
+export const getCursorPositionFromCoordinates = (state: DiffViewState, clientX: number, clientY: number): CursorPosition => {
+  const { left: textLeft, top: contentTop } = getTextOrigin(state)
   const charWidth = CursorConstants.getCharWidth(state)
   const { deltaX } = getHorizontalScrollMetrics(state, 'right')
-  const rawCursorColumnIndex = Math.floor((clientX - contentLeft - gutterWidth - CursorConstants.RowPaddingLeft + deltaX) / charWidth)
+  const rawCursorColumnIndex = Math.floor((clientX - textLeft + deltaX) / charWidth)
   const rowLineCounts = getVisibleRowLineCounts(state)
   const { lineInRow, rowIndex: rawCursorRowIndex } = getRowHit(state.minLineY, Math.floor((clientY - contentTop) / state.itemHeight), rowLineCounts)
   const maxCursorRowIndex = Math.max(state.totalLineCountRight - 1, 0)

@@ -80,6 +80,7 @@ export const createDefaultState = (): DiffViewState => ({
   modified: false,
   platform: 0,
   providerId: '',
+  readOnlyMessage: undefined,
   renderIndicators: true,
   renderModeLeft: 'text',
   renderModeRight: 'text',

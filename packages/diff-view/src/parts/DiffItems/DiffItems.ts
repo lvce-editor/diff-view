@@ -1,5 +1,6 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import { getOccurrenceSelection, isSameOccurrenceSelection } from '../GetOccurrenceSelection/GetOccurrenceSelection.ts'
+import { isReadOnlyMessageVisible } from '../GetReadOnlyMessagePosition/GetReadOnlyMessagePosition.ts'
 import { getSelectionRectCount } from '../GetSelectionRectCount/GetSelectionRectCount.ts'
 
 // Wrapped rows carry height classes, which change with the pane widths and the font.
@@ -35,6 +36,7 @@ export const isEqual = (oldState: DiffViewState, newState: DiffViewState): boole
     oldState.layout === newState.layout &&
     oldState.maxLineY === newState.maxLineY &&
     oldState.minLineY === newState.minLineY &&
+    isReadOnlyMessageVisible(oldState) === isReadOnlyMessageVisible(newState) &&
     oldState.renderIndicators === newState.renderIndicators &&
     oldState.searchMatchIndex === newState.searchMatchIndex &&
     oldState.searchQuery === newState.searchQuery &&

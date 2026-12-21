@@ -28,3 +28,6 @@ export const HandleSelectionPointerMove = 29
 export const HandleSelectionPointerUp = 30
 export const HandleWordDoubleClickLeft = 31
 export const HandleWordDoubleClickRight = 32
+export const HandleOriginalBeforeInput = 33
+export const HandleOriginalInput = 34
+export const HandleOriginalBlur = 35

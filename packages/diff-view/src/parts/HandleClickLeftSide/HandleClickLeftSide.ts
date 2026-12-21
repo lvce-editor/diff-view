@@ -26,10 +26,12 @@ export const handleClickLeftSide = (state: DiffViewState, clientX = 0, clientY =
     return state
   }
   const position = getCursorPositionFromCoordinates(state, toCoordinate(clientX), toCoordinate(clientY), 'left')
+  // Like VS Code, a click closes the read-only message, even when it keeps the cursor in place.
   const focusedState: DiffViewState = {
     ...state,
     focus: DiffEditorWhenExpression.FocusDiffEditorOriginal,
     focusVersion: focusVersion + 1,
+    readOnlyMessage: undefined,
   }
   if (button !== PrimaryButton && isPositionInSelection(getSelectionLeft(state), position)) {
     return focusedState

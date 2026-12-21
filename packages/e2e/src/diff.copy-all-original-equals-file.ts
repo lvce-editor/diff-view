@@ -32,13 +32,13 @@ export const test: Test = async ({ ClipBoard, Command, DiffView, expect, FileSys
 
   await DiffView.open(`${tmpDir}/before-copy-all-original.ts`, `${tmpDir}/after-copy-all-original.ts`)
 
-  const leftContent = Locator('.DiffEditorContentLeft')
+  const originalInput = Locator('.DiffEditorContentLeft .DiffEditorOriginalInput')
   const leftRows = Locator('.DiffEditorContentLeft .DiffEditorRows')
   const leftSelections = Locator('.DiffEditorContentLeft .DiffEditorSelection')
   await expect(leftRows).toContainText('export const a = 1')
 
   await Command.execute('DiffView.handleClickLeftSide')
-  await expect(leftContent).toBeFocused()
+  await expect(originalInput).toBeFocused()
 
   await KeyBoard.press('Control+A')
   // Every line but the empty last one ends with a selected line break.

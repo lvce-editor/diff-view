@@ -20,6 +20,7 @@ import { getImageRightDom } from '../GetImageRightDom/GetImageRightDom.ts'
 import { getInlineDiffEditorVirtualDom } from '../GetInlineDiffEditorVirtualDom/GetInlineDiffEditorVirtualDom.ts'
 import { getLineEndingNoticeDom } from '../GetLineEndingNoticeDom/GetLineEndingNoticeDom.ts'
 import { getOccurrenceMatches } from '../GetOccurrenceMatches/GetOccurrenceMatches.ts'
+import { isReadOnlyMessageVisible } from '../GetReadOnlyMessagePosition/GetReadOnlyMessagePosition.ts'
 import { getSashDom } from '../GetSashDom/GetSashDom.ts'
 import { getScrollBarDom } from '../GetScrollBarDom/GetScrollBarDom.ts'
 import { getSearchMatches } from '../GetSearchMatches/GetSearchMatches.ts'
@@ -228,6 +229,7 @@ const getComputedDiffVirtualDom = (state: DiffViewState): readonly VirtualDomNod
           lineNumbers: showLineNumbers,
           maxLineY,
           minLineY,
+          readOnlyMessageVisible: isReadOnlyMessageVisible(state),
           renderIndicators,
           rowLineCounts,
           searchRanges: getHighlightRowRanges(searchMatches, searchMatchIndex, occurrenceMatches, 'left', minLineY, maxLineY),

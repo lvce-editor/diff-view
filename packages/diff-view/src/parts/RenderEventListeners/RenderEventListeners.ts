@@ -82,6 +82,20 @@ export const renderEventListeners = (): readonly DomEventListener[] => {
       name: DomEventListenersFunctions.HandleInput,
       params: ['handleInput', EventExpression.TargetValue, InputType, Data],
     },
+    // The original side's hidden text area never changes: its edits are prevented and show a read-only message.
+    {
+      name: DomEventListenersFunctions.HandleOriginalBeforeInput,
+      params: ['handleOriginalBeforeInput', InputType],
+      preventDefault: true,
+    },
+    {
+      name: DomEventListenersFunctions.HandleOriginalInput,
+      params: ['handleOriginalInput', InputType],
+    },
+    {
+      name: DomEventListenersFunctions.HandleOriginalBlur,
+      params: ['handleOriginalBlur'],
+    },
     {
       name: DomEventListenersFunctions.HandleSearchInput,
       params: ['handleSearchInput', EventExpression.TargetValue],

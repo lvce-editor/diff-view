@@ -44,8 +44,8 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   for (const char of 'abcdefg') {
     typed += char
     const start = performance.now()
-    // The input holds the text typed since the cursor was placed, so typing one more key sets it to all typed text.
-    await input.type(typed)
+    // Like a key press, the input event carries only the typed character.
+    await input.type(char)
     await expect(firstRow).toHaveText(`export const value0 = 0 // after${typed}`)
     latencies.push(performance.now() - start)
   }

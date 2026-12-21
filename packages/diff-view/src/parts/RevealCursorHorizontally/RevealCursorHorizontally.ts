@@ -2,7 +2,7 @@ import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import type { HorizontalScrollPane } from '../HorizontalScrollPane/HorizontalScrollPane.ts'
 import * as CursorConstants from '../CursorConstants/CursorConstants.ts'
 import { getHorizontalScrollMetrics } from '../GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
-import { setDeltaX } from '../SetDeltaX/SetDeltaX.ts'
+import { setSyncedDeltaX } from '../SetSyncedDeltaX/SetSyncedDeltaX.ts'
 
 const CursorWidth = 2
 
@@ -25,10 +25,10 @@ export const revealColumnRange = (
   const maximumDeltaX = startLeft - rowPadding
   const minimumDeltaX = Math.min(endRight + rowPadding - viewportWidth, maximumDeltaX)
   if (deltaX < minimumDeltaX) {
-    return setDeltaX(state, pane, minimumDeltaX)
+    return setSyncedDeltaX(state, pane, minimumDeltaX)
   }
   if (deltaX > maximumDeltaX) {
-    return setDeltaX(state, pane, maximumDeltaX)
+    return setSyncedDeltaX(state, pane, maximumDeltaX)
   }
   return state
 }

@@ -35,9 +35,9 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
       shiftKey: true,
     } as unknown as string)
 
-    // Only the pane under the pointer scrolls.
+    // The other pane scrolls by the same amount.
     await expect(leftRow).toHaveCSS('text-indent', '-95px')
-    await expect(rightRow).toHaveCSS('text-indent', '0px')
+    await expect(rightRow).toHaveCSS('text-indent', '-95px')
 
     await leftRows.dispatchEvent('wheel', {
       bubbles: true,
@@ -47,7 +47,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
 
     // At the end of the range, the end of the line plus the row padding fill the pane exactly.
     await expect(leftRow).toHaveCSS('text-indent', RE_NEGATIVE_PIXELS as unknown as string)
-    await expect(rightRow).toHaveCSS('text-indent', '0px')
+    await expect(rightRow).toHaveCSS('text-indent', RE_NEGATIVE_PIXELS as unknown as string)
 
     await leftRows.dispatchEvent('wheel', {
       bubbles: true,
@@ -57,6 +57,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
     } as unknown as string)
 
     await expect(leftRow).toHaveCSS('text-indent', '0px')
+    await expect(rightRow).toHaveCSS('text-indent', '0px')
   } finally {
     await Settings.update({ 'application.scrollspeed.firefox': undefined })
   }

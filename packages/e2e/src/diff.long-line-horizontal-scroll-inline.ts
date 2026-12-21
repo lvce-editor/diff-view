@@ -10,12 +10,12 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
     const tmpDir = await FileSystem.getTmpDir()
     const longLeft = `${'l'.repeat(300)}LEFTEND`
     const longRight = `${'r'.repeat(300)}RIGHTEND`
-    await FileSystem.writeFile(`${tmpDir}/before.txt`, `first\n${longLeft}`)
-    await FileSystem.writeFile(`${tmpDir}/after.txt`, `first\n${longRight}`)
+    await FileSystem.writeFile(`${tmpDir}/before-inline-scroll.txt`, `first\n${longLeft}`)
+    await FileSystem.writeFile(`${tmpDir}/after-inline-scroll.txt`, `first\n${longRight}`)
     // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
     await Command.execute('Workspace.setUri', tmpDir)
 
-    await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
+    await DiffView.open(`${tmpDir}/before-inline-scroll.txt`, `${tmpDir}/after-inline-scroll.txt`)
     // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
     await Command.execute('DiffView.setDiffMode', 'inline')
 

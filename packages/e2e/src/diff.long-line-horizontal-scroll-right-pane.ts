@@ -1,5 +1,8 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
+// toHaveCSS also accepts a regular expression at runtime.
+const RE_NEGATIVE_PIXELS = /^-\d+(\.\d+)?px$/
+
 export const name = 'diff.long-line-horizontal-scroll-right-pane'
 
 export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
@@ -34,7 +37,8 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
     shiftKey: true,
   } as unknown as string)
 
-  // Scrolling to the end makes the end of the line, and with it the cursor, visible. The left pane does not move.
+  // Scrolling to the end makes the end of the line, and with it the cursor, visible. The left pane follows, to the same offset.
   await expect(cursor).toHaveCSS('display', 'block')
-  await expect(leftRow).toHaveCSS('text-indent', '0px')
+  await expect(leftRow).toHaveCSS('text-indent', RE_NEGATIVE_PIXELS as unknown as string)
+  await expect(rightRow).toHaveCSS('text-indent', RE_NEGATIVE_PIXELS as unknown as string)
 }

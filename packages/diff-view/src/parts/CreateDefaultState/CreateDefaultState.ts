@@ -95,6 +95,7 @@ export const createDefaultState = (): DiffViewState => ({
   searchQuery: '',
   searchVisible: false,
   secondaryCursorsRight: [],
+  selectionAnchorRight: undefined,
   showWhitespace: false,
   splitButtonEnabled: false,
   tokenizedLinesLeft: [],

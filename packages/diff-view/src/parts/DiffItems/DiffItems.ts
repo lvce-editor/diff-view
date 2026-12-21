@@ -1,4 +1,5 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
+import { getSelectionRectCount } from '../GetSelectionRectCount/GetSelectionRectCount.ts'
 
 // Wrapped rows carry height classes, which change with the pane widths and the font.
 const isWordWrapLayoutEqual = (oldState: DiffViewState, newState: DiffViewState): boolean => {
@@ -35,6 +36,8 @@ export const isEqual = (oldState: DiffViewState, newState: DiffViewState): boole
     oldState.searchQuery === newState.searchQuery &&
     oldState.searchVisible === newState.searchVisible &&
     oldState.secondaryCursorsRight.length === newState.secondaryCursorsRight.length &&
+    // Each visible line of the selection is highlighted by its own element.
+    getSelectionRectCount(oldState) === getSelectionRectCount(newState) &&
     oldState.showWhitespace === newState.showWhitespace &&
     oldState.tokenizedLinesLeft === newState.tokenizedLinesLeft &&
     oldState.tokenizedLinesRight === newState.tokenizedLinesRight &&

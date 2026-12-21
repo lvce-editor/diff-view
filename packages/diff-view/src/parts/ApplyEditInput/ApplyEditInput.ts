@@ -1,6 +1,7 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import { getLineCount } from '../GetLineCount/GetLineCount.ts'
 import { editAtAllCursors, hasSecondaryCursors } from '../MultiCursor/MultiCursor.ts'
+import { deleteSelectionRight, getSelectionRight } from '../SelectionRight/SelectionRight.ts'
 import { setContentRight } from '../SetContentRight/SetContentRight.ts'
 
 /**
@@ -16,6 +17,10 @@ export const applyEditInput = (state: DiffViewState, inputValue: string): DiffVi
     getLineCount(inputValue) > state.maxInputLines
   ) {
     return state
+  }
+  // Typed text replaces the selection. The selected text is removed as its own edit, then the typed text is inserted where it started.
+  if (getSelectionRight(state)) {
+    return applyEditInput(deleteSelectionRight(state), inputValue.slice(state.inputValue.length))
   }
   if (hasSecondaryCursors(state)) {
     const edit = editAtAllCursors(state, state.inputValue.length, 0, inputValue)

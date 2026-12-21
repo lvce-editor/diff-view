@@ -11,6 +11,7 @@ export const setCursorPosition = (state: DiffViewState, cursorColumnIndex: numbe
     },
     // Placing the cursor keeps only one cursor.
     secondaryCursorsRight: [],
+    selectionAnchorRight: undefined,
     undoHistory: endUndoStop(state.undoHistory),
   }
 }

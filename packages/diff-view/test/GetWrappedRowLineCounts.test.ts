@@ -89,8 +89,8 @@ test('getWrapColumnCount fits the text between the gutter, the row padding and t
 })
 
 test('getWrapColumnCount uses the inline gutter and indicator columns', (): void => {
-  // 601 - (9 * 2 + 9 + 28) line numbers - 3 * 10 indicators - 2 * 8 padding - 46 - 1 = 453px.
-  expect(getWrapColumnCount(createHorizontalScrollState({ diffMode: 'inline', wordWrap: true }), 'right')).toBe(45)
+  // 601 - (9 * 2 + 9 + 28) line numbers - 16 indicator column - 2 * 8 padding - 46 - 1 = 467px, 46 columns of 10px.
+  expect(getWrapColumnCount(createHorizontalScrollState({ diffMode: 'inline', wordWrap: true }), 'right')).toBe(46)
 })
 
 test('getWrapColumnCount is 0 without word wrap', (): void => {

@@ -1,6 +1,7 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import { applyEditInput } from '../ApplyEditInput/ApplyEditInput.ts'
 import { getRightOffset } from '../GetRightOffset/GetRightOffset.ts'
+import { editAtAllCursors, hasSecondaryCursors } from '../MultiCursor/MultiCursor.ts'
 import { setContentRight } from '../SetContentRight/SetContentRight.ts'
 
 export const deleteLeft = (state: DiffViewState): DiffViewState => {
@@ -9,6 +10,10 @@ export const deleteLeft = (state: DiffViewState): DiffViewState => {
   }
   if (state.renderModeRight !== 'text' || state.errorRightMessage) {
     return state
+  }
+  if (hasSecondaryCursors(state)) {
+    const edit = editAtAllCursors(state, 1, 0, '')
+    return edit.contentRight === state.contentRight ? state : setContentRight(state, edit.contentRight, '', edit.primary, edit.secondary)
   }
   const offset = getRightOffset(state)
   if (offset <= 0) {

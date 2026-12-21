@@ -40,6 +40,31 @@ export const getKeyBindings = (): readonly KeyBinding[] => {
       when: DiffEditorWhenExpression.FocusDiffEditorText,
     },
     {
+      command: 'DiffView.addCursorBelow',
+      key: KeyModifier.Shift | KeyModifier.Alt | KeyCode.DownArrow,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.addCursorBelow',
+      key: KeyModifier.CtrlCmd | KeyModifier.Alt | KeyCode.DownArrow,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.addCursorAbove',
+      key: KeyModifier.Shift | KeyModifier.Alt | KeyCode.UpArrow,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.addCursorAbove',
+      key: KeyModifier.CtrlCmd | KeyModifier.Alt | KeyCode.UpArrow,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.removeSecondaryCursors',
+      key: KeyCode.Escape,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
       command: 'DiffView.moveCursorToStartOfLine',
       key: KeyCode.Home,
       when: DiffEditorWhenExpression.FocusDiffEditorText,
@@ -47,6 +72,21 @@ export const getKeyBindings = (): readonly KeyBinding[] => {
     {
       command: 'DiffView.moveCursorToEndOfLine',
       key: KeyCode.End,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.undo',
+      key: KeyModifier.CtrlCmd | KeyCode.KeyZ,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.redo',
+      key: KeyModifier.CtrlCmd | KeyModifier.Shift | KeyCode.KeyZ,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.redo',
+      key: KeyModifier.CtrlCmd | KeyCode.KeyY,
       when: DiffEditorWhenExpression.FocusDiffEditorText,
     },
     {
@@ -103,6 +143,26 @@ export const getKeyBindings = (): readonly KeyBinding[] => {
       command: 'DiffView.hideSearch',
       key: KeyCode.Escape,
       when: DiffEditorWhenExpression.FocusDiffSearchInput,
+    },
+    {
+      command: 'DiffView.showGoToLine',
+      key: KeyModifier.CtrlCmd | KeyCode.KeyG,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.acceptGoToLine',
+      key: KeyCode.Enter,
+      when: DiffEditorWhenExpression.FocusDiffGoToLineInput,
+    },
+    {
+      command: 'DiffView.hideGoToLine',
+      key: KeyCode.Escape,
+      when: DiffEditorWhenExpression.FocusDiffGoToLineInput,
+    },
+    {
+      command: 'DiffView.toggleWordWrap',
+      key: KeyModifier.Alt | KeyCode.KeyZ,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
     },
   ]
 }

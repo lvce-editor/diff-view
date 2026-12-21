@@ -2,9 +2,11 @@ import { ViewletCommand } from '@lvce-editor/constants'
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import type { HorizontalScrollMetrics } from '../GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
 import type { HorizontalScrollPane } from '../HorizontalScrollPane/HorizontalScrollPane.ts'
+import type { CursorPosition } from '../MultiCursor/MultiCursor.ts'
 import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import type { VisibleLine } from '../VisibleLine/VisibleLine.ts'
 import * as CursorConstants from '../CursorConstants/CursorConstants.ts'
+import { getSecondaryCursorClassName } from '../GetCursorDom/GetCursorDom.ts'
 import { getDiffRowMap } from '../GetDiffRowMap/GetDiffRowMap.ts'
 import {
   getHorizontalScrollMetrics,
@@ -87,15 +89,57 @@ interface CursorPlacement {
 }
 
 // Row (in item heights from the top of the rows) and column at which the cursor is drawn.
-const getCursorPlacement = (state: DiffViewState, displayRowIndex: number, rowLineCounts: readonly number[]): CursorPlacement => {
-  const { contentRight, minLineY, rightEditor } = state
+const getCursorPlacement = (
+  state: DiffViewState,
+  cursor: CursorPosition,
+  displayRowIndex: number,
+  rowLineCounts: readonly number[],
+): CursorPlacement => {
+  const { contentRight, minLineY } = state
   const relativeRow = displayRowIndex - minLineY
   if (rowLineCounts.length === 0 || relativeRow < 0 || relativeRow >= rowLineCounts.length) {
-    return { column: rightEditor.cursorColumnIndex, row: relativeRow }
+    return { column: cursor.cursorColumnIndex, row: relativeRow }
   }
-  const lineText = getLines(contentRight)[rightEditor.cursorRowIndex] ?? ''
-  const { columnInLine, lineInRow } = getWrappedPosition(lineText, rightEditor.cursorColumnIndex, getWrapColumnCount(state, 'right'))
+  const lineText = getLines(contentRight)[cursor.cursorRowIndex] ?? ''
+  const { columnInLine, lineInRow } = getWrappedPosition(lineText, cursor.cursorColumnIndex, getWrapColumnCount(state, 'right'))
   return { column: columnInLine, row: getVisualLineOffset(rowLineCounts, relativeRow) + lineInRow }
+}
+
+interface CursorCss {
+  readonly hidden: boolean
+  readonly left: number
+  readonly top: number
+}
+
+const getCursorCss = (state: DiffViewState, cursor: CursorPosition, rowLineCounts: readonly number[]): CursorCss => {
+  const { gutterWidthVariable, itemHeight, lineNumbers, renderModeLeft, renderModeRight } = state
+  const showLineNumbers = lineNumbers && renderModeLeft === 'text' && renderModeRight === 'text'
+  const gutterWidth = showLineNumbers ? gutterWidthVariable + CursorConstants.GutterPaddingWidth : 0
+  const horizontalScroll = getHorizontalScrollMetrics(state, 'right')
+  const displayRowIndex = getDiffRowMap(state).right.documentToDisplay[cursor.cursorRowIndex] ?? cursor.cursorRowIndex
+  const placement = getCursorPlacement(state, cursor, displayRowIndex, rowLineCounts)
+  const offset = CursorConstants.RowPaddingLeft + placement.column * CursorConstants.getCharWidth(state) - horizontalScroll.deltaX
+  return {
+    // The cursor is positioned in the pane, not in the rows, so hide it when it is scrolled out of the rows area.
+    hidden: offset < 0 || (horizontalScroll.viewportWidth > 0 && offset > horizontalScroll.viewportWidth),
+    left: gutterWidth + offset,
+    top: placement.row * itemHeight,
+  }
+}
+
+// Further cursors (Shift+Alt+Down, Alt+Click) are positioned by their index class.
+const getSecondaryCursorsCss = (state: DiffViewState, rowLineCounts: readonly number[]): string => {
+  const { secondaryCursorsRight } = state
+  return secondaryCursorsRight
+    .map((cursor, index) => {
+      const { hidden, left, top } = getCursorCss(state, cursor, rowLineCounts)
+      return `.DiffEditor .DiffEditorContentRight .EditorCursorRight.${getSecondaryCursorClassName(index)} {
+  --CursorLeft: ${left}px;
+  --CursorTop: ${top}px;
+  display: ${hidden ? 'none' : 'block'};
+}`
+    })
+    .join('\n\n')
 }
 
 const getSearchMarkerCss = (state: DiffViewState): string => {
@@ -154,9 +198,6 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
     id,
     itemHeight,
     leftWidth,
-    lineNumbers,
-    renderModeLeft,
-    renderModeRight,
     rightEditor,
     rightWidth,
     scrollBarBackgroundImage,
@@ -167,20 +208,10 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   const gutterWidth = 'var(--GutterWidth)'
   const gutterPaddingWidth = CursorConstants.GutterPaddingWidth
   const inlineGutterExtraWidth = 9 + gutterPaddingWidth
-  const showLineNumbers = lineNumbers && renderModeLeft === 'text' && renderModeRight === 'text'
-  const rightCursorGutterWidth = showLineNumbers ? gutterWidthVariable + CursorConstants.GutterPaddingWidth : 0
   const leftHorizontalScroll = getHorizontalScrollMetrics(newState, 'left')
   const rightHorizontalScroll = getHorizontalScrollMetrics(newState, 'right')
   const rowLineCounts = getVisibleRowLineCounts(newState)
-  const displayRowIndex = getDiffRowMap(newState).right.documentToDisplay[rightEditor.cursorRowIndex] ?? rightEditor.cursorRowIndex
-  const cursorPlacement = getCursorPlacement(newState, displayRowIndex, rowLineCounts)
-  const rightCursorOffset =
-    CursorConstants.RowPaddingLeft + cursorPlacement.column * CursorConstants.getCharWidth(newState) - rightHorizontalScroll.deltaX
-  const rightCursorLeft = rightCursorGutterWidth + rightCursorOffset
-  // The cursor is positioned in the pane, not in the rows, so hide it when it is scrolled out of the rows area.
-  const rightCursorHidden =
-    rightCursorOffset < 0 || (rightHorizontalScroll.viewportWidth > 0 && rightCursorOffset > rightHorizontalScroll.viewportWidth)
-  const rightCursorTop = cursorPlacement.row * itemHeight
+  const { hidden: rightCursorHidden, left: rightCursorLeft, top: rightCursorTop } = getCursorCss(newState, rightEditor, rowLineCounts)
   // The bundled static app stylesheet (ViewletDiffEditor.css) still defines an amber DiffEditor DiffToken--changed rule with a radius.
   // The removed/inserted rules below use a more specific selector so they win over it. Comments stay out of the CSS string.
   const css = `
@@ -189,6 +220,8 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   --DiffForeground: var(--EditorForeground);
   --DiffGutterBackground: var(--SideBarBackground);
   --DiffGutterForeground: var(--SideBarForeground);
+  --DiffLineNumberForeground: var(--DiffEditorLineNumberForeground, rgb(133, 136, 137));
+  --DiffIndicatorForeground: var(--DiffLineNumberForeground);
   --DiffSeparatorColor: var(--SideBarBorder);
   --DiffMissingLineBackground: color-mix(in srgb, currentColor 3.5%, transparent);
   --DiffDiagonalFill: var(--DiffEditorDiagonalFill, color-mix(in srgb, currentColor 6%, transparent));
@@ -244,6 +277,15 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   flex: 1;
   min-height: 0;
   min-width: 0;
+}
+
+.DiffEditorAriaStatus {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
 }
 
 .DiffLineEndingNotice {
@@ -326,6 +368,43 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
 
 .DiffSearchWidgetNoResults .DiffSearchInput {
   border-color: rgba(248, 81, 73, 0.72);
+}
+
+.DiffGoToLineWidget {
+  background: var(--QuickPickBackground, var(--DiffGutterBackground));
+  border: 1px solid var(--DiffSeparatorColor);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.36);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  left: 50%;
+  max-width: calc(100% - 16px);
+  padding: 6px;
+  position: absolute;
+  top: 8px;
+  transform: translateX(-50%);
+  width: 480px;
+  z-index: 20;
+}
+
+.DiffGoToLineInput {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(116, 178, 255, 0.72);
+  border-radius: 4px;
+  box-sizing: border-box;
+  color: var(--DiffForeground);
+  font: 13px system-ui, sans-serif;
+  height: 28px;
+  outline: none;
+  padding: 0 8px;
+  width: 100%;
+}
+
+.DiffGoToLineMessage {
+  font: 12px system-ui, sans-serif;
+  padding: 0 2px;
 }
 
 .DiffEditor .DiffSearchMatch {
@@ -464,56 +543,54 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   overflow: hidden;
   text-align: center;
   user-select: none;
-  width: 3ch;
+  width: ${CursorConstants.IndicatorColumnWidth}px;
 }
 
 .DiffEditorIndicator {
+  font-size: ${CursorConstants.IndicatorFontSize}px;
   height: var(--ItemHeight);
   line-height: var(--ItemHeight);
   white-space: pre;
 }
 
-.DiffEditor .DiffEditorIndicatorInsertion {
-  color: var(--DiffInsertionAccent);
-}
-
+.DiffEditor .DiffEditorIndicatorInsertion,
 .DiffEditor .DiffEditorIndicatorDeletion {
-  color: var(--DiffDeletionAccent);
+  color: var(--DiffIndicatorForeground);
 }
 
 .DiffEditorLineNumber {
-  border-left: 2px solid transparent;
   box-sizing: border-box;
   height: var(--ItemHeight);
   line-height: var(--ItemHeight);
-  padding: 0 10px 0 6px;
-  position: relative;
+  padding: 0 4px 0 0;
   white-space: pre;
   flex-shrink: 0;
 }
 
+.DiffEditorLineNumber:not(.DiffEditorLineNumberRow) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) ${CursorConstants.IndicatorColumnWidth}px;
+}
+
 .DiffEditorLineNumberIndicator {
-  position: absolute;
-  right: 2px;
-  top: 0;
+  color: var(--DiffIndicatorForeground);
+  font-size: ${CursorConstants.IndicatorFontSize}px;
+  grid-column: 2;
+  height: var(--ItemHeight);
+  line-height: var(--ItemHeight);
   pointer-events: none;
+  text-align: center;
   user-select: none;
 }
 
 .DiffEditor .DiffEditorLineNumber {
-  color: var(--DiffGutterForeground);
+  color: var(--DiffLineNumberForeground);
 }
 
-.DiffEditor .DiffEditorLineNumberDeletion {
-  background: var(--DiffGutterRemovedLineBackground);
-  border-left-color: var(--DiffDeletionAccent);
-  color: var(--DiffDeletionAccent);
-}
-
+.DiffEditor .DiffEditorLineNumberDeletion,
 .DiffEditor .DiffEditorLineNumberInsertion {
-  background: var(--DiffGutterInsertedLineBackground);
-  border-left-color: var(--DiffInsertionAccent);
-  color: var(--DiffInsertionAccent);
+  background: transparent;
+  color: var(--DiffLineNumberForeground);
 }
 
 .DiffEditor .DiffEditorLineNumberMeta {
@@ -880,6 +957,14 @@ ${getHorizontalScrollCss('right', rightHorizontalScroll)}
   background: var(--SashHoverBackground, var(--SashHoverBorder, #3d5252));
 }
 
+.DiffEditor .Sash {
+  opacity: 0;
+}
+
+.DiffEditor .Sash:hover {
+  opacity: 1;
+}
+
 .DiffEditorErrorCodeFrame,
 .DiffEditorErrorStack {
   background: rgba(0, 0, 0, 0.22);
@@ -921,6 +1006,8 @@ ${getHorizontalScrollCss('right', rightHorizontalScroll)}
 }
 
 ${getRowLinesCss(rowLineCounts)}
+
+${getSecondaryCursorsCss(newState, rowLineCounts)}
 `
   return [ViewletCommand.SetCss, id, css]
 }

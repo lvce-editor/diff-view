@@ -1,7 +1,9 @@
 import type { DiffNotice } from '../DiffNotice/DiffNotice.ts'
 import type { HorizontalScrollPane } from '../HorizontalScrollPane/HorizontalScrollPane.ts'
 import type { InlineDiffChange } from '../InlineDiffChange/InlineDiffChange.ts'
+import type { CursorPosition } from '../MultiCursor/MultiCursor.ts'
 import type { TokenizedLine } from '../TokenizedLine/TokenizedLine.ts'
+import type { UndoHistory } from '../UndoHistory/UndoHistory.ts'
 import type { VisibleLine } from '../VisibleLine/VisibleLine.ts'
 
 export type RenderMode = 'text' | 'image'
@@ -15,7 +17,13 @@ interface EditorState {
 
 export interface DiffViewState {
   readonly allowedLinkSchemes: readonly string[]
+  // Text of the visually hidden live region, describing the change that change navigation moved to.
+  readonly ariaAnnouncement: string
   readonly assetDir: string
+  // Whether the original side's file starts with a UTF-8 byte order mark, kept so swapping sides preserves it.
+  readonly byteOrderMarkLeft: boolean
+  // Whether the modified side's file starts with a byte order mark; saving writes it back.
+  readonly byteOrderMarkRight: boolean
   readonly charWidth: number
   readonly contentLeft: string
   readonly contentRight: string
@@ -44,6 +52,9 @@ export interface DiffViewState {
   readonly fontFamily: string
   readonly fontSize: number
   readonly gitRoot: string
+  // Text typed into the go to line widget (Ctrl+G).
+  readonly goToLineValue: string
+  readonly goToLineVisible: boolean
   readonly gutterWidthVariable: number
   readonly handleOffset: number
   readonly headerHeight: number
@@ -72,7 +83,7 @@ export interface DiffViewState {
   readonly letterSpacing: number
   // The original side's dominant line break, kept so swapping sides preserves it.
   readonly lineEndingLeft: string
-  // Shown over the diff when both sides differ only in line endings; empty otherwise.
+  // Shown over the diff when both sides differ only in line endings or the byte order mark; empty otherwise.
   readonly lineEndingNotice: string
   // Line break written when the modified side is saved; the loaded file's dominant line ending.
   readonly lineEndingRight: string
@@ -107,6 +118,8 @@ export interface DiffViewState {
   readonly searchMatchIndex: number
   readonly searchQuery: string
   readonly searchVisible: boolean
+  // Further cursors on the modified side, besides rightEditor (Shift+Alt+Down, Alt+Click). Sorted, without the primary cursor.
+  readonly secondaryCursorsRight: readonly CursorPosition[]
   readonly showWhitespace: boolean
   readonly splitButtonEnabled: boolean
   readonly tokenizedLinesLeft: readonly TokenizedLine[]
@@ -114,6 +127,8 @@ export interface DiffViewState {
   readonly totalLineCount: number
   readonly totalLineCountLeft: number
   readonly totalLineCountRight: number
+  // Undo and redo stacks for edits on the modified side.
+  readonly undoHistory: UndoHistory
   readonly uri: string
   readonly uriLeft: string
   readonly uriRight: string

@@ -224,8 +224,19 @@ test('renderCss maps diff colors to VS Code named theme colors with dark fallbac
   expect(css).toContain('--DiffInsertionForeground: var(--DiffEditorInsertedLineForeground, currentColor);')
   expect(css).toContain('--DiffDeletionForeground: var(--DiffEditorRemovedLineForeground, currentColor);')
   expect(css).toContain('var(--DiffDiagonalFill) 5px, var(--DiffDiagonalFill) 6px')
-  expect(css).toContain('.DiffEditor .DiffEditorLineNumberInsertion {\n  background: var(--DiffGutterInsertedLineBackground);')
-  expect(css).toContain('.DiffEditor .DiffEditorLineNumberDeletion {\n  background: var(--DiffGutterRemovedLineBackground);')
+  // Changed rows keep a neutral gutter: no tint and no colored border, only the dimmer line-number color.
+  expect(css).toContain(
+    '.DiffEditor .DiffEditorLineNumberDeletion,\n.DiffEditor .DiffEditorLineNumberInsertion {\n  background: transparent;\n  color: var(--DiffLineNumberForeground);\n}',
+  )
+  expect(css).toContain('--DiffLineNumberForeground: var(--DiffEditorLineNumberForeground, rgb(133, 136, 137));')
+  expect(css).toContain('.DiffEditorLineNumber:not(.DiffEditorLineNumberRow) {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 16px;\n}')
+  expect(css).toContain('.DiffEditorLineNumberIndicator {\n  color: var(--DiffIndicatorForeground);\n  font-size: 11px;\n  grid-column: 2;')
+  expect(css).toContain('.DiffEditorIndicators {')
+  expect(css).toContain('  width: 16px;\n}')
+  expect(css).not.toContain('border-left: 2px solid transparent')
+  // The sash is hidden at rest and shown on hover; its theme background is unchanged.
+  expect(css).toContain('.DiffEditor .Sash {\n  opacity: 0;\n}')
+  expect(css).toContain('.DiffEditor .Sash:hover {\n  opacity: 1;\n}')
   expect(css).not.toContain('#b7f7c0')
   expect(css).not.toContain('#ffb3ad')
   expect(css).not.toContain('rgba(255, 255, 255, 0.06) 5px')

@@ -9,6 +9,7 @@ import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEven
 // The name carries the hunk index for handleClickAction.
 export const getRevertBlockDom = (hunkIndex: number): VirtualDomNode => {
   return {
+    ariaLabel: DiffStrings.revertBlock(),
     childCount: 0,
     className: ClassNames.DiffEditorRevertBlock,
     name: `${ActionName.RevertBlock}:${hunkIndex}`,

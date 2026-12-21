@@ -26,3 +26,10 @@ test('isEqual detects syntax highlighting that arrives after the text was alread
 
   expect(DiffItems.isEqual(oldState, newState)).toBe(false)
 })
+
+test('isEqual detects a new change announcement', () => {
+  const oldState = createDefaultState()
+  const newState = { ...oldState, ariaAnnouncement: 'Change 1 of 1: original line 1, 1 lines changed, modified line 1, 1 lines changed' }
+
+  expect(DiffItems.isEqual(oldState, newState)).toBe(false)
+})

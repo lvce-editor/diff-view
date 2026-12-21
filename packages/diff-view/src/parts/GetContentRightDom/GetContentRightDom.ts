@@ -5,6 +5,7 @@ import type { TokenizedLine } from '../TokenizedLine/TokenizedLine.ts'
 import type { VisibleLine } from '../VisibleLine/VisibleLine.ts'
 import { defaultAllowedLinkSchemes } from '../AllowedLinkSchemes/AllowedLinkSchemes.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
+import * as DiffStrings from '../DiffStrings/DiffStrings.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import { getContentDom } from '../GetContentDom/GetContentDom.ts'
 import { getCursorDom } from '../GetCursorDom/GetCursorDom.ts'
@@ -28,6 +29,7 @@ interface GetContentRightDomOptions {
   // Visual line counts of wrapped rows, indexed like visibleLines. Empty without word wrap.
   readonly rowLineCounts?: readonly number[]
   readonly searchRanges?: readonly (readonly HighlightRange[] | undefined)[]
+  readonly secondaryCursorCount?: number
   readonly tokenizedLines?: readonly TokenizedLine[]
   readonly totalLineCount?: number
   readonly visibleLines?: readonly VisibleLine[]
@@ -42,6 +44,7 @@ const diffEditorInputWrapperNode: VirtualDomNode = {
 const getInputWrapperDom = (inputValue: string, caretPosition = inputValue.length): readonly VirtualDomNode[] => [
   diffEditorInputWrapperNode,
   {
+    ariaLabel: DiffStrings.diffEditorModifiedSide(),
     childCount: 0,
     className: ClassNames.DiffEditorInput,
     name: InputName.DiffEditorInput,
@@ -70,6 +73,7 @@ export const getContentRightDom = ({
   revertRows = [],
   rowLineCounts = [],
   searchRanges,
+  secondaryCursorCount = 0,
   tokenizedLines = [],
   totalLineCount,
   visibleLines = [],
@@ -110,7 +114,7 @@ export const getContentRightDom = ({
     ]
   }
   const [content, ...rest] = contentDom
-  const cursorDom = getCursorDom()
+  const cursorDom = getCursorDom(secondaryCursorCount)
   return [
     {
       ...content,

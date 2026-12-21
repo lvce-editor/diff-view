@@ -1,10 +1,14 @@
 import type { DiffViewState as DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import { defaultAllowedLinkSchemes } from '../AllowedLinkSchemes/AllowedLinkSchemes.ts'
 import { defaultDiffLimits } from '../GetDiffLimits/GetDiffLimits.ts'
+import { emptyUndoHistory } from '../UndoHistory/UndoHistory.ts'
 
 export const createDefaultState = (): DiffViewState => ({
   allowedLinkSchemes: defaultAllowedLinkSchemes,
+  ariaAnnouncement: '',
   assetDir: '',
+  byteOrderMarkLeft: false,
+  byteOrderMarkRight: false,
   charWidth: 9,
   contentLeft: '',
   contentRight: '',
@@ -28,6 +32,8 @@ export const createDefaultState = (): DiffViewState => ({
   fontFamily: 'monospace',
   fontSize: 12,
   gitRoot: '',
+  goToLineValue: '',
+  goToLineVisible: false,
   gutterWidthVariable: 9,
   handleOffset: 0,
   headerHeight: 40,
@@ -88,6 +94,7 @@ export const createDefaultState = (): DiffViewState => ({
   searchMatchIndex: 0,
   searchQuery: '',
   searchVisible: false,
+  secondaryCursorsRight: [],
   showWhitespace: false,
   splitButtonEnabled: false,
   tokenizedLinesLeft: [],
@@ -95,6 +102,7 @@ export const createDefaultState = (): DiffViewState => ({
   totalLineCount: 1,
   totalLineCountLeft: 1,
   totalLineCountRight: 1,
+  undoHistory: emptyUndoHistory,
   uri: '',
   uriLeft: '',
   uriRight: '',

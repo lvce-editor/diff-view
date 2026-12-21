@@ -57,6 +57,28 @@ const isWordWrapCssEqual = (oldState: DiffViewState, newState: DiffViewState): b
   )
 }
 
+// Secondary cursors are positioned like the primary cursor, by document position and display row.
+const areSecondaryCursorsCssEqual = (oldState: DiffViewState, newState: DiffViewState): boolean => {
+  const oldCursors = oldState.secondaryCursorsRight
+  const newCursors = newState.secondaryCursorsRight
+  if (oldCursors.length === 0 && newCursors.length === 0) {
+    return true
+  }
+  if (oldCursors.length !== newCursors.length) {
+    return false
+  }
+  const oldRowMap = getDiffRowMap(oldState).right.documentToDisplay
+  const newRowMap = getDiffRowMap(newState).right.documentToDisplay
+  return oldCursors.every((oldCursor, index) => {
+    const newCursor = newCursors[index]
+    return (
+      oldCursor.cursorColumnIndex === newCursor.cursorColumnIndex &&
+      oldCursor.cursorRowIndex === newCursor.cursorRowIndex &&
+      oldRowMap[oldCursor.cursorRowIndex] === newRowMap[newCursor.cursorRowIndex]
+    )
+  })
+}
+
 export const isEqual = (oldState: DiffViewState, newState: DiffViewState): boolean => {
   return (
     oldState.charWidth === newState.charWidth &&
@@ -84,6 +106,7 @@ export const isEqual = (oldState: DiffViewState, newState: DiffViewState): boole
     oldState.totalLineCount === newState.totalLineCount &&
     isWordWrapCssEqual(oldState, newState) &&
     getDiffRowMap(oldState).right.documentToDisplay[oldState.rightEditor.cursorRowIndex] ===
-      getDiffRowMap(newState).right.documentToDisplay[newState.rightEditor.cursorRowIndex]
+      getDiffRowMap(newState).right.documentToDisplay[newState.rightEditor.cursorRowIndex] &&
+    areSecondaryCursorsCssEqual(oldState, newState)
   )
 }

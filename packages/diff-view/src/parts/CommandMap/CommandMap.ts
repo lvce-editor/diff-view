@@ -1,5 +1,6 @@
 import { terminate } from '@lvce-editor/viewlet-registry'
 import type { TextEdit } from '../EditCommand/EditCommand.ts'
+import { acceptGoToLine } from '../AcceptGoToLine/AcceptGoToLine.ts'
 import { computeDiffAnyway } from '../ComputeDiffAnyway/ComputeDiffAnyway.ts'
 import * as Create2 from '../Create2/Create2.ts'
 import { deleteLeft } from '../DeleteLeft/DeleteLeft.ts'
@@ -21,6 +22,7 @@ import { handleClickRightSide } from '../HandleClickRightSide/HandleClickRightSi
 import { handleContextMenu } from '../HandleContextMenu/HandleContextMenu.ts'
 import { handleCopy } from '../HandleCopy/HandleCopy.ts'
 import { handleCut } from '../HandleCut/HandleCut.ts'
+import { handleGoToLineInput } from '../HandleGoToLineInput/HandleGoToLineInput.ts'
 import { handleHorizontalScrollBarPointerDown } from '../HandleHorizontalScrollBarPointerDown/HandleHorizontalScrollBarPointerDown.ts'
 import { handleHorizontalScrollBarPointerMove } from '../HandleHorizontalScrollBarPointerMove/HandleHorizontalScrollBarPointerMove.ts'
 import { handleHorizontalScrollBarPointerUp } from '../HandleHorizontalScrollBarPointerUp/HandleHorizontalScrollBarPointerUp.ts'
@@ -29,6 +31,7 @@ import { handleInput } from '../HandleInput/HandleInput.ts'
 import { handleMessagePort } from '../HandleMessagePort/HandleMessagePort.ts'
 import { handlePaste } from '../HandlePaste/HandlePaste.ts'
 import { handleResize } from '../HandleResize/HandleResize.ts'
+import { handleSashDoubleClick } from '../HandleSashDoubleClick/HandleSashDoubleClick.ts'
 import { handleSashPointerDown } from '../HandleSashPointerDown/HandleSashPointerDown.ts'
 import { handleSashPointerMove } from '../HandleSashPointerMove/HandleSashPointerMove.ts'
 import { handleSashPointerUp } from '../HandleSashPointerUp/HandleSashPointerUp.ts'
@@ -39,6 +42,7 @@ import { handleSearchInput } from '../HandleSearchInput/HandleSearchInput.ts'
 import { handleSettingsChanged } from '../HandleSettingsChanged/HandleSettingsChanged.ts'
 import { handleWheel } from '../HandleWheel/HandleWheel.ts'
 import { handleWorkspaceChange } from '../HandleWorkspaceChange/HandleWorkspaceChange.ts'
+import { hideGoToLine } from '../HideGoToLine/HideGoToLine.ts'
 import { hideSearch } from '../HideSearch/HideSearch.ts'
 import * as Initialize from '../Initialize/Initialize.ts'
 import { insertLineBreak } from '../InsertLineBreak/InsertLineBreak.ts'
@@ -53,6 +57,7 @@ import {
   moveCursorToStartOfLine,
   moveCursorUp,
 } from '../MoveCursor/MoveCursor.ts'
+import { addCursorAbove, addCursorBelow, removeSecondaryCursors } from '../MultiCursor/MultiCursor.ts'
 import { withModifiedStatus } from '../NotifyModifiedStatus/NotifyModifiedStatus.ts'
 import { openFile } from '../OpenFile/OpenFile.ts'
 import { render2 } from '../Render2/Render2.ts'
@@ -66,12 +71,15 @@ import { setCursorPosition } from '../SetCursorPosition/SetCursorPosition.ts'
 import { setFontFamily } from '../SetFontFamily/SetFontFamily.ts'
 import { setLayout } from '../SetLayout/SetLayout.ts'
 import { setWordWrap } from '../SetWordWrap/SetWordWrap.ts'
+import { showGoToLine } from '../ShowGoToLine/ShowGoToLine.ts'
 import { showSearch } from '../ShowSearch/ShowSearch.ts'
 import { stageBlock, stageSelectedRanges } from '../StageBlock/StageBlock.ts'
 import { swapSides } from '../SwapSides/SwapSides.ts'
 import { toggleCollapseUnchangedRegions } from '../ToggleCollapseUnchangedRegions/ToggleCollapseUnchangedRegions.ts'
 import { toggleDiffMode } from '../ToggleDiffMode/ToggleDiffMode.ts'
 import { toggleWhitespace } from '../ToggleWhitespace/ToggleWhitespace.ts'
+import { toggleWordWrap } from '../ToggleWordWrap/ToggleWordWrap.ts'
+import { redo, undo } from '../Undo/Undo.ts'
 
 // Text edits run against the latest state; see runEditCommand.
 const wrapEditCommand = <Args extends readonly unknown[]>(edit: TextEdit<Args>): ReturnType<typeof wrapAsyncCommand> =>
@@ -82,6 +90,9 @@ const handleDirectMessagePort = (port: MessagePort, setAsRendererProcess = true)
 
 export const commandMap = {
   'Diff.getCommandIds': getCommandIds,
+  'DiffView.acceptGoToLine': wrapCommand(acceptGoToLine),
+  'DiffView.addCursorAbove': wrapCommand(addCursorAbove),
+  'DiffView.addCursorBelow': wrapCommand(addCursorBelow),
   'DiffView.computeDiffAnyway': wrapCommand(computeDiffAnyway),
   'DiffView.create': Create2.create2,
   'DiffView.deleteLeft': wrapEditCommand(deleteLeft),
@@ -103,6 +114,7 @@ export const commandMap = {
   'DiffView.handleContextMenu': wrapCommand(handleContextMenu),
   'DiffView.handleCopy': wrapCommand(handleCopy),
   'DiffView.handleCut': wrapCommand(handleCut),
+  'DiffView.handleGoToLineInput': wrapCommand(handleGoToLineInput),
   'DiffView.handleHorizontalScrollBarPointerDown': wrapCommand(handleHorizontalScrollBarPointerDown),
   'DiffView.handleHorizontalScrollBarPointerMove': wrapCommand(handleHorizontalScrollBarPointerMove),
   'DiffView.handleHorizontalScrollBarPointerUp': wrapCommand(handleHorizontalScrollBarPointerUp),
@@ -111,6 +123,7 @@ export const commandMap = {
   'DiffView.handleMessagePort': handleDirectMessagePort,
   'DiffView.handlePaste': wrapCommand(handlePaste),
   'DiffView.handleResize': wrapCommand(handleResize),
+  'DiffView.handleSashDoubleClick': wrapCommand(handleSashDoubleClick),
   'DiffView.handleSashPointerDown': wrapCommand(handleSashPointerDown),
   'DiffView.handleSashPointerMove': wrapCommand(handleSashPointerMove),
   'DiffView.handleSashPointerUp': wrapCommand(handleSashPointerUp),
@@ -121,6 +134,7 @@ export const commandMap = {
   'DiffView.handleSettingsChanged': wrapCommand(handleSettingsChanged),
   'DiffView.handleWheel': wrapCommand(handleWheel),
   'DiffView.handleWorkspaceChange': wrapCommand(withModifiedStatus(handleWorkspaceChange)),
+  'DiffView.hideGoToLine': wrapCommand(hideGoToLine),
   'DiffView.hideSearch': wrapCommand(hideSearch),
   'DiffView.initialize': Initialize.initialize,
   'DiffView.insertLineBreak': wrapEditCommand(insertLineBreak),
@@ -134,6 +148,8 @@ export const commandMap = {
   'DiffView.moveCursorToStartOfLine': wrapCommand(moveCursorToStartOfLine),
   'DiffView.moveCursorUp': wrapCommand(moveCursorUp),
   'DiffView.openFile': wrapCommand(openFile),
+  'DiffView.redo': wrapEditCommand(redo),
+  'DiffView.removeSecondaryCursors': wrapCommand(removeSecondaryCursors),
   'DiffView.render2': render2,
   'DiffView.renderActions2': renderActions2,
   'DiffView.renderEventListeners': renderEventListeners,
@@ -147,6 +163,7 @@ export const commandMap = {
   'DiffView.setFontFamily': wrapCommand(setFontFamily),
   'DiffView.setLayout': wrapCommand(setLayout),
   'DiffView.setWordWrap': wrapCommand(setWordWrap),
+  'DiffView.showGoToLine': wrapCommand(showGoToLine),
   'DiffView.showSearch': wrapCommand(showSearch),
   'DiffView.stageBlock': wrapCommand(stageBlock),
   'DiffView.stageSelectedRanges': wrapCommand(stageSelectedRanges),
@@ -155,5 +172,7 @@ export const commandMap = {
   'DiffView.toggleCollapseUnchangedRegions': wrapCommand(toggleCollapseUnchangedRegions),
   'DiffView.toggleDiffMode': wrapCommand(toggleDiffMode),
   'DiffView.toggleWhitespace': wrapCommand(toggleWhitespace),
+  'DiffView.toggleWordWrap': wrapCommand(toggleWordWrap),
+  'DiffView.undo': wrapEditCommand(undo),
   'Initialize.initialize': Initialize.initialize,
 }

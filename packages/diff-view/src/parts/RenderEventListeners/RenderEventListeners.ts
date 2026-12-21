@@ -32,7 +32,13 @@ export const renderEventListeners = (): readonly DomEventListener[] => {
     },
     {
       name: DomEventListenersFunctions.HandleClickRightSide,
-      params: ['handleClickRightSide', EventExpression.ClientX, EventExpression.ClientY, EventExpression.EventTargetClassName],
+      params: [
+        'handleClickRightSide',
+        EventExpression.ClientX,
+        EventExpression.ClientY,
+        EventExpression.EventTargetClassName,
+        EventExpression.AltKey,
+      ],
     },
     {
       name: DomEventListenersFunctions.HandleMouseOverAt,
@@ -60,6 +66,10 @@ export const renderEventListeners = (): readonly DomEventListener[] => {
       params: ['handleSearchInput', EventExpression.TargetValue],
     },
     {
+      name: DomEventListenersFunctions.HandleGoToLineInput,
+      params: ['handleGoToLineInput', EventExpression.TargetValue],
+    },
+    {
       name: DomEventListenersFunctions.HandleContextMenu,
       params: ['handleContextMenu', EventExpression.Button, EventExpression.ClientX, EventExpression.ClientY],
       preventDefault: true,
@@ -72,6 +82,10 @@ export const renderEventListeners = (): readonly DomEventListener[] => {
       name: DomEventListenersFunctions.HandleSashPointerDown,
       params: ['handleSashPointerDown', EventExpression.ClientX, EventExpression.ClientY],
       trackPointerEvents: [DomEventListenersFunctions.HandleSashPointerMove, DomEventListenersFunctions.HandleSashPointerUp],
+    },
+    {
+      name: DomEventListenersFunctions.HandleSashDoubleClick,
+      params: ['handleSashDoubleClick'],
     },
     {
       name: DomEventListenersFunctions.HandleSashPointerMove,

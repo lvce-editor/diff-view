@@ -12,6 +12,7 @@ import { getScrollLineCount } from '../GetWrappedRowLineCounts/GetWrappedRowLine
 import * as InputSource from '../InputSource/InputSource.ts'
 import { loadSyntaxHighlighting } from '../LoadSyntaxHighlighting/LoadSyntaxHighlighting.ts'
 import { revertHunks } from '../RevertHunks/RevertHunks.ts'
+import { recordEdit } from '../UndoHistory/UndoHistory.ts'
 
 // Reverting uses the same state transition as typing: the modified side changes, the diff is
 // recomputed and inputSource becomes User, which lets the host treat the document as edited.
@@ -36,6 +37,7 @@ const applyRevert = async (state: DiffViewState, hunks: readonly Hunk[]): Promis
     rightEditor,
     savedContentRight,
     totalLineCountLeft,
+    undoHistory,
     uriLeft,
     uriRight,
   } = state
@@ -79,6 +81,8 @@ const applyRevert = async (state: DiffViewState, hunks: readonly Hunk[]): Promis
     totalLineCount,
     totalLineCountLeft,
     totalLineCountRight,
+    // Ctrl+Z restores the reverted block, as its own undo stop.
+    undoHistory: recordEdit(undoHistory, contentRightBefore, contentRight, rightEditor, nextRightEditor, true),
   }
   const nextState = {
     ...revertedState,

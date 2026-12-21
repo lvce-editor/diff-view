@@ -5,6 +5,7 @@ import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaul
 import * as InlineDiffChangeType from '../src/parts/InlineDiffChangeType/InlineDiffChangeType.ts'
 import * as InputSource from '../src/parts/InputSource/InputSource.ts'
 import { revertBlock, revertSelectedRanges } from '../src/parts/RevertBlock/RevertBlock.ts'
+import { undo } from '../src/parts/Undo/Undo.ts'
 
 // Left: a / c. Right: a / b / c. The middle line is an inserted block.
 const insertionState = (cursorRowIndex: number): DiffViewState => ({
@@ -85,4 +86,20 @@ test('revertSelectedRanges leaves hunks alone when the cursor is outside them', 
   const result = await revertSelectedRanges(state)
 
   expect(result).toBe(state)
+})
+
+test('revertBlock can be undone', async (): Promise<void> => {
+  using _mockRpc = DiffWorker.registerMockRpc({
+    'Diff.diffInline': async (): Promise<readonly unknown[]> => {
+      return []
+    },
+  })
+  const state = insertionState(1)
+
+  const reverted = await revertBlock(state, 0)
+  const result = undo(reverted)
+
+  expect(reverted.contentRight).toBe('a\nc')
+  expect(result.contentRight).toBe('a\nb\nc')
+  expect(result.rightEditor).toEqual({ cursorColumnIndex: 0, cursorRowIndex: 1 })
 })

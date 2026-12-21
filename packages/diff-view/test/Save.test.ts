@@ -1,3 +1,4 @@
+// cspell:ignore FEFF
 import type { AsyncCommandContext } from '@lvce-editor/viewlet-registry'
 import { afterEach, expect, test } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
@@ -6,6 +7,8 @@ import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaul
 import * as DiffViewStates from '../src/parts/DiffViewStates/DiffViewStates.ts'
 import { save } from '../src/parts/Save/Save.ts'
 import { createStateStore } from './RunEdit/RunEdit.ts'
+
+const bom = '\u{FEFF}'
 
 const uri = 'diff:///tmp/before.txt<->/tmp/after.txt'
 
@@ -50,6 +53,19 @@ test('save restores the line endings of the loaded file', async (): Promise<void
   await save(store.context)
 
   expect(mockRpc.invocations[0]).toEqual(['FileSystem.writeFile', '/tmp/after.txt', 'a\r\nb\r\nc'])
+})
+
+test('save writes the byte order mark of the loaded file back', async (): Promise<void> => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'FileSystem.writeFile': async (): Promise<void> => {},
+    'Main.handleModifiedStatusChange': async (): Promise<void> => {},
+  })
+  const store = createStateStore(createModifiedState({ byteOrderMarkRight: true, contentRight: 'a\nb', lineEndingRight: '\r\n' }))
+
+  await save(store.context)
+
+  expect(mockRpc.invocations[0]).toEqual(['FileSystem.writeFile', '/tmp/after.txt', `${bom}a\r\nb`])
+  expect(store.getState().savedContentRight).toBe('a\nb')
 })
 
 test('save does nothing when there are no unsaved changes', async (): Promise<void> => {

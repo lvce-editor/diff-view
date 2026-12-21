@@ -16,10 +16,13 @@ const isWordWrapLayoutEqual = (oldState: DiffViewState, newState: DiffViewState)
 
 export const isEqual = (oldState: DiffViewState, newState: DiffViewState): boolean => {
   return (
+    oldState.ariaAnnouncement === newState.ariaAnnouncement &&
     oldState.contentLeft === newState.contentLeft &&
     oldState.contentRight === newState.contentRight &&
     oldState.deltaY === newState.deltaY &&
     oldState.diffMode === newState.diffMode &&
+    oldState.goToLineValue === newState.goToLineValue &&
+    oldState.goToLineVisible === newState.goToLineVisible &&
     oldState.hideUnchangedRegions === newState.hideUnchangedRegions &&
     // Edits update the text first and the diff and highlighting later, so compare those results too.
     oldState.inlineChanges === newState.inlineChanges &&
@@ -31,6 +34,7 @@ export const isEqual = (oldState: DiffViewState, newState: DiffViewState): boole
     oldState.searchMatchIndex === newState.searchMatchIndex &&
     oldState.searchQuery === newState.searchQuery &&
     oldState.searchVisible === newState.searchVisible &&
+    oldState.secondaryCursorsRight.length === newState.secondaryCursorsRight.length &&
     oldState.showWhitespace === newState.showWhitespace &&
     oldState.tokenizedLinesLeft === newState.tokenizedLinesLeft &&
     oldState.tokenizedLinesRight === newState.tokenizedLinesRight &&

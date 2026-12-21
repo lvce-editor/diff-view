@@ -57,6 +57,22 @@ export const paste = (): string => {
   return I18nString.i18nString(UiStrings.Paste)
 }
 
+export const goToLine = (): string => {
+  return I18nString.i18nString(UiStrings.GoToLine)
+}
+
+export const goToLineHint = (line: number, character: number, lineCount: number): string => {
+  return I18nString.i18nString(UiStrings.GoToLineHint, { PH1: String(line), PH2: String(character), PH3: String(lineCount) })
+}
+
+export const goToLineTarget = (line: number): string => {
+  return I18nString.i18nString(UiStrings.GoToLineTarget, { PH1: String(line) })
+}
+
+export const goToLineAndCharacterTarget = (line: number, character: number): string => {
+  return I18nString.i18nString(UiStrings.GoToLineAndCharacterTarget, { PH1: String(line), PH2: String(character) })
+}
+
 export const search = (): string => {
   return I18nString.i18nString(UiStrings.Search)
 }
@@ -94,6 +110,10 @@ export const onlyLineEndingsDiffer = (lineEndingLeft: string, lineEndingRight: s
   return I18nString.i18nString(UiStrings.OnlyLineEndingsDiffer, { PH1: lineEndingLeft, PH2: lineEndingRight })
 }
 
+export const onlyByteOrderMarkDiffers = (): string => {
+  return I18nString.i18nString(UiStrings.OnlyByteOrderMarkDiffers)
+}
+
 export const computeAnyway = (): string => {
   return I18nString.i18nString(UiStrings.ComputeAnyway)
 }
@@ -108,6 +128,33 @@ export const diffComputationStopped = (maxComputationTime: number): string => {
 
 export const diffProviderTooLarge = (): string => {
   return I18nString.i18nString(UiStrings.DiffProviderTooLarge)
+}
+
+export const diffEditorModifiedSide = (): string => {
+  return I18nString.i18nString(UiStrings.DiffEditorModifiedSide)
+}
+
+export const diffEditorActions = (): string => {
+  return I18nString.i18nString(UiStrings.DiffEditorActions)
+}
+
+// Lines are 1-based; a count is 0 for the empty side of a pure insertion or deletion.
+export const changeAnnouncement = (
+  current: number,
+  total: number,
+  originalLine: number,
+  originalCount: number,
+  modifiedLine: number,
+  modifiedCount: number,
+): string => {
+  return I18nString.i18nString(UiStrings.ChangeAnnouncement, {
+    PH1: String(current),
+    PH2: String(total),
+    PH3: String(originalLine),
+    PH4: String(originalCount),
+    PH5: String(modifiedLine),
+    PH6: String(modifiedCount),
+  })
 }
 
 export const searchMatchCount = (current: number, total: number): string => {

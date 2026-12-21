@@ -37,13 +37,13 @@ test('getLineNumberDom renders deletion and insertion line number states', (): v
       className: `${ClassNames.DiffEditorLineNumber} ${ClassNames.DiffEditorLineNumberDeletion}`,
       type: VirtualDomElements.Div,
     },
+    text('8'),
     {
       childCount: 1,
       className: ClassNames.DiffEditorLineNumberIndicator,
       type: VirtualDomElements.Div,
     },
     text('−'),
-    text('8'),
   ])
 
   expect(getLineNumberDom(9, VisibleLineType.Added)).toEqual([
@@ -52,13 +52,13 @@ test('getLineNumberDom renders deletion and insertion line number states', (): v
       className: `${ClassNames.DiffEditorLineNumber} ${ClassNames.DiffEditorLineNumberInsertion}`,
       type: VirtualDomElements.Div,
     },
+    text('9'),
     {
       childCount: 1,
       className: ClassNames.DiffEditorLineNumberIndicator,
       type: VirtualDomElements.Div,
     },
     text('+'),
-    text('9'),
   ])
 })
 

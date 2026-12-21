@@ -7,9 +7,11 @@ import * as DiffViewStates from '../src/parts/DiffViewStates/DiffViewStates.ts'
 import { render2 } from '../src/parts/Render2/Render2.ts'
 import { renderIncremental } from '../src/parts/RenderIncremental/RenderIncremental.ts'
 import { saveState } from '../src/parts/SaveState/SaveState.ts'
+import * as ScrollPositionCache from '../src/parts/ScrollPositionCache/ScrollPositionCache.ts'
 
 beforeEach(() => {
   DiffViewStates.clear()
+  ScrollPositionCache.clear()
 })
 
 test('saveState returns the persisted subset of the current state', (): void => {
@@ -104,4 +106,16 @@ test('render2 stores the latest state before applying render commands', (): void
     minLineY: 1,
     root: '/tmp/rendered',
   })
+})
+
+test('render2 remembers the scroll position so a reopened diff can return to it', async (): Promise<void> => {
+  const uid = 24
+  const uri = 'diff://memfs:///before.txt<->memfs:///after.txt'
+  const oldState = { ...createDefaultState(), contentLeft: 'before', contentRight: 'after', id: uid, initial: false, uri }
+  const newState = { ...oldState, deltaXLeft: 3, minLineY: 12 }
+
+  DiffViewStates.set(uid, oldState, newState)
+  await render2(uid, [])
+
+  expect(ScrollPositionCache.get(uri, 'before', 'after')).toEqual({ deltaXLeft: 3, deltaXRight: 0, minLineY: 12 })
 })

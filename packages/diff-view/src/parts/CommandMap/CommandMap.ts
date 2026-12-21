@@ -1,6 +1,13 @@
 import { terminate } from '@lvce-editor/viewlet-registry'
 import type { TextEdit } from '../EditCommand/EditCommand.ts'
 import { acceptGoToLine } from '../AcceptGoToLine/AcceptGoToLine.ts'
+import {
+  accessibleDiffViewerFocusNextRow,
+  accessibleDiffViewerFocusPreviousRow,
+  accessibleDiffViewerNext,
+  accessibleDiffViewerPrevious,
+  closeAccessibleDiffViewer,
+} from '../AccessibleDiffViewer/AccessibleDiffViewer.ts'
 import { computeDiffAnyway } from '../ComputeDiffAnyway/ComputeDiffAnyway.ts'
 import * as Create2 from '../Create2/Create2.ts'
 import {
@@ -101,8 +108,13 @@ const handleDirectMessagePort = (port: MessagePort, setAsRendererProcess = true)
 export const commandMap = {
   'Diff.getCommandIds': getCommandIds,
   'DiffView.acceptGoToLine': wrapCommand(acceptGoToLine),
+  'DiffView.accessibleDiffViewerFocusNextRow': wrapCommand(accessibleDiffViewerFocusNextRow),
+  'DiffView.accessibleDiffViewerFocusPreviousRow': wrapCommand(accessibleDiffViewerFocusPreviousRow),
+  'DiffView.accessibleDiffViewerNext': wrapCommand(accessibleDiffViewerNext),
+  'DiffView.accessibleDiffViewerPrevious': wrapCommand(accessibleDiffViewerPrevious),
   'DiffView.addCursorAbove': wrapCommand(addCursorAbove),
   'DiffView.addCursorBelow': wrapCommand(addCursorBelow),
+  'DiffView.closeAccessibleDiffViewer': wrapCommand(closeAccessibleDiffViewer),
   'DiffView.computeDiffAnyway': wrapCommand(computeDiffAnyway),
   'DiffView.create': Create2.create2,
   'DiffView.cursorBottom': wrapCommand(cursorBottom),

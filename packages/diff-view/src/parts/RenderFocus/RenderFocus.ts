@@ -5,6 +5,8 @@ import * as DiffEditorWhenExpression from '../DiffEditorWhenExpression/DiffEdito
 
 export const renderFocus = (oldState: DiffViewState, newState: DiffViewState): RenderCommand | readonly [] => {
   switch (newState.focus) {
+    case DiffEditorWhenExpression.FocusDiffAccessibleViewer:
+      return [ViewletCommand.FocusSelector, newState.id, '.DiffAccessibleViewerRowFocused']
     case DiffEditorWhenExpression.FocusDiffEditorText:
       return [ViewletCommand.FocusSelector, newState.id, '.DiffEditorInput']
     case DiffEditorWhenExpression.FocusDiffGoToLineInput:

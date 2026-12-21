@@ -131,11 +131,25 @@ test('readFile reads the HEAD version of a source control uri from its provider'
   const result = await readFile('scm://?provider=git&group=working-tree&ref=HEAD&file=src%2Fmy+file.ts')
 
   expect(result).toBe('head content\n')
-  expect(extensionManagementWorkerRpc.invocations).toEqual([['ExtensionHostSourceControl.getFileBefore', 'git', 'src/my file.ts']])
+  expect(extensionManagementWorkerRpc.invocations).toEqual([['ExtensionHostSourceControl.getFileBefore', 'git', 'src/my file.ts', 'HEAD']])
 })
 
-test('readFile rejects source control versions other than HEAD', async (): Promise<void> => {
+test('readFile reads the staged version of a source control uri from its provider', async (): Promise<void> => {
+  const extensionManagementWorkerRpc = ExtensionManagementWorker.registerMockRpc({
+    'ExtensionHostSourceControl.getFileBefore': async (providerId: string, file: string, ref: string): Promise<string> => {
+      return ref === 'INDEX' ? 'index content\n' : 'head content\n'
+    },
+  })
+
+  const result = await readFile('scm://?provider=git&group=index&ref=INDEX&file=src%2Fa.ts')
+
+  expect(result).toBe('index content\n')
+  expect(extensionManagementWorkerRpc.invocations).toEqual([['ExtensionHostSourceControl.getFileBefore', 'git', 'src/a.ts', 'INDEX']])
+})
+
+test('readFile rejects source control versions other than HEAD and INDEX', async (): Promise<void> => {
   await expect(readFile('scm://?provider=git&ref=index&file=src%2Fa.ts')).rejects.toThrow('unsupported source control version: index')
+  await expect(readFile('scm://?provider=git&ref=main&file=src%2Fa.ts')).rejects.toThrow('unsupported source control version: main')
 })
 
 test('readFile rejects source control uris without a provider or file', async (): Promise<void> => {

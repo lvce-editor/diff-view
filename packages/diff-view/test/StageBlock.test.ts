@@ -98,6 +98,15 @@ test('stageBlock does nothing without a modified file', async (): Promise<void> 
   expect(mockRpc.invocations).toEqual([])
 })
 
+test('stageBlock does nothing when the modified side is the staged version', async (): Promise<void> => {
+  using mockRpc = ExtensionManagementWorker.registerMockRpc(commandMap)
+  const state = { ...twoHunkState(0), uriRight: 'scm://?provider=git&group=index&ref=INDEX&file=file.txt' }
+
+  await stageBlock(state, 0)
+
+  expect(mockRpc.invocations).toEqual([])
+})
+
 test('stageBlock does nothing when the modified side is not text', async (): Promise<void> => {
   using mockRpc = ExtensionManagementWorker.registerMockRpc(commandMap)
   const state = { ...twoHunkState(0), renderModeRight: 'image' as const }

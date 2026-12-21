@@ -15,7 +15,7 @@
     "type-check": "tsc"
   },
   "devDependencies": {
-    "@lvce-editor/api": "^8.84.0",
+    "@lvce-editor/api": "^9.62.0",
     "@lvce-editor/test-with-playwright": "^22.29.0",
     "esbuild": "^0.28.2"
   }

@@ -89,6 +89,16 @@ test('save does nothing for a modified side without a file', async (): Promise<v
   expect(store.getState().modified).toBe(true)
 })
 
+test('save does nothing for a modified side that is a source control version', async (): Promise<void> => {
+  using mockRpc = RendererWorker.registerMockRpc({})
+  const store = createStateStore(createModifiedState({ uriRight: 'scm://?provider=git&group=index&ref=INDEX&file=a.ts' }))
+
+  await save(store.context)
+
+  expect(mockRpc.invocations).toEqual([])
+  expect(store.getState().modified).toBe(true)
+})
+
 test('save keeps the tab dirty when an edit arrives while the file is written', async (): Promise<void> => {
   const store = createStateStore(createModifiedState())
   using mockRpc = RendererWorker.registerMockRpc({

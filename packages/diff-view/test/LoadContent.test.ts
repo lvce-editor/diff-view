@@ -42,7 +42,9 @@ test('loadContent loads both sides of an inline diff uri', async (): Promise<voi
 
   const result = await loadContent(state, { minLineY: 1 })
 
-  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['before-content'], ['after-content', 'second-line'], { ignoreTrimWhitespace: false }]])
+  expect(diffWorkerRpc.invocations).toEqual([
+    ['Diff.diffInline', ['before-content'], ['after-content', 'second-line'], { ignoreTrimWhitespace: false }],
+  ])
   expect(fileSystemWorkerRpc.invocations).toEqual([['FileSystem.readFile', 'file:///tmp/after.txt']])
   expect(result).toMatchObject({
     contentLeft: 'before-content',
@@ -276,7 +278,9 @@ test('loadContent expands total line count for inline mode when replacements spl
 
   const result = await loadContent(state, { minLineY: 0 })
 
-  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['same', 'before', 'shared'], ['same', 'after', 'shared'], { ignoreTrimWhitespace: false }]])
+  expect(diffWorkerRpc.invocations).toEqual([
+    ['Diff.diffInline', ['same', 'before', 'shared'], ['same', 'after', 'shared'], { ignoreTrimWhitespace: false }],
+  ])
   expect(fileSystemWorkerRpc.invocations).toEqual([
     ['FileSystem.readFile', 'file:///tmp/before.txt'],
     ['FileSystem.readFile', 'file:///tmp/after.txt'],

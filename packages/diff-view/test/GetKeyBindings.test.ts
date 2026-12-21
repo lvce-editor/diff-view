@@ -160,5 +160,10 @@ test('getKeyBindings includes diff editor editing and search keybindings', (): v
       key: KeyCode.Escape,
       when: DiffEditorWhenExpression.FocusDiffGoToLineInput,
     },
+    {
+      command: 'DiffView.toggleWordWrap',
+      key: KeyModifier.Alt | KeyCode.KeyZ,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
   ])
 })

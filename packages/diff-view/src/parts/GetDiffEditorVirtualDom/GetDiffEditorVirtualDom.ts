@@ -225,6 +225,7 @@ const getComputedDiffVirtualDom = (state: DiffViewState): readonly VirtualDomNod
           renderIndicators,
           rowLineCounts,
           searchRanges: getSearchRowRanges(searchMatches, searchMatchIndex, 'left', minLineY, maxLineY),
+          selectionRectCount: getSelectionRectCount(state, 'left'),
           tokenizedLines: tokenizedLinesLeft,
           totalLineCount: totalLineCountLeft,
           visibleLines: visibleLinesLeft,

@@ -9,6 +9,8 @@ import type { VisibleLine } from '../VisibleLine/VisibleLine.ts'
 export type RenderMode = 'text' | 'image'
 export type Layout = 'vertical' | 'horizontal'
 export type DiffMode = 'inline' | 'side-by-side'
+// The side whose text a pointer drag currently selects, or '' when no drag is in progress.
+type SelectionDragSide = '' | 'left' | 'right'
 
 interface EditorState {
   readonly cursorColumnIndex: number
@@ -133,8 +135,11 @@ export interface DiffViewState {
   readonly searchVisible: boolean
   // Further cursors on the modified side, besides rightEditor (Shift+Alt+Down, Alt+Click). Sorted, without the primary cursor.
   readonly secondaryCursorsRight: readonly CursorPosition[]
+  // Where the selection of the original side started; it ends at leftEditor. See getSelectionLeft.
+  readonly selectionAnchorLeft: CursorPosition | undefined
   // Where the selection of the modified side started (Shift+PageDown, Ctrl+Shift+End); it ends at the primary cursor. See getSelectionRight.
   readonly selectionAnchorRight: CursorPosition | undefined
+  readonly selectionDragSide: SelectionDragSide
   readonly showWhitespace: boolean
   readonly splitButtonEnabled: boolean
   readonly tokenizedLinesLeft: readonly TokenizedLine[]

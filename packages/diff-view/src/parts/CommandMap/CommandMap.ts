@@ -56,6 +56,7 @@ import { handleScrollBarPointerDown } from '../HandleScrollBarPointerDown/Handle
 import { handleScrollBarPointerMove } from '../HandleScrollBarPointerMove/HandleScrollBarPointerMove.ts'
 import { handleScrollBarPointerUp } from '../HandleScrollBarPointerUp/HandleScrollBarPointerUp.ts'
 import { handleSearchInput } from '../HandleSearchInput/HandleSearchInput.ts'
+import { handleSelectionPointerMove, handleSelectionPointerUp } from '../HandleSelectionPointer/HandleSelectionPointer.ts'
 import { handleSettingsChanged } from '../HandleSettingsChanged/HandleSettingsChanged.ts'
 import { handleSourceControlProgressChange } from '../HandleSourceControlProgressChange/HandleSourceControlProgressChange.ts'
 import { handleWheel } from '../HandleWheel/HandleWheel.ts'
@@ -84,6 +85,7 @@ import { renderEventListeners } from '../RenderEventListeners/RenderEventListene
 import { revertBlock, revertSelectedRanges } from '../RevertBlock/RevertBlock.ts'
 import { save } from '../Save/Save.ts'
 import { saveState } from '../SaveState/SaveState.ts'
+import { selectAll } from '../SelectAll/SelectAll.ts'
 import { selectDiffMode } from '../SelectDiffMode/SelectDiffMode.ts'
 import { setCursorPosition } from '../SetCursorPosition/SetCursorPosition.ts'
 import { setFontFamily } from '../SetFontFamily/SetFontFamily.ts'
@@ -163,6 +165,8 @@ export const commandMap = {
   'DiffView.handleScrollBarPointerMove': wrapCommand(handleScrollBarPointerMove),
   'DiffView.handleScrollBarPointerUp': wrapCommand(handleScrollBarPointerUp),
   'DiffView.handleSearchInput': wrapCommand(handleSearchInput),
+  'DiffView.handleSelectionPointerMove': wrapCommand(handleSelectionPointerMove),
+  'DiffView.handleSelectionPointerUp': wrapCommand(handleSelectionPointerUp),
   'DiffView.handleSettingsChanged': wrapCommand(handleSettingsChanged),
   'DiffView.handleSourceControlProgressChange': wrapCommand(withModifiedStatus(handleSourceControlProgressChange)),
   'DiffView.handleWheel': wrapCommand(handleWheel),
@@ -191,6 +195,7 @@ export const commandMap = {
   'DiffView.revertSelectedRanges': wrapCommand(withModifiedStatus(revertSelectedRanges)),
   'DiffView.save': wrapAsyncCommand(save),
   'DiffView.saveState': saveState,
+  'DiffView.selectAll': wrapCommand(selectAll),
   'DiffView.setCursorPosition': wrapCommand(setCursorPosition),
   'DiffView.setDiffMode': wrapCommand(selectDiffMode),
   'DiffView.setFontFamily': wrapCommand(setFontFamily),

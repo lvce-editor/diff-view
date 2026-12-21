@@ -41,6 +41,7 @@ export const isEqual = (oldState: DiffViewState, newState: DiffViewState): boole
     oldState.secondaryCursorsRight.length === newState.secondaryCursorsRight.length &&
     // Each visible line of the selection is highlighted by its own element.
     getSelectionRectCount(oldState) === getSelectionRectCount(newState) &&
+    getSelectionRectCount(oldState, 'left') === getSelectionRectCount(newState, 'left') &&
     oldState.showWhitespace === newState.showWhitespace &&
     oldState.tokenizedLinesLeft === newState.tokenizedLinesLeft &&
     oldState.tokenizedLinesRight === newState.tokenizedLinesRight &&

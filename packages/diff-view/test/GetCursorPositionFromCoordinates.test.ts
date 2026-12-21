@@ -1,4 +1,5 @@
 import { expect, test } from '@jest/globals'
+import type { DiffViewState } from '../src/parts/DiffViewState/DiffViewState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { getCursorPositionFromCoordinates } from '../src/parts/GetCursorPositionFromCoordinates/GetCursorPositionFromCoordinates.ts'
 import { createHorizontalScrollState } from './HorizontalScrollTestState/HorizontalScrollTestState.ts'
@@ -112,4 +113,23 @@ test('getCursorPositionFromCoordinates accounts for the horizontal scroll offset
     cursorColumnIndex: 50,
     cursorRowIndex: 1,
   })
+})
+
+test('getCursorPositionFromCoordinates maps a position in the original pane to the original file', (): void => {
+  const state: DiffViewState = {
+    ...createDefaultState(),
+    contentLeft: 'one\ntwo\nthree',
+    contentRight: 'x',
+    leftWidth: 300,
+    maxLineY: 3,
+    rightWidth: 300,
+    totalLineCountLeft: 3,
+    totalLineCountRight: 1,
+    width: 600,
+  }
+
+  // Gutter (9 + 28) plus the row padding of 12; characters are 9px wide and rows 20px high.
+  expect(getCursorPositionFromCoordinates(state, 49 + 4 * 9, 45, 'left')).toEqual({ cursorColumnIndex: 4, cursorRowIndex: 2 })
+  // Past the end of a line, and below the last line.
+  expect(getCursorPositionFromCoordinates(state, 49 + 40 * 9, 500, 'left')).toEqual({ cursorColumnIndex: 5, cursorRowIndex: 2 })
 })

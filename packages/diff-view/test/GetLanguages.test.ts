@@ -12,8 +12,8 @@ test('getLanguages returns languages from the extension worker', async (): Promi
 
   const result = await getLanguages(1, '/assets')
 
-  expect(result).toEqual([{ extensions: ['.ts'], id: 'typescript' }])
-  expect(mockRpc.invocations).toEqual([['Extensions.getLanguages', 1, '/assets']])
+  expect(result).toStrictEqual([{ extensions: ['.ts'], id: 'typescript' }])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.getLanguages', 1, '/assets']])
 })
 
 test('getLanguages caches results and returns cached on repeated calls', async (): Promise<void> => {
@@ -29,8 +29,8 @@ test('getLanguages caches results and returns cached on repeated calls', async (
   const result1 = await getLanguages(1, '/assets')
   const result2 = await getLanguages(1, '/assets')
 
-  expect(result1).toEqual([{ extensions: ['.ts'], id: 'typescript' }])
-  expect(result2).toEqual([{ extensions: ['.ts'], id: 'typescript' }])
+  expect(result1).toStrictEqual([{ extensions: ['.ts'], id: 'typescript' }])
+  expect(result2).toStrictEqual([{ extensions: ['.ts'], id: 'typescript' }])
   expect(callCount).toBe(1)
 })
 
@@ -61,7 +61,7 @@ test('getLanguages returns empty array when extensions return non-array', async 
 
   const result = await getLanguages(1, '/assets')
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getLanguages returns empty array when extension worker throws', async (): Promise<void> => {
@@ -74,6 +74,6 @@ test('getLanguages returns empty array when extension worker throws', async (): 
 
   const result = await getLanguages(1, '/assets')
 
-  expect(mockRpc.invocations).toEqual([['Extensions.getLanguages', 1, '/assets']])
-  expect(result).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.getLanguages', 1, '/assets']])
+  expect(result).toStrictEqual([])
 })

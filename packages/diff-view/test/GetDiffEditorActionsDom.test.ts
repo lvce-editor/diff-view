@@ -17,7 +17,7 @@ const getButton = (dom: readonly VirtualDomNode[], className: string): VirtualDo
 test('getDiffEditorActionsDom renders icon buttons with tooltips in a toolbar', () => {
   const dom = getDiffEditorActionsDom('side-by-side', false, false)
 
-  expect(dom[0]).toEqual({
+  expect(dom[0]).toStrictEqual({
     ariaLabel: 'Diff editor actions',
     childCount: 6,
     className: `${ClassNames.Actions} ${ClassNames.DiffEditorActions}`,
@@ -25,7 +25,7 @@ test('getDiffEditorActionsDom renders icon buttons with tooltips in a toolbar', 
     type: VirtualDomElements.Div,
   })
   expect(dom).toHaveLength(13)
-  expect(dom.slice(1, 3)).toEqual([
+  expect(dom.slice(1, 3)).toStrictEqual([
     {
       ariaLabel: 'Open File',
       childCount: 1,
@@ -42,7 +42,7 @@ test('getDiffEditorActionsDom renders icon buttons with tooltips in a toolbar', 
     },
   ])
   const buttons = dom.filter((node) => node.type === VirtualDomElements.Button)
-  expect(buttons.map((node) => node.name)).toEqual([
+  expect(buttons.map((node) => node.name)).toStrictEqual([
     ActionName.OpenFile,
     ActionName.SwapSides,
     ActionName.ToggleCollapseUnchangedRegions,

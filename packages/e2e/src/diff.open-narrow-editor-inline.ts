@@ -10,7 +10,6 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'shared\nold line')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'shared\nnew line')
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
   await Command.execute('Layout.handleResize', 760, 600)
   try {

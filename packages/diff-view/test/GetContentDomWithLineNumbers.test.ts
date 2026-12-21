@@ -37,7 +37,7 @@ test('getContentDomWithLineNumbers builds gutter and rows dom with empty line nu
 
   const result = getContentDomWithLineNumbers('CustomContent', visibleLines, 1, rows, 18)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: `${ClassNames.DiffEditorContent} CustomContent`,

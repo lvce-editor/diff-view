@@ -58,7 +58,7 @@ test('stageBlock passes the modified-side range of the hunk to the source contro
 
   const result = await stageBlock(state, 1)
 
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.stageRanges', '/workspace/file.txt', [{ end: 5, start: 4 }]]])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.stageRanges', '/workspace/file.txt', [{ end: 5, start: 4 }]]])
   expect(result).toBe(state)
 })
 
@@ -67,7 +67,7 @@ test('stageBlock passes an empty range at the following line for a pure deletion
 
   await stageBlock(deletionState, 0)
 
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.stageRanges', '/workspace/file.txt', [{ end: 1, start: 1 }]]])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.stageRanges', '/workspace/file.txt', [{ end: 1, start: 1 }]]])
 })
 
 test('stageBlock does nothing for an unknown hunk index', async (): Promise<void> => {
@@ -76,7 +76,7 @@ test('stageBlock does nothing for an unknown hunk index', async (): Promise<void
 
   const result = await stageBlock(state, 5)
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
   expect(result).toBe(state)
 })
 
@@ -86,7 +86,7 @@ test('stageBlock does nothing after the modified side was edited in the diff vie
 
   await stageBlock(state, 0)
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('stageBlock does nothing without a modified file', async (): Promise<void> => {
@@ -95,7 +95,7 @@ test('stageBlock does nothing without a modified file', async (): Promise<void> 
 
   await stageBlock(state, 0)
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('stageBlock does nothing when the modified side is the staged version', async (): Promise<void> => {
@@ -104,7 +104,7 @@ test('stageBlock does nothing when the modified side is the staged version', asy
 
   await stageBlock(state, 0)
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('stageBlock does nothing when the modified side is not text', async (): Promise<void> => {
@@ -113,7 +113,7 @@ test('stageBlock does nothing when the modified side is not text', async (): Pro
 
   await stageBlock(state, 0)
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('stageSelectedRanges stages only the hunk at the cursor row', async (): Promise<void> => {
@@ -121,7 +121,7 @@ test('stageSelectedRanges stages only the hunk at the cursor row', async (): Pro
 
   await stageSelectedRanges(twoHunkState(1))
 
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.stageRanges', '/workspace/file.txt', [{ end: 2, start: 1 }]]])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.stageRanges', '/workspace/file.txt', [{ end: 2, start: 1 }]]])
 })
 
 test('stageSelectedRanges does nothing when the cursor row is unchanged', async (): Promise<void> => {
@@ -130,6 +130,6 @@ test('stageSelectedRanges does nothing when the cursor row is unchanged', async 
 
   const result = await stageSelectedRanges(state)
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
   expect(result).toBe(state)
 })

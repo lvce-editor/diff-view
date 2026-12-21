@@ -23,7 +23,7 @@ test('remember stores the scroll position of a rendered diff', (): void => {
   const state = createState({ deltaXLeft: 5, deltaXRight: 7, minLineY: 40 })
   const { uri } = state
   ScrollPositionCache.remember(state, state)
-  expect(ScrollPositionCache.get(uri, 'before', 'after')).toEqual({ deltaXLeft: 5, deltaXRight: 7, minLineY: 40 })
+  expect(ScrollPositionCache.get(uri, 'before', 'after')).toStrictEqual({ deltaXLeft: 5, deltaXRight: 7, minLineY: 40 })
 })
 
 test('get returns undefined when the content changed since the position was remembered', (): void => {
@@ -49,11 +49,11 @@ test('remember keeps the latest position and the content after an edit', (): voi
   ScrollPositionCache.remember(oldState, oldState)
   const scrolledState = { ...oldState, minLineY: 60 }
   ScrollPositionCache.remember(oldState, scrolledState)
-  expect(ScrollPositionCache.get(oldState.uri, 'before', 'after')).toEqual({ deltaXLeft: 0, deltaXRight: 0, minLineY: 60 })
+  expect(ScrollPositionCache.get(oldState.uri, 'before', 'after')).toStrictEqual({ deltaXLeft: 0, deltaXRight: 0, minLineY: 60 })
   const editedState = { ...scrolledState, contentRight: 'edited' }
   ScrollPositionCache.remember(scrolledState, editedState)
   expect(ScrollPositionCache.get(oldState.uri, 'before', 'after')).toBeUndefined()
-  expect(ScrollPositionCache.get(oldState.uri, 'before', 'edited')).toEqual({ deltaXLeft: 0, deltaXRight: 0, minLineY: 60 })
+  expect(ScrollPositionCache.get(oldState.uri, 'before', 'edited')).toStrictEqual({ deltaXLeft: 0, deltaXRight: 0, minLineY: 60 })
 })
 
 test('remember hashes the content again when another view of the same diff renders', (): void => {
@@ -61,7 +61,7 @@ test('remember hashes the content again when another view of the same diff rende
   ScrollPositionCache.remember(first, first)
   const second = createState({ contentRight: 'other', id: 2, minLineY: 20 })
   ScrollPositionCache.remember(second, second)
-  expect(ScrollPositionCache.get(first.uri, 'before', 'other')).toEqual({ deltaXLeft: 0, deltaXRight: 0, minLineY: 20 })
+  expect(ScrollPositionCache.get(first.uri, 'before', 'other')).toStrictEqual({ deltaXLeft: 0, deltaXRight: 0, minLineY: 20 })
 })
 
 test('remember drops the least recently rendered diff when the cache is full', (): void => {
@@ -70,12 +70,12 @@ test('remember drops the least recently rendered diff when the cache is full', (
     ScrollPositionCache.remember(state, state)
   }
   expect(ScrollPositionCache.get('diff://memfs:///before-0.txt<->memfs:///after.txt', 'before', 'after')).toBeUndefined()
-  expect(ScrollPositionCache.get('diff://memfs:///before-1.txt<->memfs:///after.txt', 'before', 'after')).toEqual({
+  expect(ScrollPositionCache.get('diff://memfs:///before-1.txt<->memfs:///after.txt', 'before', 'after')).toStrictEqual({
     deltaXLeft: 0,
     deltaXRight: 0,
     minLineY: 1,
   })
-  expect(ScrollPositionCache.get('diff://memfs:///before-100.txt<->memfs:///after.txt', 'before', 'after')).toEqual({
+  expect(ScrollPositionCache.get('diff://memfs:///before-100.txt<->memfs:///after.txt', 'before', 'after')).toStrictEqual({
     deltaXLeft: 0,
     deltaXRight: 0,
     minLineY: 100,

@@ -13,8 +13,8 @@ test('getEditorTypography falls back to the diff view defaults when settings are
 
   const result = await getEditorTypography()
 
-  expect(result).toEqual(defaultEditorTypography)
-  expect(rendererWorkerRpc.invocations).toEqual([
+  expect(result).toStrictEqual(defaultEditorTypography)
+  expect(rendererWorkerRpc.invocations).toStrictEqual([
     ['Preferences.get', 'editor.fontFamily'],
     ['Preferences.get', 'editor.fontSize'],
     ['Preferences.get', 'editor.letterSpacing'],
@@ -32,7 +32,7 @@ test('getEditorTypography reads font family, font size, letter spacing and line 
 
   const result = await getEditorTypography()
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     fontFamily: 'Fira Code',
     fontSize: 18,
     letterSpacing: 0.5,
@@ -57,7 +57,7 @@ test('getEditorTypography ignores non-positive, non-numeric and non-finite sizes
 
   const result = await getEditorTypography()
 
-  expect(result).toEqual(defaultEditorTypography)
+  expect(result).toStrictEqual(defaultEditorTypography)
 })
 
 test('getEditorTypography ignores a line height of zero or less', async (): Promise<void> => {

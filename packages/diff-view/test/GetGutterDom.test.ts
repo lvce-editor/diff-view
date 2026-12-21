@@ -21,7 +21,7 @@ test('getGutterDom renders the gutter and line numbers', (): void => {
     20,
   )
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.DiffEditorGutter,
@@ -74,7 +74,7 @@ test('getGutterDom collapses consecutive empty line numbers into a single placeh
     20,
   )
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 3,
       className: ClassNames.DiffEditorGutter,
@@ -117,7 +117,7 @@ test('getGutterDom styles changed line numbers', (): void => {
     20,
   )
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.DiffEditorGutter,

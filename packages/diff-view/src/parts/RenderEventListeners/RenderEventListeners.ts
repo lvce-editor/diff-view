@@ -25,10 +25,6 @@ export const renderEventListeners = (): readonly DomEventListener[] => {
       passive: true,
     },
     {
-      name: DomEventListenersFunctions.HandleFocus,
-      params: ['handleFocus'],
-    },
-    {
       name: DomEventListenersFunctions.HandleClickLeftSide,
       params: ['handleClickLeftSide', EventExpression.ClientX, EventExpression.ClientY, EventExpression.EventTargetClassName, EventExpression.Button],
       trackPointerEvents: [DomEventListenersFunctions.HandleSelectionPointerMove, DomEventListenersFunctions.HandleSelectionPointerUp],
@@ -60,18 +56,6 @@ export const renderEventListeners = (): readonly DomEventListener[] => {
     {
       name: DomEventListenersFunctions.HandleSelectionPointerUp,
       params: ['handleSelectionPointerUp'],
-    },
-    {
-      name: DomEventListenersFunctions.HandleMouseOverAt,
-      params: ['handleMouseOverAt', EventExpression.ClientX, EventExpression.ClientY],
-    },
-    {
-      name: DomEventListenersFunctions.HandleMouseOver,
-      params: ['handleMouseOver', EventExpression.ClientX, EventExpression.ClientY],
-    },
-    {
-      name: DomEventListenersFunctions.HandleMouseOutAt,
-      params: ['handleMouseOutAt', EventExpression.ClientX, EventExpression.ClientY],
     },
     {
       name: DomEventListenersFunctions.HandleBeforeInput,

@@ -4,7 +4,6 @@ export const name = 'diff.stage-block-calls-provider-inline-mode'
 
 export const test: Test = async ({ Command, DiffView, expect, Extension, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
   // The fixture stands in for the Git extension and records git.stageRanges calls.
   await Extension.addWebExtension(import.meta.resolve('../fixtures/mock-source-control'))

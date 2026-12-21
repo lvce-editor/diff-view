@@ -24,19 +24,19 @@ const line = (lineNumber: number, text: string, type: VisibleLine['type'] = Visi
 })
 
 test('getWrappedLineStarts breaks a line after every full visual line', (): void => {
-  expect(getWrappedLineStarts('abcdefgh', 3)).toEqual([0, 3, 6])
-  expect(getWrappedLineStarts('abc', 3)).toEqual([0])
-  expect(getWrappedLineStarts('', 3)).toEqual([0])
+  expect(getWrappedLineStarts('abcdefgh', 3)).toStrictEqual([0, 3, 6])
+  expect(getWrappedLineStarts('abc', 3)).toStrictEqual([0])
+  expect(getWrappedLineStarts('', 3)).toStrictEqual([0])
 })
 
 test('getWrappedLineStarts does not wrap without columns', (): void => {
-  expect(getWrappedLineStarts('abcdefgh', 0)).toEqual([0])
+  expect(getWrappedLineStarts('abcdefgh', 0)).toStrictEqual([0])
 })
 
 test('getWrappedLineStarts advances tabs to the next tab stop', (): void => {
   // The tab fills columns 1 to 8, so b starts the second visual line.
-  expect(getWrappedLineStarts('a\tb', 8)).toEqual([0, 2])
-  expect(getWrappedLineStarts('\tab', 8)).toEqual([0, 1])
+  expect(getWrappedLineStarts('a\tb', 8)).toStrictEqual([0, 2])
+  expect(getWrappedLineStarts('\tab', 8)).toStrictEqual([0, 1])
 })
 
 test('getWrappedLineCount counts the visual lines of a row', (): void => {
@@ -45,10 +45,10 @@ test('getWrappedLineCount counts the visual lines of a row', (): void => {
 })
 
 test('getWrappedPosition maps a column to its visual line', (): void => {
-  expect(getWrappedPosition('abcdefgh', 0, 3)).toEqual({ columnInLine: 0, lineInRow: 0 })
-  expect(getWrappedPosition('abcdefgh', 4, 3)).toEqual({ columnInLine: 1, lineInRow: 1 })
-  expect(getWrappedPosition('abcdefgh', 8, 3)).toEqual({ columnInLine: 2, lineInRow: 2 })
-  expect(getWrappedPosition('abcdefgh', 4, 0)).toEqual({ columnInLine: 4, lineInRow: 0 })
+  expect(getWrappedPosition('abcdefgh', 0, 3)).toStrictEqual({ columnInLine: 0, lineInRow: 0 })
+  expect(getWrappedPosition('abcdefgh', 4, 3)).toStrictEqual({ columnInLine: 1, lineInRow: 1 })
+  expect(getWrappedPosition('abcdefgh', 8, 3)).toStrictEqual({ columnInLine: 2, lineInRow: 2 })
+  expect(getWrappedPosition('abcdefgh', 4, 0)).toStrictEqual({ columnInLine: 4, lineInRow: 0 })
 })
 
 test('getColumnFromWrappedPosition maps a visual line position back to a column', (): void => {
@@ -63,13 +63,13 @@ test('getSideBySideRowLineCounts uses the taller side so both panes stay aligned
   const left = [line(1, 'short'), line(2, 'a'.repeat(40)), line(-1, '')]
   const right = [line(1, 'b'.repeat(25)), line(2, 'b'), line(3, 'c'.repeat(10))]
 
-  expect(getSideBySideRowLineCounts(left, right, 19, 5)).toEqual([5, 3, 2])
+  expect(getSideBySideRowLineCounts(left, right, 19, 5)).toStrictEqual([5, 3, 2])
 })
 
 test('getSideBySideRowLineCounts keeps hidden rows one line tall', (): void => {
   const hidden = line(-1, 'x'.repeat(200), VisibleLineType.Hidden)
 
-  expect(getSideBySideRowLineCounts([hidden], [hidden], 10, 10)).toEqual([1])
+  expect(getSideBySideRowLineCounts([hidden], [hidden], 10, 10)).toStrictEqual([1])
 })
 
 test('getInlineRowLineCounts wraps text rows only', (): void => {
@@ -79,7 +79,7 @@ test('getInlineRowLineCounts wraps text rows only', (): void => {
     { lineNumberLeft: null, lineNumberRight: null, text: 'x'.repeat(200), type: InlineDiffRowType.Hidden },
   ]
 
-  expect(getInlineRowLineCounts(rows, 10)).toEqual([3, 1, 1])
+  expect(getInlineRowLineCounts(rows, 10)).toStrictEqual([3, 1, 1])
 })
 
 test('getWrapColumnCount fits the text between the gutter, the row padding and the scroll bar', (): void => {
@@ -105,7 +105,7 @@ test('getVisibleRowLineCounts is empty without word wrap', (): void => {
     visibleLinesRight: [line(1, 'a'.repeat(100))],
   })
 
-  expect(getVisibleRowLineCounts(state)).toEqual([])
+  expect(getVisibleRowLineCounts(state)).toStrictEqual([])
 })
 
 test('getVisibleRowLineCounts measures the rendered side-by-side rows', (): void => {
@@ -116,7 +116,7 @@ test('getVisibleRowLineCounts measures the rendered side-by-side rows', (): void
   })
 
   // The right line wraps into 7 visual lines of 16 characters, which is taller than the left line.
-  expect(getVisibleRowLineCounts(state)).toEqual([1, 7])
+  expect(getVisibleRowLineCounts(state)).toStrictEqual([1, 7])
 })
 
 test('getVisibleRowLineCounts measures the rendered inline rows', (): void => {
@@ -129,7 +129,7 @@ test('getVisibleRowLineCounts measures the rendered inline rows', (): void => {
     wordWrap: true,
   })
 
-  expect(getVisibleRowLineCounts(state)).toEqual([1, 3])
+  expect(getVisibleRowLineCounts(state)).toStrictEqual([1, 3])
 })
 
 const firstLines = Array.from({ length: 9 }, (_, index) => `line ${index}`)

@@ -27,7 +27,7 @@ test('typing inserts characters at the cursor position', async (): Promise<void>
   expect(diffWorkerRpc.invocations.length).toBeGreaterThanOrEqual(0)
   expect(result.contentRight).toBe('hello World')
   expect(result.inputValue).toBe(' ')
-  expect(result.rightEditor).toEqual({
+  expect(result.rightEditor).toStrictEqual({
     cursorColumnIndex: 6,
     cursorRowIndex: 0,
   })
@@ -58,7 +58,7 @@ test('typing multiple input events replaces the previous input buffer', async ()
   expect(diffWorkerRpc.invocations.length).toBeGreaterThanOrEqual(0)
   expect(result.contentRight).toBe('helloWorld abc')
   expect(result.inputValue).toBe(' abc')
-  expect(result.rightEditor).toEqual({
+  expect(result.rightEditor).toStrictEqual({
     cursorColumnIndex: 14,
     cursorRowIndex: 0,
   })

@@ -35,7 +35,7 @@ test('save writes the modified side to its uri and clears the dirty marker', asy
 
   await save(store.context)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['FileSystem.writeFile', '/tmp/after.txt', 'alpha\nbeta'],
     ['Main.handleModifiedStatusChange', uri, false],
   ])
@@ -52,7 +52,7 @@ test('save restores the line endings of the loaded file', async (): Promise<void
 
   await save(store.context)
 
-  expect(mockRpc.invocations[0]).toEqual(['FileSystem.writeFile', '/tmp/after.txt', 'a\r\nb\r\nc'])
+  expect(mockRpc.invocations[0]).toStrictEqual(['FileSystem.writeFile', '/tmp/after.txt', 'a\r\nb\r\nc'])
 })
 
 test('save writes the byte order mark of the loaded file back', async (): Promise<void> => {
@@ -64,7 +64,7 @@ test('save writes the byte order mark of the loaded file back', async (): Promis
 
   await save(store.context)
 
-  expect(mockRpc.invocations[0]).toEqual(['FileSystem.writeFile', '/tmp/after.txt', `${bom}a\r\nb`])
+  expect(mockRpc.invocations[0]).toStrictEqual(['FileSystem.writeFile', '/tmp/after.txt', `${bom}a\r\nb`])
   expect(store.getState().savedContentRight).toBe('a\nb')
 })
 
@@ -75,7 +75,7 @@ test('save does nothing when there are no unsaved changes', async (): Promise<vo
 
   await save(store.context)
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
   expect(store.getState()).toBe(state)
 })
 
@@ -85,7 +85,7 @@ test('save does nothing for a modified side without a file', async (): Promise<v
 
   await save(store.context)
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
   expect(store.getState().modified).toBe(true)
 })
 
@@ -95,7 +95,7 @@ test('save does nothing for a modified side that is a source control version', a
 
   await save(store.context)
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
   expect(store.getState().modified).toBe(true)
 })
 
@@ -109,7 +109,7 @@ test('save keeps the tab dirty when an edit arrives while the file is written', 
 
   await save(store.context)
 
-  expect(mockRpc.invocations).toEqual([['FileSystem.writeFile', '/tmp/after.txt', 'alpha\nbeta']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.writeFile', '/tmp/after.txt', 'alpha\nbeta']])
   expect(store.getState().modified).toBe(true)
   expect(store.getState().savedContentRight).toBe('alpha\nbeta')
 })
@@ -138,7 +138,7 @@ test('save clears the dirty marker when the diff view was reloaded while the fil
 
   await save(createReloadingContext(state))
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['FileSystem.writeFile', '/tmp/after.txt', 'alpha\nbeta'],
     ['Main.handleModifiedStatusChange', uri, false],
   ])
@@ -154,5 +154,5 @@ test('save does not report a reloaded diff view of another file', async (): Prom
 
   await save(createReloadingContext(state))
 
-  expect(mockRpc.invocations).toEqual([['FileSystem.writeFile', '/tmp/after.txt', 'alpha\nbeta']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.writeFile', '/tmp/after.txt', 'alpha\nbeta']])
 })

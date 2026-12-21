@@ -159,7 +159,7 @@ test('handleWorkspaceChange ignores a byte order mark added to a file and shows 
   const result = await handleWorkspaceChange(state)
 
   expect(fileSystemRpc.invocations).toHaveLength(2)
-  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['one', 'two', ''], ['one', 'two', ''], { ignoreTrimWhitespace: false }]])
+  expect(diffWorkerRpc.invocations).toStrictEqual([['Diff.diffInline', ['one', 'two', ''], ['one', 'two', ''], { ignoreTrimWhitespace: false }]])
   expect(result).toMatchObject({
     byteOrderMarkLeft: false,
     byteOrderMarkRight: true,
@@ -196,8 +196,8 @@ test('handleWorkspaceChange keeps unsaved edits of the modified side and reloads
 
   const result = await handleWorkspaceChange(state)
 
-  expect(fileSystemRpc.invocations).toEqual([['FileSystem.readFile', 'file:///tmp/before.txt']])
-  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['one', 'changed'], ['one', 'edited'], { ignoreTrimWhitespace: false }]])
+  expect(fileSystemRpc.invocations).toStrictEqual([['FileSystem.readFile', 'file:///tmp/before.txt']])
+  expect(diffWorkerRpc.invocations).toStrictEqual([['Diff.diffInline', ['one', 'changed'], ['one', 'edited'], { ignoreTrimWhitespace: false }]])
   expect(result).toMatchObject({
     byteOrderMarkRight: true,
     contentLeft: 'one\nchanged',
@@ -228,7 +228,7 @@ test('handleWorkspaceChange keeps state with unsaved edits when the original sid
 
   const result = await handleWorkspaceChange(state)
 
-  expect(fileSystemRpc.invocations).toEqual([['FileSystem.readFile', 'file:///tmp/before.txt']])
+  expect(fileSystemRpc.invocations).toStrictEqual([['FileSystem.readFile', 'file:///tmp/before.txt']])
   expect(result).toBe(state)
 })
 

@@ -17,7 +17,7 @@ test('applyEditInput returns state when input value is unchanged', async (): Pro
 
   const result = await runEdit(state, applyEditInput, 'abc')
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
   expect(result).toBe(state)
 })
 

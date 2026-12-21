@@ -7,7 +7,6 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   // Old Mac line endings: lone \r separates the lines.
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'one\rtwo\rthree')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'one\rtwo changed\rthree')
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)

@@ -39,7 +39,7 @@ test('typing marks the tab dirty once', async (): Promise<void> => {
   expect(diffWorkerRpc.invocations).toHaveLength(2)
   expect(store.getState().contentRight).toBe('beta12')
   expect(store.getState().modified).toBe(true)
-  expect(rendererWorkerRpc.invocations).toEqual([['Main.handleModifiedStatusChange', uri, true]])
+  expect(rendererWorkerRpc.invocations).toStrictEqual([['Main.handleModifiedStatusChange', uri, true]])
 })
 
 test('deleting the typed text again marks the tab clean', async (): Promise<void> => {
@@ -57,7 +57,7 @@ test('deleting the typed text again marks the tab clean', async (): Promise<void
   expect(diffWorkerRpc.invocations).toHaveLength(2)
   expect(store.getState().contentRight).toBe('beta')
   expect(store.getState().modified).toBe(false)
-  expect(rendererWorkerRpc.invocations).toEqual([
+  expect(rendererWorkerRpc.invocations).toStrictEqual([
     ['Main.handleModifiedStatusChange', uri, true],
     ['Main.handleModifiedStatusChange', uri, false],
   ])

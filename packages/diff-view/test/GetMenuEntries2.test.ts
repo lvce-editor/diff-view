@@ -7,7 +7,7 @@ test('getMenuEntries2', (): void => {
 
   const result = getMenuEntries2(state)
 
-  expect(result.map((entry) => entry.id)).toEqual([
+  expect(result.map((entry) => entry.id)).toStrictEqual([
     'openFile',
     'cut',
     'copy',

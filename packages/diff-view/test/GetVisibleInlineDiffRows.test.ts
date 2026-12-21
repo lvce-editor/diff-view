@@ -8,7 +8,7 @@ test('getVisibleInlineDiffRows pairs a deletion and insertion on the same row', 
     { leftIndex: 1, rightIndex: 1, type: 1 },
   ])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       leftChange: { leftIndex: 0, rightIndex: 0, type: 0 },
       rightChange: { leftIndex: 0, rightIndex: 0, type: 0 },
@@ -28,7 +28,7 @@ test('getVisibleInlineDiffRows does not pair changes across a context line', ():
     { leftIndex: 2, rightIndex: 2, type: 1 },
   ])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       leftChange: { leftIndex: 0, rightIndex: 0, type: 0 },
       rightChange: { leftIndex: 0, rightIndex: 0, type: 0 },

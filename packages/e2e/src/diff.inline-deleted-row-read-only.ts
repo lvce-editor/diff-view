@@ -8,7 +8,6 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before-inline-deleted-row.txt`, 'old\nkeep')
   await FileSystem.writeFile(`${tmpDir}/after-inline-deleted-row.txt`, 'keep')
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before-inline-deleted-row.txt`, `${tmpDir}/after-inline-deleted-row.txt`)

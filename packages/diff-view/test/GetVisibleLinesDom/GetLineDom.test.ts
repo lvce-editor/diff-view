@@ -7,7 +7,7 @@ import { VisibleLineType } from '../../src/parts/VisibleLine/VisibleLine.ts'
 test('getLineDom renders an empty visible line as a blank row', (): void => {
   const result = getLineDom({ lineNumber: 1, tokens: [], type: VisibleLineType.Normal })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.EditorRow,
@@ -27,7 +27,7 @@ test('getLineDom renders token spans inside a row', (): void => {
     type: VisibleLineType.Added,
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.EditorRowInsertion,
@@ -51,7 +51,7 @@ test('getLineDom renders token spans inside a row', (): void => {
 test('getLineDom renders missing side lines with a placeholder class', (): void => {
   const result = getLineDom({ lineNumber: -1, tokens: [], type: VisibleLineType.Normal })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: `${ClassNames.EditorRow} ${ClassNames.DiffEditorLineMissing}`,

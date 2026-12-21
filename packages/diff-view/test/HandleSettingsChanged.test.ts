@@ -63,6 +63,6 @@ test('handleSettingsChanged leaves the state unchanged when settings match the c
 
   const result = await handleSettingsChanged(state)
 
-  expect(textMeasurementWorkerRpc.invocations).toEqual([])
+  expect(textMeasurementWorkerRpc.invocations).toStrictEqual([])
   expect(result).toMatchObject({ charWidth: 9, fontFamily: 'monospace', fontSize: 12, itemHeight: 20, letterSpacing: 0 })
 })

@@ -14,7 +14,7 @@ test('getSideBySideRevertRows maps display rows to hunks, sharing a row for a re
 
   const rows = getSideBySideRevertRows(inlineChanges, getHunks(inlineChanges))
 
-  expect(rows).toEqual([undefined, 0, undefined, 1])
+  expect([...rows]).toStrictEqual([undefined, 0, undefined, 1])
 })
 
 test('getSideBySideRevertRows reuses the rows while the diff is unchanged', (): void => {
@@ -26,7 +26,7 @@ test('getSideBySideRevertRows reuses the rows while the diff is unchanged', (): 
   const rows = getSideBySideRevertRows(changes, hunks)
   expect(getSideBySideRevertRows(changes, hunks)).toBe(rows)
   expect(getSideBySideRevertRows(changes, hunks, true)).not.toBe(rows)
-  expect(rows).toEqual([undefined, 0])
+  expect([...rows]).toStrictEqual([undefined, 0])
 })
 
 test('getSideBySideRevertRows puts a multi-row hunk on its first row only', (): void => {
@@ -37,5 +37,5 @@ test('getSideBySideRevertRows puts a multi-row hunk on its first row only', (): 
     { leftIndex: 1, rightIndex: 3, type: InlineDiffChangeType.None },
   ]
 
-  expect(getSideBySideRevertRows(inlineChanges, getHunks(inlineChanges))).toEqual([undefined, 0])
+  expect([...getSideBySideRevertRows(inlineChanges, getHunks(inlineChanges))]).toStrictEqual([undefined, 0])
 })

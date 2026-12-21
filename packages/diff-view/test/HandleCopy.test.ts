@@ -27,7 +27,7 @@ test('handleCopy writes the selection of the modified side, keeping empty lines'
   const result = await handleCopy(state)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', 'import a\n\nexport c\n']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', 'import a\n\nexport c\n']])
 })
 
 test('handleCopy joins the lines with the line ending of the copied file', async (): Promise<void> => {
@@ -43,7 +43,7 @@ test('handleCopy joins the lines with the line ending of the copied file', async
 
   await handleCopy(state)
 
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', 'import a\r\n\r\nexport b']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', 'import a\r\n\r\nexport b']])
 })
 
 test('handleCopy copies a partial range across lines', async (): Promise<void> => {
@@ -59,7 +59,7 @@ test('handleCopy copies a partial range across lines', async (): Promise<void> =
 
   await handleCopy(state)
 
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', 'a\n\nexp']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', 'a\n\nexp']])
 })
 
 test('handleCopy copies the modified side in inline mode, without deleted lines', async (): Promise<void> => {
@@ -80,7 +80,7 @@ test('handleCopy copies the modified side in inline mode, without deleted lines'
 
   await handleCopy(state)
 
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', 'same\nafter\n\nshared']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', 'same\nafter\n\nshared']])
 })
 
 test('handleCopy writes nothing without a selection', async (): Promise<void> => {
@@ -93,5 +93,5 @@ test('handleCopy writes nothing without a selection', async (): Promise<void> =>
   const result = await handleCopy(state)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })

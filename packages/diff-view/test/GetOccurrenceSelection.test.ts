@@ -14,8 +14,8 @@ test('getOccurrenceSelection uses only the focused side', (): void => {
     selectionAnchorLeft: { cursorColumnIndex: 0, cursorRowIndex: 0 },
     selectionAnchorRight: { cursorColumnIndex: 4, cursorRowIndex: 0 },
   }
-  expect(getOccurrenceSelection(state)).toEqual({ end: 7, line: 0, side: 'right', start: 4, word: 'bar' })
-  expect(getOccurrenceSelection({ ...state, focus: DiffEditorWhenExpression.FocusDiffEditorOriginal })).toEqual({
+  expect(getOccurrenceSelection(state)).toStrictEqual({ end: 7, line: 0, side: 'right', start: 4, word: 'bar' })
+  expect(getOccurrenceSelection({ ...state, focus: DiffEditorWhenExpression.FocusDiffEditorOriginal })).toStrictEqual({
     end: 3,
     line: 0,
     side: 'left',

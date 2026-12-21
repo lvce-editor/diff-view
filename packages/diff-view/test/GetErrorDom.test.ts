@@ -6,7 +6,7 @@ import { getErrorDom } from '../src/parts/GetErrorDom/GetErrorDom.ts'
 test('getErrorDom renders an error message without a stack trace', (): void => {
   const result = getErrorDom(ClassNames.DiffEditorContentRight, 'permission denied', '', '')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight} ${ClassNames.DiffEditorError}`,
@@ -29,7 +29,7 @@ test('getErrorDom renders an error message and stack trace', (): void => {
     'Error: file not found\n    at read missing file (/tmp/missing-file.js:12:34)',
   )
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentLeft} ${ClassNames.DiffEditorError}`,
@@ -77,7 +77,7 @@ test('getErrorDom applies the allowed link scheme allowlist', (): void => {
     ['https'],
   )
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentLeft} ${ClassNames.DiffEditorError}`,
@@ -124,7 +124,7 @@ test('getErrorDom renders an error message with code frame and stack trace', ():
     'SyntaxError: Unexpected token\n    at parse (/tmp/file.js:1:7)',
   )
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 3,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight} ${ClassNames.DiffEditorError}`,

@@ -11,7 +11,7 @@ test('getVisibleLinesDom renders each visible line into its own row', (): void =
     { lineNumber: 3, tokens: [{ text: 'added-line', type: '' }], type: VisibleLineType.Added },
   ])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.EditorRow,

@@ -36,7 +36,7 @@ test('undo removes the last typed word with its leading space', (): void => {
   const result = undo(typed)
 
   expect(result.contentRight).toBe('export const added =')
-  expect(result.rightEditor).toEqual({ cursorColumnIndex: 20, cursorRowIndex: 0 })
+  expect(result.rightEditor).toStrictEqual({ cursorColumnIndex: 20, cursorRowIndex: 0 })
   expect(result.inputValue).toBe('')
   expect(result.editVersion).toBe(typed.editVersion + 1)
 })
@@ -49,7 +49,7 @@ test('repeated undo removes one word at a time', (): void => {
     const { contentRight } = current
     results.push(contentRight)
   }
-  expect(results).toEqual(['export const added =', 'export const added', 'export const', 'export', '', ''])
+  expect(results).toStrictEqual(['export const added =', 'export const added', 'export const', 'export', '', ''])
 })
 
 test('consecutive spaces start a new undo stop before the next word', (): void => {
@@ -67,7 +67,7 @@ test('undo restores the saved content and clears the modified flag', (): void =>
 
   expect(result.contentRight).toBe('alpha')
   expect(result.modified).toBe(false)
-  expect(result.rightEditor).toEqual({ cursorColumnIndex: 5, cursorRowIndex: 0 })
+  expect(result.rightEditor).toStrictEqual({ cursorColumnIndex: 5, cursorRowIndex: 0 })
 })
 
 test('redo reapplies the undone word and moves the cursor behind it', (): void => {
@@ -77,7 +77,7 @@ test('redo reapplies the undone word and moves the cursor behind it', (): void =
 
   const redone = redo(undone)
   expect(redone.contentRight).toBe('one')
-  expect(redone.rightEditor).toEqual({ cursorColumnIndex: 3, cursorRowIndex: 0 })
+  expect(redone.rightEditor).toStrictEqual({ cursorColumnIndex: 3, cursorRowIndex: 0 })
   expect(redo(redone).contentRight).toBe('one two')
   const redoneTwice = redo(redone)
   expect(redo(redoneTwice)).toBe(redoneTwice)
@@ -107,7 +107,7 @@ test('consecutive Backspace presses are undone together, separately from the typ
 
   expect(deleted.contentRight).toBe('hel')
   expect(undone.contentRight).toBe('hello')
-  expect(undone.rightEditor).toEqual({ cursorColumnIndex: 5, cursorRowIndex: 0 })
+  expect(undone.rightEditor).toStrictEqual({ cursorColumnIndex: 5, cursorRowIndex: 0 })
   expect(undo(undone).contentRight).toBe('')
 })
 
@@ -120,7 +120,7 @@ test('consecutive Delete presses are undone together', (): void => {
 
   expect(deleted.contentRight).toBe('one three')
   expect(undone.contentRight).toBe('one two three')
-  expect(undone.rightEditor).toEqual({ cursorColumnIndex: 3, cursorRowIndex: 0 })
+  expect(undone.rightEditor).toStrictEqual({ cursorColumnIndex: 3, cursorRowIndex: 0 })
 })
 
 test('a line break is its own undo stop', (): void => {
@@ -132,7 +132,7 @@ test('a line break is its own undo stop', (): void => {
   expect(typed.contentRight).toBe('ab\ncd')
   expect(undoneOnce.contentRight).toBe('ab\n')
   expect(undoneTwice.contentRight).toBe('ab')
-  expect(undoneTwice.rightEditor).toEqual({ cursorColumnIndex: 2, cursorRowIndex: 0 })
+  expect(undoneTwice.rightEditor).toStrictEqual({ cursorColumnIndex: 2, cursorRowIndex: 0 })
 })
 
 test('historyUndo and historyRedo input events use the diff view history', (): void => {

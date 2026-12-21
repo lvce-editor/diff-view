@@ -16,7 +16,7 @@ test('applyRender runs renderers in diff order', (): void => {
 
   const result = applyRender(oldState, newState, [DiffType.RenderFocusContext, DiffType.RenderValue])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     [ViewletCommand.SetFocusContext, 2, 3],
     [ViewletCommand.SetValueByName, 2, InputName.DiffEditorInput, 'commit message'],
   ])

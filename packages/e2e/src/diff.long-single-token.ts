@@ -8,7 +8,6 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   const afterToken = `prefix-${'b'.repeat(5000)}-suffix`
   await FileSystem.writeFile(`${tmpDir}/before.txt`, beforeToken)
   await FileSystem.writeFile(`${tmpDir}/after.txt`, afterToken)
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)

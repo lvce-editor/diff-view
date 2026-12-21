@@ -46,7 +46,7 @@ test('getMenuEntriesForUid returns the More Actions entries for the More Actions
 
   const result = getMenuEntriesForUid(uid, { menuId: MenuEntryId.MoreActions })
 
-  expect(result.map((entry) => entry.id)).toEqual([
+  expect(result.map((entry) => entry.id)).toStrictEqual([
     'toggleInlineView',
     'showWhitespaceDifferences',
     'collapseUnchangedRegions',

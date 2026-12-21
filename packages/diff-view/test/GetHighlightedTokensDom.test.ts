@@ -14,7 +14,7 @@ test('getHighlightedTokensDom renders tokens unchanged without ranges', (): void
       { text: 'const', type: 'Token Keyword' },
       { text: ' x', type: '' },
     ]),
-  ).toEqual({
+  ).toStrictEqual({
     childCount: 2,
     dom: [span('Token Keyword'), text('const'), text(' x')],
   })
@@ -29,7 +29,7 @@ test('getHighlightedTokensDom wraps plain text matches', (): void => {
         { className: 'DiffSearchMatch', end: 19, start: 14 },
       ],
     ),
-  ).toEqual({
+  ).toStrictEqual({
     childCount: 4,
     dom: [text('one '), span('DiffSearchMatch DiffSearchMatchCurrent'), text('alpha'), text(' two '), span('DiffSearchMatch'), text('alpha')],
   })
@@ -44,7 +44,7 @@ test('getHighlightedTokensDom wraps a match that spans several tokens in one ele
       ],
       [{ className: 'DiffSearchMatch', end: 8, start: 3 }],
     ),
-  ).toEqual({
+  ).toStrictEqual({
     childCount: 3,
     dom: [span('Token Keyword'), text('con'), span('DiffSearchMatch', 2), span('Token Keyword'), text('st'), text(' al'), text('pha')],
   })
@@ -59,7 +59,7 @@ test('getHighlightedTokensDom keeps adjacent matches separate', (): void => {
         { className: 'DiffSearchMatch', end: 4, start: 2 },
       ],
     ),
-  ).toEqual({
+  ).toStrictEqual({
     childCount: 2,
     dom: [span('DiffSearchMatch'), text('aa'), span('DiffSearchMatch'), text('aa')],
   })

@@ -3,7 +3,7 @@ import { commandMap } from '../src/parts/CommandMap/CommandMap.ts'
 import { getQuickPickMenuEntries } from '../src/parts/GetQuickPickMenuEntries/GetQuickPickMenuEntries.ts'
 
 test('getQuickPickMenuEntries lists the diff commands for the command palette', (): void => {
-  expect(getQuickPickMenuEntries()).toEqual([
+  expect(getQuickPickMenuEntries()).toStrictEqual([
     { id: 'DiffView.toggleDiffMode', label: 'Compare: Toggle Inline View' },
     { id: 'DiffView.toggleCollapseUnchangedRegions', label: 'Diff Editor: Toggle Collapse Unchanged Regions' },
     { id: 'DiffView.jumpToNextChange', label: 'Diff Editor: Go to Next Change' },

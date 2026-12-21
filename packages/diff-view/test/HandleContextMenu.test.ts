@@ -12,7 +12,7 @@ test('handleContextMenu shows context menu and does not change state', async ():
 
   const result = await handleContextMenu(state, 2, 300, 20)
 
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', 1, 321_678, 300, 20, { menuId: 321_678, side: 'right' }]])
+  expect(mockRpc.invocations).toStrictEqual([['ContextMenu.show2', 1, 321_678, 300, 20, { menuId: 321_678, side: 'right' }]])
   expect(result).toBe(state)
 })
 
@@ -25,7 +25,7 @@ test('handleContextMenu on the left pane passes the left side', async (): Promis
 
   await handleContextMenu(state, 2, 10, 20)
 
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', 1, 321_678, 10, 20, { menuId: 321_678, side: 'left' }]])
+  expect(mockRpc.invocations).toStrictEqual([['ContextMenu.show2', 1, 321_678, 10, 20, { menuId: 321_678, side: 'left' }]])
 })
 
 test('handleContextMenu on the top pane of the vertical layout passes the left side', async (): Promise<void> => {
@@ -37,7 +37,7 @@ test('handleContextMenu on the top pane of the vertical layout passes the left s
 
   await handleContextMenu(state, 2, 500, 20)
 
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', 1, 321_678, 500, 20, { menuId: 321_678, side: 'left' }]])
+  expect(mockRpc.invocations).toStrictEqual([['ContextMenu.show2', 1, 321_678, 500, 20, { menuId: 321_678, side: 'left' }]])
 })
 
 test('handleContextMenu in inline mode passes the right side', async (): Promise<void> => {
@@ -49,5 +49,5 @@ test('handleContextMenu in inline mode passes the right side', async (): Promise
 
   await handleContextMenu(state, 2, 10, 20)
 
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', 1, 321_678, 10, 20, { menuId: 321_678, side: 'right' }]])
+  expect(mockRpc.invocations).toStrictEqual([['ContextMenu.show2', 1, 321_678, 10, 20, { menuId: 321_678, side: 'right' }]])
 })

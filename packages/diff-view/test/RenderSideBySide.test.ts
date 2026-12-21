@@ -13,7 +13,7 @@ test.each([
   })
 
   expect(await getRenderSideBySide()).toBe(expected)
-  expect(mockRpc.invocations).toEqual([['Preferences.get', 'diffEditor.renderSideBySide']])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.get', 'diffEditor.renderSideBySide']])
 })
 
 test.each([
@@ -26,5 +26,5 @@ test.each([
 
   await saveRenderSideBySide(diffMode)
 
-  expect(mockRpc.invocations).toEqual([['Preferences.update', { 'diffEditor.renderSideBySide': expected }]])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.update', { 'diffEditor.renderSideBySide': expected }]])
 })

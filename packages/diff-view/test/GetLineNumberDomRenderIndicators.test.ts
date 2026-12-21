@@ -5,9 +5,9 @@ import { VisibleLineType } from '../src/parts/VisibleLine/VisibleLine.ts'
 
 test('getLineNumberDom omits the +/- indicator when renderIndicators is false', (): void => {
   expect(getLineNumberDom(3, VisibleLineType.Added)).toHaveLength(4)
-  expect(getLineNumberDom(3, VisibleLineType.Added, false)).toEqual([expect.objectContaining({ childCount: 1 }), text('3')])
+  expect(getLineNumberDom(3, VisibleLineType.Added, false)).toStrictEqual([expect.objectContaining({ childCount: 1 }), text('3')])
 })
 
 test('getLineNumberDom keeps the indicator by default', (): void => {
-  expect(getLineNumberDom(3, VisibleLineType.Removed)).toEqual(getLineNumberDom(3, VisibleLineType.Removed, true))
+  expect(getLineNumberDom(3, VisibleLineType.Removed)).toStrictEqual(getLineNumberDom(3, VisibleLineType.Removed, true))
 })

@@ -6,7 +6,7 @@ import { getImageRightDom } from '../src/parts/GetImageRightDom/GetImageRightDom
 
 test('getImageRightDom renders an image element', (): void => {
   const result = getImageRightDom('/tmp/image.png', 'blob:image-data')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight}`,

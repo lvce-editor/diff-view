@@ -55,11 +55,11 @@ test('updateEditDecorations re-diffs both sides but re-tokenizes only the modifi
 
   const result = store.getState()
   expect(applied).toBe(true)
-  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['alpha'], ['alpha!'], { ignoreTrimWhitespace: false }]])
-  expect(syntaxRpc.invocations.filter(([method]) => method === 'Tokenizer.tokenizeCodeBlock').map(([, content]) => content)).toEqual(['alpha!'])
+  expect(diffWorkerRpc.invocations).toStrictEqual([['Diff.diffInline', ['alpha'], ['alpha!'], { ignoreTrimWhitespace: false }]])
+  expect(syntaxRpc.invocations.filter(([method]) => method === 'Tokenizer.tokenizeCodeBlock').map(([, content]) => content)).toStrictEqual(['alpha!'])
   expect(result.inlineChanges).toBe(changes)
-  expect(result.tokenizedLinesLeft).toEqual([['alpha', 'Token Text']])
-  expect(result.tokenizedLinesRight).toEqual([['alpha!', 'Token Text']])
+  expect(result.tokenizedLinesLeft).toStrictEqual([['alpha', 'Token Text']])
+  expect(result.tokenizedLinesRight).toStrictEqual([['alpha!', 'Token Text']])
 })
 
 test('updateEditDecorations drops the result when a newer edit happened meanwhile', async (): Promise<void> => {
@@ -89,14 +89,14 @@ test('scheduleEditDecorations re-diffs once after typing pauses and then request
   // Another key restarts the delay.
   scheduleEditDecorations(store.context)
   await jest.advanceTimersByTimeAsync(EditDecorationDelay - 1)
-  expect(diffWorkerRpc.invocations).toEqual([])
+  expect(diffWorkerRpc.invocations).toStrictEqual([])
 
   await jest.advanceTimersByTimeAsync(1)
   await jest.runAllTimersAsync()
 
   expect(diffWorkerRpc.invocations).toHaveLength(1)
   expect(store.getState().inlineChanges).toBe(changes)
-  expect(rendererWorkerRpc.invocations).toEqual([['Viewlet.requestRender', 7]])
+  expect(rendererWorkerRpc.invocations).toStrictEqual([['Viewlet.requestRender', 7]])
 })
 
 test('scheduleEditDecorations does not request a render when the diff view did not change', async (): Promise<void> => {
@@ -116,5 +116,5 @@ test('scheduleEditDecorations does not request a render when the diff view did n
   await jest.runAllTimersAsync()
 
   expect(store.getState()).toBe(state)
-  expect(rendererWorkerRpc.invocations).toEqual([])
+  expect(rendererWorkerRpc.invocations).toStrictEqual([])
 })

@@ -4,20 +4,20 @@ import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaul
 test('createDefaultState sets up image render defaults', (): void => {
   const result = createDefaultState()
 
-  expect(result.inlineChanges).toEqual([])
-  expect(result.allowedLinkSchemes).toEqual(['http', 'https', 'file'])
-  expect(result.knownImageExtensions).toEqual(['.png', '.jpg', '.jpeg', '.gif', '.webp', '.avif', '.svg', '.bmp', '.ico'])
+  expect(result.inlineChanges).toStrictEqual([])
+  expect(result.allowedLinkSchemes).toStrictEqual(['http', 'https', 'file'])
+  expect(result.knownImageExtensions).toStrictEqual(['.png', '.jpg', '.jpeg', '.gif', '.webp', '.avif', '.svg', '.bmp', '.ico'])
   expect(result.diffMode).toBe('side-by-side')
   expect(result.gutterWidthVariable).toBe(9)
   expect(result.lineNumbers).toBe(true)
   expect(result.layout).toBe('horizontal')
-  expect(result.leftEditor).toEqual({
+  expect(result.leftEditor).toStrictEqual({
     cursorColumnIndex: 0,
     cursorRowIndex: 0,
   })
   expect(result.renderModeLeft).toBe('text')
   expect(result.renderModeRight).toBe('text')
-  expect(result.rightEditor).toEqual({
+  expect(result.rightEditor).toStrictEqual({
     cursorColumnIndex: 0,
     cursorRowIndex: 0,
   })

@@ -31,7 +31,7 @@ test('getDiffEditorVirtualDom renders left and right lines inside EditorRow wrap
     uriRight: '/tmp/after.txt',
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 5,
       className: `${ClassNames.Viewlet} ${ClassNames.DiffEditor} ${ClassNames.DiffEditorHorizontal}`,
@@ -181,7 +181,7 @@ test('getDiffEditorVirtualDom omits line number gutters when disabled in state',
     uriRight: '/tmp/after.txt',
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 5,
       className: `${ClassNames.Viewlet} ${ClassNames.DiffEditor} ${ClassNames.DiffEditorHorizontal}`,
@@ -316,7 +316,7 @@ test('getDiffEditorVirtualDom renders search when visible', (): void => {
     searchVisible: true,
   })
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 4,
     className: `${ClassNames.Viewlet} ${ClassNames.DiffEditor} ${ClassNames.DiffEditorHorizontal} ${ClassNames.DiffEditorWithSearch}`,
     onContextMenu: DomEventListenerFunctions.HandleContextMenu,
@@ -367,7 +367,7 @@ test('getDiffEditorVirtualDom renders image panes when render mode is image', ()
     uriRight: '/tmp/after.txt',
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 5,
       className: `${ClassNames.Viewlet} ${ClassNames.DiffEditor} ${ClassNames.DiffEditorHorizontal}`,
@@ -464,7 +464,7 @@ test('getDiffEditorVirtualDom only renders existing gutter numbers for an empty 
     uriRight: '/tmp/after.txt',
   })
 
-  expect(result.slice(0, 13)).toEqual([
+  expect(result.slice(0, 13)).toStrictEqual([
     {
       childCount: 5,
       className: `${ClassNames.Viewlet} ${ClassNames.DiffEditor} ${ClassNames.DiffEditorHorizontal}`,
@@ -528,7 +528,7 @@ test('getDiffEditorVirtualDom renders pane errors without crashing', (): void =>
     uriRight: '/tmp/missing.txt',
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 5,
       className: `${ClassNames.Viewlet} ${ClassNames.DiffEditor} ${ClassNames.DiffEditorHorizontal}`,
@@ -627,7 +627,7 @@ test('getDiffEditorVirtualDom renders inline mode as a single combined diff pane
     uriRight: '/tmp/after.txt',
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: `${ClassNames.Viewlet} ${ClassNames.DiffEditor} ${ClassNames.InlineDiffEditor}`,
@@ -869,14 +869,14 @@ test('getDiffEditorVirtualDom renders a horizontal sash for vertical layout', ()
     uriRight: '/tmp/after.txt',
   })
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 4,
     className: `${ClassNames.Viewlet} ${ClassNames.DiffEditor} ${ClassNames.DiffEditorVertical}`,
     onContextMenu: DomEventListenerFunctions.HandleContextMenu,
     onWheel: DomEventListenerFunctions.HandleWheel,
     type: VirtualDomElements.Div,
   })
-  expect(result[12]).toEqual({
+  expect(result[12]).toStrictEqual({
     childCount: 0,
     className: `${ClassNames.Sash} ${ClassNames.SashHorizontal}`,
     name: 'sash',

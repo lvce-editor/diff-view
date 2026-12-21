@@ -10,7 +10,6 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   await FileSystem.writeFile(`${tmpDir}/second-after.txt`, 'shared\nsecond new')
   await FileSystem.writeFile(`${tmpDir}/third-before.txt`, 'shared\nthird old')
   await FileSystem.writeFile(`${tmpDir}/third-after.txt`, 'shared\nthird new')
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   const horizontalEditor = Locator('.DiffEditorHorizontal')

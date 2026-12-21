@@ -12,7 +12,7 @@ test('toggleDiffMode switches from side-by-side to inline and saves diffEditor.r
   const result = await toggleDiffMode(state)
 
   expect(result.diffMode).toBe('inline')
-  expect(mockRpc.invocations).toEqual([['Preferences.update', { 'diffEditor.renderSideBySide': false }]])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.update', { 'diffEditor.renderSideBySide': false }]])
 })
 
 test('toggleDiffMode switches from inline to side-by-side and saves diffEditor.renderSideBySide true', async (): Promise<void> => {
@@ -27,7 +27,7 @@ test('toggleDiffMode switches from inline to side-by-side and saves diffEditor.r
   const result = await toggleDiffMode(state)
 
   expect(result.diffMode).toBe('side-by-side')
-  expect(mockRpc.invocations).toEqual([['Preferences.update', { 'diffEditor.renderSideBySide': true }]])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.update', { 'diffEditor.renderSideBySide': true }]])
 })
 
 test('toggleDiffMode records that the user chose the mode', async (): Promise<void> => {

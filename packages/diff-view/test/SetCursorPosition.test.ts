@@ -7,7 +7,7 @@ test('setCursorPosition updates the right editor cursor position', (): void => {
 
   const result = setCursorPosition(state, 3, 2)
 
-  expect(result.rightEditor).toEqual({
+  expect(result.rightEditor).toStrictEqual({
     cursorColumnIndex: 3,
     cursorRowIndex: 2,
   })

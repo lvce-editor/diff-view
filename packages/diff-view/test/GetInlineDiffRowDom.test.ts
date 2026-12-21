@@ -8,7 +8,7 @@ test('getInlineDiffRowDom renders right-side syntax tokens for context rows', ()
   const row = { lineNumberLeft: 1, lineNumberRight: 1, text: 'name: Test', type: InlineDiffRowType.Context }
   const result = getInlineDiffRowDom(row, ['name', 'Token YamlPropertyName', ': ', 'Token Punctuation', 'Test', 'Token YamlPropertyValueString'])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 3,
       className: ClassNames.EditorRow,
@@ -39,7 +39,7 @@ test('getInlineDiffRowDom renders left-side syntax tokens for deletions without 
   const row = { lineNumberLeft: 1, lineNumberRight: null, text: 'enabled: true', type: InlineDiffRowType.Deletion }
   const result = getInlineDiffRowDom(row, ['enabled', 'Token YamlPropertyName', ': ', 'Token Punctuation', 'true', 'Token LanguageConstant'])
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 3,
     className: ClassNames.EditorRowDeletion,
     type: VirtualDomElements.Div,
@@ -55,7 +55,7 @@ test('getInlineDiffRowDom renders left-side syntax tokens for deletions without 
 test('getInlineDiffRowDom renders plain text without a prefix when tokenization is unavailable', (): void => {
   const row = { lineNumberLeft: null, lineNumberRight: 2, text: 'added', type: InlineDiffRowType.Insertion }
 
-  expect(getInlineDiffRowDom(row)).toEqual([
+  expect(getInlineDiffRowDom(row)).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.EditorRowInsertion,
@@ -68,7 +68,7 @@ test('getInlineDiffRowDom renders plain text without a prefix when tokenization 
 test('getInlineDiffRowDom keeps the row text equal to the source line for context rows', (): void => {
   const row = { lineNumberLeft: 3, lineNumberRight: 3, text: '  indented', type: InlineDiffRowType.Context }
 
-  expect(getInlineDiffRowDom(row)).toEqual([
+  expect(getInlineDiffRowDom(row)).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.EditorRow,
@@ -91,7 +91,7 @@ test('getInlineDiffRowDom highlights search matches', (): void => {
   const row = { lineNumberLeft: 1, lineNumberRight: 1, text: 'one alpha', type: InlineDiffRowType.Context }
   const result = getInlineDiffRowDom(row, undefined, undefined, [{ className: 'DiffSearchMatch', end: 9, start: 4 }])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.EditorRow,
@@ -110,7 +110,7 @@ test('getInlineDiffRowDom highlights search matches', (): void => {
 test('getInlineDiffRowDom highlights removed characters on a paired deletion row', (): void => {
   const row = { lineNumberLeft: 1, lineNumberRight: null, text: 'const value = cat', type: InlineDiffRowType.Deletion }
 
-  expect(getInlineDiffRowDom(row, undefined, undefined, [], 'const value = cut')).toEqual([
+  expect(getInlineDiffRowDom(row, undefined, undefined, [], 'const value = cut')).toStrictEqual([
     {
       childCount: 3,
       className: ClassNames.EditorRowDeletion,
@@ -131,7 +131,7 @@ test('getInlineDiffRowDom highlights inserted characters on a paired insertion r
   const row = { lineNumberLeft: null, lineNumberRight: 1, text: 'let pet = dog', type: InlineDiffRowType.Insertion }
   const result = getInlineDiffRowDom(row, ['let pet = ', '', 'dog', 'Token Variable'], undefined, [], 'let pet = cat')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.EditorRowInsertion,
@@ -150,7 +150,7 @@ test('getInlineDiffRowDom highlights inserted characters on a paired insertion r
 test('getInlineDiffRowDom does not highlight context rows even with a paired text', (): void => {
   const row = { lineNumberLeft: 1, lineNumberRight: 1, text: 'same', type: InlineDiffRowType.Context }
 
-  expect(getInlineDiffRowDom(row, undefined, undefined, [], 'other')).toEqual([
+  expect(getInlineDiffRowDom(row, undefined, undefined, [], 'other')).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.EditorRow,

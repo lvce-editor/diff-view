@@ -24,7 +24,7 @@ test('shiftInlineChanges keeps an empty diff', (): void => {
 
 test('shiftInlineChanges inserts added lines and moves the following lines down', (): void => {
   // Enter in the middle of line 2 splits it into lines 2 and 3.
-  expect(shiftInlineChanges(changes, { newCount: 2, oldCount: 1, start: 2 })).toEqual([
+  expect(shiftInlineChanges(changes, { newCount: 2, oldCount: 1, start: 2 })).toStrictEqual([
     { leftIndex: 0, rightIndex: 0, type: None },
     { leftIndex: 1, rightIndex: 1, type: Deletion },
     { leftIndex: 1, rightIndex: 1, type: Insertion },
@@ -35,7 +35,7 @@ test('shiftInlineChanges inserts added lines and moves the following lines down'
 })
 
 test('shiftInlineChanges appends lines added at the end', (): void => {
-  expect(shiftInlineChanges(changes, { newCount: 2, oldCount: 1, start: 3 }).slice(-2)).toEqual([
+  expect(shiftInlineChanges(changes, { newCount: 2, oldCount: 1, start: 3 }).slice(-2)).toStrictEqual([
     { leftIndex: 3, rightIndex: 3, type: None },
     { leftIndex: -1, rightIndex: 4, type: Insertion },
   ])
@@ -43,7 +43,7 @@ test('shiftInlineChanges appends lines added at the end', (): void => {
 
 test('shiftInlineChanges keeps the original side of removed lines', (): void => {
   // Backspace at the start of line 3 joins it with line 2.
-  expect(shiftInlineChanges(changes, { newCount: 1, oldCount: 2, start: 2 })).toEqual([
+  expect(shiftInlineChanges(changes, { newCount: 1, oldCount: 2, start: 2 })).toStrictEqual([
     { leftIndex: 0, rightIndex: 0, type: None },
     { leftIndex: 1, rightIndex: 1, type: Deletion },
     { leftIndex: 1, rightIndex: 1, type: Insertion },
@@ -53,7 +53,7 @@ test('shiftInlineChanges keeps the original side of removed lines', (): void => 
 })
 
 test('shiftInlineChanges drops inserted lines that were removed', (): void => {
-  expect(shiftInlineChanges(changes, { newCount: 0, oldCount: 1, start: 1 })).toEqual([
+  expect(shiftInlineChanges(changes, { newCount: 0, oldCount: 1, start: 1 })).toStrictEqual([
     { leftIndex: 0, rightIndex: 0, type: None },
     { leftIndex: 1, rightIndex: -1, type: Deletion },
     { leftIndex: 2, rightIndex: 1, type: None },

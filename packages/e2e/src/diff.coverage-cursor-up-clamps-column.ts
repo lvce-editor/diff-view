@@ -17,7 +17,6 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'a\ngamma')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'a\ngamma')
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   // Cursor positions follow the measured character width. Fira Code at 15px is 9px wide, plus the default letter spacing

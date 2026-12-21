@@ -9,7 +9,6 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before-read-only-message.txt`, 'same\nbefore\nshared')
   await FileSystem.writeFile(`${tmpDir}/after-read-only-message.txt`, 'same\nafter\nshared')
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before-read-only-message.txt`, `${tmpDir}/after-read-only-message.txt`)

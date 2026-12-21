@@ -17,7 +17,6 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   await FileSystem.writeFile(`${tmpDir}/after.txt`, getContent('new value'))
   await FileSystem.writeFile(`${tmpDir}/before-inline.txt`, getContent('old inline value'))
   await FileSystem.writeFile(`${tmpDir}/after-inline.txt`, getContent('new inline value'))
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   // Side by side: scroll from the first change down to line 151, close and reopen.

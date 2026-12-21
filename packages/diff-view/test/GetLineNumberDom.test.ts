@@ -7,7 +7,7 @@ import { VisibleLineType } from '../src/parts/VisibleLine/VisibleLine.ts'
 test('getLineNumberDom renders a single line number', (): void => {
   const result = getLineNumberDom(7)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.DiffEditorLineNumber,
@@ -20,7 +20,7 @@ test('getLineNumberDom renders a single line number', (): void => {
 test('getLineNumberDom renders an empty gutter cell for missing line numbers', (): void => {
   const result = getLineNumberDom(-1)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.DiffEditorLineNumber,
@@ -31,7 +31,7 @@ test('getLineNumberDom renders an empty gutter cell for missing line numbers', (
 })
 
 test('getLineNumberDom renders deletion and insertion line number states', (): void => {
-  expect(getLineNumberDom(8, VisibleLineType.Removed)).toEqual([
+  expect(getLineNumberDom(8, VisibleLineType.Removed)).toStrictEqual([
     {
       childCount: 2,
       className: `${ClassNames.DiffEditorLineNumber} ${ClassNames.DiffEditorLineNumberDeletion}`,
@@ -46,7 +46,7 @@ test('getLineNumberDom renders deletion and insertion line number states', (): v
     text('−'),
   ])
 
-  expect(getLineNumberDom(9, VisibleLineType.Added)).toEqual([
+  expect(getLineNumberDom(9, VisibleLineType.Added)).toStrictEqual([
     {
       childCount: 2,
       className: `${ClassNames.DiffEditorLineNumber} ${ClassNames.DiffEditorLineNumberInsertion}`,
@@ -63,7 +63,7 @@ test('getLineNumberDom renders deletion and insertion line number states', (): v
 })
 
 test('getLineNumberDom renders no indicator for normal rows', (): void => {
-  expect(getLineNumberDom(10, VisibleLineType.Normal)).toEqual([
+  expect(getLineNumberDom(10, VisibleLineType.Normal)).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.DiffEditorLineNumber,
@@ -74,7 +74,7 @@ test('getLineNumberDom renders no indicator for normal rows', (): void => {
 })
 
 test('getLineNumberDom renders no indicator for filler rows even when typed as changed', (): void => {
-  expect(getLineNumberDom(-1, VisibleLineType.Removed)).toEqual([
+  expect(getLineNumberDom(-1, VisibleLineType.Removed)).toStrictEqual([
     {
       childCount: 1,
       className: `${ClassNames.DiffEditorLineNumber} ${ClassNames.DiffEditorLineNumberDeletion}`,

@@ -24,8 +24,8 @@ test('loadFileContents loads both files in order', async (): Promise<void> => {
 
   const result = await loadFileContents('data://before-content', '/tmp/after.txt')
 
-  expect(fileSystemWorkerInvocations).toEqual([['FileSystem.readFile', 'file:///tmp/after.txt']])
-  expect(result).toEqual({
+  expect(fileSystemWorkerInvocations).toStrictEqual([['FileSystem.readFile', 'file:///tmp/after.txt']])
+  expect(result).toStrictEqual({
     contentLeft: 'before-content',
     contentRight: 'after-content',
     errorLeftCodeFrame: '',
@@ -61,7 +61,7 @@ test('loadFileContents captures per-side read errors', async (): Promise<void> =
 
   const result = await loadFileContents('data://before-content', '/tmp/after.txt')
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     contentLeft: 'before-content',
     contentRight: '',
     errorLeftCodeFrame: '',

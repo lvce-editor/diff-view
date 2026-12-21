@@ -12,7 +12,7 @@ test('getSearchRowRanges groups visible matches of one side by relative row and 
   const result = getSearchRowRanges(matches, 3, 'left', 1, 5)
   expect(result).toHaveLength(2)
   expect(result[0]).toBeUndefined()
-  expect(result[1]).toEqual([
+  expect(result[1]).toStrictEqual([
     { className: 'DiffSearchMatch', end: 5, start: 0 },
     { className: 'DiffSearchMatch DiffSearchMatchCurrent', end: 12, start: 7 },
   ])

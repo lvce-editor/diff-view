@@ -3,7 +3,7 @@ import { getHighlightRowRanges } from '../src/parts/GetHighlightRowRanges/GetHig
 
 test('getHighlightRowRanges returns only the search ranges without occurrences', (): void => {
   const searchMatches = [{ end: 3, row: 0, side: 'left' as const, start: 0 }]
-  expect(getHighlightRowRanges(searchMatches, 0, [], 'left', 0, 2)).toEqual([
+  expect(getHighlightRowRanges(searchMatches, 0, [], 'left', 0, 2)).toStrictEqual([
     [{ className: 'DiffSearchMatch DiffSearchMatchCurrent', end: 3, start: 0 }],
   ])
 })
@@ -16,7 +16,7 @@ test('getHighlightRowRanges draws occurrences under search matches, dropping ove
     { end: 2, row: 1, side: 'right' as const, start: 0 },
   ]
   const result = getHighlightRowRanges(searchMatches, 0, occurrenceMatches, 'left', 0, 2)
-  expect(result[0]).toEqual([
+  expect(result[0]).toStrictEqual([
     { className: 'DiffSearchMatch DiffSearchMatchCurrent', end: 3, start: 0 },
     { className: 'DiffSelectionHighlight', end: 7, start: 4 },
   ])
@@ -30,7 +30,7 @@ test('getHighlightRowRanges keeps occurrence ranges sorted by start within a row
     { end: 3, row: 0, side: 'right' as const, start: 0 },
   ]
   const result = getHighlightRowRanges([], -1, occurrenceMatches, 'right', 0, 1)
-  expect(result[0]).toEqual([
+  expect(result[0]).toStrictEqual([
     { className: 'DiffSelectionHighlight', end: 3, start: 0 },
     { className: 'DiffSelectionHighlight', end: 9, start: 6 },
   ])

@@ -6,7 +6,7 @@ import * as DomEventListenerFunctions from '../src/parts/DomEventListenerFunctio
 import { getDiffNoticeDom } from '../src/parts/GetDiffNoticeDom/GetDiffNoticeDom.ts'
 
 test('getDiffNoticeDom renders a binary notice with an Open File button and no Compute Anyway button', (): void => {
-  expect(getDiffNoticeDom('binary', 50, 5000)).toEqual([
+  expect(getDiffNoticeDom('binary', 50, 5000)).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.DiffComputationNotice,

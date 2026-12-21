@@ -12,7 +12,7 @@ test('renderFocus focuses the hidden diff editor input when the editor receives 
     id: 7,
   }
 
-  expect(renderFocus(oldState, newState)).toEqual([ViewletCommand.FocusSelector, 7, '.DiffEditorInput'])
+  expect(renderFocus(oldState, newState)).toStrictEqual([ViewletCommand.FocusSelector, 7, '.DiffEditorInput'])
 })
 
 test('renderFocus focuses the search input when the search input receives focus', (): void => {
@@ -23,7 +23,7 @@ test('renderFocus focuses the search input when the search input receives focus'
     id: 7,
   }
 
-  expect(renderFocus(oldState, newState)).toEqual([ViewletCommand.FocusSelector, 7, '.DiffSearchInput'])
+  expect(renderFocus(oldState, newState)).toStrictEqual([ViewletCommand.FocusSelector, 7, '.DiffSearchInput'])
 })
 
 test('renderFocus focuses the go to line input when it receives focus', (): void => {
@@ -34,7 +34,7 @@ test('renderFocus focuses the go to line input when it receives focus', (): void
     id: 7,
   }
 
-  expect(renderFocus(oldState, newState)).toEqual([ViewletCommand.FocusSelector, 7, '.DiffGoToLineInput'])
+  expect(renderFocus(oldState, newState)).toStrictEqual([ViewletCommand.FocusSelector, 7, '.DiffGoToLineInput'])
 })
 
 test('renderFocus focuses the focused row of the accessible diff viewer', (): void => {
@@ -45,7 +45,7 @@ test('renderFocus focuses the focused row of the accessible diff viewer', (): vo
     id: 7,
   }
 
-  expect(renderFocus(oldState, newState)).toEqual([ViewletCommand.FocusSelector, 7, '.DiffAccessibleViewerRowFocused'])
+  expect(renderFocus(oldState, newState)).toStrictEqual([ViewletCommand.FocusSelector, 7, '.DiffAccessibleViewerRowFocused'])
 })
 
 test('renderFocus returns no command for non-editor focus', (): void => {
@@ -55,7 +55,7 @@ test('renderFocus returns no command for non-editor focus', (): void => {
     focus: WhenExpression.Empty,
   }
 
-  expect(renderFocus(oldState, newState)).toEqual([])
+  expect(renderFocus(oldState, newState)).toStrictEqual([])
 })
 
 test('renderFocus focuses the hidden text area of the original side when the original side receives focus', (): void => {
@@ -66,5 +66,5 @@ test('renderFocus focuses the hidden text area of the original side when the ori
     id: 7,
   }
 
-  expect(renderFocus(oldState, newState)).toEqual([ViewletCommand.FocusSelector, 7, '.DiffEditorOriginalInput'])
+  expect(renderFocus(oldState, newState)).toStrictEqual([ViewletCommand.FocusSelector, 7, '.DiffEditorOriginalInput'])
 })

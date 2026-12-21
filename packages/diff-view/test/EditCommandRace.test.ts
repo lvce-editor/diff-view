@@ -85,10 +85,10 @@ test('concurrent typing keeps every character when re-diffs finish out of order'
   expect(mockRpc.invocations).toHaveLength(text.length)
   expect(result.contentRight).toBe(text)
   expect(result.inputValue).toBe(text)
-  expect(result.rightEditor).toEqual({ cursorColumnIndex: text.length, cursorRowIndex: 0 })
+  expect(result.rightEditor).toStrictEqual({ cursorColumnIndex: text.length, cursorRowIndex: 0 })
   expect(result.editVersion).toBe(text.length)
   expect(result.inlineChanges).toBe(results.at(-1))
-  expect(getRowTexts(result)).toEqual([text])
+  expect(getRowTexts(result)).toStrictEqual([text])
 })
 
 test('Enter followed by quick typing keeps the first character on the new line', async (): Promise<void> => {
@@ -105,9 +105,9 @@ test('Enter followed by quick typing keeps the first character on the new line',
 
   const result = store.getState()
   expect(mockRpc.invocations).toHaveLength(4)
-  expect(delayedDiff.afterLines.at(-1)).toEqual(['alpha', 'abc', 'beta'])
+  expect(delayedDiff.afterLines.at(-1)).toStrictEqual(['alpha', 'abc', 'beta'])
   expect(result.contentRight).toBe('alpha\nabc\nbeta')
-  expect(result.rightEditor).toEqual({ cursorColumnIndex: 3, cursorRowIndex: 1 })
+  expect(result.rightEditor).toStrictEqual({ cursorColumnIndex: 3, cursorRowIndex: 1 })
   expect(result.totalLineCountRight).toBe(3)
   expect(result.inlineChanges).toBe(results.at(-1))
 })
@@ -122,7 +122,7 @@ test('quick Backspace presses remove exactly one character each', async (): Prom
   const result = store.getState()
   expect(mockRpc.invocations).toHaveLength(10)
   expect(result.contentRight).toBe('alpha  delta')
-  expect(result.rightEditor).toEqual({ cursorColumnIndex: 6, cursorRowIndex: 0 })
+  expect(result.rightEditor).toStrictEqual({ cursorColumnIndex: 6, cursorRowIndex: 0 })
   expect(result.inlineChanges).toBe(results.at(-1))
 })
 
@@ -135,7 +135,7 @@ test('Backspace at the start of a line joins it with the previous line', async (
 
   expect(mockRpc.invocations).toHaveLength(1)
   expect(store.getState().contentRight).toBe('alphaBeta')
-  expect(store.getState().rightEditor).toEqual({ cursorColumnIndex: 5, cursorRowIndex: 0 })
+  expect(store.getState().rightEditor).toStrictEqual({ cursorColumnIndex: 5, cursorRowIndex: 0 })
 })
 
 test('state changes made by other commands during a re-diff are kept', async (): Promise<void> => {

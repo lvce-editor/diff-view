@@ -55,13 +55,13 @@ const createState = (overrides: Partial<DiffViewState> = {}): DiffViewState => {
 }
 
 test('parseGoToLinePosition parses a line number', (): void => {
-  expect(parseGoToLinePosition('250')).toEqual({ columnIndex: undefined, rowIndex: 249 })
+  expect(parseGoToLinePosition('250')).toStrictEqual({ columnIndex: undefined, rowIndex: 249 })
 })
 
 test('parseGoToLinePosition parses a line and a column', (): void => {
-  expect(parseGoToLinePosition('250:5')).toEqual({ columnIndex: 4, rowIndex: 249 })
-  expect(parseGoToLinePosition('250,5')).toEqual({ columnIndex: 4, rowIndex: 249 })
-  expect(parseGoToLinePosition(' :250 ')).toEqual({ columnIndex: undefined, rowIndex: 249 })
+  expect(parseGoToLinePosition('250:5')).toStrictEqual({ columnIndex: 4, rowIndex: 249 })
+  expect(parseGoToLinePosition('250,5')).toStrictEqual({ columnIndex: 4, rowIndex: 249 })
+  expect(parseGoToLinePosition(' :250 ')).toStrictEqual({ columnIndex: undefined, rowIndex: 249 })
 })
 
 test('parseGoToLinePosition rejects values that are not line numbers', (): void => {
@@ -103,7 +103,7 @@ test('hideGoToLine hides the widget and focuses the editor text', (): void => {
 test('acceptGoToLine moves the cursor to the line and reveals it in the center', (): void => {
   const state = handleGoToLineInput(showGoToLine(createState()), '250')
   const result = acceptGoToLine(state)
-  expect(result.rightEditor).toEqual({ cursorColumnIndex: 0, cursorRowIndex: 249 })
+  expect(result.rightEditor).toStrictEqual({ cursorColumnIndex: 0, cursorRowIndex: 249 })
   expect(result.goToLineVisible).toBe(false)
   expect(result.focus).toBe(DiffEditorWhenExpression.FocusDiffEditorText)
   expect(result.minLineY).toBeLessThanOrEqual(249)
@@ -121,12 +121,12 @@ test('acceptGoToLine starts typing at the new cursor position', (): void => {
 
 test('acceptGoToLine moves the cursor to the column', (): void => {
   const result = acceptGoToLine(openWithValue('250:4'))
-  expect(result.rightEditor).toEqual({ cursorColumnIndex: 3, cursorRowIndex: 249 })
+  expect(result.rightEditor).toStrictEqual({ cursorColumnIndex: 3, cursorRowIndex: 249 })
 })
 
 test('acceptGoToLine clamps a line or column past the end', (): void => {
   const result = acceptGoToLine(openWithValue('9999:99'))
-  expect(result.rightEditor).toEqual({ cursorColumnIndex: 'line 500'.length, cursorRowIndex: 499 })
+  expect(result.rightEditor).toStrictEqual({ cursorColumnIndex: 'line 500'.length, cursorRowIndex: 499 })
 })
 
 test('acceptGoToLine keeps the widget open for an invalid value', (): void => {
@@ -171,7 +171,7 @@ test('getDiffEditorVirtualDom renders the go to line widget as the last child of
   const hidden = getDiffEditorVirtualDom({ ...state, goToLineVisible: false })
   const dom = getDiffEditorVirtualDom(state)
   expect(dom[0].childCount).toBe(hidden[0].childCount + 1)
-  expect(dom.slice(-4)).toEqual([
+  expect(dom.slice(-4)).toStrictEqual([
     expect.objectContaining({ childCount: 2, className: ClassNames.DiffGoToLineWidget }),
     expect.objectContaining({ className: ClassNames.DiffGoToLineInput, type: VirtualDomElements.Input, value: '25' }),
     expect.objectContaining({ childCount: 1, className: ClassNames.DiffGoToLineMessage }),
@@ -183,5 +183,5 @@ test('getDiffEditorVirtualDom renders the go to line widget in inline mode', ():
   const state = showGoToLine(createState({ diffMode: 'inline', maxLineY: 3 }))
   const dom = getDiffEditorVirtualDom(state)
   expect(dom[0].className).toContain(ClassNames.InlineDiffEditor)
-  expect(dom.at(-3)).toEqual(expect.objectContaining({ className: ClassNames.DiffGoToLineInput }))
+  expect(dom.at(-3)).toStrictEqual(expect.objectContaining({ className: ClassNames.DiffGoToLineInput }))
 })

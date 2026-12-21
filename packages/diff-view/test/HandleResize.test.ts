@@ -24,7 +24,7 @@ test('handleResize updates scroll bounds and visible lines for a smaller viewpor
 
   const result = handleResize(state, { height: 40, width: 260 })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
     deltaY: 20,
     finalDeltaY: 20,

@@ -12,7 +12,6 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
     [...shared.slice(0, 40), 'drop 1', 'drop 2', 'drop 3', ...shared.slice(40), 'old tail'].join('\n'),
   )
   await FileSystem.writeFile(`${tmpDir}/after.txt`, [...shared, 'new tail 1', 'new tail 2', 'new tail 3'].join('\n'))
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)

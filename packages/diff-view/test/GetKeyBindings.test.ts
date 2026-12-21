@@ -4,7 +4,7 @@ import * as DiffEditorWhenExpression from '../src/parts/DiffEditorWhenExpression
 import { getKeyBindings } from '../src/parts/GetKeyBindings/GetKeyBindings.ts'
 
 test('getKeyBindings includes diff editor editing and search keybindings', (): void => {
-  expect(getKeyBindings()).toEqual([
+  expect(getKeyBindings()).toStrictEqual([
     {
       command: 'DiffView.insertLineBreak',
       key: KeyCode.Enter,

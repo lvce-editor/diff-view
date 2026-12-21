@@ -9,7 +9,7 @@ test('an empty side is marked as changed instead of being matched with the empty
       throw new Error('not expected')
     },
   })
-  expect(await getInlineDiffChanges([''], ['abc', ''])).toEqual([
+  expect(await getInlineDiffChanges([''], ['abc', ''])).toStrictEqual([
     { leftIndex: 0, rightIndex: 0, type: InlineDiffChangeType.Deletion },
     { leftIndex: 0, rightIndex: 0, type: InlineDiffChangeType.Insertion },
     { leftIndex: -1, rightIndex: 1, type: InlineDiffChangeType.Insertion },
@@ -21,14 +21,14 @@ test('other contents are compared by the diff worker without trimming whitespace
   using mockRpc = DiffWorker.registerMockRpc({
     'Diff.diffInline': async () => [{ leftIndex: 0, rightIndex: 0, type: InlineDiffChangeType.None }],
   })
-  expect(await getInlineDiffChanges(['a'], ['a'])).toEqual([{ leftIndex: 0, rightIndex: 0, type: InlineDiffChangeType.None }])
-  expect(mockRpc.invocations).toEqual([['Diff.diffInline', ['a'], ['a'], { ignoreTrimWhitespace: false }]])
+  expect(await getInlineDiffChanges(['a'], ['a'])).toStrictEqual([{ leftIndex: 0, rightIndex: 0, type: InlineDiffChangeType.None }])
+  expect(mockRpc.invocations).toStrictEqual([['Diff.diffInline', ['a'], ['a'], { ignoreTrimWhitespace: false }]])
 })
 
 test('two empty sides are compared by the diff worker', async () => {
   using mockRpc = DiffWorker.registerMockRpc({
     'Diff.diffInline': async () => [{ leftIndex: 0, rightIndex: 0, type: InlineDiffChangeType.None }],
   })
-  expect(await getInlineDiffChanges([''], [''])).toEqual([{ leftIndex: 0, rightIndex: 0, type: InlineDiffChangeType.None }])
+  expect(await getInlineDiffChanges([''], [''])).toStrictEqual([{ leftIndex: 0, rightIndex: 0, type: InlineDiffChangeType.None }])
   expect(mockRpc.invocations).toHaveLength(1)
 })

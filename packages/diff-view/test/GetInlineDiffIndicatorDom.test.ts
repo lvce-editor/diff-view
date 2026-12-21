@@ -9,7 +9,7 @@ const minusSign = '\u{2212}'
 test('getInlineDiffIndicatorDom renders a minus sign for deletions', (): void => {
   const row = { lineNumberLeft: 1, lineNumberRight: null, text: 'removed', type: InlineDiffRowType.Deletion }
 
-  expect(getInlineDiffIndicatorDom(row)).toEqual([
+  expect(getInlineDiffIndicatorDom(row)).toStrictEqual([
     {
       childCount: 1,
       className: `${ClassNames.DiffEditorIndicator} ${ClassNames.DiffEditorIndicatorDeletion}`,
@@ -22,7 +22,7 @@ test('getInlineDiffIndicatorDom renders a minus sign for deletions', (): void =>
 test('getInlineDiffIndicatorDom renders a plus sign for insertions', (): void => {
   const row = { lineNumberLeft: null, lineNumberRight: 1, text: 'added', type: InlineDiffRowType.Insertion }
 
-  expect(getInlineDiffIndicatorDom(row)).toEqual([
+  expect(getInlineDiffIndicatorDom(row)).toStrictEqual([
     {
       childCount: 1,
       className: `${ClassNames.DiffEditorIndicator} ${ClassNames.DiffEditorIndicatorInsertion}`,
@@ -35,7 +35,7 @@ test('getInlineDiffIndicatorDom renders a plus sign for insertions', (): void =>
 test('getInlineDiffIndicatorDom renders an empty indicator for context rows', (): void => {
   const row = { lineNumberLeft: 1, lineNumberRight: 1, text: 'same', type: InlineDiffRowType.Context }
 
-  expect(getInlineDiffIndicatorDom(row)).toEqual([
+  expect(getInlineDiffIndicatorDom(row)).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.DiffEditorIndicator,
@@ -48,7 +48,7 @@ test('getInlineDiffIndicatorDom renders an empty indicator for context rows', ()
 test('getInlineDiffIndicatorDom renders an empty indicator for meta rows', (): void => {
   const row = { lineNumberLeft: null, lineNumberRight: null, text: 'accept', type: InlineDiffRowType.GitButtons }
 
-  expect(getInlineDiffIndicatorDom(row)).toEqual([
+  expect(getInlineDiffIndicatorDom(row)).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.DiffEditorIndicator,

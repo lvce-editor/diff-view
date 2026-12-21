@@ -34,8 +34,8 @@ test('dragging over the original side selects its text, empty lines included', (
   const moved = handleSelectionPointerMove(pressed, leftTextLeft + 3 * 9, 45)
   const released = handleSelectionPointerUp(moved)
 
-  expect(released.selectionAnchorLeft).toEqual({ cursorColumnIndex: 2, cursorRowIndex: 0 })
-  expect(released.leftEditor).toEqual({ cursorColumnIndex: 3, cursorRowIndex: 2 })
+  expect(released.selectionAnchorLeft).toStrictEqual({ cursorColumnIndex: 2, cursorRowIndex: 0 })
+  expect(released.leftEditor).toStrictEqual({ cursorColumnIndex: 3, cursorRowIndex: 2 })
   expect(released.selectionDragSide).toBe('')
   expect(released.focus).toBe(DiffEditorWhenExpression.FocusDiffEditorOriginal)
   expect(getSelectedText(released)).toBe('pha\n\ngam')
@@ -46,7 +46,7 @@ test('dragging over the modified side selects from where the pointer went down',
   const pressed = handleClickRightSide(state, rightTextLeft + 5 * 9, 45)
   const moved = handleSelectionPointerMove(pressed, rightTextLeft, 5)
 
-  expect(moved.selectionAnchorRight).toEqual({ cursorColumnIndex: 5, cursorRowIndex: 2 })
+  expect(moved.selectionAnchorRight).toStrictEqual({ cursorColumnIndex: 5, cursorRowIndex: 2 })
   expect(moved.rightEditor).toMatchObject({ cursorColumnIndex: 0, cursorRowIndex: 0 })
   expect(getSelectedText(moved)).toBe('alpha\n\ngamma')
 })

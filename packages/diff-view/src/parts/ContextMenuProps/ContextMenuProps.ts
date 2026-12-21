@@ -10,4 +10,8 @@ interface ContextMenuPropsDiff extends ContextMenuPropsBase {
   readonly side: ContextMenuSide
 }
 
-export type ContextMenuProps = ContextMenuPropsDiff
+interface ContextMenuPropsMoreActions extends ContextMenuPropsBase {
+  readonly menuId: typeof MenuEntryId.MoreActions
+}
+
+export type ContextMenuProps = ContextMenuPropsDiff | ContextMenuPropsMoreActions

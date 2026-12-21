@@ -19,12 +19,12 @@ test('getDiffEditorActionsDom renders icon buttons with tooltips in a toolbar', 
 
   expect(dom[0]).toEqual({
     ariaLabel: 'Diff editor actions',
-    childCount: 5,
+    childCount: 6,
     className: `${ClassNames.Actions} ${ClassNames.DiffEditorActions}`,
     role: AriaRoles.ToolBar,
     type: VirtualDomElements.Div,
   })
-  expect(dom).toHaveLength(11)
+  expect(dom).toHaveLength(13)
   expect(dom.slice(1, 3)).toEqual([
     {
       ariaLabel: 'Open File',
@@ -48,6 +48,7 @@ test('getDiffEditorActionsDom renders icon buttons with tooltips in a toolbar', 
     ActionName.ToggleCollapseUnchangedRegions,
     ActionName.ToggleWhitespace,
     ActionName.ToggleDiffMode,
+    ActionName.MoreActions,
   ])
   for (const button of buttons) {
     expect(button.title).toBeTruthy()
@@ -88,4 +89,19 @@ test('getDiffEditorActionsDom marks the collapse toggle pressed when unchanged r
 
   expect(on).toMatchObject({ 'aria-pressed': 'true', title: 'Show unchanged regions' })
   expect(on.className).toContain(ClassNames.DiffEditorCollapseUnchangedToggleActive)
+})
+
+test('getDiffEditorActionsDom ends with a More Actions button that opens a menu', () => {
+  const dom = getDiffEditorActionsDom('side-by-side', false)
+  const button = getButton(dom, ClassNames.DiffEditorMoreActions)
+
+  expect(button).toMatchObject({
+    'aria-haspopup': 'menu',
+    ariaLabel: 'More Actions...',
+    name: ActionName.MoreActions,
+    onClick: DomEventListenerFunctions.HandleClickAction,
+    title: 'More Actions...',
+  })
+  expect(dom.at(-2)).toBe(button)
+  expect(dom.at(-1)?.className).toBe(`${ClassNames.MaskIcon} ${ClassNames.DiffEditorIconMoreActions}`)
 })

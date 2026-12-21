@@ -102,3 +102,15 @@ test('handleClickAction ignores unknown actions', async (): Promise<void> => {
 
   expect(result).toBe(state)
 })
+
+test('handleClickAction opens the More Actions menu at the click position and does not change state', async (): Promise<void> => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'ContextMenu.show2'() {},
+  })
+  const state = createDefaultState()
+
+  const result = await handleClickAction(state, ActionName.MoreActions, 640, 24)
+
+  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', 1, 321_679, 640, 24, { menuId: 321_679 }]])
+  expect(result).toBe(state)
+})

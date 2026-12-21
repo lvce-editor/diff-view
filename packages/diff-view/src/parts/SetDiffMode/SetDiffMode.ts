@@ -1,9 +1,19 @@
 import type { DiffMode, DiffViewState } from '../DiffViewState/DiffViewState.ts'
+import * as DiffEditorWhenExpression from '../DiffEditorWhenExpression/DiffEditorWhenExpression.ts'
 import { getScrollBarBackgroundImage } from '../GetScrollBarBackgroundImage/GetScrollBarBackgroundImage.ts'
 import { getScrollState } from '../GetScrollState/GetScrollState.ts'
 import { getTotalLineCount } from '../GetTotalLineCount/GetTotalLineCount.ts'
 import { getVisibleLinesState } from '../GetVisibleLinesState/GetVisibleLinesState.ts'
 import { getScrollLineCount } from '../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
+
+// Inline mode has no original pane, so its focus moves to the modified text.
+const getFocusState = (state: DiffViewState, diffMode: DiffMode): Pick<DiffViewState, 'focus' | 'focusVersion'> => {
+  const { focus, focusVersion } = state
+  if (diffMode === 'inline' && focus === DiffEditorWhenExpression.FocusDiffEditorOriginal) {
+    return { focus: DiffEditorWhenExpression.FocusDiffEditorText, focusVersion: focusVersion + 1 }
+  }
+  return { focus, focusVersion }
+}
 
 export const setDiffMode = (state: DiffViewState, diffMode: DiffMode): DiffViewState => {
   if (state.diffMode === diffMode) {
@@ -12,7 +22,7 @@ export const setDiffMode = (state: DiffViewState, diffMode: DiffMode): DiffViewS
   // A stopped diff only shows its notice, so there are no rows to recompute.
   const { diffNotice } = state
   if (diffNotice) {
-    return { ...state, diffMode }
+    return { ...state, diffMode, ...getFocusState(state, diffMode) }
   }
 
   const totalLineCount = getTotalLineCount(
@@ -40,6 +50,7 @@ export const setDiffMode = (state: DiffViewState, diffMode: DiffMode): DiffViewS
   const scrollBarBackgroundImage = getScrollBarBackgroundImage(state.inlineChanges, totalLineCount, state.hideUnchangedRegions)
   const nextState = {
     ...state,
+    ...getFocusState(state, diffMode),
     diffMode,
     scrollBarBackgroundImage,
     totalLineCount,

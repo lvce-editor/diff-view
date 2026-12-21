@@ -1,5 +1,6 @@
 import { expect, test } from '@jest/globals'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
+import * as DiffEditorWhenExpression from '../src/parts/DiffEditorWhenExpression/DiffEditorWhenExpression.ts'
 import { setDiffMode } from '../src/parts/SetDiffMode/SetDiffMode.ts'
 
 test('setDiffMode switches to inline mode and recomputes scroll state for expanded diff rows', (): void => {
@@ -57,4 +58,18 @@ test('setDiffMode switches back to side-by-side mode', (): void => {
     minLineY: 0,
     totalLineCount: 3,
   })
+})
+
+test('setDiffMode moves the focus of the original side to the modified text in inline mode', (): void => {
+  const state = {
+    ...createDefaultState(),
+    focus: DiffEditorWhenExpression.FocusDiffEditorOriginal,
+    focusVersion: 3,
+  }
+
+  const result = setDiffMode(state, 'inline')
+
+  expect(result.focus).toBe(DiffEditorWhenExpression.FocusDiffEditorText)
+  expect(result.focusVersion).toBe(4)
+  expect(setDiffMode({ ...state, diffMode: 'inline' }, 'side-by-side').focus).toBe(DiffEditorWhenExpression.FocusDiffEditorOriginal)
 })

@@ -7,6 +7,7 @@ import { defaultAllowedLinkSchemes } from '../AllowedLinkSchemes/AllowedLinkSche
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import { getContentDom } from '../GetContentDom/GetContentDom.ts'
+import { getSelectionsDom } from '../GetCursorDom/GetCursorDom.ts'
 
 interface GetContentLeftDomOptions {
   readonly allowedLinkSchemes?: readonly string[]
@@ -23,6 +24,7 @@ interface GetContentLeftDomOptions {
   // Visual line counts of wrapped rows, indexed like visibleLines. Empty without word wrap.
   readonly rowLineCounts?: readonly number[]
   readonly searchRanges?: readonly (readonly HighlightRange[] | undefined)[]
+  readonly selectionRectCount?: number
   readonly tokenizedLines?: readonly TokenizedLine[]
   readonly totalLineCount?: number
   readonly visibleLines?: readonly VisibleLine[]
@@ -42,6 +44,7 @@ export const getContentLeftDom = ({
   renderIndicators = true,
   rowLineCounts = [],
   searchRanges,
+  selectionRectCount = 0,
   tokenizedLines = [],
   totalLineCount,
   visibleLines = [],
@@ -70,12 +73,27 @@ export const getContentLeftDom = ({
     renderIndicators,
     rowLineCounts,
   )
+  if (errorMessage) {
+    return [
+      {
+        ...content,
+        onPointerDown: DomEventListenerFunctions.HandleClickLeftSide,
+        onWheel: DomEventListenerFunctions.HandleHorizontalWheelLeft,
+      },
+      ...rest,
+    ]
+  }
+  const selectionsDom = getSelectionsDom(selectionRectCount)
   return [
     {
       ...content,
-      onClick: DomEventListenerFunctions.HandleClickLeftSide,
+      childCount: content.childCount + (selectionsDom.length > 0 ? 1 : 0),
+      onPointerDown: DomEventListenerFunctions.HandleClickLeftSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelLeft,
+      // Focusable, so the read-only original side can take Ctrl+A and Ctrl+C.
+      tabIndex: -1,
     },
     ...rest,
+    ...selectionsDom,
   ]
 }

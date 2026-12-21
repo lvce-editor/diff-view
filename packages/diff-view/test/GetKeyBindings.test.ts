@@ -250,5 +250,75 @@ test('getKeyBindings includes diff editor editing and search keybindings', (): v
       key: KeyModifier.Alt | KeyCode.KeyZ,
       when: DiffEditorWhenExpression.FocusDiffEditorText,
     },
+    {
+      command: 'DiffView.selectAll',
+      key: KeyModifier.CtrlCmd | KeyCode.KeyA,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.handleCopy',
+      key: KeyModifier.CtrlCmd | KeyCode.KeyC,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.selectAll',
+      key: KeyModifier.CtrlCmd | KeyCode.KeyA,
+      when: DiffEditorWhenExpression.FocusDiffEditorOriginal,
+    },
+    {
+      command: 'DiffView.handleCopy',
+      key: KeyModifier.CtrlCmd | KeyCode.KeyC,
+      when: DiffEditorWhenExpression.FocusDiffEditorOriginal,
+    },
+    {
+      command: 'DiffView.showSearch',
+      key: KeyModifier.CtrlCmd | KeyCode.KeyF,
+      when: DiffEditorWhenExpression.FocusDiffEditorOriginal,
+    },
+    {
+      command: 'DiffView.findNextMatch',
+      key: KeyCode.F3,
+      when: DiffEditorWhenExpression.FocusDiffEditorOriginal,
+    },
+    {
+      command: 'DiffView.findPreviousMatch',
+      key: KeyModifier.Shift | KeyCode.F3,
+      when: DiffEditorWhenExpression.FocusDiffEditorOriginal,
+    },
+    {
+      command: 'DiffView.jumpToNextChange',
+      key: KeyModifier.Alt | KeyCode.F5,
+      when: DiffEditorWhenExpression.FocusDiffEditorOriginal,
+    },
+    {
+      command: 'DiffView.jumpToPreviousChange',
+      key: KeyModifier.Shift | KeyModifier.Alt | KeyCode.F5,
+      when: DiffEditorWhenExpression.FocusDiffEditorOriginal,
+    },
+    {
+      command: 'DiffView.accessibleDiffViewerNext',
+      key: KeyCode.F7,
+      when: DiffEditorWhenExpression.FocusDiffEditorOriginal,
+    },
+    {
+      command: 'DiffView.accessibleDiffViewerPrevious',
+      key: KeyModifier.Shift | KeyCode.F7,
+      when: DiffEditorWhenExpression.FocusDiffEditorOriginal,
+    },
+    {
+      command: 'DiffView.save',
+      key: KeyModifier.CtrlCmd | KeyCode.KeyS,
+      when: DiffEditorWhenExpression.FocusDiffEditorOriginal,
+    },
+    {
+      command: 'DiffView.showGoToLine',
+      key: KeyModifier.CtrlCmd | KeyCode.KeyG,
+      when: DiffEditorWhenExpression.FocusDiffEditorOriginal,
+    },
+    {
+      command: 'DiffView.toggleWordWrap',
+      key: KeyModifier.Alt | KeyCode.KeyZ,
+      when: DiffEditorWhenExpression.FocusDiffEditorOriginal,
+    },
   ])
 })

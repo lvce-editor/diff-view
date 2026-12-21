@@ -160,7 +160,7 @@ test('handleWorkspaceChange ignores a byte order mark added to a file and shows 
   const result = await handleWorkspaceChange(state)
 
   expect(fileSystemRpc.invocations).toHaveLength(2)
-  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['one', 'two', ''], ['one', 'two', '']]])
+  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['one', 'two', ''], ['one', 'two', ''], { ignoreTrimWhitespace: false }]])
   expect(result).toMatchObject({
     byteOrderMarkLeft: false,
     byteOrderMarkRight: true,

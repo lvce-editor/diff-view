@@ -33,6 +33,7 @@ export const isEqual = (oldState: DiffViewState, newState: DiffViewState): boole
     oldState.searchMatchIndex === newState.searchMatchIndex &&
     oldState.searchQuery === newState.searchQuery &&
     oldState.searchVisible === newState.searchVisible &&
+    oldState.secondaryCursorsRight.length === newState.secondaryCursorsRight.length &&
     oldState.showWhitespace === newState.showWhitespace &&
     oldState.tokenizedLinesLeft === newState.tokenizedLinesLeft &&
     oldState.tokenizedLinesRight === newState.tokenizedLinesRight &&

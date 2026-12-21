@@ -2,9 +2,11 @@ import { ViewletCommand } from '@lvce-editor/constants'
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import type { HorizontalScrollMetrics } from '../GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
 import type { HorizontalScrollPane } from '../HorizontalScrollPane/HorizontalScrollPane.ts'
+import type { CursorPosition } from '../MultiCursor/MultiCursor.ts'
 import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import type { VisibleLine } from '../VisibleLine/VisibleLine.ts'
 import * as CursorConstants from '../CursorConstants/CursorConstants.ts'
+import { getSecondaryCursorClassName } from '../GetCursorDom/GetCursorDom.ts'
 import { getDiffRowMap } from '../GetDiffRowMap/GetDiffRowMap.ts'
 import {
   getHorizontalScrollMetrics,
@@ -87,15 +89,57 @@ interface CursorPlacement {
 }
 
 // Row (in item heights from the top of the rows) and column at which the cursor is drawn.
-const getCursorPlacement = (state: DiffViewState, displayRowIndex: number, rowLineCounts: readonly number[]): CursorPlacement => {
-  const { contentRight, minLineY, rightEditor } = state
+const getCursorPlacement = (
+  state: DiffViewState,
+  cursor: CursorPosition,
+  displayRowIndex: number,
+  rowLineCounts: readonly number[],
+): CursorPlacement => {
+  const { contentRight, minLineY } = state
   const relativeRow = displayRowIndex - minLineY
   if (rowLineCounts.length === 0 || relativeRow < 0 || relativeRow >= rowLineCounts.length) {
-    return { column: rightEditor.cursorColumnIndex, row: relativeRow }
+    return { column: cursor.cursorColumnIndex, row: relativeRow }
   }
-  const lineText = getLines(contentRight)[rightEditor.cursorRowIndex] ?? ''
-  const { columnInLine, lineInRow } = getWrappedPosition(lineText, rightEditor.cursorColumnIndex, getWrapColumnCount(state, 'right'))
+  const lineText = getLines(contentRight)[cursor.cursorRowIndex] ?? ''
+  const { columnInLine, lineInRow } = getWrappedPosition(lineText, cursor.cursorColumnIndex, getWrapColumnCount(state, 'right'))
   return { column: columnInLine, row: getVisualLineOffset(rowLineCounts, relativeRow) + lineInRow }
+}
+
+interface CursorCss {
+  readonly hidden: boolean
+  readonly left: number
+  readonly top: number
+}
+
+const getCursorCss = (state: DiffViewState, cursor: CursorPosition, rowLineCounts: readonly number[]): CursorCss => {
+  const { gutterWidthVariable, itemHeight, lineNumbers, renderModeLeft, renderModeRight } = state
+  const showLineNumbers = lineNumbers && renderModeLeft === 'text' && renderModeRight === 'text'
+  const gutterWidth = showLineNumbers ? gutterWidthVariable + CursorConstants.GutterPaddingWidth : 0
+  const horizontalScroll = getHorizontalScrollMetrics(state, 'right')
+  const displayRowIndex = getDiffRowMap(state).right.documentToDisplay[cursor.cursorRowIndex] ?? cursor.cursorRowIndex
+  const placement = getCursorPlacement(state, cursor, displayRowIndex, rowLineCounts)
+  const offset = CursorConstants.RowPaddingLeft + placement.column * CursorConstants.getCharWidth(state) - horizontalScroll.deltaX
+  return {
+    // The cursor is positioned in the pane, not in the rows, so hide it when it is scrolled out of the rows area.
+    hidden: offset < 0 || (horizontalScroll.viewportWidth > 0 && offset > horizontalScroll.viewportWidth),
+    left: gutterWidth + offset,
+    top: placement.row * itemHeight,
+  }
+}
+
+// Further cursors (Shift+Alt+Down, Alt+Click) are positioned by their index class.
+const getSecondaryCursorsCss = (state: DiffViewState, rowLineCounts: readonly number[]): string => {
+  const { secondaryCursorsRight } = state
+  return secondaryCursorsRight
+    .map((cursor, index) => {
+      const { hidden, left, top } = getCursorCss(state, cursor, rowLineCounts)
+      return `.DiffEditor .DiffEditorContentRight .EditorCursorRight.${getSecondaryCursorClassName(index)} {
+  --CursorLeft: ${left}px;
+  --CursorTop: ${top}px;
+  display: ${hidden ? 'none' : 'block'};
+}`
+    })
+    .join('\n\n')
 }
 
 const getSearchMarkerCss = (state: DiffViewState): string => {
@@ -154,9 +198,6 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
     id,
     itemHeight,
     leftWidth,
-    lineNumbers,
-    renderModeLeft,
-    renderModeRight,
     rightEditor,
     rightWidth,
     scrollBarBackgroundImage,
@@ -167,20 +208,10 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   const gutterWidth = 'var(--GutterWidth)'
   const gutterPaddingWidth = CursorConstants.GutterPaddingWidth
   const inlineGutterExtraWidth = 9 + gutterPaddingWidth
-  const showLineNumbers = lineNumbers && renderModeLeft === 'text' && renderModeRight === 'text'
-  const rightCursorGutterWidth = showLineNumbers ? gutterWidthVariable + CursorConstants.GutterPaddingWidth : 0
   const leftHorizontalScroll = getHorizontalScrollMetrics(newState, 'left')
   const rightHorizontalScroll = getHorizontalScrollMetrics(newState, 'right')
   const rowLineCounts = getVisibleRowLineCounts(newState)
-  const displayRowIndex = getDiffRowMap(newState).right.documentToDisplay[rightEditor.cursorRowIndex] ?? rightEditor.cursorRowIndex
-  const cursorPlacement = getCursorPlacement(newState, displayRowIndex, rowLineCounts)
-  const rightCursorOffset =
-    CursorConstants.RowPaddingLeft + cursorPlacement.column * CursorConstants.getCharWidth(newState) - rightHorizontalScroll.deltaX
-  const rightCursorLeft = rightCursorGutterWidth + rightCursorOffset
-  // The cursor is positioned in the pane, not in the rows, so hide it when it is scrolled out of the rows area.
-  const rightCursorHidden =
-    rightCursorOffset < 0 || (rightHorizontalScroll.viewportWidth > 0 && rightCursorOffset > rightHorizontalScroll.viewportWidth)
-  const rightCursorTop = cursorPlacement.row * itemHeight
+  const { hidden: rightCursorHidden, left: rightCursorLeft, top: rightCursorTop } = getCursorCss(newState, rightEditor, rowLineCounts)
   // The bundled static app stylesheet (ViewletDiffEditor.css) still defines an amber DiffEditor DiffToken--changed rule with a radius.
   // The removed/inserted rules below use a more specific selector so they win over it. Comments stay out of the CSS string.
   const css = `
@@ -966,6 +997,8 @@ ${getHorizontalScrollCss('right', rightHorizontalScroll)}
 }
 
 ${getRowLinesCss(rowLineCounts)}
+
+${getSecondaryCursorsCss(newState, rowLineCounts)}
 `
   return [ViewletCommand.SetCss, id, css]
 }

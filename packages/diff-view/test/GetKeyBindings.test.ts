@@ -41,6 +41,31 @@ test('getKeyBindings includes diff editor editing and search keybindings', (): v
       when: DiffEditorWhenExpression.FocusDiffEditorText,
     },
     {
+      command: 'DiffView.addCursorBelow',
+      key: KeyModifier.Shift | KeyModifier.Alt | KeyCode.DownArrow,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.addCursorBelow',
+      key: KeyModifier.CtrlCmd | KeyModifier.Alt | KeyCode.DownArrow,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.addCursorAbove',
+      key: KeyModifier.Shift | KeyModifier.Alt | KeyCode.UpArrow,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.addCursorAbove',
+      key: KeyModifier.CtrlCmd | KeyModifier.Alt | KeyCode.UpArrow,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.removeSecondaryCursors',
+      key: KeyCode.Escape,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
       command: 'DiffView.moveCursorToStartOfLine',
       key: KeyCode.Home,
       when: DiffEditorWhenExpression.FocusDiffEditorText,

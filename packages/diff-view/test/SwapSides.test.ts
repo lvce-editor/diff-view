@@ -46,7 +46,7 @@ test('swapSides exchanges contents, uris and cursors of both sides', async (): P
     uriLeft: '/tmp/after.txt',
     uriRight: 'data://one',
   })
-  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['one', 'two', 'three'], ['one', 'two']]])
+  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['one', 'two', 'three'], ['one', 'two'], { ignoreTrimWhitespace: false }]])
 })
 
 test('swapSides recomputes the changes for the swapped sides', async (): Promise<void> => {
@@ -100,7 +100,7 @@ test('swapSides keeps each side line ending and the line-ending notice', async (
     lineEndingNotice: 'Only line endings differ (CRLF → LF)',
     lineEndingRight: '\n',
   })
-  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['one', 'two', ''], ['one', 'two', '']]])
+  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['one', 'two', ''], ['one', 'two', ''], { ignoreTrimWhitespace: false }]])
 })
 
 test('swapSides keeps each side byte order mark and the byte order mark notice', async (): Promise<void> => {
@@ -125,5 +125,5 @@ test('swapSides keeps each side byte order mark and the byte order mark notice',
     contentRight: 'one\ntwo',
     lineEndingNotice: 'Only the byte order mark differs',
   })
-  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['one', 'two'], ['one', 'two']]])
+  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['one', 'two'], ['one', 'two'], { ignoreTrimWhitespace: false }]])
 })

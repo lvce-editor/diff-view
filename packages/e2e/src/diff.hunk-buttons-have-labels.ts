@@ -12,8 +12,8 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 
   // The buttons are icon-only, so the label is their only accessible name.
-  const revertButton = Locator('.DiffEditorContentRight .DiffEditorRevertBlock')
-  const stageButton = Locator('.DiffEditorContentRight .DiffEditorStageBlock')
+  const revertButton = Locator('.DiffEditorHunkMargin .DiffEditorRevertBlock')
+  const stageButton = Locator('.DiffEditorHunkMargin .DiffEditorStageBlock')
   await expect(revertButton).toHaveCount(1)
   await expect(revertButton).toHaveAttribute('aria-label', 'Revert Block')
   await expect(stageButton).toHaveCount(1)

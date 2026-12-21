@@ -58,7 +58,8 @@ test('handleHorizontalWheel clamps to the end of the longest line', (): void => 
 
   const result = handleHorizontalWheel(state, 'right', 0, 0, 9_999_999, true)
 
-  expect(result.deltaXRight).toBe(761)
+  // The right pane is 24px narrower for the hunk margin, so its end is 24px further.
+  expect(result.deltaXRight).toBe(785)
 })
 
 test('handleHorizontalWheel clamps at the start', (): void => {
@@ -90,7 +91,7 @@ test('handleHorizontalWheel ignores panes whose content fits', (): void => {
 })
 
 test('handleHorizontalWheel returns the same state when already at the end', (): void => {
-  const state = createHorizontalScrollState({ deltaXLeft: 761, deltaXRight: 761 })
+  const state = createHorizontalScrollState({ deltaXLeft: 761, deltaXRight: 785 })
 
   expect(handleHorizontalWheel(state, 'right', 0, 0, 120, true)).toBe(state)
 })

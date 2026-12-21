@@ -1,8 +1,6 @@
 import type { VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
 import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
-import type { Hunk } from '../Hunk/Hunk.ts'
-import type { InlineDiffChange } from '../InlineDiffChange/InlineDiffChange.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import { withAccessibleDiffViewerDom } from '../GetAccessibleDiffViewerDom/GetAccessibleDiffViewerDom.ts'
@@ -13,6 +11,8 @@ import { getDiffNoticeDom } from '../GetDiffNoticeDom/GetDiffNoticeDom.ts'
 import { getDiffSearchHeaderDom } from '../GetDiffSearchHeaderDom/GetDiffSearchHeaderDom.ts'
 import { withGoToLineWidgetDom } from '../GetGoToLineWidgetDom/GetGoToLineWidgetDom.ts'
 import { isWordWrapActive } from '../GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
+import { getHunkMarginDom } from '../GetHunkMarginDom/GetHunkMarginDom.ts'
+import { getHunkMarginWidth } from '../GetHunkMarginWidth/GetHunkMarginWidth.ts'
 import { getHunks } from '../GetHunks/GetHunks.ts'
 import { getImageLeftDom } from '../GetImageLeftDom/GetImageLeftDom.ts'
 import { getImageRightDom } from '../GetImageRightDom/GetImageRightDom.ts'
@@ -25,20 +25,19 @@ import { getSearchMatchIndex } from '../GetSearchMatchIndex/GetSearchMatchIndex.
 import { getSearchRowRanges } from '../GetSearchRowRanges/GetSearchRowRanges.ts'
 import { getSearchScrollBarMarkers } from '../GetSearchScrollBarMarkers/GetSearchScrollBarMarkers.ts'
 import { getSelectionRectCount } from '../GetSelectionRectCount/GetSelectionRectCount.ts'
-import { getSideBySideRevertRows } from '../GetSideBySideRevertRows/GetSideBySideRevertRows.ts'
+import { getVisibleRevertRows } from '../GetVisibleRevertRows/GetVisibleRevertRows.ts'
 import { getVisibleRowLineCounts } from '../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
 import { mergeClassNames } from '../MergeClassNames/MergeClassNames.ts'
 
-// Display rows are absolute; the visible window starts at minLineY.
-const getSideBySideVisibleRevertRows = (
-  inlineChanges: readonly InlineDiffChange[],
-  hunks: readonly Hunk[],
-  minLineY: number,
-  visibleLineCount: number,
-  hideUnchangedRegions: boolean,
-): readonly (number | undefined)[] => {
-  const displayRows = getSideBySideRevertRows(inlineChanges, hunks, hideUnchangedRegions)
-  return Array.from({ length: visibleLineCount }, (_, relativeRow) => displayRows[minLineY + relativeRow])
+const getHunkActions = (
+  state: DiffViewState,
+): { readonly hunkMarginDom: readonly VirtualDomNode[]; readonly rowRevertRows: readonly (number | undefined)[] } => {
+  const { layout } = state
+  const revertRows = getVisibleRevertRows(state)
+  if (getHunkMarginWidth(layout) === 0) {
+    return { hunkMarginDom: [], rowRevertRows: revertRows }
+  }
+  return { hunkMarginDom: getHunkMarginDom(revertRows), rowRevertRows: [] }
 }
 
 const getRootDom = (childCount: number, className: string): VirtualDomNode => {
@@ -68,6 +67,7 @@ const getDiffEditorWithSearchDom = (
   sashLayoutClass: string,
   leftDom: readonly VirtualDomNode[],
   rightDom: readonly VirtualDomNode[],
+  hunkMarginDom: readonly VirtualDomNode[],
   scrollBarDom: readonly VirtualDomNode[],
   scrollBarActive: boolean,
   searchQuery: string,
@@ -79,7 +79,7 @@ const getDiffEditorWithSearchDom = (
 ): readonly VirtualDomNode[] => {
   return [
     getRootDom(
-      (scrollBarActive ? 4 : 3) + (noticeDom.length > 0 ? 1 : 0),
+      (scrollBarActive ? 4 : 3) + (noticeDom.length > 0 ? 1 : 0) + (hunkMarginDom.length > 0 ? 1 : 0),
       mergeClassNames(
         ClassNames.Viewlet,
         ClassNames.DiffEditor,
@@ -93,6 +93,7 @@ const getDiffEditorWithSearchDom = (
     getEditorBodyDom(diffEditorLayoutClass),
     ...leftDom,
     getSashDom(sashLayoutClass),
+    ...hunkMarginDom,
     ...rightDom,
     ...scrollBarDom,
     ...getAriaStatusDom(ariaAnnouncement),
@@ -104,6 +105,7 @@ const getDiffEditorWithoutSearchDom = (
   sashLayoutClass: string,
   leftDom: readonly VirtualDomNode[],
   rightDom: readonly VirtualDomNode[],
+  hunkMarginDom: readonly VirtualDomNode[],
   scrollBarDom: readonly VirtualDomNode[],
   scrollBarActive: boolean,
   noticeDom: readonly VirtualDomNode[],
@@ -112,12 +114,13 @@ const getDiffEditorWithoutSearchDom = (
 ): readonly VirtualDomNode[] => {
   return [
     getRootDom(
-      (scrollBarActive ? 5 : 4) + (noticeDom.length > 0 ? 1 : 0),
+      (scrollBarActive ? 5 : 4) + (noticeDom.length > 0 ? 1 : 0) + (hunkMarginDom.length > 0 ? 1 : 0),
       mergeClassNames(ClassNames.Viewlet, ClassNames.DiffEditor, diffEditorLayoutClass, getWordWrapClassName(wordWrap)),
     ),
     ...noticeDom,
     ...leftDom,
     getSashDom(sashLayoutClass),
+    ...hunkMarginDom,
     ...rightDom,
     ...scrollBarDom,
     ...getAriaStatusDom(ariaAnnouncement),
@@ -203,7 +206,7 @@ const getComputedDiffVirtualDom = (state: DiffViewState): readonly VirtualDomNod
       getSelectionRectCount(state),
     )
   }
-  const revertRows = getSideBySideVisibleRevertRows(inlineChanges, hunks, minLineY, visibleLinesRight.length, hideUnchangedRegions)
+  const { hunkMarginDom, rowRevertRows } = getHunkActions(state)
 
   const showLineNumbers = lineNumbers && renderModeLeft === 'text' && renderModeRight === 'text'
   const diffEditorLayoutClass = layout === 'vertical' ? ClassNames.DiffEditorVertical : ClassNames.DiffEditorHorizontal
@@ -247,7 +250,7 @@ const getComputedDiffVirtualDom = (state: DiffViewState): readonly VirtualDomNod
           maxLineY,
           minLineY,
           renderIndicators,
-          revertRows,
+          revertRows: rowRevertRows,
           rowLineCounts,
           searchRanges: getSearchRowRanges(searchMatches, searchMatchIndex, 'right', minLineY, maxLineY),
           secondaryCursorCount: secondaryCursorsRight.length,
@@ -263,6 +266,7 @@ const getComputedDiffVirtualDom = (state: DiffViewState): readonly VirtualDomNod
       sashLayoutClass,
       leftDom,
       rightDom,
+      hunkMarginDom,
       scrollBarDom,
       scrollBarActive,
       searchQuery,
@@ -278,6 +282,7 @@ const getComputedDiffVirtualDom = (state: DiffViewState): readonly VirtualDomNod
     sashLayoutClass,
     leftDom,
     rightDom,
+    hunkMarginDom,
     scrollBarDom,
     scrollBarActive,
     noticeDom,

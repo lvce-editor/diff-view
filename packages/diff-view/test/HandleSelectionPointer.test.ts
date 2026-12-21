@@ -2,6 +2,7 @@ import { expect, test } from '@jest/globals'
 import type { DiffViewState } from '../src/parts/DiffViewState/DiffViewState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as DiffEditorWhenExpression from '../src/parts/DiffEditorWhenExpression/DiffEditorWhenExpression.ts'
+import { HunkMarginWidth } from '../src/parts/GetHunkMarginWidth/GetHunkMarginWidth.ts'
 import { getSelectedText } from '../src/parts/GetSelectedText/GetSelectedText.ts'
 import { handleClickLeftSide } from '../src/parts/HandleClickLeftSide/HandleClickLeftSide.ts'
 import { handleClickRightSide } from '../src/parts/HandleClickRightSide/HandleClickRightSide.ts'
@@ -9,8 +10,8 @@ import { handleSelectionPointerMove, handleSelectionPointerUp } from '../src/par
 
 // Gutter (9 + 28) plus the row padding of 12; characters are 9px wide and rows 20px high.
 const leftTextLeft = 49
-// The text of the modified pane starts after the original pane (300px), at the same offset.
-const rightTextLeft = 300 + 49
+// The text of the modified pane starts after the original pane (300px), the 1px sash and the hunk margin, at the same offset.
+const rightTextLeft = 300 + 1 + HunkMarginWidth + 49
 
 const createState = (overrides: Partial<DiffViewState> = {}): DiffViewState => {
   return {

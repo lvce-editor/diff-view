@@ -11,7 +11,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 
-  const revertButtons = Locator('.DiffEditorContentRight .DiffEditorRevertBlock')
+  const revertButtons = Locator('.DiffEditorHunkMargin .DiffEditorRevertBlock')
   // The deleted line leaves a placeholder row on the modified side, which carries the action.
   await expect(revertButtons).toHaveCount(1)
   await Command.execute('DiffView.handleClickAction', 'revertBlock:0')

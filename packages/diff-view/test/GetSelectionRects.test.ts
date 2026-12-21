@@ -6,6 +6,7 @@ import { isEqual as isCssEqual } from '../src/parts/DiffCss/DiffCss.ts'
 import { isEqual as isItemsEqual } from '../src/parts/DiffItems/DiffItems.ts'
 import { getDiffEditorVirtualDom } from '../src/parts/GetDiffEditorVirtualDom/GetDiffEditorVirtualDom.ts'
 import { WordWrapScrollBarSpace } from '../src/parts/GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
+import { HunkMarginWidth } from '../src/parts/GetHunkMarginWidth/GetHunkMarginWidth.ts'
 import { getSelectionRects } from '../src/parts/GetSelectionRects/GetSelectionRects.ts'
 import { renderCss } from '../src/parts/RenderCss/RenderCss.ts'
 
@@ -87,8 +88,8 @@ test('getSelectionRects in inline mode highlights the modified lines in the inli
 })
 
 test('getSelectionRects splits wrapped lines into one rectangle per visual line', (): void => {
-  // Four characters fit on a visual line.
-  const rightWidth = 2 * 12 + WordWrapScrollBarSpace + 1 + 4 * charWidth
+  // Four characters fit on a visual line. The hunk margin takes HunkMarginWidth of the right pane.
+  const rightWidth = HunkMarginWidth + 2 * 12 + WordWrapScrollBarSpace + 1 + 4 * charWidth
   const state = createState({
     contentLeft: 'abcdefghij\nxy',
     contentRight: 'abcdefghij\nxy',

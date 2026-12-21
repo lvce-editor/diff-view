@@ -108,6 +108,22 @@ const isSelectionLeftCssEqual = (oldState: DiffViewState, newState: DiffViewStat
   )
 }
 
+// The read-only message is positioned at the cursor of the original side where the edit was attempted.
+const isReadOnlyMessageCssEqual = (oldState: DiffViewState, newState: DiffViewState): boolean => {
+  if (!oldState.readOnlyMessage && !newState.readOnlyMessage) {
+    return true
+  }
+  return (
+    oldState.readOnlyMessage === newState.readOnlyMessage &&
+    oldState.focus === newState.focus &&
+    oldState.leftEditor.cursorColumnIndex === newState.leftEditor.cursorColumnIndex &&
+    oldState.leftEditor.cursorRowIndex === newState.leftEditor.cursorRowIndex &&
+    oldState.contentLeft === newState.contentLeft &&
+    oldState.hideUnchangedRegions === newState.hideUnchangedRegions &&
+    oldState.inlineChanges === newState.inlineChanges
+  )
+}
+
 export const isEqual = (oldState: DiffViewState, newState: DiffViewState): boolean => {
   return (
     oldState.charWidth === newState.charWidth &&
@@ -138,6 +154,7 @@ export const isEqual = (oldState: DiffViewState, newState: DiffViewState): boole
       getDiffRowMap(newState).right.documentToDisplay[newState.rightEditor.cursorRowIndex] &&
     areSecondaryCursorsCssEqual(oldState, newState) &&
     isSelectionCssEqual(oldState, newState) &&
-    isSelectionLeftCssEqual(oldState, newState)
+    isSelectionLeftCssEqual(oldState, newState) &&
+    isReadOnlyMessageCssEqual(oldState, newState)
   )
 }

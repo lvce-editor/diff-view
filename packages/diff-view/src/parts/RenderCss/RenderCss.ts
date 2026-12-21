@@ -17,6 +17,7 @@ import {
 } from '../GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
 import { getLines } from '../GetLines/GetLines.ts'
 import { getSashWidth } from '../GetPaneWidths/GetPaneWidths.ts'
+import { getReadOnlyMessagePosition, type ReadOnlyMessagePosition } from '../GetReadOnlyMessagePosition/GetReadOnlyMessagePosition.ts'
 import { getScrollBarThumbTop } from '../GetScrollBarThumbTop/GetScrollBarThumbTop.ts'
 import { getSearchMatches } from '../GetSearchMatches/GetSearchMatches.ts'
 import { getSearchScrollBarMarkers, getSearchScrollBarMarkerTop } from '../GetSearchScrollBarMarkers/GetSearchScrollBarMarkers.ts'
@@ -28,6 +29,12 @@ import {
   getWrappedPosition,
 } from '../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
 import * as ScrollBarConstants from '../ScrollBarConstants/ScrollBarConstants.ts'
+
+// Stylesheets of other diff views use the same selectors, so the message position is always set.
+const hiddenReadOnlyMessagePosition: ReadOnlyMessagePosition = {
+  left: 0,
+  top: 0,
+}
 
 const getIconMaskUrl = (path: string): string => {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill-rule="evenodd" d="${path}"/></svg>`
@@ -233,6 +240,7 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   const rightHorizontalScroll = getHorizontalScrollMetrics(newState, 'right')
   const rowLineCounts = getVisibleRowLineCounts(newState)
   const { hidden: rightCursorHidden, left: rightCursorLeft, top: rightCursorTop } = getCursorCss(newState, rightEditor, rowLineCounts)
+  const readOnlyMessagePosition = getReadOnlyMessagePosition(newState, rowLineCounts) ?? hiddenReadOnlyMessagePosition
   // The bundled static app stylesheet (ViewletDiffEditor.css) still defines an amber DiffEditor DiffToken--changed rule with a radius.
   // The removed/inserted rules below use a more specific selector so they win over it. Comments stay out of the CSS string.
   const css = `
@@ -582,10 +590,6 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   flex-direction: row;
 }
 
-.DiffEditorContentLeft:focus {
-  outline: none;
-}
-
 .InlineDiffEditorContent {
   display: flex;
   flex-direction: row;
@@ -856,7 +860,8 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
   z-index: 1;
 }
 
-.DiffEditorInput {
+.DiffEditorInput,
+.DiffEditorOriginalInput {
   background: transparent;
   border: 0;
   color: transparent;
@@ -866,6 +871,23 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
   padding: 0;
   position: absolute;
   width: 0;
+}
+
+.DiffEditorReadOnlyMessage {
+  background: var(--HoverWidgetBackground, var(--DiffGutterBackground));
+  border: 1px solid var(--InputValidationInfoBorder, #007acc);
+  border-radius: 3px;
+  box-sizing: border-box;
+  color: var(--HoverWidgetForeground, var(--DiffForeground));
+  height: var(--ItemHeight);
+  left: ${readOnlyMessagePosition.left}px;
+  line-height: calc(var(--ItemHeight) - 2px);
+  padding: 0 4px;
+  pointer-events: none;
+  position: absolute;
+  top: ${readOnlyMessagePosition.top}px;
+  white-space: nowrap;
+  z-index: 2;
 }
 
 .DiffEditor .Deletion {

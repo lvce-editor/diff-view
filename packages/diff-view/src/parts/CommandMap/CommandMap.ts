@@ -80,6 +80,7 @@ import {
 import { addCursorAbove, addCursorBelow, removeSecondaryCursors } from '../MultiCursor/MultiCursor.ts'
 import { withModifiedStatus } from '../NotifyModifiedStatus/NotifyModifiedStatus.ts'
 import { openFile } from '../OpenFile/OpenFile.ts'
+import { handleOriginalBeforeInput, handleOriginalBlur, handleOriginalInput } from '../ReadOnlyMessage/ReadOnlyMessage.ts'
 import { render2 } from '../Render2/Render2.ts'
 import { renderActions2 } from '../RenderActions/RenderActions.ts'
 import { renderEventListeners } from '../RenderEventListeners/RenderEventListeners.ts'
@@ -157,6 +158,9 @@ export const commandMap = {
   'DiffView.handleHorizontalWheel': wrapCommand(handleHorizontalWheel),
   'DiffView.handleInput': wrapEditCommand(handleInput),
   'DiffView.handleMessagePort': handleDirectMessagePort,
+  'DiffView.handleOriginalBeforeInput': wrapCommand(handleOriginalBeforeInput),
+  'DiffView.handleOriginalBlur': wrapCommand(handleOriginalBlur),
+  'DiffView.handleOriginalInput': wrapCommand(handleOriginalInput),
   'DiffView.handlePaste': wrapCommand(handlePaste),
   'DiffView.handleResize': wrapCommand(handleResize),
   'DiffView.handleSashDoubleClick': wrapCommand(handleSashDoubleClick),

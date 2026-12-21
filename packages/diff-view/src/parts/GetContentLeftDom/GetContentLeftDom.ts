@@ -8,6 +8,8 @@ import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import { getContentDom } from '../GetContentDom/GetContentDom.ts'
 import { getSelectionsDom } from '../GetCursorDom/GetCursorDom.ts'
+import { getOriginalInputDom } from '../GetOriginalInputDom/GetOriginalInputDom.ts'
+import { getReadOnlyMessageDom } from '../GetReadOnlyMessageDom/GetReadOnlyMessageDom.ts'
 
 interface GetContentLeftDomOptions {
   readonly allowedLinkSchemes?: readonly string[]
@@ -20,6 +22,7 @@ interface GetContentLeftDomOptions {
   readonly lineNumbers?: boolean
   readonly maxLineY?: number
   readonly minLineY?: number
+  readonly readOnlyMessageVisible?: boolean
   readonly renderIndicators?: boolean
   // Visual line counts of wrapped rows, indexed like visibleLines. Empty without word wrap.
   readonly rowLineCounts?: readonly number[]
@@ -41,6 +44,7 @@ export const getContentLeftDom = ({
   lineNumbers = true,
   maxLineY,
   minLineY = 0,
+  readOnlyMessageVisible = false,
   renderIndicators = true,
   rowLineCounts = [],
   searchRanges,
@@ -83,17 +87,20 @@ export const getContentLeftDom = ({
       ...rest,
     ]
   }
+  // The hidden text area comes before the optional nodes, so they never shift it and take its focus.
+  const inputDom = getOriginalInputDom()
   const selectionsDom = getSelectionsDom(selectionRectCount)
+  const messageDom = getReadOnlyMessageDom(readOnlyMessageVisible)
   return [
     {
       ...content,
-      childCount: content.childCount + (selectionsDom.length > 0 ? 1 : 0),
+      childCount: content.childCount + 1 + (selectionsDom.length > 0 ? 1 : 0) + (messageDom.length > 0 ? 1 : 0),
       onPointerDown: DomEventListenerFunctions.HandleClickLeftSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelLeft,
-      // Focusable, so the read-only original side can take Ctrl+A and Ctrl+C.
-      tabIndex: -1,
     },
     ...rest,
+    ...inputDom,
     ...selectionsDom,
+    ...messageDom,
   ]
 }

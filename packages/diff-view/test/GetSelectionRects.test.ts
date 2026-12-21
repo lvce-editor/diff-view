@@ -194,7 +194,9 @@ test('the selection of the original side is rendered in the original pane and po
   expect(classNames.filter((className) => className.startsWith(`${ClassNames.DiffEditorSelection} `))).toHaveLength(2)
   expect(firstSelection).toBeGreaterThan(leftContent)
   expect(lastSelection).toBeLessThan(rightContent)
-  expect(dom[leftContent].tabIndex).toBe(-1)
+  // The original side takes focus through its hidden text area, which comes before the selection.
+  expect(classNames.indexOf(ClassNames.DiffEditorOriginalInput)).toBeGreaterThan(leftContent)
+  expect(classNames.indexOf(ClassNames.DiffEditorOriginalInput)).toBeLessThan(firstSelection)
 
   const css = renderCss(createDefaultState(), state)[2]
   expect(css).toContain(

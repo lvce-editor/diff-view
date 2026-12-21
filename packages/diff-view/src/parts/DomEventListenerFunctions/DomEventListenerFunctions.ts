@@ -26,3 +26,6 @@ export const HandleGoToLineInput = 27
 export const HandleSashDoubleClick = 28
 export const HandleSelectionPointerMove = 29
 export const HandleSelectionPointerUp = 30
+export const HandleOriginalBeforeInput = 31
+export const HandleOriginalInput = 32
+export const HandleOriginalBlur = 33

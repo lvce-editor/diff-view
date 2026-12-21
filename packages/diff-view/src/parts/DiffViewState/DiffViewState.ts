@@ -111,6 +111,8 @@ export interface DiffViewState {
   readonly modified: boolean
   readonly platform: number
   readonly providerId: string
+  // Where typing in the read-only original side showed "Cannot edit in read-only editor"; see IsReadOnlyMessageVisible.
+  readonly readOnlyMessage: CursorPosition | undefined
   // diffEditor.renderIndicators: false hides the +/- indicators in side-by-side and inline mode.
   readonly renderIndicators: boolean
   readonly renderModeLeft: RenderMode

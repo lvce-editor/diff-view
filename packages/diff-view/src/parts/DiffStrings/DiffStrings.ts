@@ -150,6 +150,14 @@ export const diffEditorModifiedSide = (): string => {
   return I18nString.i18nString(UiStrings.DiffEditorModifiedSide)
 }
 
+export const diffEditorOriginalSide = (): string => {
+  return I18nString.i18nString(UiStrings.DiffEditorOriginalSide)
+}
+
+export const cannotEditInReadOnlyEditor = (): string => {
+  return I18nString.i18nString(UiStrings.CannotEditInReadOnlyEditor)
+}
+
 export const diffEditorActions = (): string => {
   return I18nString.i18nString(UiStrings.DiffEditorActions)
 }

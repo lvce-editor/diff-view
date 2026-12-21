@@ -1,5 +1,6 @@
 export const CloseAccessibleDiffViewer = 'closeAccessibleDiffViewer'
 export const ComputeDiffAnyway = 'computeDiffAnyway'
+export const MoreActions = 'moreActions'
 export const OpenFile = 'openFile'
 export const RevertBlock = 'revertBlock'
 export const StageBlock = 'stageBlock'

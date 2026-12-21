@@ -5,6 +5,7 @@ import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as DiffStrings from '../DiffStrings/DiffStrings.ts'
 import { getCollapseUnchangedToggleDom } from '../GetCollapseUnchangedToggleDom/GetCollapseUnchangedToggleDom.ts'
 import { getDiffModeToggleDom } from '../GetDiffModeToggleDom/GetDiffModeToggleDom.ts'
+import { getMoreActionsButtonDom } from '../GetMoreActionsButtonDom/GetMoreActionsButtonDom.ts'
 import { getOpenFileButtonDom } from '../GetOpenFileButtonDom/GetOpenFileButtonDom.ts'
 import { getSwapSidesButtonDom } from '../GetSwapSidesButtonDom/GetSwapSidesButtonDom.ts'
 import { getWhitespaceToggleDom } from '../GetWhitespaceToggleDom/GetWhitespaceToggleDom.ts'
@@ -14,7 +15,7 @@ const diffEditorActionsClassName = mergeClassNames(ClassNames.Actions, ClassName
 
 const getDiffEditorActionsNode = (): VirtualDomNode => ({
   ariaLabel: DiffStrings.diffEditorActions(),
-  childCount: 5,
+  childCount: 6,
   className: diffEditorActionsClassName,
   role: AriaRoles.ToolBar,
   type: VirtualDomElements.Div,
@@ -29,5 +30,6 @@ export const getDiffEditorActionsDom = (diffMode: DiffMode, showWhitespace: bool
     ...getCollapseUnchangedToggleDom(hideUnchangedRegions),
     ...getWhitespaceToggleDom(showWhitespace),
     ...getDiffModeToggleDom(diffMode),
+    ...getMoreActionsButtonDom(),
   ]
 }

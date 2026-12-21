@@ -76,7 +76,7 @@ export const renderEventListeners = (): readonly DomEventListener[] => {
     },
     {
       name: DomEventListenersFunctions.HandleClickAction,
-      params: ['handleClickAction', EventExpression.TargetName],
+      params: ['handleClickAction', EventExpression.TargetName, EventExpression.ClientX, EventExpression.ClientY],
     },
     {
       name: DomEventListenersFunctions.HandleSashPointerDown,

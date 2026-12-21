@@ -32,7 +32,13 @@ export const renderEventListeners = (): readonly DomEventListener[] => {
     },
     {
       name: DomEventListenersFunctions.HandleClickRightSide,
-      params: ['handleClickRightSide', EventExpression.ClientX, EventExpression.ClientY, EventExpression.EventTargetClassName],
+      params: [
+        'handleClickRightSide',
+        EventExpression.ClientX,
+        EventExpression.ClientY,
+        EventExpression.EventTargetClassName,
+        EventExpression.AltKey,
+      ],
     },
     {
       name: DomEventListenersFunctions.HandleMouseOverAt,

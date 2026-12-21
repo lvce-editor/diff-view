@@ -1,10 +1,12 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import { getLineCount } from '../GetLineCount/GetLineCount.ts'
+import { editAtAllCursors, hasSecondaryCursors } from '../MultiCursor/MultiCursor.ts'
 import { setContentRight } from '../SetContentRight/SetContentRight.ts'
 
 /**
 Replaces the text typed since the cursor was placed (state.inputValue) with
-the new input value and moves the cursor behind it.
+the new input value and moves the cursor behind it. With several cursors, the
+same text is typed at each of them.
 */
 export const applyEditInput = (state: DiffViewState, inputValue: string): DiffViewState => {
   if (
@@ -14,6 +16,10 @@ export const applyEditInput = (state: DiffViewState, inputValue: string): DiffVi
     getLineCount(inputValue) > state.maxInputLines
   ) {
     return state
+  }
+  if (hasSecondaryCursors(state)) {
+    const edit = editAtAllCursors(state, state.inputValue.length, 0, inputValue)
+    return setContentRight(state, edit.contentRight, inputValue, edit.primary, edit.secondary)
   }
   const { cursorColumnIndex, cursorRowIndex } = state.rightEditor
   const precedingLines = state.contentRight.split('\n').slice(0, cursorRowIndex).join('\n')

@@ -4,6 +4,9 @@ import { defaultDiffLimits } from '../GetDiffLimits/GetDiffLimits.ts'
 import { emptyUndoHistory } from '../UndoHistory/UndoHistory.ts'
 
 export const createDefaultState = (): DiffViewState => ({
+  accessibleDiffViewerHunkIndex: 0,
+  accessibleDiffViewerRowIndex: 0,
+  accessibleDiffViewerVisible: false,
   allowedLinkSchemes: defaultAllowedLinkSchemes,
   ariaAnnouncement: '',
   assetDir: '',

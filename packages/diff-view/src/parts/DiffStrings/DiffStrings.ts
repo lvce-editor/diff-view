@@ -160,3 +160,55 @@ export const changeAnnouncement = (
 export const searchMatchCount = (current: number, total: number): string => {
   return I18nString.i18nString(UiStrings.SearchMatchCount, { PH1: String(current), PH2: String(total) })
 }
+
+export const accessibleDiffViewer = (): string => {
+  return I18nString.i18nString(UiStrings.AccessibleDiffViewer)
+}
+
+export const accessibleDiffViewerNoChanges = (): string => {
+  return I18nString.i18nString(UiStrings.AccessibleDiffViewerNoChanges)
+}
+
+export const close = (): string => {
+  return I18nString.i18nString(UiStrings.Close)
+}
+
+// Screen readers skip empty text, so an empty line is read as "blank", like VS Code.
+const getSpokenLine = (text: string): string => {
+  return text.trim() ? text : I18nString.i18nString(UiStrings.AccessibleDiffViewerBlankLine)
+}
+
+// Lines are 1-based. Counts include the unchanged context lines of the hunk.
+export const accessibleDiffViewerDifference = (
+  current: number,
+  total: number,
+  originalLine: number,
+  originalCount: number,
+  modifiedLine: number,
+  modifiedCount: number,
+): string => {
+  return I18nString.i18nString(UiStrings.AccessibleDiffViewerDifference, {
+    PH1: String(current),
+    PH2: String(total),
+    PH3: String(originalLine),
+    PH4: String(originalCount),
+    PH5: String(modifiedLine),
+    PH6: String(modifiedCount),
+  })
+}
+
+export const accessibleDiffViewerDeletedLine = (text: string, originalLine: number): string => {
+  return I18nString.i18nString(UiStrings.AccessibleDiffViewerDeletedLine, { PH1: getSpokenLine(text), PH2: String(originalLine) })
+}
+
+export const accessibleDiffViewerInsertedLine = (text: string, modifiedLine: number): string => {
+  return I18nString.i18nString(UiStrings.AccessibleDiffViewerInsertedLine, { PH1: getSpokenLine(text), PH2: String(modifiedLine) })
+}
+
+export const accessibleDiffViewerUnchangedLine = (text: string, originalLine: number, modifiedLine: number): string => {
+  return I18nString.i18nString(UiStrings.AccessibleDiffViewerUnchangedLine, {
+    PH1: getSpokenLine(text),
+    PH2: String(originalLine),
+    PH3: String(modifiedLine),
+  })
+}

@@ -16,6 +16,11 @@ interface EditorState {
 }
 
 export interface DiffViewState {
+  // Index in getHunks of the hunk the accessible diff viewer (F7) lists.
+  readonly accessibleDiffViewerHunkIndex: number
+  // Focused row of the accessible diff viewer; row 0 is the hunk header.
+  readonly accessibleDiffViewerRowIndex: number
+  readonly accessibleDiffViewerVisible: boolean
   readonly allowedLinkSchemes: readonly string[]
   // Text of the visually hidden live region, describing the change that change navigation moved to.
   readonly ariaAnnouncement: string

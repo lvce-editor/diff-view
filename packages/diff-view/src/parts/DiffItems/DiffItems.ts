@@ -17,6 +17,9 @@ const isWordWrapLayoutEqual = (oldState: DiffViewState, newState: DiffViewState)
 
 export const isEqual = (oldState: DiffViewState, newState: DiffViewState): boolean => {
   return (
+    oldState.accessibleDiffViewerHunkIndex === newState.accessibleDiffViewerHunkIndex &&
+    oldState.accessibleDiffViewerRowIndex === newState.accessibleDiffViewerRowIndex &&
+    oldState.accessibleDiffViewerVisible === newState.accessibleDiffViewerVisible &&
     oldState.ariaAnnouncement === newState.ariaAnnouncement &&
     oldState.contentLeft === newState.contentLeft &&
     oldState.contentRight === newState.contentRight &&

@@ -181,14 +181,39 @@ test('getKeyBindings includes diff editor editing and search keybindings', (): v
       when: DiffEditorWhenExpression.FocusDiffEditorText,
     },
     {
-      command: 'DiffView.jumpToNextChange',
+      command: 'DiffView.accessibleDiffViewerNext',
       key: KeyCode.F7,
       when: DiffEditorWhenExpression.FocusDiffEditorText,
     },
     {
-      command: 'DiffView.jumpToPreviousChange',
+      command: 'DiffView.accessibleDiffViewerPrevious',
       key: KeyModifier.Shift | KeyCode.F7,
       when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.accessibleDiffViewerNext',
+      key: KeyCode.F7,
+      when: DiffEditorWhenExpression.FocusDiffAccessibleViewer,
+    },
+    {
+      command: 'DiffView.accessibleDiffViewerPrevious',
+      key: KeyModifier.Shift | KeyCode.F7,
+      when: DiffEditorWhenExpression.FocusDiffAccessibleViewer,
+    },
+    {
+      command: 'DiffView.accessibleDiffViewerFocusNextRow',
+      key: KeyCode.DownArrow,
+      when: DiffEditorWhenExpression.FocusDiffAccessibleViewer,
+    },
+    {
+      command: 'DiffView.accessibleDiffViewerFocusPreviousRow',
+      key: KeyCode.UpArrow,
+      when: DiffEditorWhenExpression.FocusDiffAccessibleViewer,
+    },
+    {
+      command: 'DiffView.closeAccessibleDiffViewer',
+      key: KeyCode.Escape,
+      when: DiffEditorWhenExpression.FocusDiffAccessibleViewer,
     },
     {
       command: 'DiffView.save',

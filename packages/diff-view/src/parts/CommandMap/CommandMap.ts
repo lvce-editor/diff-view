@@ -57,6 +57,7 @@ import { handleScrollBarPointerMove } from '../HandleScrollBarPointerMove/Handle
 import { handleScrollBarPointerUp } from '../HandleScrollBarPointerUp/HandleScrollBarPointerUp.ts'
 import { handleSearchInput } from '../HandleSearchInput/HandleSearchInput.ts'
 import { handleSettingsChanged } from '../HandleSettingsChanged/HandleSettingsChanged.ts'
+import { handleSourceControlProgressChange } from '../HandleSourceControlProgressChange/HandleSourceControlProgressChange.ts'
 import { handleWheel } from '../HandleWheel/HandleWheel.ts'
 import { handleWorkspaceChange } from '../HandleWorkspaceChange/HandleWorkspaceChange.ts'
 import { hideGoToLine } from '../HideGoToLine/HideGoToLine.ts'
@@ -163,6 +164,7 @@ export const commandMap = {
   'DiffView.handleScrollBarPointerUp': wrapCommand(handleScrollBarPointerUp),
   'DiffView.handleSearchInput': wrapCommand(handleSearchInput),
   'DiffView.handleSettingsChanged': wrapCommand(handleSettingsChanged),
+  'DiffView.handleSourceControlProgressChange': wrapCommand(withModifiedStatus(handleSourceControlProgressChange)),
   'DiffView.handleWheel': wrapCommand(handleWheel),
   'DiffView.handleWorkspaceChange': wrapCommand(withModifiedStatus(handleWorkspaceChange)),
   'DiffView.hideGoToLine': wrapCommand(hideGoToLine),

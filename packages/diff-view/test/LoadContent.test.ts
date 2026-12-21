@@ -605,3 +605,38 @@ test('loadContent keeps a restored deltaY instead of revealing the first change'
   const result = await loadContent(state, { deltaY: 200 })
   expect(result).toMatchObject({ deltaY: 200, minLineY: 10 })
 })
+
+test('loadContent keeps unsaved edits of the modified side when the diff view is reloaded', async (): Promise<void> => {
+  FileSystemWorker.registerMockRpc({
+    'FileSystem.readFile': async (): Promise<string> => 'changed on disk',
+  })
+  const diffWorkerRpc = DiffWorker.registerMockRpc({
+    'Diff.diffInline': async (): Promise<readonly unknown[]> => [],
+  })
+  const state = {
+    ...createDefaultState(),
+    byteOrderMarkRight: true,
+    contentLeft: 'before',
+    contentRight: 'after\nunsaved',
+    diffMode: 'inline' as const,
+    diffModeExplicit: true,
+    initial: false,
+    lineEndingRight: '\r\n',
+    modified: true,
+    savedContentRight: 'after',
+    uri: 'diff://data://before-on-disk<->/tmp/after.txt',
+  }
+
+  const result = await loadContent(state, { deltaY: 0, inputValue: '', maxLineY: 0, minLineY: 0, root: '' })
+
+  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['before-on-disk'], ['after', 'unsaved'], { ignoreTrimWhitespace: false }]])
+  expect(result).toMatchObject({
+    byteOrderMarkRight: true,
+    contentLeft: 'before-on-disk',
+    contentRight: 'after\nunsaved',
+    diffMode: 'inline',
+    lineEndingRight: '\r\n',
+    modified: true,
+    savedContentRight: 'after',
+  })
+})

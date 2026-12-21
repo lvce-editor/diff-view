@@ -14,6 +14,12 @@ export const create2 = (
   platform: number,
   assetDir: string,
 ): void => {
+  // The editor reloads an open diff view after its files changed on disk by creating it again with the same id,
+  // then loading its content. The loaded view stays, so that the reload keeps unsaved edits and the diff mode.
+  const existing = DiffViewStates.getOptional(id)?.newState
+  if (existing && existing.uri === uri && !existing.initial) {
+    return
+  }
   const { leftWidth, rightWidth } = getDefaultPaneWidths(width)
   const state: DiffViewState = {
     ...CreateDefaultState.createDefaultState(),

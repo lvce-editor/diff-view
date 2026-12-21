@@ -18,6 +18,7 @@ test('getDiffEditorActionsDom renders icon buttons with tooltips in a toolbar', 
   const dom = getDiffEditorActionsDom('side-by-side', false, false)
 
   expect(dom[0]).toEqual({
+    ariaLabel: 'Diff editor actions',
     childCount: 5,
     className: `${ClassNames.Actions} ${ClassNames.DiffEditorActions}`,
     role: AriaRoles.ToolBar,

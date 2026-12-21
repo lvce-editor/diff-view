@@ -130,6 +130,33 @@ export const diffProviderTooLarge = (): string => {
   return I18nString.i18nString(UiStrings.DiffProviderTooLarge)
 }
 
+export const diffEditorModifiedSide = (): string => {
+  return I18nString.i18nString(UiStrings.DiffEditorModifiedSide)
+}
+
+export const diffEditorActions = (): string => {
+  return I18nString.i18nString(UiStrings.DiffEditorActions)
+}
+
+// Lines are 1-based; a count is 0 for the empty side of a pure insertion or deletion.
+export const changeAnnouncement = (
+  current: number,
+  total: number,
+  originalLine: number,
+  originalCount: number,
+  modifiedLine: number,
+  modifiedCount: number,
+): string => {
+  return I18nString.i18nString(UiStrings.ChangeAnnouncement, {
+    PH1: String(current),
+    PH2: String(total),
+    PH3: String(originalLine),
+    PH4: String(originalCount),
+    PH5: String(modifiedLine),
+    PH6: String(modifiedCount),
+  })
+}
+
 export const searchMatchCount = (current: number, total: number): string => {
   return I18nString.i18nString(UiStrings.SearchMatchCount, { PH1: String(current), PH2: String(total) })
 }

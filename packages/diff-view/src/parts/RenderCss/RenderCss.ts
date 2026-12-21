@@ -279,6 +279,15 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   min-width: 0;
 }
 
+.DiffEditorAriaStatus {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
 .DiffLineEndingNotice {
   background: var(--DiffGutterBackground);
   border: 1px solid var(--DiffSeparatorColor);

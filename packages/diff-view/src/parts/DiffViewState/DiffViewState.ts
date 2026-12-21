@@ -17,6 +17,8 @@ interface EditorState {
 
 export interface DiffViewState {
   readonly allowedLinkSchemes: readonly string[]
+  // Text of the visually hidden live region, describing the change that change navigation moved to.
+  readonly ariaAnnouncement: string
   readonly assetDir: string
   // Whether the original side's file starts with a UTF-8 byte order mark, kept so swapping sides preserves it.
   readonly byteOrderMarkLeft: boolean

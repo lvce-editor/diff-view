@@ -5,6 +5,7 @@ import type { TokenizedLine } from '../TokenizedLine/TokenizedLine.ts'
 import type { VisibleLine } from '../VisibleLine/VisibleLine.ts'
 import { defaultAllowedLinkSchemes } from '../AllowedLinkSchemes/AllowedLinkSchemes.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
+import * as DiffStrings from '../DiffStrings/DiffStrings.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import { getContentDom } from '../GetContentDom/GetContentDom.ts'
 import { getCursorDom } from '../GetCursorDom/GetCursorDom.ts'
@@ -43,6 +44,7 @@ const diffEditorInputWrapperNode: VirtualDomNode = {
 const getInputWrapperDom = (inputValue: string, caretPosition = inputValue.length): readonly VirtualDomNode[] => [
   diffEditorInputWrapperNode,
   {
+    ariaLabel: DiffStrings.diffEditorModifiedSide(),
     childCount: 0,
     className: ClassNames.DiffEditorInput,
     name: InputName.DiffEditorInput,

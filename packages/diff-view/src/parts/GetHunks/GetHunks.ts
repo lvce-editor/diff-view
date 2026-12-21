@@ -12,7 +12,7 @@ interface HunkBuilder {
 // A hunk is a maximal run of consecutive non-None changes. Its line ranges are derived
 // from the changes themselves, falling back to the position just after the previous
 // unchanged line when one side has no lines in the hunk (pure insertion or deletion).
-export const getHunks = (inlineChanges: readonly InlineDiffChange[]): readonly Hunk[] => {
+const computeHunks = (inlineChanges: readonly InlineDiffChange[]): readonly Hunk[] => {
   const hunks: Hunk[] = []
   let nextLeft = 0
   let nextRight = 0
@@ -51,5 +51,18 @@ export const getHunks = (inlineChanges: readonly InlineDiffChange[]): readonly H
     nextLeft = leftStart + builder.leftCount
     nextRight = rightStart + builder.rightCount
   }
+  return hunks
+}
+
+// Every render needs the hunks, but they only change when the diff changes.
+const hunkCache = new WeakMap<readonly InlineDiffChange[], readonly Hunk[]>()
+
+export const getHunks = (inlineChanges: readonly InlineDiffChange[]): readonly Hunk[] => {
+  const cached = hunkCache.get(inlineChanges)
+  if (cached) {
+    return cached
+  }
+  const hunks = computeHunks(inlineChanges)
+  hunkCache.set(inlineChanges, hunks)
   return hunks
 }

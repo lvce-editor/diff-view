@@ -39,6 +39,46 @@ export const emptyUndoHistory: UndoHistory = {
   undoStack: [],
 }
 
+// Large files are compared in chunks first, which the engine compares natively, then character by character.
+const ChunkSize = 1024
+
+// A code point above this takes two UTF-16 code units (a surrogate pair).
+const MaxSingleUnitCodePoint = 0xff_ff
+
+const startsSurrogatePair = (text: string, index: number): boolean => {
+  return (text.codePointAt(index) ?? 0) > MaxSingleUnitCodePoint
+}
+
+const getCommonPrefixLength = (before: string, after: string): number => {
+  const max = Math.min(before.length, after.length)
+  let prefix = 0
+  while (prefix + ChunkSize <= max && before.slice(prefix, prefix + ChunkSize) === after.slice(prefix, prefix + ChunkSize)) {
+    prefix += ChunkSize
+  }
+  while (prefix < max && before.codePointAt(prefix) === after.codePointAt(prefix)) {
+    prefix++
+  }
+  // A chunk can end inside a surrogate pair whose second half differs. Like comparing code points, do not split it.
+  if (prefix > 0 && (startsSurrogatePair(before, prefix - 1) || startsSurrogatePair(after, prefix - 1))) {
+    prefix--
+  }
+  return prefix
+}
+
+const getCommonSuffixLength = (before: string, after: string, maxSuffix: number): number => {
+  let suffix = 0
+  while (
+    suffix + ChunkSize <= maxSuffix &&
+    before.slice(before.length - suffix - ChunkSize, before.length - suffix) === after.slice(after.length - suffix - ChunkSize, after.length - suffix)
+  ) {
+    suffix += ChunkSize
+  }
+  while (suffix < maxSuffix && before.codePointAt(before.length - 1 - suffix) === after.codePointAt(after.length - 1 - suffix)) {
+    suffix++
+  }
+  return suffix
+}
+
 /**
 Returns the single change that turns `before` into `after`, or undefined when they are equal.
 */
@@ -46,16 +86,8 @@ export const getTextChange = (before: string, after: string): TextChange | undef
   if (before === after) {
     return undefined
   }
-  const maxPrefix = Math.min(before.length, after.length)
-  let prefix = 0
-  while (prefix < maxPrefix && before.codePointAt(prefix) === after.codePointAt(prefix)) {
-    prefix++
-  }
-  const maxSuffix = maxPrefix - prefix
-  let suffix = 0
-  while (suffix < maxSuffix && before.codePointAt(before.length - 1 - suffix) === after.codePointAt(after.length - 1 - suffix)) {
-    suffix++
-  }
+  const prefix = getCommonPrefixLength(before, after)
+  const suffix = getCommonSuffixLength(before, after, Math.min(before.length, after.length) - prefix)
   return {
     deleted: before.slice(prefix, before.length - suffix),
     inserted: after.slice(prefix, after.length - suffix),

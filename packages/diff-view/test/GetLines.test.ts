@@ -20,3 +20,14 @@ test('getLines splits content with lone CR line breaks', (): void => {
 test('getLines splits mixed line endings', (): void => {
   expect(getLines('a\r\nb\nc\rd')).toEqual(['a', 'b', 'c', 'd'])
 })
+
+test('getLines returns the same lines for the same content and keeps the last results', (): void => {
+  const content = 'cached a\ncached b'
+  const lines = getLines(content)
+  expect(getLines(content)).toBe(lines)
+  for (let index = 0; index < 5; index++) {
+    expect(getLines(`other ${index}`)).toEqual([`other ${index}`])
+  }
+  expect(getLines(content)).not.toBe(lines)
+  expect(getLines(content)).toEqual(['cached a', 'cached b'])
+})

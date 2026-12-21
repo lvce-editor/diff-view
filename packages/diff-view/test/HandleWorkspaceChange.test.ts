@@ -30,7 +30,7 @@ test('handleWorkspaceChange returns state unchanged when content has not changed
   expect(result).toBe(state)
 })
 
-test('handleWorkspaceChange takes changed content as the saved state of the modified side', async (): Promise<void> => {
+test('handleWorkspaceChange takes changed content as the saved state of a modified side without unsaved edits', async (): Promise<void> => {
   using fileSystemRpc = FileSystemWorker.registerMockRpc({
     'FileSystem.readFile': async (uri: string): Promise<string> => {
       return uri === 'file:///tmp/after.txt' ? 'one\r\ntwo' : 'one'
@@ -42,10 +42,9 @@ test('handleWorkspaceChange takes changed content as the saved state of the modi
   const state = {
     ...createDefaultState(),
     contentLeft: 'one',
-    contentRight: 'one\nedited',
+    contentRight: 'one',
     errorLeftMessage: '',
     errorRightMessage: '',
-    modified: true,
     savedContentRight: 'one',
     uriLeft: '/tmp/before.txt',
     uriRight: '/tmp/after.txt',
@@ -170,4 +169,103 @@ test('handleWorkspaceChange ignores a byte order mark added to a file and shows 
     lineEndingNotice: 'Only the byte order mark differs',
     savedContentRight: 'one\ntwo\n',
   })
+})
+
+test('handleWorkspaceChange keeps unsaved edits of the modified side and reloads the original side', async (): Promise<void> => {
+  using fileSystemRpc = FileSystemWorker.registerMockRpc({
+    'FileSystem.readFile': async (uri: string): Promise<string> => {
+      return uri === 'file:///tmp/before.txt' ? 'one\r\nchanged' : 'one\nchanged on disk'
+    },
+  })
+  using diffWorkerRpc = DiffWorker.registerMockRpc({
+    'Diff.diffInline': async (): Promise<readonly unknown[]> => [],
+  })
+  const state = {
+    ...createDefaultState(),
+    byteOrderMarkRight: true,
+    contentLeft: 'one',
+    contentRight: 'one\nedited',
+    errorLeftMessage: '',
+    errorRightMessage: '',
+    lineEndingRight: '\r\n',
+    modified: true,
+    savedContentRight: 'one',
+    uriLeft: '/tmp/before.txt',
+    uriRight: '/tmp/after.txt',
+  }
+
+  const result = await handleWorkspaceChange(state)
+
+  expect(fileSystemRpc.invocations).toEqual([['FileSystem.readFile', 'file:///tmp/before.txt']])
+  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['one', 'changed'], ['one', 'edited'], { ignoreTrimWhitespace: false }]])
+  expect(result).toMatchObject({
+    byteOrderMarkRight: true,
+    contentLeft: 'one\nchanged',
+    contentRight: 'one\nedited',
+    lineEndingLeft: '\r\n',
+    lineEndingNotice: '',
+    lineEndingRight: '\r\n',
+    modified: true,
+    savedContentRight: 'one',
+  })
+})
+
+test('handleWorkspaceChange keeps state with unsaved edits when the original side has not changed', async (): Promise<void> => {
+  using fileSystemRpc = FileSystemWorker.registerMockRpc({
+    'FileSystem.readFile': async (): Promise<string> => 'one',
+  })
+  const state = {
+    ...createDefaultState(),
+    contentLeft: 'one',
+    contentRight: 'one\nedited',
+    errorLeftMessage: '',
+    errorRightMessage: '',
+    modified: true,
+    savedContentRight: 'one',
+    uriLeft: '/tmp/before.txt',
+    uriRight: '/tmp/after.txt',
+  }
+
+  const result = await handleWorkspaceChange(state)
+
+  expect(fileSystemRpc.invocations).toEqual([['FileSystem.readFile', 'file:///tmp/before.txt']])
+  expect(result).toBe(state)
+})
+
+test('handleWorkspaceChange keeps the scroll position when a line is appended', async (): Promise<void> => {
+  const lines = Array.from({ length: 40 }, (_, index) => `line ${index + 1}`)
+  const content = lines.join('\n')
+  using fileSystemRpc = FileSystemWorker.registerMockRpc({
+    'FileSystem.readFile': async (uri: string): Promise<string> => {
+      return uri === 'file:///tmp/after.txt' ? `${content}\nappended` : content
+    },
+  })
+  using diffWorkerRpc = DiffWorker.registerMockRpc({
+    'Diff.diffInline': async (): Promise<readonly unknown[]> => [],
+  })
+  const state = {
+    ...createDefaultState(),
+    contentLeft: content,
+    contentRight: content,
+    deltaY: 200,
+    // Inline rows come from the contents, so the mocked diff needs no changes.
+    diffMode: 'inline' as const,
+    errorLeftMessage: '',
+    errorRightMessage: '',
+    minLineY: 10,
+    savedContentRight: content,
+    totalLineCount: 40,
+    totalLineCountLeft: 40,
+    totalLineCountRight: 40,
+    uriLeft: '/tmp/before.txt',
+    uriRight: '/tmp/after.txt',
+  }
+
+  const result = await handleWorkspaceChange(state)
+
+  expect(fileSystemRpc.invocations).toHaveLength(2)
+  expect(diffWorkerRpc.invocations.length).toBeGreaterThan(0)
+  expect(result.contentRight).toBe(`${content}\nappended`)
+  expect(result.minLineY).toBe(10)
+  expect(result.deltaY).toBe(200)
 })

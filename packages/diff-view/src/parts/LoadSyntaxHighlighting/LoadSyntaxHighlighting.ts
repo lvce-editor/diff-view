@@ -49,3 +49,34 @@ export const loadSyntaxHighlighting = async (
     return emptySyntaxHighlightingState
   }
 }
+
+interface RightSyntaxHighlightingState {
+  readonly languageIdRight: string
+  readonly tokenizedLinesRight: readonly TokenizedLine[]
+}
+
+/**
+Tokenizes only the modified (right) side. Edits change only that side, so the original side keeps its tokens.
+*/
+export const loadSyntaxHighlightingRight = async (
+  contentRight: string,
+  uriRight: string,
+  platform: number,
+  assetDir: string,
+): Promise<RightSyntaxHighlightingState> => {
+  try {
+    const languages = await getLanguages(platform, assetDir)
+    const languageRight = getSyntaxLanguage(uriRight, languages)
+    await loadTokenizer(languageRight)
+    const tokenizedLinesRight = await tokenizeCodeBlock(contentRight, languageRight)
+    return {
+      languageIdRight: languageRight.languageId,
+      tokenizedLinesRight,
+    }
+  } catch {
+    return {
+      languageIdRight: emptySyntaxHighlightingState.languageIdRight,
+      tokenizedLinesRight: emptySyntaxHighlightingState.tokenizedLinesRight,
+    }
+  }
+}

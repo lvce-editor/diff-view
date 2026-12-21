@@ -303,3 +303,9 @@ test('getInlineDiffRows marks all left lines as deleted and the line of an empty
 test('getInlineDiffRows keeps two empty sides unchanged', (): void => {
   expect(getInlineDiffRows('', '')).toEqual([getContextRow(1, 1, '')])
 })
+
+test('getInlineDiffRows reuses the rows for the same content', (): void => {
+  const rows = getInlineDiffRows('a\nb', 'a\nc')
+  expect(getInlineDiffRows('a\nb', 'a\nc')).toBe(rows)
+  expect(getInlineDiffRows('a\nb', 'a\nc', true)).not.toBe(rows)
+})

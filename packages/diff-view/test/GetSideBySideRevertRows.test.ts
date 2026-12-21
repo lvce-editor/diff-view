@@ -16,3 +16,15 @@ test('getSideBySideRevertRows maps display rows to hunks, sharing a row for a re
 
   expect(rows).toEqual([undefined, 0, undefined, 1])
 })
+
+test('getSideBySideRevertRows reuses the rows while the diff is unchanged', (): void => {
+  const changes = [
+    { leftIndex: 0, rightIndex: 0, type: InlineDiffChangeType.None },
+    { leftIndex: 1, rightIndex: -1, type: InlineDiffChangeType.Deletion },
+  ]
+  const hunks = getHunks(changes)
+  const rows = getSideBySideRevertRows(changes, hunks)
+  expect(getSideBySideRevertRows(changes, hunks)).toBe(rows)
+  expect(getSideBySideRevertRows(changes, hunks, true)).not.toBe(rows)
+  expect(rows).toEqual([undefined, 0])
+})

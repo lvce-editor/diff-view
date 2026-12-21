@@ -1,13 +1,9 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
+import type { CursorPosition } from '../MultiCursor/MultiCursor.ts'
 import { getGutterWidthVariable } from '../GetGutterWidthVariable/GetGutterWidthVariable.ts'
 import { getLineCount } from '../GetLineCount/GetLineCount.ts'
 import * as InputSource from '../InputSource/InputSource.ts'
 import { recordEdit } from '../UndoHistory/UndoHistory.ts'
-
-interface CursorPosition {
-  readonly cursorColumnIndex: number
-  readonly cursorRowIndex: number
-}
 
 /**
 Applies a text edit to the right side synchronously. The diff, scroll bar and
@@ -15,7 +11,13 @@ syntax highlighting are updated later by applyEditDecorations, which only
 accepts results computed for this editVersion. Does not touch the undo history;
 see setContentRight.
 */
-export const applyContentRight = (state: DiffViewState, contentRight: string, inputValue: string, cursor: CursorPosition): DiffViewState => {
+export const applyContentRight = (
+  state: DiffViewState,
+  contentRight: string,
+  inputValue: string,
+  cursor: CursorPosition,
+  secondaryCursors: readonly CursorPosition[] = [],
+): DiffViewState => {
   const { editVersion, rightEditor, savedContentRight, totalLineCountLeft } = state
   const totalLineCountRight = getLineCount(contentRight)
   return {
@@ -33,6 +35,7 @@ export const applyContentRight = (state: DiffViewState, contentRight: string, in
       cursorColumnIndex: cursor.cursorColumnIndex,
       cursorRowIndex: cursor.cursorRowIndex,
     },
+    secondaryCursorsRight: secondaryCursors,
     totalLineCountRight,
   }
 }
@@ -40,10 +43,16 @@ export const applyContentRight = (state: DiffViewState, contentRight: string, in
 /**
 Applies a text edit like applyContentRight and records it in the undo history.
 */
-export const setContentRight = (state: DiffViewState, contentRight: string, inputValue: string, cursor: CursorPosition): DiffViewState => {
+export const setContentRight = (
+  state: DiffViewState,
+  contentRight: string,
+  inputValue: string,
+  cursor: CursorPosition,
+  secondaryCursors: readonly CursorPosition[] = [],
+): DiffViewState => {
   const { contentRight: contentRightBefore, rightEditor, undoHistory } = state
   return {
-    ...applyContentRight(state, contentRight, inputValue, cursor),
+    ...applyContentRight(state, contentRight, inputValue, cursor, secondaryCursors),
     undoHistory: recordEdit(undoHistory, contentRightBefore, contentRight, rightEditor, cursor),
   }
 }

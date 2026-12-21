@@ -51,7 +51,7 @@ test('renderEventListeners registers tracked sash pointer listeners', (): void =
   })
   expect(result).toContainEqual({
     name: DomEventListenerFunctions.HandleClickRightSide,
-    params: ['handleClickRightSide', EventExpression.ClientX, EventExpression.ClientY, EventExpression.EventTargetClassName],
+    params: ['handleClickRightSide', EventExpression.ClientX, EventExpression.ClientY, EventExpression.EventTargetClassName, EventExpression.AltKey],
   })
   expect(result).toContainEqual({
     name: DomEventListenerFunctions.HandleInput,

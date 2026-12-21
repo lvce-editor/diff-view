@@ -57,6 +57,7 @@ import {
   moveCursorToStartOfLine,
   moveCursorUp,
 } from '../MoveCursor/MoveCursor.ts'
+import { addCursorAbove, addCursorBelow, removeSecondaryCursors } from '../MultiCursor/MultiCursor.ts'
 import { withModifiedStatus } from '../NotifyModifiedStatus/NotifyModifiedStatus.ts'
 import { openFile } from '../OpenFile/OpenFile.ts'
 import { render2 } from '../Render2/Render2.ts'
@@ -89,6 +90,8 @@ const handleDirectMessagePort = (port: MessagePort, setAsRendererProcess = true)
 export const commandMap = {
   'Diff.getCommandIds': getCommandIds,
   'DiffView.acceptGoToLine': wrapCommand(acceptGoToLine),
+  'DiffView.addCursorAbove': wrapCommand(addCursorAbove),
+  'DiffView.addCursorBelow': wrapCommand(addCursorBelow),
   'DiffView.computeDiffAnyway': wrapCommand(computeDiffAnyway),
   'DiffView.create': Create2.create2,
   'DiffView.deleteLeft': wrapEditCommand(deleteLeft),
@@ -145,6 +148,7 @@ export const commandMap = {
   'DiffView.moveCursorUp': wrapCommand(moveCursorUp),
   'DiffView.openFile': wrapCommand(openFile),
   'DiffView.redo': wrapEditCommand(redo),
+  'DiffView.removeSecondaryCursors': wrapCommand(removeSecondaryCursors),
   'DiffView.render2': render2,
   'DiffView.renderActions2': renderActions2,
   'DiffView.renderEventListeners': renderEventListeners,

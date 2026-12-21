@@ -1,6 +1,7 @@
 import type { DiffNotice } from '../DiffNotice/DiffNotice.ts'
 import type { HorizontalScrollPane } from '../HorizontalScrollPane/HorizontalScrollPane.ts'
 import type { InlineDiffChange } from '../InlineDiffChange/InlineDiffChange.ts'
+import type { CursorPosition } from '../MultiCursor/MultiCursor.ts'
 import type { TokenizedLine } from '../TokenizedLine/TokenizedLine.ts'
 import type { UndoHistory } from '../UndoHistory/UndoHistory.ts'
 import type { VisibleLine } from '../VisibleLine/VisibleLine.ts'
@@ -115,6 +116,8 @@ export interface DiffViewState {
   readonly searchMatchIndex: number
   readonly searchQuery: string
   readonly searchVisible: boolean
+  // Further cursors on the modified side, besides rightEditor (Shift+Alt+Down, Alt+Click). Sorted, without the primary cursor.
+  readonly secondaryCursorsRight: readonly CursorPosition[]
   readonly showWhitespace: boolean
   readonly splitButtonEnabled: boolean
   readonly tokenizedLinesLeft: readonly TokenizedLine[]

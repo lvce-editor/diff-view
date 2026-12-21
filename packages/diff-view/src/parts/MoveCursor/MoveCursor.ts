@@ -1,4 +1,5 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
+import { type CursorPosition, hasSecondaryCursors, moveAllCursors, type MoveCursorFunction } from '../MultiCursor/MultiCursor.ts'
 import { revealCursorHorizontally } from '../RevealCursorHorizontally/RevealCursorHorizontally.ts'
 import { endUndoStop } from '../UndoHistory/UndoHistory.ts'
 
@@ -13,64 +14,91 @@ const clamp = (value: number, max: number): number => {
   return Math.min(Math.max(value, 0), max)
 }
 
-const setCursor = (state: DiffViewState, cursorColumnIndex: number, cursorRowIndex: number): DiffViewState => {
+const clampCursor = (lines: readonly string[], cursor: CursorPosition): CursorPosition => {
+  const cursorRowIndex = clamp(cursor.cursorRowIndex, lines.length - 1)
+  const cursorColumnIndex = clamp(cursor.cursorColumnIndex, lines[cursorRowIndex].length)
+  return { cursorColumnIndex, cursorRowIndex }
+}
+
+const getLeft: MoveCursorFunction = (lines, { cursorColumnIndex, cursorRowIndex }) => {
+  if (cursorColumnIndex > 0) {
+    return { cursorColumnIndex: cursorColumnIndex - 1, cursorRowIndex }
+  }
+  if (cursorRowIndex <= 0) {
+    return { cursorColumnIndex, cursorRowIndex }
+  }
+  const previousRowIndex = cursorRowIndex - 1
+  return { cursorColumnIndex: lines[previousRowIndex].length, cursorRowIndex: previousRowIndex }
+}
+
+const getRight: MoveCursorFunction = (lines, cursor) => {
+  const { cursorColumnIndex, cursorRowIndex } = clampCursor(lines, cursor)
+  if (cursorColumnIndex < lines[cursorRowIndex].length) {
+    return { cursorColumnIndex: cursorColumnIndex + 1, cursorRowIndex }
+  }
+  if (cursorRowIndex >= lines.length - 1) {
+    return { cursorColumnIndex, cursorRowIndex }
+  }
+  return { cursorColumnIndex: 0, cursorRowIndex: cursorRowIndex + 1 }
+}
+
+const getUp: MoveCursorFunction = (lines, { cursorColumnIndex, cursorRowIndex }) => {
+  return { cursorColumnIndex, cursorRowIndex: cursorRowIndex - 1 }
+}
+
+const getDown: MoveCursorFunction = (lines, { cursorColumnIndex, cursorRowIndex }) => {
+  return { cursorColumnIndex, cursorRowIndex: cursorRowIndex + 1 }
+}
+
+const getStartOfLine: MoveCursorFunction = (lines, { cursorRowIndex }) => {
+  return { cursorColumnIndex: 0, cursorRowIndex }
+}
+
+const getEndOfLine: MoveCursorFunction = (lines, cursor) => {
+  const cursorRowIndex = clamp(cursor.cursorRowIndex, lines.length - 1)
+  return { cursorColumnIndex: lines[cursorRowIndex].length, cursorRowIndex }
+}
+
+const moveCursor = (state: DiffViewState, move: MoveCursorFunction): DiffViewState => {
+  if (hasSecondaryCursors(state)) {
+    return revealCursorHorizontally(moveAllCursors(state, move))
+  }
   const lines = getLines(state.contentRight)
-  const nextCursorRowIndex = clamp(cursorRowIndex, lines.length - 1)
-  const nextCursorColumnIndex = clamp(cursorColumnIndex, lines[nextCursorRowIndex].length)
-  if (state.rightEditor.cursorColumnIndex === nextCursorColumnIndex && state.rightEditor.cursorRowIndex === nextCursorRowIndex) {
+  const { cursorColumnIndex, cursorRowIndex } = clampCursor(lines, move(lines, state.rightEditor))
+  if (state.rightEditor.cursorColumnIndex === cursorColumnIndex && state.rightEditor.cursorRowIndex === cursorRowIndex) {
     return state
   }
   return revealCursorHorizontally({
     ...state,
     rightEditor: {
       ...state.rightEditor,
-      cursorColumnIndex: nextCursorColumnIndex,
-      cursorRowIndex: nextCursorRowIndex,
+      cursorColumnIndex,
+      cursorRowIndex,
     },
     undoHistory: endUndoStop(state.undoHistory),
   })
 }
 
 export const moveCursorLeft = (state: DiffViewState): DiffViewState => {
-  const { cursorColumnIndex, cursorRowIndex } = state.rightEditor
-  if (cursorColumnIndex > 0) {
-    return setCursor(state, cursorColumnIndex - 1, cursorRowIndex)
-  }
-  if (cursorRowIndex <= 0) {
-    return state
-  }
-  const lines = getLines(state.contentRight)
-  const previousRowIndex = cursorRowIndex - 1
-  return setCursor(state, lines[previousRowIndex].length, previousRowIndex)
+  return moveCursor(state, getLeft)
 }
 
 export const moveCursorRight = (state: DiffViewState): DiffViewState => {
-  const lines = getLines(state.contentRight)
-  const cursorRowIndex = clamp(state.rightEditor.cursorRowIndex, lines.length - 1)
-  const cursorColumnIndex = clamp(state.rightEditor.cursorColumnIndex, lines[cursorRowIndex].length)
-  if (cursorColumnIndex < lines[cursorRowIndex].length) {
-    return setCursor(state, cursorColumnIndex + 1, cursorRowIndex)
-  }
-  if (cursorRowIndex >= lines.length - 1) {
-    return state
-  }
-  return setCursor(state, 0, cursorRowIndex + 1)
+  return moveCursor(state, getRight)
 }
 
 export const moveCursorUp = (state: DiffViewState): DiffViewState => {
-  return setCursor(state, state.rightEditor.cursorColumnIndex, state.rightEditor.cursorRowIndex - 1)
+  return moveCursor(state, getUp)
 }
 
 export const moveCursorDown = (state: DiffViewState): DiffViewState => {
-  return setCursor(state, state.rightEditor.cursorColumnIndex, state.rightEditor.cursorRowIndex + 1)
+  return moveCursor(state, getDown)
 }
 
 export const moveCursorToStartOfLine = (state: DiffViewState): DiffViewState => {
-  return setCursor(state, 0, state.rightEditor.cursorRowIndex)
+  return moveCursor(state, getStartOfLine)
 }
 
 export const moveCursorToEndOfLine = (state: DiffViewState): DiffViewState => {
-  const lines = getLines(state.contentRight)
-  const cursorRowIndex = clamp(state.rightEditor.cursorRowIndex, lines.length - 1)
-  return setCursor(state, lines[cursorRowIndex].length, cursorRowIndex)
+  return moveCursor(state, getEndOfLine)
 }

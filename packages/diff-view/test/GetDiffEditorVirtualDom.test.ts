@@ -41,6 +41,7 @@ test('getDiffEditorVirtualDom renders left and right lines inside EditorRow wrap
     {
       childCount: 3,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentLeft}`,
+      onDblClick: DomEventListenerFunctions.HandleWordDoubleClickLeft,
       onPointerDown: DomEventListenerFunctions.HandleClickLeftSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelLeft,
       tabIndex: -1,
@@ -92,6 +93,7 @@ test('getDiffEditorVirtualDom renders left and right lines inside EditorRow wrap
     {
       childCount: 5,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight}`,
+      onDblClick: DomEventListenerFunctions.HandleWordDoubleClickRight,
       onPointerDown: DomEventListenerFunctions.HandleClickRightSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
@@ -184,6 +186,7 @@ test('getDiffEditorVirtualDom omits line number gutters when disabled in state',
     {
       childCount: 2,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentLeft}`,
+      onDblClick: DomEventListenerFunctions.HandleWordDoubleClickLeft,
       onPointerDown: DomEventListenerFunctions.HandleClickLeftSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelLeft,
       tabIndex: -1,
@@ -207,6 +210,7 @@ test('getDiffEditorVirtualDom omits line number gutters when disabled in state',
     {
       childCount: 4,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight}`,
+      onDblClick: DomEventListenerFunctions.HandleWordDoubleClickRight,
       onPointerDown: DomEventListenerFunctions.HandleClickRightSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
@@ -389,6 +393,7 @@ test('getDiffEditorVirtualDom renders image panes when render mode is image', ()
     {
       childCount: 4,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight}`,
+      onDblClick: DomEventListenerFunctions.HandleWordDoubleClickRight,
       onPointerDown: DomEventListenerFunctions.HandleClickRightSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
@@ -454,6 +459,7 @@ test('getDiffEditorVirtualDom only renders existing gutter numbers for an empty 
     {
       childCount: 3,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentLeft}`,
+      onDblClick: DomEventListenerFunctions.HandleWordDoubleClickLeft,
       onPointerDown: DomEventListenerFunctions.HandleClickLeftSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelLeft,
       tabIndex: -1,
@@ -517,6 +523,7 @@ test('getDiffEditorVirtualDom renders pane errors without crashing', (): void =>
     {
       childCount: 3,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentLeft}`,
+      onDblClick: DomEventListenerFunctions.HandleWordDoubleClickLeft,
       onPointerDown: DomEventListenerFunctions.HandleClickLeftSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelLeft,
       tabIndex: -1,
@@ -610,6 +617,7 @@ test('getDiffEditorVirtualDom renders inline mode as a single combined diff pane
     {
       childCount: 6,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.InlineDiffEditorContent}`,
+      onDblClick: DomEventListenerFunctions.HandleWordDoubleClickRight,
       onPointerDown: DomEventListenerFunctions.HandleClickRightSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,

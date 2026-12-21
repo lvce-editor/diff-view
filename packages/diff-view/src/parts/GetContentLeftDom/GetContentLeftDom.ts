@@ -88,6 +88,7 @@ export const getContentLeftDom = ({
     {
       ...content,
       childCount: content.childCount + (selectionsDom.length > 0 ? 1 : 0),
+      onDblClick: DomEventListenerFunctions.HandleWordDoubleClickLeft,
       onPointerDown: DomEventListenerFunctions.HandleClickLeftSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelLeft,
       // Focusable, so the read-only original side can take Ctrl+A and Ctrl+C.

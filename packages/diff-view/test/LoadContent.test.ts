@@ -580,17 +580,17 @@ const registerDistantChangeMocks = (): void => {
   })
 }
 
-test('loadContent reveals the first change of a fresh diff with context above it', async (): Promise<void> => {
+test('loadContent reveals the first change of a fresh diff with a third of the viewport above it', async (): Promise<void> => {
   registerDistantChangeMocks()
   const state = {
     ...createDefaultState(),
-    height: 100,
+    height: 600,
     itemHeight: 20,
     minimumSliderSize: 30,
     uri: 'diff://file:///tmp/before.txt<->/tmp/after.txt',
   }
   const result = await loadContent(state, undefined)
-  expect(result).toMatchObject({ deltaY: 940, maxLineY: 52, minLineY: 47 })
+  expect(result).toMatchObject({ deltaY: 800, maxLineY: 70, minLineY: 40 })
 })
 
 test('loadContent keeps a restored deltaY instead of revealing the first change', async (): Promise<void> => {

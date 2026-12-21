@@ -63,13 +63,13 @@ test('loadContent returns to the remembered position when the same diff is opene
 
 test('loadContent reveals the first change when the content changed since the diff was closed', async (): Promise<void> => {
   rememberPosition(80, 'different content')
-  const result = await loadContent(createState(), undefined)
-  expect(result).toMatchObject({ deltaY: 940, minLineY: 47 })
+  const result = await loadContent(createState(600), undefined)
+  expect(result).toMatchObject({ deltaY: 800, minLineY: 40 })
 })
 
 test('loadContent reveals the first change of a diff that has no remembered position', async (): Promise<void> => {
-  const result = await loadContent(createState(), undefined)
-  expect(result).toMatchObject({ deltaY: 940, minLineY: 47 })
+  const result = await loadContent(createState(600), undefined)
+  expect(result).toMatchObject({ deltaY: 800, minLineY: 40 })
 })
 
 test('loadContent prefers a restored session position over the remembered position', async (): Promise<void> => {

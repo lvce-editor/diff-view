@@ -1,34 +1,28 @@
 import type { VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
-import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
+import { text, VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as DiffStrings from '../DiffStrings/DiffStrings.ts'
+import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
 
-const countOccurrences = (text: string, query: string): number => {
-  if (!query) return 0
-  let count = 0
-  let index = 0
-  while (true) {
-    index = text.indexOf(query, index)
-    if (index === -1) break
-    count += 1
-    index += query.length
-  }
-  return count
+const diffSearchHeaderNode: VirtualDomNode = {
+  childCount: 1,
+  className: ClassNames.DiffSearchHeader,
+  type: VirtualDomElements.Div,
 }
 
-export const getDiffSearchHeaderDom = (contentLeft: string, contentRight: string, query: string): readonly VirtualDomNode[] => {
-  const q = query || ''
-  const leftCount = countOccurrences(contentLeft || '', query)
-  const rightCount = countOccurrences(contentRight || '', q)
-  const total = leftCount + rightCount
-  const widgetClass = total === 0 && query ? 'DiffSearchWidget DiffSearchWidgetNoResults' : 'DiffSearchWidget'
+const diffSearchMatchCountNode: VirtualDomNode = {
+  childCount: 1,
+  className: ClassNames.DiffSearchMatchCount,
+  type: VirtualDomElements.Div,
+}
+
+// matchIndex is the 0-based current match, or -1 when there are no matches.
+export const getDiffSearchHeaderDom = (query: string, matchIndex: number, matchCount: number): readonly VirtualDomNode[] => {
+  const widgetClass = matchCount === 0 && query ? 'DiffSearchWidget DiffSearchWidgetNoResults' : 'DiffSearchWidget'
+  const current = matchCount === 0 ? 0 : matchIndex + 1
 
   return [
-    {
-      childCount: 1,
-      className: ClassNames.DiffSearchHeader,
-      type: VirtualDomElements.Div,
-    },
+    diffSearchHeaderNode,
     {
       childCount: 2,
       className: widgetClass,
@@ -38,15 +32,12 @@ export const getDiffSearchHeaderDom = (contentLeft: string, contentRight: string
       childCount: 0,
       className: ClassNames.DiffSearchInput,
       inputType: 'search',
+      onInput: DomEventListenerFunctions.HandleSearchInput,
       placeholder: DiffStrings.search(),
       type: VirtualDomElements.Input,
-      value: q,
+      value: query,
     },
-    {
-      childCount: 0,
-      className: 'DiffSearchMatchCount',
-      text: `${total} of ${total}`,
-      type: VirtualDomElements.Div,
-    },
+    diffSearchMatchCountNode,
+    text(DiffStrings.searchMatchCount(current, matchCount)),
   ]
 }

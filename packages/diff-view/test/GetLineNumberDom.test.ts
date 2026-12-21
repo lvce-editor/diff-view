@@ -33,19 +33,53 @@ test('getLineNumberDom renders an empty gutter cell for missing line numbers', (
 test('getLineNumberDom renders deletion and insertion line number states', (): void => {
   expect(getLineNumberDom(8, VisibleLineType.Removed)).toEqual([
     {
-      childCount: 1,
+      childCount: 2,
       className: `${ClassNames.DiffEditorLineNumber} ${ClassNames.DiffEditorLineNumberDeletion}`,
       type: VirtualDomElements.Div,
     },
     text('8'),
+    {
+      childCount: 1,
+      className: ClassNames.DiffEditorLineNumberIndicator,
+      type: VirtualDomElements.Div,
+    },
+    text('−'),
   ])
 
   expect(getLineNumberDom(9, VisibleLineType.Added)).toEqual([
     {
-      childCount: 1,
+      childCount: 2,
       className: `${ClassNames.DiffEditorLineNumber} ${ClassNames.DiffEditorLineNumberInsertion}`,
       type: VirtualDomElements.Div,
     },
     text('9'),
+    {
+      childCount: 1,
+      className: ClassNames.DiffEditorLineNumberIndicator,
+      type: VirtualDomElements.Div,
+    },
+    text('+'),
+  ])
+})
+
+test('getLineNumberDom renders no indicator for normal rows', (): void => {
+  expect(getLineNumberDom(10, VisibleLineType.Normal)).toEqual([
+    {
+      childCount: 1,
+      className: ClassNames.DiffEditorLineNumber,
+      type: VirtualDomElements.Div,
+    },
+    text('10'),
+  ])
+})
+
+test('getLineNumberDom renders no indicator for filler rows even when typed as changed', (): void => {
+  expect(getLineNumberDom(-1, VisibleLineType.Removed)).toEqual([
+    {
+      childCount: 1,
+      className: `${ClassNames.DiffEditorLineNumber} ${ClassNames.DiffEditorLineNumberDeletion}`,
+      type: VirtualDomElements.Div,
+    },
+    text(''),
   ])
 })

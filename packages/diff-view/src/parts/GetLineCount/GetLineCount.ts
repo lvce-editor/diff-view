@@ -1,6 +1,5 @@
+import { getLines } from '../GetLines/GetLines.ts'
+
 export const getLineCount = (content: string): number => {
-  if (!content) {
-    return 1
-  }
-  return content.split('\n').length
+  return getLines(content).length
 }

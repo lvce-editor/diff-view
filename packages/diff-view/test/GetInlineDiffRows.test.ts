@@ -1,4 +1,5 @@
 import { expect, test } from '@jest/globals'
+import type { InlineDiffRow } from '../src/parts/GetInlineDiffRows/GetInlineDiffRows.ts'
 import { findLookAheadMatch } from '../src/parts/FindLookAheadMatch/FindLookAheadMatch.ts'
 import { getContextRow } from '../src/parts/GetContextRow/GetContextRow.ts'
 import { getDeletionRow } from '../src/parts/GetDeletionRow/GetDeletionRow.ts'
@@ -190,7 +191,9 @@ test('getInlineDiffRows uses lookahead rows for inserted lines', (): void => {
 })
 
 test('getInlineDiffRows inserts decorator rows for merge conflict markers', (): void => {
-  expect(getInlineDiffRows('<<<<<<< HEAD\ncurrent\n=======\nincoming\n>>>>>>> branch', '<<<<<<< HEAD\ncurrent\n=======\nincoming\n>>>>>>> branch')).toEqual([
+  expect(
+    getInlineDiffRows('<<<<<<< HEAD\ncurrent\n=======\nincoming\n>>>>>>> branch', '<<<<<<< HEAD\ncurrent\n=======\nincoming\n>>>>>>> branch'),
+  ).toEqual([
     {
       lineNumberLeft: null,
       lineNumberRight: null,
@@ -234,4 +237,69 @@ test('getInlineDiffRows inserts decorator rows for merge conflict markers', (): 
       type: InlineDiffRowType.Context,
     },
   ])
+})
+
+const summarizeRows = (rows: readonly InlineDiffRow[]): readonly (readonly [InlineDiffRowType, number | null, number | null, string])[] => {
+  return rows.map((row) => [row.type, row.lineNumberLeft, row.lineNumberRight, row.text])
+}
+
+test('getInlineDiffRows shows all deletions before insertions for a 5 line replacement', (): void => {
+  const rows = getInlineDiffRows('a\no1\no2\no3\no4\no5\nz', 'a\nn1\nn2\nn3\nn4\nn5\nz')
+  expect(summarizeRows(rows)).toEqual([
+    [InlineDiffRowType.Context, 1, 1, 'a'],
+    [InlineDiffRowType.Deletion, 2, null, 'o1'],
+    [InlineDiffRowType.Deletion, 3, null, 'o2'],
+    [InlineDiffRowType.Deletion, 4, null, 'o3'],
+    [InlineDiffRowType.Deletion, 5, null, 'o4'],
+    [InlineDiffRowType.Deletion, 6, null, 'o5'],
+    [InlineDiffRowType.Insertion, null, 2, 'n1'],
+    [InlineDiffRowType.Insertion, null, 3, 'n2'],
+    [InlineDiffRowType.Insertion, null, 4, 'n3'],
+    [InlineDiffRowType.Insertion, null, 5, 'n4'],
+    [InlineDiffRowType.Insertion, null, 6, 'n5'],
+    [InlineDiffRowType.Context, 7, 7, 'z'],
+  ])
+})
+
+test('getInlineDiffRows orders deletions before insertions separately for each replaced block', (): void => {
+  const rows = getInlineDiffRows('a\no1\no2\nb\np1\nc', 'a\nn1\nn2\nb\nq1\nc')
+  expect(summarizeRows(rows)).toEqual([
+    [InlineDiffRowType.Context, 1, 1, 'a'],
+    [InlineDiffRowType.Deletion, 2, null, 'o1'],
+    [InlineDiffRowType.Deletion, 3, null, 'o2'],
+    [InlineDiffRowType.Insertion, null, 2, 'n1'],
+    [InlineDiffRowType.Insertion, null, 3, 'n2'],
+    [InlineDiffRowType.Context, 4, 4, 'b'],
+    [InlineDiffRowType.Deletion, 5, null, 'p1'],
+    [InlineDiffRowType.Insertion, null, 5, 'q1'],
+    [InlineDiffRowType.Context, 6, 6, 'c'],
+  ])
+})
+
+test('getInlineDiffRows orders deletions before insertions for an uneven replacement of 3 deleted and 5 inserted lines', (): void => {
+  const rows = getInlineDiffRows('a\no1\no2\no3\nz', 'a\nn1\nn2\nn3\nn4\nn5\nz')
+  expect(summarizeRows(rows)).toEqual([
+    [InlineDiffRowType.Context, 1, 1, 'a'],
+    [InlineDiffRowType.Deletion, 2, null, 'o1'],
+    [InlineDiffRowType.Deletion, 3, null, 'o2'],
+    [InlineDiffRowType.Deletion, 4, null, 'o3'],
+    [InlineDiffRowType.Insertion, null, 2, 'n1'],
+    [InlineDiffRowType.Insertion, null, 3, 'n2'],
+    [InlineDiffRowType.Insertion, null, 4, 'n3'],
+    [InlineDiffRowType.Insertion, null, 5, 'n4'],
+    [InlineDiffRowType.Insertion, null, 6, 'n5'],
+    [InlineDiffRowType.Context, 5, 7, 'z'],
+  ])
+})
+
+test('getInlineDiffRows marks the line of an empty left side as deleted and all right lines as inserted', (): void => {
+  expect(getInlineDiffRows('', 'abc\n')).toEqual([getDeletionRow(1, ''), getInsertionRow(1, 'abc'), getInsertionRow(2, '')])
+})
+
+test('getInlineDiffRows marks all left lines as deleted and the line of an empty right side as inserted', (): void => {
+  expect(getInlineDiffRows('abc\n', '')).toEqual([getDeletionRow(1, 'abc'), getDeletionRow(2, ''), getInsertionRow(1, '')])
+})
+
+test('getInlineDiffRows keeps two empty sides unchanged', (): void => {
+  expect(getInlineDiffRows('', '')).toEqual([getContextRow(1, 1, '')])
 })

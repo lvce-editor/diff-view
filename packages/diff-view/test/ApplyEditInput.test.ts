@@ -2,6 +2,7 @@ import { expect, test } from '@jest/globals'
 import { DiffWorker } from '@lvce-editor/rpc-registry'
 import { applyEditInput } from '../src/parts/ApplyEditInput/ApplyEditInput.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
+import { runEdit } from './RunEdit/RunEdit.ts'
 
 test('applyEditInput returns state when input value is unchanged', async (): Promise<void> => {
   using mockRpc = DiffWorker.registerMockRpc({
@@ -14,7 +15,7 @@ test('applyEditInput returns state when input value is unchanged', async (): Pro
     inputValue: 'abc',
   }
 
-  const result = await applyEditInput(state, 'abc')
+  const result = await runEdit(state, applyEditInput, 'abc')
 
   expect(mockRpc.invocations).toEqual([])
   expect(result).toBe(state)
@@ -40,7 +41,7 @@ test('applyEditInput inserts text at cursor position', async (): Promise<void> =
     },
   }
 
-  const result = await applyEditInput(state, 'hello ')
+  const result = await runEdit(state, applyEditInput, 'hello ')
 
   expect(mockRpc.invocations.length).toBeGreaterThan(0)
   expect(result.contentRight).toBe('hello world')
@@ -52,7 +53,7 @@ test('applyEditInput returns state when renderModeRight is not text', async (): 
     renderModeRight: 'image' as const,
   }
 
-  const result = await applyEditInput(state, 'test')
+  const result = await runEdit(state, applyEditInput, 'test')
 
   expect(result).toBe(state)
 })
@@ -63,7 +64,7 @@ test('applyEditInput returns state when there is an error message', async (): Pr
     errorRightMessage: 'error',
   }
 
-  const result = await applyEditInput(state, 'test')
+  const result = await runEdit(state, applyEditInput, 'test')
 
   expect(result).toBe(state)
 })

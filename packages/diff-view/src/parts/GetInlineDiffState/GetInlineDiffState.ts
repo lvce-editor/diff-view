@@ -1,16 +1,22 @@
+import type { DiffMode } from '../DiffViewState/DiffViewState.ts'
 import type { InlineDiffChange } from '../InlineDiffChange/InlineDiffChange.ts'
 import { getInlineDiffChanges } from '../GetInlineDiffChanges/GetInlineDiffChanges.ts'
-import { getVisibleInlineDiffRows } from '../GetVisibleInlineDiffRows/GetVisibleInlineDiffRows.ts'
+import { getInlineDiffTotalLineCount } from '../GetInlineDiffTotalLineCount/GetInlineDiffTotalLineCount.ts'
+import { getLines } from '../GetLines/GetLines.ts'
+
+export const getDiffLines = (content: string): readonly string[] => {
+  return getLines(content)
+}
 
 export const getInlineDiffState = async (
   contentLeft: string,
   contentRight: string,
+  diffMode: DiffMode,
+  hideUnchangedRegions = false,
 ): Promise<{ readonly inlineChanges: readonly InlineDiffChange[]; readonly totalLineCount: number }> => {
-  const linesLeft = contentLeft ? contentLeft.split('\n') : ['']
-  const linesRight = contentRight ? contentRight.split('\n') : ['']
-  const inlineChanges = await getInlineDiffChanges(linesLeft, linesRight)
+  const inlineChanges = await getInlineDiffChanges(getDiffLines(contentLeft), getDiffLines(contentRight))
   return {
     inlineChanges,
-    totalLineCount: Math.max(getVisibleInlineDiffRows(inlineChanges).length, 1),
+    totalLineCount: getInlineDiffTotalLineCount(contentLeft, contentRight, diffMode, hideUnchangedRegions, inlineChanges),
   }
 }

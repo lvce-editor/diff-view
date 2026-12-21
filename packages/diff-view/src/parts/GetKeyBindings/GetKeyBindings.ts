@@ -1,4 +1,4 @@
-import { KeyCode } from '@lvce-editor/virtual-dom-worker'
+import { KeyCode, KeyModifier } from '@lvce-editor/virtual-dom-worker'
 import type { KeyBinding } from '../KeyBinding/KeyBinding.ts'
 import * as DiffEditorWhenExpression from '../DiffEditorWhenExpression/DiffEditorWhenExpression.ts'
 
@@ -40,6 +40,31 @@ export const getKeyBindings = (): readonly KeyBinding[] => {
       when: DiffEditorWhenExpression.FocusDiffEditorText,
     },
     {
+      command: 'DiffView.addCursorBelow',
+      key: KeyModifier.Shift | KeyModifier.Alt | KeyCode.DownArrow,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.addCursorBelow',
+      key: KeyModifier.CtrlCmd | KeyModifier.Alt | KeyCode.DownArrow,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.addCursorAbove',
+      key: KeyModifier.Shift | KeyModifier.Alt | KeyCode.UpArrow,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.addCursorAbove',
+      key: KeyModifier.CtrlCmd | KeyModifier.Alt | KeyCode.UpArrow,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.removeSecondaryCursors',
+      key: KeyCode.Escape,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
       command: 'DiffView.moveCursorToStartOfLine',
       key: KeyCode.Home,
       when: DiffEditorWhenExpression.FocusDiffEditorText,
@@ -47,6 +72,116 @@ export const getKeyBindings = (): readonly KeyBinding[] => {
     {
       command: 'DiffView.moveCursorToEndOfLine',
       key: KeyCode.End,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.undo',
+      key: KeyModifier.CtrlCmd | KeyCode.KeyZ,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.redo',
+      key: KeyModifier.CtrlCmd | KeyModifier.Shift | KeyCode.KeyZ,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.redo',
+      key: KeyModifier.CtrlCmd | KeyCode.KeyY,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.showSearch',
+      key: KeyModifier.CtrlCmd | KeyCode.KeyF,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.showSearch',
+      key: KeyModifier.CtrlCmd | KeyCode.KeyF,
+      when: DiffEditorWhenExpression.FocusDiffSearchInput,
+    },
+    {
+      command: 'DiffView.findNextMatch',
+      key: KeyCode.Enter,
+      when: DiffEditorWhenExpression.FocusDiffSearchInput,
+    },
+    {
+      command: 'DiffView.findPreviousMatch',
+      key: KeyModifier.Shift | KeyCode.Enter,
+      when: DiffEditorWhenExpression.FocusDiffSearchInput,
+    },
+    {
+      command: 'DiffView.findNextMatch',
+      key: KeyCode.F3,
+      when: DiffEditorWhenExpression.FocusDiffSearchInput,
+    },
+    {
+      command: 'DiffView.findPreviousMatch',
+      key: KeyModifier.Shift | KeyCode.F3,
+      when: DiffEditorWhenExpression.FocusDiffSearchInput,
+    },
+    {
+      command: 'DiffView.findNextMatch',
+      key: KeyCode.F3,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.findPreviousMatch',
+      key: KeyModifier.Shift | KeyCode.F3,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.jumpToNextChange',
+      key: KeyModifier.Alt | KeyCode.F5,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.jumpToPreviousChange',
+      key: KeyModifier.Shift | KeyModifier.Alt | KeyCode.F5,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.jumpToNextChange',
+      key: KeyCode.F7,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.jumpToPreviousChange',
+      key: KeyModifier.Shift | KeyCode.F7,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.save',
+      key: KeyModifier.CtrlCmd | KeyCode.KeyS,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.save',
+      key: KeyModifier.CtrlCmd | KeyCode.KeyS,
+      when: DiffEditorWhenExpression.FocusDiffSearchInput,
+    },
+    {
+      command: 'DiffView.hideSearch',
+      key: KeyCode.Escape,
+      when: DiffEditorWhenExpression.FocusDiffSearchInput,
+    },
+    {
+      command: 'DiffView.showGoToLine',
+      key: KeyModifier.CtrlCmd | KeyCode.KeyG,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.acceptGoToLine',
+      key: KeyCode.Enter,
+      when: DiffEditorWhenExpression.FocusDiffGoToLineInput,
+    },
+    {
+      command: 'DiffView.hideGoToLine',
+      key: KeyCode.Escape,
+      when: DiffEditorWhenExpression.FocusDiffGoToLineInput,
+    },
+    {
+      command: 'DiffView.toggleWordWrap',
+      key: KeyModifier.Alt | KeyCode.KeyZ,
       when: DiffEditorWhenExpression.FocusDiffEditorText,
     },
   ]

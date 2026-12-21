@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.read-error-both'
 
+// Requires the integrated diff view and the editor workers that render its two sides.
 export const skip = 1
 
 const errorMessage = 'Failed to execute file system provider: no file system provider for protocol "memfs" found'

@@ -6,13 +6,14 @@ import { handleClickAt } from '../src/parts/HandleClickAt/HandleClickAt.ts'
 test('handleClickAt focuses the editable right side for horizontal layout clicks', (): void => {
   const state = {
     ...createDefaultState(),
+    contentRight: 'zero\none\ntwo',
     gutterWidthVariable: 18,
     leftWidth: 40,
     totalLineCountRight: 3,
     x: 10,
   }
 
-  const result = handleClickAt(state, 10 + 40 + 18 + 20 + 12 + 27, 40, '')
+  const result = handleClickAt(state, 10 + 40 + 18 + 28 + 12 + 27, 40, '')
 
   expect(result).toMatchObject({
     focus: DiffEditorWhenExpression.FocusDiffEditorText,
@@ -38,6 +39,7 @@ test('handleClickAt ignores horizontal layout clicks in the left side', (): void
 test('handleClickAt focuses the editable right side for vertical layout clicks', (): void => {
   const state = {
     ...createDefaultState(),
+    contentRight: 'zero\none\ntwo\nthree',
     gutterWidthVariable: 18,
     layout: 'vertical' as const,
     leftWidth: 40,
@@ -45,7 +47,7 @@ test('handleClickAt focuses the editable right side for vertical layout clicks',
     y: 10,
   }
 
-  const result = handleClickAt(state, 18 + 20 + 12 + 18, 10 + 40 + 60, '')
+  const result = handleClickAt(state, 18 + 28 + 12 + 18, 10 + 40 + 60, '')
 
   expect(result).toMatchObject({
     focus: DiffEditorWhenExpression.FocusDiffEditorText,

@@ -79,12 +79,12 @@ test('getVisibleLinesState highlights a one-character change inside paired lines
 
   expect(result.visibleLinesLeft[0].tokens).toEqual([
     { text: 'const value = c', type: '' },
-    { text: 'a', type: 'DiffToken--changed' },
+    { text: 'a', type: 'DiffToken--changed DiffToken--removed' },
     { text: 't', type: '' },
   ])
   expect(result.visibleLinesRight[0].tokens).toEqual([
     { text: 'const value = c', type: '' },
-    { text: 'u', type: 'DiffToken--changed' },
+    { text: 'u', type: 'DiffToken--changed DiffToken--inserted' },
     { text: 't', type: '' },
   ])
 })
@@ -105,6 +105,6 @@ test('getVisibleLinesState highlights multiple changed spans inside a long token
     totalLineCountRight: 1,
   })
 
-  expect(result.visibleLinesLeft[0].tokens.filter((token) => token.type === 'DiffToken--changed')).toHaveLength(2)
-  expect(result.visibleLinesRight[0].tokens.filter((token) => token.type === 'DiffToken--changed')).toHaveLength(2)
+  expect(result.visibleLinesLeft[0].tokens.filter((token) => token.type.includes('DiffToken--changed'))).toHaveLength(2)
+  expect(result.visibleLinesRight[0].tokens.filter((token) => token.type.includes('DiffToken--changed'))).toHaveLength(2)
 })

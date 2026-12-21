@@ -3,9 +3,10 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 export const name = 'diff.syntax-highlighting-tsx-react'
 const openBrace = '{'
 
+// Requires the integrated diff view and the editor workers that render its two sides.
 export const skip = 1
 
-export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
     `${tmpDir}/left.tsx`,
@@ -63,12 +64,19 @@ export function Card(${openBrace} title, description }: CardProps): ReactNode {
 }
 `,
   )
-  await Workspace.setPath(tmpDir)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/left.tsx`, `${tmpDir}/right.tsx`)
 
   const beforePane = Locator('.DiffEditorContentLeft .DiffEditorRows')
   const afterPane = Locator('.DiffEditorContentRight .DiffEditorRows')
+  const beforeKeywordImports = beforePane.locator('.Token.KeywordImport')
+  const afterKeywordImports = afterPane.locator('.Token.KeywordImport')
+  const beforeKeywordFunctions = beforePane.locator('.Token.KeywordFunction')
+  const afterKeywordFunctions = afterPane.locator('.Token.KeywordFunction')
+  const beforeStrings = beforePane.locator('.Token.String')
+  const afterStrings = afterPane.locator('.Token.String')
 
   await expect(beforePane).toContainText('readonly subtitle: string')
   await expect(afterPane).toContainText('readonly description: string')
@@ -76,10 +84,10 @@ export function Card(${openBrace} title, description }: CardProps): ReactNode {
   await expect(afterPane).toContainText('className="card card--selected"')
   await expect(beforePane).toContainText("{isOpen ? 'Collapse' : 'Expand'}")
   await expect(afterPane).toContainText("{isOpen ? 'Collapse' : 'Open'}")
-  await expect(beforePane.locator('.Token.KeywordImport')).toHaveCount(3)
-  await expect(afterPane.locator('.Token.KeywordImport')).toHaveCount(3)
-  await expect(beforePane.locator('.Token.KeywordFunction')).toHaveCount(0)
-  await expect(afterPane.locator('.Token.KeywordFunction')).toHaveCount(0)
-  await expect(beforePane.locator('.Token.String')).toHaveCount(5)
-  await expect(afterPane.locator('.Token.String')).toHaveCount(5)
+  await expect(beforeKeywordImports).toHaveCount(3)
+  await expect(afterKeywordImports).toHaveCount(3)
+  await expect(beforeKeywordFunctions).toHaveCount(0)
+  await expect(afterKeywordFunctions).toHaveCount(0)
+  await expect(beforeStrings).toHaveCount(5)
+  await expect(afterStrings).toHaveCount(5)
 }

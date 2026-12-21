@@ -1,30 +1,11 @@
 import { expect, test } from '@jest/globals'
-import { ExtensionHost, FileSystemWorker } from '@lvce-editor/rpc-registry'
+import { FileSystemWorker } from '@lvce-editor/rpc-registry'
 import { loadFileContents } from '../src/parts/LoadFileContents/LoadFileContents.ts'
 
 test('loadFileContents loads both files in order', async (): Promise<void> => {
-  const extensionHostInvocations: unknown[][] = []
   const fileSystemWorkerInvocations: unknown[][] = []
-  const extensionHostRpc = {
-    dispose: (): void => {},
-    invoke: async (method: string, ...params: readonly unknown[]): Promise<string> => {
-      extensionHostInvocations.push([method, ...params])
-      if (method !== 'ExtensionHostFileSystem.readFile') {
-        throw new Error(`unexpected method: ${method}`)
-      }
-      const [protocol, path] = params
-      if (protocol === 'data' && path === 'before-content') {
-        return 'before-content'
-      }
-      if (protocol === 'file' && path === '/tmp/after.txt') {
-        return 'after-content'
-      }
-      throw new Error(`unexpected params: ${String(protocol)} ${String(path)}`)
-    },
-    set: (): void => {},
-  }
   const fileSystemWorkerRpc = {
-    dispose: (): void => {},
+    dispose: async (): Promise<void> => {},
     invoke: async (method: string, ...params: readonly unknown[]): Promise<string> => {
       fileSystemWorkerInvocations.push([method, ...params])
       if (method !== 'FileSystem.readFile') {
@@ -36,14 +17,13 @@ test('loadFileContents loads both files in order', async (): Promise<void> => {
       }
       throw new Error(`unexpected params: ${String(uri)}`)
     },
-    set: (): void => {},
+    invokeAndTransfer: async (): Promise<void> => {},
+    send: (): void => {},
   }
-  ExtensionHost.set(extensionHostRpc as any)
-  FileSystemWorker.set(fileSystemWorkerRpc as any)
+  FileSystemWorker.set(fileSystemWorkerRpc)
 
   const result = await loadFileContents('data://before-content', '/tmp/after.txt')
 
-  expect(extensionHostInvocations).toEqual([])
   expect(fileSystemWorkerInvocations).toEqual([['FileSystem.readFile', 'file:///tmp/after.txt']])
   expect(result).toEqual({
     contentLeft: 'before-content',
@@ -62,15 +42,8 @@ test('loadFileContents captures per-side read errors', async (): Promise<void> =
   Object.defineProperty(error, 'stack', {
     value: 'Error: file not found\n    at read missing file',
   })
-  const extensionHostRpc = {
-    dispose: (): void => {},
-    invoke: async (): Promise<string> => {
-      throw new Error('should not invoke extension host')
-    },
-    set: (): void => {},
-  }
   const fileSystemWorkerRpc = {
-    dispose: (): void => {},
+    dispose: async (): Promise<void> => {},
     invoke: async (method: string, ...params: readonly unknown[]): Promise<string> => {
       if (method !== 'FileSystem.readFile') {
         throw new Error(`unexpected method: ${method}`)
@@ -81,10 +54,10 @@ test('loadFileContents captures per-side read errors', async (): Promise<void> =
       }
       throw new Error(`unexpected params: ${String(uri)}`)
     },
-    set: (): void => {},
+    invokeAndTransfer: async (): Promise<void> => {},
+    send: (): void => {},
   }
-  ExtensionHost.set(extensionHostRpc as any)
-  FileSystemWorker.set(fileSystemWorkerRpc as any)
+  FileSystemWorker.set(fileSystemWorkerRpc)
 
   const result = await loadFileContents('data://before-content', '/tmp/after.txt')
 

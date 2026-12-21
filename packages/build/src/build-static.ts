@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { root } from './root.ts'
 
-const sharedProcessPath = join(root, 'packages', 'server', 'node_modules', '@lvce-editor', 'shared-process', 'index.js')
+const sharedProcessPath = join(root, 'node_modules', '@lvce-editor', 'shared-process', 'index.js')
 
 const sharedProcessUrl = pathToFileURL(sharedProcessPath).toString()
 
@@ -34,5 +34,10 @@ const diffViewWorkerUrl = \`${remoteUrl}\``
   const newContent = content.replace(occurrence, replacement)
   await writeFile(rendererWorkerPath, newContent)
 }
+
+// exportStatic copies the prebuilt diff-view worker from @lvce-editor/static-server, which is older than this
+// repository's source. Replace it with the freshly bundled worker so the static site matches local e2e runs.
+const staticDiffViewWorkerPath = join(root, 'dist', commitHash, 'packages', 'diff-view', 'dist', 'diffViewWorkerMain.js')
+await cp(workerPath, staticDiffViewWorkerPath)
 
 await cp(join(root, 'dist'), join(root, '.tmp', 'static'), { recursive: true })

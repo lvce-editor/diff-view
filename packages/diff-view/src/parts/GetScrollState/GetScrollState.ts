@@ -11,7 +11,13 @@ export interface ScrollState {
   readonly scrollBarHeight: number
 }
 
-export const getScrollState = (height: number, itemHeight: number, totalLineCount: number, minimumSliderSize: number, deltaY: number): ScrollState => {
+export const getScrollState = (
+  height: number,
+  itemHeight: number,
+  totalLineCount: number,
+  minimumSliderSize: number,
+  deltaY: number,
+): ScrollState => {
   const safeItemHeight = Math.max(itemHeight, 1)
   const safeTotalLineCount = Math.max(totalLineCount, 1)
   const contentHeight = safeTotalLineCount * safeItemHeight

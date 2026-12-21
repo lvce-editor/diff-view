@@ -1,6 +1,6 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import { applyEditInput } from '../ApplyEditInput/ApplyEditInput.ts'
 
-export const handleInput = async (state: DiffViewState, value: string): Promise<DiffViewState> => {
+export const handleInput = (state: DiffViewState, value: string): DiffViewState => {
   return applyEditInput(state, value)
 }

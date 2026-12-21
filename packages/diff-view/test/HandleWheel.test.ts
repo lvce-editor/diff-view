@@ -52,3 +52,16 @@ test('handleWheel clamps scrolling to the available range', (): void => {
     minLineY: 7,
   })
 })
+
+test('handleWheel leaves vertical scrolling to the panes while shift is pressed', (): void => {
+  const state = {
+    ...createDefaultState(),
+    height: 60,
+    itemHeight: 20,
+    minimumSliderSize: 30,
+    scrollBarActive: true,
+    totalLineCount: 10,
+  }
+
+  expect(handleWheel(state, 0, 40, true)).toBe(state)
+})

@@ -11,6 +11,7 @@ interface ScrollBarMarker {
   readonly color: string
   readonly end: number
   readonly start: number
+  readonly type: ScrollBarMarkerType
 }
 
 const formatPercentage = (value: number): string => {
@@ -34,7 +35,11 @@ const getScrollBarMarkerColor = (type: ScrollBarMarkerType): string => {
   return DeletedColor
 }
 
-const getScrollBarMarkersForSide = (rows: ReturnType<typeof getVisibleInlineDiffRows>, side: 'left' | 'right', totalLineCount: number): readonly ScrollBarMarker[] => {
+const getScrollBarMarkersForSide = (
+  rows: ReturnType<typeof getVisibleInlineDiffRows>,
+  side: 'left' | 'right',
+  totalLineCount: number,
+): readonly ScrollBarMarker[] => {
   const markers: ScrollBarMarker[] = []
   let start = 0
   let activeType: ScrollBarMarkerType | '' = ''
@@ -53,6 +58,7 @@ const getScrollBarMarkersForSide = (rows: ReturnType<typeof getVisibleInlineDiff
         color: getScrollBarMarkerColor(activeType),
         end: (index / totalLineCount) * 100,
         start: (start / totalLineCount) * 100,
+        type: activeType,
       })
     }
 
@@ -65,24 +71,39 @@ const getScrollBarMarkersForSide = (rows: ReturnType<typeof getVisibleInlineDiff
       color: getScrollBarMarkerColor(activeType),
       end: (rows.length / totalLineCount) * 100,
       start: (start / totalLineCount) * 100,
+      type: activeType,
     })
   }
 
   return markers
 }
 
-const getScrollBarMarkerBackgroundImage = ({ color, end, start }: ScrollBarMarker): string => {
-  const formattedStart = formatPercentage(start)
-  const formattedEnd = formatPercentage(end)
-  return `linear-gradient(to bottom, transparent ${formattedStart}%, ${color} ${formattedStart}%, ${color} ${formattedEnd}%, transparent ${formattedEnd}%)`
+// Deleted markers occupy the left half of the scroll bar and inserted markers the right half, like the VS Code overview ruler.
+// Each layer uses the background shorthand so its own position and size travel with the gradient.
+const getScrollBarMarkerColumn = (type: ScrollBarMarkerType): 'left' | 'right' => {
+  if (type === 'added') {
+    return 'right'
+  }
+  return 'left'
 }
 
-export const getScrollBarBackgroundImage = (inlineChanges: readonly InlineDiffChange[], totalLineCount: number): string => {
-  if (inlineChanges.length === 0 || totalLineCount === 0) {
+const getScrollBarMarkerBackgroundImage = ({ color, end, start, type }: ScrollBarMarker): string => {
+  const formattedStart = formatPercentage(start)
+  const formattedEnd = formatPercentage(end)
+  const column = getScrollBarMarkerColumn(type)
+  return `linear-gradient(to bottom, transparent ${formattedStart}%, ${color} ${formattedStart}%, ${color} ${formattedEnd}%, transparent ${formattedEnd}%) ${column} top / 50% 100% no-repeat`
+}
+
+export const getScrollBarBackgroundImage = (
+  inlineChanges: readonly InlineDiffChange[],
+  totalLineCount: number,
+  hideUnchangedRegions = false,
+): string => {
+  if (totalLineCount === 0 || inlineChanges.length === 0) {
     return 'none'
   }
 
-  const rows = getVisibleInlineDiffRows(inlineChanges)
+  const rows = getVisibleInlineDiffRows(inlineChanges, hideUnchangedRegions)
   const markers = [...getScrollBarMarkersForSide(rows, 'left', totalLineCount), ...getScrollBarMarkersForSide(rows, 'right', totalLineCount)]
 
   if (markers.length === 0) {

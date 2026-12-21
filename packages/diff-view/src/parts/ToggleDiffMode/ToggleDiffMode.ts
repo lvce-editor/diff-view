@@ -1,7 +1,10 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
-import { setDiffMode } from '../SetDiffMode/SetDiffMode.ts'
+import { saveRenderSideBySide } from '../RenderSideBySide/RenderSideBySide.ts'
+import { selectDiffMode } from '../SelectDiffMode/SelectDiffMode.ts'
 
-export const toggleDiffMode = (state: DiffViewState): DiffViewState => {
+export const toggleDiffMode = async (state: DiffViewState): Promise<DiffViewState> => {
   const nextDiffMode = state.diffMode === 'inline' ? 'side-by-side' : 'inline'
-  return setDiffMode(state, nextDiffMode)
+  const nextState = selectDiffMode(state, nextDiffMode)
+  await saveRenderSideBySide(nextDiffMode)
+  return nextState
 }

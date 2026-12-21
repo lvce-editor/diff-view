@@ -10,7 +10,7 @@ test('getInlineDiffLineNumberText leaves absent line numbers blank', (): void =>
       text: 'removed',
       type: InlineDiffRowType.Deletion,
     }),
-  ).toBe('4 ')
+  ).toEqual({ left: '4', right: '' })
 
   expect(
     getInlineDiffLineNumberText({
@@ -19,7 +19,18 @@ test('getInlineDiffLineNumberText leaves absent line numbers blank', (): void =>
       text: 'inserted',
       type: InlineDiffRowType.Insertion,
     }),
-  ).toBe(' 5')
+  ).toEqual({ left: '', right: '5' })
+})
+
+test('getInlineDiffLineNumberText keeps original and modified numbers separate', (): void => {
+  expect(
+    getInlineDiffLineNumberText({
+      lineNumberLeft: 88,
+      lineNumberRight: 85,
+      text: 'context',
+      type: InlineDiffRowType.Context,
+    }),
+  ).toEqual({ left: '88', right: '85' })
 })
 
 test('getInlineDiffLineNumberText hides line numbers for decorator rows', (): void => {
@@ -30,7 +41,7 @@ test('getInlineDiffLineNumberText hides line numbers for decorator rows', (): vo
       text: 'Accept current change | Accept incoming change | Accept both',
       type: InlineDiffRowType.GitButtons,
     }),
-  ).toBe('')
+  ).toEqual({ left: '', right: '' })
 
   expect(
     getInlineDiffLineNumberText({
@@ -39,5 +50,5 @@ test('getInlineDiffLineNumberText hides line numbers for decorator rows', (): vo
       text: 'Incoming Change',
       type: InlineDiffRowType.IncomingChange,
     }),
-  ).toBe('')
+  ).toEqual({ left: '', right: '' })
 })

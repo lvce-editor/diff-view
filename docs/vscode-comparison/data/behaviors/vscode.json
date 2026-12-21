@@ -1,0 +1,38 @@
+[
+  {
+    "behavior": "whitespace",
+    "ok": true
+  },
+  {
+    "behavior": "navigation",
+    "ok": true
+  },
+  {
+    "behavior": "collapse",
+    "ok": true
+  },
+  {
+    "behavior": "narrow",
+    "ok": true
+  },
+  {
+    "behavior": "edit",
+    "notes": {
+      "1-typed-100ms-per-key": "export\u00a0const\u00a0added\u00a0=\u00a042",
+      "2-typed-20ms-per-key": "export\u00a0const\u00a0added\u00a0=\u00a042"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "search",
+    "ok": true
+  },
+  {
+    "behavior": "truncation",
+    "ok": true
+  },
+  {
+    "behavior": "contextmenu",
+    "ok": true
+  }
+]

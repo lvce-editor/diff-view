@@ -18,7 +18,7 @@ export const getLanguages = async (platform: number, assetDir: string): Promise<
     return languageCache.languages
   }
   try {
-    const languages = await ExtensionManagementWorker.invoke('Extensions.getLanguages', platform, assetDir)
+    const languages = await ExtensionManagementWorker.getLanguages(platform, assetDir)
     if (!Array.isArray(languages)) {
       return []
     }

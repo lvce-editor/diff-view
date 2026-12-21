@@ -1,11 +1,15 @@
 import type { InlineDiffRow } from '../InlineDiffRow/InlineDiffRow.ts'
+import { collapseUnchangedRows } from '../CollapseUnchangedRows/CollapseUnchangedRows.ts'
 import * as DiffStrings from '../DiffStrings/DiffStrings.ts'
 import { getContextRow } from '../GetContextRow/GetContextRow.ts'
 import { getDeletionRow } from '../GetDeletionRow/GetDeletionRow.ts'
+import { getDeletionRows } from '../GetDeletionRows/GetDeletionRows.ts'
 import { getInsertionRow } from '../GetInsertionRow/GetInsertionRow.ts'
+import { getInsertionRows } from '../GetInsertionRows/GetInsertionRows.ts'
 import { getLines } from '../GetLines/GetLines.ts'
 import { getLookAheadRows } from '../GetLookAheadRows/GetLookAheadRows.ts'
 import { InlineDiffRowType as InlineDiffRowTypeValue } from '../InlineDiffRowType/InlineDiffRowType.ts'
+import { isEmptySideDiff } from '../IsEmptySideDiff/IsEmptySideDiff.ts'
 
 export { type InlineDiffRow } from '../InlineDiffRow/InlineDiffRow.ts'
 export const InlineDiffRowType = InlineDiffRowTypeValue
@@ -33,6 +37,19 @@ const getIncomingChangeRow = (): InlineDiffRow => {
   }
 }
 
+const getHiddenRow = (hiddenLineCount: number): InlineDiffRow => {
+  return {
+    lineNumberLeft: null,
+    lineNumberRight: null,
+    text: DiffStrings.hiddenLines(hiddenLineCount),
+    type: InlineDiffRowTypeValue.Hidden,
+  }
+}
+
+const isUnchangedRow = (row: InlineDiffRow): boolean => {
+  return row.type === InlineDiffRowTypeValue.Context
+}
+
 const isConflictStart = (text: string): boolean => {
   return text.startsWith(conflictStartMarker)
 }
@@ -43,6 +60,77 @@ const isConflictDivider = (text: string): boolean => {
 
 const isConflictEnd = (text: string): boolean => {
   return text.startsWith(conflictEndMarker)
+}
+
+interface Position {
+  readonly leftIndex: number
+  readonly leftLineNumber: number
+  readonly rightIndex: number
+  readonly rightLineNumber: number
+}
+
+interface ChangedRun {
+  readonly position: Position
+  readonly rows: readonly InlineDiffRow[]
+}
+
+const startPosition: Position = { leftIndex: 0, leftLineNumber: 1, rightIndex: 0, rightLineNumber: 1 }
+
+const advancePosition = (position: Position, leftCount: number, rightCount: number): Position => {
+  return {
+    leftIndex: position.leftIndex + leftCount,
+    leftLineNumber: position.leftLineNumber + leftCount,
+    rightIndex: position.rightIndex + rightCount,
+    rightLineNumber: position.rightLineNumber + rightCount,
+  }
+}
+
+const hasRemainingLines = (leftLines: readonly string[], rightLines: readonly string[], position: Position): boolean => {
+  return position.leftIndex < leftLines.length || position.rightIndex < rightLines.length
+}
+
+const isUnchangedAt = (leftLines: readonly string[], rightLines: readonly string[], position: Position): boolean => {
+  return (
+    position.leftIndex < leftLines.length &&
+    position.rightIndex < rightLines.length &&
+    leftLines[position.leftIndex] === rightLines[position.rightIndex]
+  )
+}
+
+// Consumes one changed run (the rows up to the next unchanged row or the end of the content). Within a run, all
+// deleted rows are returned before all inserted rows, so each replaced block reads as its deletions then its insertions.
+const getChangedRun = (leftLines: readonly string[], rightLines: readonly string[], start: Position): ChangedRun => {
+  const deletionRows: InlineDiffRow[] = []
+  const insertionRows: InlineDiffRow[] = []
+  let position = start
+
+  while (hasRemainingLines(leftLines, rightLines, position) && !isUnchangedAt(leftLines, rightLines, position)) {
+    const lookAheadRows =
+      position.leftIndex < leftLines.length && position.rightIndex < rightLines.length
+        ? getLookAheadRows(leftLines, rightLines, position.leftIndex, position.rightIndex, position.leftLineNumber, position.rightLineNumber)
+        : undefined
+
+    if (lookAheadRows) {
+      const targetRows = lookAheadRows.leftCount > 0 ? deletionRows : insertionRows
+      targetRows.push(...lookAheadRows.rows)
+      position = advancePosition(position, lookAheadRows.leftCount, lookAheadRows.rightCount)
+      continue
+    }
+
+    let leftCount = 0
+    let rightCount = 0
+    if (position.leftIndex < leftLines.length) {
+      deletionRows.push(getDeletionRow(position.leftLineNumber, leftLines[position.leftIndex]))
+      leftCount = 1
+    }
+    if (position.rightIndex < rightLines.length) {
+      insertionRows.push(getInsertionRow(position.rightLineNumber, rightLines[position.rightIndex]))
+      rightCount = 1
+    }
+    position = advancePosition(position, leftCount, rightCount)
+  }
+
+  return { position, rows: [...deletionRows, ...insertionRows] }
 }
 
 const addConflictDecoratorRows = (rows: readonly InlineDiffRow[]): readonly InlineDiffRow[] => {
@@ -69,52 +157,41 @@ const addConflictDecoratorRows = (rows: readonly InlineDiffRow[]): readonly Inli
   return decoratedRows
 }
 
-export const getInlineDiffRows = (contentLeft: string, contentRight: string): readonly InlineDiffRow[] => {
-  const leftLines = getLines(contentLeft)
-  const rightLines = getLines(contentRight)
+const getMatchedRows = (leftLines: readonly string[], rightLines: readonly string[]): readonly InlineDiffRow[] => {
   const rows: InlineDiffRow[] = []
-  let leftIndex = 0
-  let rightIndex = 0
-  let leftLineNumber = 1
-  let rightLineNumber = 1
+  let position = startPosition
 
-  while (leftIndex < leftLines.length || rightIndex < rightLines.length) {
-    const leftLine = leftLines[leftIndex]
-    const rightLine = rightLines[rightIndex]
-
-    if (leftIndex < leftLines.length && rightIndex < rightLines.length && leftLine === rightLine) {
-      rows.push(getContextRow(leftLineNumber, rightLineNumber, leftLine))
-      leftIndex++
-      rightIndex++
-      leftLineNumber++
-      rightLineNumber++
+  while (hasRemainingLines(leftLines, rightLines, position)) {
+    if (isUnchangedAt(leftLines, rightLines, position)) {
+      rows.push(getContextRow(position.leftLineNumber, position.rightLineNumber, leftLines[position.leftIndex]))
+      position = advancePosition(position, 1, 1)
       continue
     }
 
-    if (leftIndex < leftLines.length && rightIndex < rightLines.length) {
-      const lookAheadRows = getLookAheadRows(leftLines, rightLines, leftIndex, rightIndex, leftLineNumber, rightLineNumber)
-      if (lookAheadRows) {
-        rows.push(...lookAheadRows.rows)
-        leftIndex += lookAheadRows.leftCount
-        leftLineNumber += lookAheadRows.leftCount
-        rightIndex += lookAheadRows.rightCount
-        rightLineNumber += lookAheadRows.rightCount
-        continue
-      }
+    const { position: nextPosition, rows: changedRows } = getChangedRun(leftLines, rightLines, position)
+    for (const row of changedRows) {
+      rows.push(row)
     }
-
-    if (leftIndex < leftLines.length) {
-      rows.push(getDeletionRow(leftLineNumber, leftLines[leftIndex]))
-      leftIndex++
-      leftLineNumber++
-    }
-
-    if (rightIndex < rightLines.length) {
-      rows.push(getInsertionRow(rightLineNumber, rightLines[rightIndex]))
-      rightIndex++
-      rightLineNumber++
-    }
+    position = nextPosition
   }
 
-  return addConflictDecoratorRows(rows)
+  return rows
+}
+
+// An empty side is not matched with the other side (see isEmptySideDiff): all of its lines are deleted and all lines
+// of the other side are inserted.
+const getRows = (leftLines: readonly string[], rightLines: readonly string[]): readonly InlineDiffRow[] => {
+  if (isEmptySideDiff(leftLines, rightLines)) {
+    return [...getDeletionRows(leftLines, 0, leftLines.length, 1), ...getInsertionRows(rightLines, 0, rightLines.length, 1)]
+  }
+  return getMatchedRows(leftLines, rightLines)
+}
+
+export const getInlineDiffRows = (contentLeft: string, contentRight: string, hideUnchangedRegions = false): readonly InlineDiffRow[] => {
+  const rows = getRows(getLines(contentLeft), getLines(contentRight))
+  const decoratedRows = addConflictDecoratorRows(rows)
+  if (!hideUnchangedRegions) {
+    return decoratedRows
+  }
+  return collapseUnchangedRows(decoratedRows, isUnchangedRow, getHiddenRow)
 }

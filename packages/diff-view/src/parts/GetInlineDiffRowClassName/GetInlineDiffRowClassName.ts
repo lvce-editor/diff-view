@@ -1,5 +1,8 @@
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import { InlineDiffRowType, type InlineDiffRow } from '../GetInlineDiffRows/GetInlineDiffRows.ts'
+import { mergeClassNames } from '../MergeClassNames/MergeClassNames.ts'
+
+const hiddenLinesClassName = mergeClassNames(ClassNames.EditorRow, ClassNames.DiffEditorHiddenLines)
 
 export const getInlineDiffRowClassName = (row: InlineDiffRow): string => {
   switch (row.type) {
@@ -7,6 +10,8 @@ export const getInlineDiffRowClassName = (row: InlineDiffRow): string => {
       return ClassNames.EditorRowDeletion
     case InlineDiffRowType.GitButtons:
       return ClassNames.EditorRowGitButtons
+    case InlineDiffRowType.Hidden:
+      return hiddenLinesClassName
     case InlineDiffRowType.IncomingChange:
       return ClassNames.EditorRowIncomingChange
     case InlineDiffRowType.Insertion:

@@ -77,6 +77,7 @@ import { swapSides } from '../SwapSides/SwapSides.ts'
 import { toggleCollapseUnchangedRegions } from '../ToggleCollapseUnchangedRegions/ToggleCollapseUnchangedRegions.ts'
 import { toggleDiffMode } from '../ToggleDiffMode/ToggleDiffMode.ts'
 import { toggleWhitespace } from '../ToggleWhitespace/ToggleWhitespace.ts'
+import { toggleWordWrap } from '../ToggleWordWrap/ToggleWordWrap.ts'
 import { redo, undo } from '../Undo/Undo.ts'
 
 // Text edits run against the latest state; see runEditCommand.
@@ -167,6 +168,7 @@ export const commandMap = {
   'DiffView.toggleCollapseUnchangedRegions': wrapCommand(toggleCollapseUnchangedRegions),
   'DiffView.toggleDiffMode': wrapCommand(toggleDiffMode),
   'DiffView.toggleWhitespace': wrapCommand(toggleWhitespace),
+  'DiffView.toggleWordWrap': wrapCommand(toggleWordWrap),
   'DiffView.undo': wrapEditCommand(undo),
   'Initialize.initialize': Initialize.initialize,
 }

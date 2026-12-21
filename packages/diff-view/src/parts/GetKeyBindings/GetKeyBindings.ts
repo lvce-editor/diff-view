@@ -134,5 +134,10 @@ export const getKeyBindings = (): readonly KeyBinding[] => {
       key: KeyCode.Escape,
       when: DiffEditorWhenExpression.FocusDiffGoToLineInput,
     },
+    {
+      command: 'DiffView.toggleWordWrap',
+      key: KeyModifier.Alt | KeyCode.KeyZ,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
   ]
 }

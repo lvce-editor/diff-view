@@ -1,6 +1,7 @@
 import type { DiffViewState as DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import { defaultAllowedLinkSchemes } from '../AllowedLinkSchemes/AllowedLinkSchemes.ts'
 import { defaultDiffLimits } from '../GetDiffLimits/GetDiffLimits.ts'
+import * as InputSource from '../InputSource/InputSource.ts'
 import { emptyUndoHistory } from '../UndoHistory/UndoHistory.ts'
 
 export const createDefaultState = (): DiffViewState => ({
@@ -35,6 +36,7 @@ export const createDefaultState = (): DiffViewState => ({
   fontFamily: 'monospace',
   fontSize: 12,
   gitRoot: '',
+  goToLineInputSource: InputSource.Script,
   goToLineValue: '',
   goToLineVisible: false,
   gutterWidthVariable: 9,
@@ -94,6 +96,7 @@ export const createDefaultState = (): DiffViewState => ({
   scrollBarBackgroundImage: 'none',
   scrollBarDragOffsetY: 0,
   scrollBarHeight: 0,
+  searchInputSource: InputSource.Script,
   searchMatchIndex: 0,
   searchQuery: '',
   searchVisible: false,

@@ -1,6 +1,7 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import type { SearchMatch } from '../SearchMatch/SearchMatch.ts'
 import { getSearchMatches } from '../GetSearchMatches/GetSearchMatches.ts'
+import * as InputSource from '../InputSource/InputSource.ts'
 import { revealSearchMatch } from '../RevealSearchMatch/RevealSearchMatch.ts'
 
 // Like VS Code, typing selects the first match from the current position instead of jumping back to the top.
@@ -9,10 +10,11 @@ const getFirstMatchIndex = (matches: readonly SearchMatch[], minLineY: number): 
   return index === -1 ? 0 : index
 }
 
-export const setSearchQuery = (state: DiffViewState, searchQuery: string): DiffViewState => {
+export const setSearchQuery = (state: DiffViewState, searchQuery: string, searchInputSource: number = InputSource.Script): DiffViewState => {
   const { minLineY } = state
   const nextState = {
     ...state,
+    searchInputSource,
     searchMatchIndex: 0,
     searchQuery,
   }
@@ -24,6 +26,7 @@ export const setSearchQuery = (state: DiffViewState, searchQuery: string): DiffV
   return revealSearchMatch({ ...nextState, searchMatchIndex }, matches[searchMatchIndex])
 }
 
+// The value comes from the search input element, so rendering must not set it again; see renderIncremental.
 export const handleSearchInput = async (state: DiffViewState, value: string): Promise<DiffViewState> => {
-  return setSearchQuery(state, value)
+  return setSearchQuery(state, value, InputSource.User)
 }

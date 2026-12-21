@@ -1,12 +1,12 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import { applyEditInput } from '../ApplyEditInput/ApplyEditInput.ts'
 import * as DiffEditorWhenExpression from '../DiffEditorWhenExpression/DiffEditorWhenExpression.ts'
-import { handleGoToLineInput } from '../HandleGoToLineInput/HandleGoToLineInput.ts'
+import { setGoToLineValue } from '../HandleGoToLineInput/HandleGoToLineInput.ts'
 import { setSearchQuery } from '../HandleSearchInput/HandleSearchInput.ts'
 import { redo, undo } from '../Undo/Undo.ts'
 
 const handleSearchBeforeInput = (state: DiffViewState, inputType: string, data: string | null): DiffViewState => {
-  // beforeinput is prevented for the search input, so the query is the only source of its value.
+  // Typed through the command rather than the search input element, so rendering updates the element's value.
   switch (inputType) {
     case 'deleteContentBackward':
       return setSearchQuery(state, state.searchQuery.slice(0, -1))
@@ -21,9 +21,9 @@ const handleGoToLineBeforeInput = (state: DiffViewState, inputType: string, data
   // Like the search input, the go to line input never edits the modified side.
   switch (inputType) {
     case 'deleteContentBackward':
-      return handleGoToLineInput(state, state.goToLineValue.slice(0, -1))
+      return setGoToLineValue(state, state.goToLineValue.slice(0, -1))
     case 'insertText':
-      return handleGoToLineInput(state, `${state.goToLineValue}${data ?? ''}`)
+      return setGoToLineValue(state, `${state.goToLineValue}${data ?? ''}`)
     default:
       return state
   }

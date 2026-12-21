@@ -291,3 +291,15 @@ test('getInlineDiffRows orders deletions before insertions for an uneven replace
     [InlineDiffRowType.Context, 5, 7, 'z'],
   ])
 })
+
+test('getInlineDiffRows marks the line of an empty left side as deleted and all right lines as inserted', (): void => {
+  expect(getInlineDiffRows('', 'abc\n')).toEqual([getDeletionRow(1, ''), getInsertionRow(1, 'abc'), getInsertionRow(2, '')])
+})
+
+test('getInlineDiffRows marks all left lines as deleted and the line of an empty right side as inserted', (): void => {
+  expect(getInlineDiffRows('abc\n', '')).toEqual([getDeletionRow(1, 'abc'), getDeletionRow(2, ''), getInsertionRow(1, '')])
+})
+
+test('getInlineDiffRows keeps two empty sides unchanged', (): void => {
+  expect(getInlineDiffRows('', '')).toEqual([getContextRow(1, 1, '')])
+})

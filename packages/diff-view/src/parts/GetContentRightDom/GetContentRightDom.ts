@@ -30,6 +30,7 @@ interface GetContentRightDomOptions {
   readonly rowLineCounts?: readonly number[]
   readonly searchRanges?: readonly (readonly HighlightRange[] | undefined)[]
   readonly secondaryCursorCount?: number
+  readonly selectionRectCount?: number
   readonly tokenizedLines?: readonly TokenizedLine[]
   readonly totalLineCount?: number
   readonly visibleLines?: readonly VisibleLine[]
@@ -74,6 +75,7 @@ export const getContentRightDom = ({
   rowLineCounts = [],
   searchRanges,
   secondaryCursorCount = 0,
+  selectionRectCount = 0,
   tokenizedLines = [],
   totalLineCount,
   visibleLines = [],
@@ -107,19 +109,19 @@ export const getContentRightDom = ({
     return [
       {
         ...content,
-        onClick: DomEventListenerFunctions.HandleClickRightSide,
+        onPointerDown: DomEventListenerFunctions.HandleClickRightSide,
         onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       },
       ...rest,
     ]
   }
   const [content, ...rest] = contentDom
-  const cursorDom = getCursorDom(secondaryCursorCount)
+  const cursorDom = getCursorDom(secondaryCursorCount, selectionRectCount)
   return [
     {
       ...content,
       childCount: content.childCount + 2,
-      onClick: DomEventListenerFunctions.HandleClickRightSide,
+      onPointerDown: DomEventListenerFunctions.HandleClickRightSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
     },
     ...rest,

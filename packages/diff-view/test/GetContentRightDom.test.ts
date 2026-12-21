@@ -22,7 +22,7 @@ test('getContentRightDom renders each right line inside an EditorRow', (): void 
     {
       childCount: 3,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight}`,
-      onClick: DomEventListenerFunctions.HandleClickRightSide,
+      onPointerDown: DomEventListenerFunctions.HandleClickRightSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
     },
@@ -86,7 +86,7 @@ test('getContentRightDom renders cursor for editable right content', (): void =>
     {
       childCount: 5,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight}`,
-      onClick: DomEventListenerFunctions.HandleClickRightSide,
+      onPointerDown: DomEventListenerFunctions.HandleClickRightSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
     },
@@ -152,7 +152,7 @@ test('getContentRightDom renders load errors when available', (): void => {
     {
       childCount: 1,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight} ${ClassNames.DiffEditorError}`,
-      onClick: DomEventListenerFunctions.HandleClickRightSide,
+      onPointerDown: DomEventListenerFunctions.HandleClickRightSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
     },
@@ -184,7 +184,7 @@ test('getContentRightDom renders paired deletion and insertion on the same row',
     {
       childCount: 3,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight}`,
-      onClick: DomEventListenerFunctions.HandleClickRightSide,
+      onPointerDown: DomEventListenerFunctions.HandleClickRightSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
     },
@@ -248,7 +248,7 @@ test('getContentRightDom renders syntax-highlighted token spans', (): void => {
     {
       childCount: 3,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight}`,
-      onClick: DomEventListenerFunctions.HandleClickRightSide,
+      onPointerDown: DomEventListenerFunctions.HandleClickRightSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
     },

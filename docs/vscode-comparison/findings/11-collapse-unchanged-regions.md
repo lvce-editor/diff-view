@@ -1,19 +1,18 @@
-# 11: No "collapse unchanged regions"
+# 11: Collapsed regions can't be expanded one at a time
 
-- **Category:** feature gap
 - **Severity:** P2
-- **Owner:** diff-view (new feature)
+- **Owner:** diff-view (`CollapseUnchangedRows`, `GetVisibleLinesState`)
 
 ## VS Code
 
-The editor title has a "Toggle Collapse Unchanged Regions" action (map icon). It is backed by `diffEditor.hideUnchangedRegions.enabled`, which is off by default in the normal workbench and on by default in the agents window. When enabled, unchanged runs collapse into "N hidden lines" bars with 3 context lines (`contextLineCount: 3`, `minimumLineCount: 3`). The defaults allow revealing 20 more lines at a time (`revealLineCount: 20`).
-
-![VS Code collapsed](../screenshots/behaviors/vscode--collapse--1-collapsed.png)
+"Toggle Collapse Unchanged Regions" hides unchanged lines except 3 lines of context around each change. Each hidden region shows "13 hidden lines" with buttons to show 20 more lines above or below, or the whole region; the header region above the first change is collapsed too ("6 hidden lines"). The command palette also offers "Diff Editor: Show All Unchanged Regions" and "Collapse All Unchanged Regions".
 
 ## Lvce Editor
 
-There is no equivalent. Large files with a few hunks require a lot of scrolling ([10](10-change-navigation.md) makes this worse).
+Collapsing works and the labels and context match ("13 hidden lines", 3 lines around each change). But the only control is the global toggle: clicking a region does nothing, and there's no command to expand one.
+
+![collapsed](../screenshots/behaviors/collapse-unchanged--1-collapsed.png)
 
 ## Recommendation
 
-Add a `hideUnchangedRegions` state flag and a toolbar action. When it is enabled, build the visible row list from hunks plus context lines and insert "N hidden lines" placeholder rows with expand actions. The virtual row model (`GetVisibleInlineDiffRows`, `GetDiffRowMap`) already maps display rows to document rows, so placeholder rows fit naturally.
+Make the hidden-region row interactive (expand all / 20 lines up / 20 lines down) and keep the expanded state per region until the toggle is pressed again.

@@ -36,6 +36,8 @@ export const applyContentRight = (
       cursorRowIndex: cursor.cursorRowIndex,
     },
     secondaryCursorsRight: secondaryCursors,
+    // An edit replaces or moves the selected text, so the selection ends.
+    selectionAnchorRight: undefined,
     totalLineCountRight,
   }
 }

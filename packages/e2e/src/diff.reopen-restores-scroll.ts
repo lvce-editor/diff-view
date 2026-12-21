@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.reopen-restores-scroll'
 
-// The only change is on line 60, so a first open reveals it with 3 rows of context and starts at line 57.
+// The only change is on line 60, so a first open reveals it with about a third of the visible rows of context above it and starts at line 50.
 const getContent = (changedLine: string): string => {
   const lines: string[] = []
   for (let index = 1; index <= 300; index++) {
@@ -24,28 +24,28 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   const firstLeftRow = Locator('.DiffEditorContentLeft .EditorRow').nth(0)
   const firstRightRow = Locator('.DiffEditorContentRight .EditorRow').nth(0)
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
-  await expect(firstLeftRow).toHaveText('shared line 57')
+  await expect(firstLeftRow).toHaveText('shared line 50')
   await DiffView.handleWheel(1, 94)
-  await expect(firstLeftRow).toHaveText('shared line 151')
+  await expect(firstLeftRow).toHaveText('shared line 144')
   await Main.closeAllEditors()
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
-  await expect(firstLeftRow).toHaveText('shared line 151')
-  await expect(firstRightRow).toHaveText('shared line 151')
+  await expect(firstLeftRow).toHaveText('shared line 144')
+  await expect(firstRightRow).toHaveText('shared line 144')
   await Main.closeAllEditors()
 
-  // Inline: the deleted and inserted line take two rows, so row 150 shows line 150.
+  // Inline: the deleted and inserted line take two rows, so the scrolled row shows line 143.
   const firstInlineRow = Locator('.InlineDiffEditor .DiffEditorRows .EditorRow').nth(0)
   await Settings.update({ 'diffEditor.renderSideBySide': false })
   try {
     await DiffView.open(`${tmpDir}/before-inline.txt`, `${tmpDir}/after-inline.txt`)
-    await expect(firstInlineRow).toHaveText('shared line 57')
+    await expect(firstInlineRow).toHaveText('shared line 50')
     await DiffView.handleWheel(1, 94)
-    await expect(firstInlineRow).toHaveText('shared line 150')
+    await expect(firstInlineRow).toHaveText('shared line 143')
     await Main.closeAllEditors()
 
     await DiffView.open(`${tmpDir}/before-inline.txt`, `${tmpDir}/after-inline.txt`)
-    await expect(firstInlineRow).toHaveText('shared line 150')
+    await expect(firstInlineRow).toHaveText('shared line 143')
   } finally {
     await Settings.update({ 'diffEditor.renderSideBySide': undefined })
   }

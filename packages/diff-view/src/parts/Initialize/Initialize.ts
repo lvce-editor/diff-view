@@ -1,5 +1,3 @@
-import { TextMeasurementWorker } from '@lvce-editor/rpc-registry'
-import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import { createTextMeasurementWorkerRpc } from '../CreateTextMeasurementWorkerRpc/CreateTextMeasurementWorkerRpc.ts'
 import { getKeys, getOptional as getDiffViewState, set as setDiffViewState } from '../DiffViewStates/DiffViewStates.ts'
 import { initializeDiffWorker } from '../InitializeDiffWorker/InitializeDiffWorker.ts'
@@ -8,24 +6,7 @@ import { initializeExtensionManagementWorker } from '../InitializeExtensionManag
 import { initializeFileSystemWorker } from '../InitializeFileSystemWorker/InitializeFileSystemWorker.ts'
 import { initializeSyntaxHighlightingWorker } from '../InitializeSyntaxHighlightingWorker/InitializeSyntaxHighlightingWorker.ts'
 import { initializeTextMeasurementWorker } from '../InitializeTextMeasurementWorker/InitializeTextMeasurementWorker.ts'
-
-const measureCharWidth = async (state: DiffViewState): Promise<number | undefined> => {
-  const sample = 'MMMMMMMMMM'
-  try {
-    const result = await TextMeasurementWorker.invoke('measureText', {
-      fontFamily: state.fontFamily,
-      fontSize: state.fontSize,
-      letterSpacing: state.letterSpacing,
-      text: sample,
-    })
-    if (typeof result === 'number' && result > 0) {
-      return result / sample.length
-    }
-  } catch {
-    return undefined
-  }
-  return undefined
-}
+import { measureCharWidth } from '../MeasureCharWidth/MeasureCharWidth.ts'
 
 export const initialize = async (): Promise<void> => {
   await Promise.all([

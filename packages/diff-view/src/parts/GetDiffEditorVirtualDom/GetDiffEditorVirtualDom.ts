@@ -5,17 +5,26 @@ import type { Hunk } from '../Hunk/Hunk.ts'
 import type { InlineDiffChange } from '../InlineDiffChange/InlineDiffChange.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
+import { getAriaStatusDom } from '../GetAriaStatusDom/GetAriaStatusDom.ts'
 import { getContentLeftDom } from '../GetContentLeftDom/GetContentLeftDom.ts'
 import { getContentRightDom } from '../GetContentRightDom/GetContentRightDom.ts'
-import { getDiffEditorButtonsDom } from '../GetDiffEditorButtonsDom/GetDiffEditorButtonsDom.ts'
+import { getDiffNoticeDom } from '../GetDiffNoticeDom/GetDiffNoticeDom.ts'
 import { getDiffSearchHeaderDom } from '../GetDiffSearchHeaderDom/GetDiffSearchHeaderDom.ts'
+import { withGoToLineWidgetDom } from '../GetGoToLineWidgetDom/GetGoToLineWidgetDom.ts'
+import { isWordWrapActive } from '../GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
 import { getHunks } from '../GetHunks/GetHunks.ts'
 import { getImageLeftDom } from '../GetImageLeftDom/GetImageLeftDom.ts'
 import { getImageRightDom } from '../GetImageRightDom/GetImageRightDom.ts'
 import { getInlineDiffEditorVirtualDom } from '../GetInlineDiffEditorVirtualDom/GetInlineDiffEditorVirtualDom.ts'
+import { getLineEndingNoticeDom } from '../GetLineEndingNoticeDom/GetLineEndingNoticeDom.ts'
 import { getSashDom } from '../GetSashDom/GetSashDom.ts'
 import { getScrollBarDom } from '../GetScrollBarDom/GetScrollBarDom.ts'
+import { getSearchMatches } from '../GetSearchMatches/GetSearchMatches.ts'
+import { getSearchMatchIndex } from '../GetSearchMatchIndex/GetSearchMatchIndex.ts'
+import { getSearchRowRanges } from '../GetSearchRowRanges/GetSearchRowRanges.ts'
+import { getSearchScrollBarMarkers } from '../GetSearchScrollBarMarkers/GetSearchScrollBarMarkers.ts'
 import { getSideBySideRevertRows } from '../GetSideBySideRevertRows/GetSideBySideRevertRows.ts'
+import { getVisibleRowLineCounts } from '../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
 import { mergeClassNames } from '../MergeClassNames/MergeClassNames.ts'
 
 // Display rows are absolute; the visible window starts at minLineY.
@@ -40,6 +49,10 @@ const getRootDom = (childCount: number, className: string): VirtualDomNode => {
   }
 }
 
+const getWordWrapClassName = (wordWrap: boolean): string => {
+  return wordWrap ? ClassNames.DiffEditorWordWrap : ''
+}
+
 const getEditorBodyDom = (diffEditorLayoutClass: string): VirtualDomNode => {
   return {
     childCount: 3,
@@ -53,25 +66,34 @@ const getDiffEditorWithSearchDom = (
   sashLayoutClass: string,
   leftDom: readonly VirtualDomNode[],
   rightDom: readonly VirtualDomNode[],
-  buttonsDom: readonly VirtualDomNode[],
   scrollBarDom: readonly VirtualDomNode[],
   scrollBarActive: boolean,
-  contentLeft: string,
-  contentRight: string,
   searchQuery: string,
+  searchMatchIndex: number,
+  searchMatchCount: number,
+  noticeDom: readonly VirtualDomNode[],
+  wordWrap: boolean,
+  ariaAnnouncement: string,
 ): readonly VirtualDomNode[] => {
   return [
     getRootDom(
-      scrollBarActive ? 4 : 3,
-      mergeClassNames(ClassNames.Viewlet, ClassNames.DiffEditor, diffEditorLayoutClass, ClassNames.DiffEditorWithSearch),
+      (scrollBarActive ? 4 : 3) + (noticeDom.length > 0 ? 1 : 0),
+      mergeClassNames(
+        ClassNames.Viewlet,
+        ClassNames.DiffEditor,
+        diffEditorLayoutClass,
+        ClassNames.DiffEditorWithSearch,
+        getWordWrapClassName(wordWrap),
+      ),
     ),
-    ...getDiffSearchHeaderDom(contentLeft, contentRight, searchQuery),
+    ...noticeDom,
+    ...getDiffSearchHeaderDom(searchQuery, searchMatchIndex, searchMatchCount),
     getEditorBodyDom(diffEditorLayoutClass),
     ...leftDom,
     getSashDom(sashLayoutClass),
     ...rightDom,
-    ...buttonsDom,
     ...scrollBarDom,
+    ...getAriaStatusDom(ariaAnnouncement),
   ]
 }
 
@@ -80,23 +102,30 @@ const getDiffEditorWithoutSearchDom = (
   sashLayoutClass: string,
   leftDom: readonly VirtualDomNode[],
   rightDom: readonly VirtualDomNode[],
-  buttonsDom: readonly VirtualDomNode[],
   scrollBarDom: readonly VirtualDomNode[],
   scrollBarActive: boolean,
+  noticeDom: readonly VirtualDomNode[],
+  wordWrap: boolean,
+  ariaAnnouncement: string,
 ): readonly VirtualDomNode[] => {
   return [
-    getRootDom(scrollBarActive ? 5 : 4, mergeClassNames(ClassNames.Viewlet, ClassNames.DiffEditor, diffEditorLayoutClass)),
+    getRootDom(
+      (scrollBarActive ? 5 : 4) + (noticeDom.length > 0 ? 1 : 0),
+      mergeClassNames(ClassNames.Viewlet, ClassNames.DiffEditor, diffEditorLayoutClass, getWordWrapClassName(wordWrap)),
+    ),
+    ...noticeDom,
     ...leftDom,
     getSashDom(sashLayoutClass),
     ...rightDom,
-    ...buttonsDom,
     ...scrollBarDom,
+    ...getAriaStatusDom(ariaAnnouncement),
   ]
 }
 
-export const getDiffEditorVirtualDom = (state: DiffViewState): readonly VirtualDomNode[] => {
+const getComputedDiffVirtualDom = (state: DiffViewState): readonly VirtualDomNode[] => {
   const {
     allowedLinkSchemes,
+    ariaAnnouncement,
     contentLeft,
     contentRight,
     diffMode,
@@ -113,17 +142,22 @@ export const getDiffEditorVirtualDom = (state: DiffViewState): readonly VirtualD
     inputValue,
     itemHeight,
     layout,
+    lineEndingNotice,
     lineNumbers,
     maxLineY,
     minLineY,
+    renderIndicators = true,
     renderModeLeft,
     renderModeRight,
     scrollBarActive,
+    searchMatchIndex: storedSearchMatchIndex,
     searchQuery,
     searchVisible,
+    secondaryCursorsRight,
     showWhitespace,
     tokenizedLinesLeft,
     tokenizedLinesRight,
+    totalLineCount,
     totalLineCountLeft,
     totalLineCountRight,
     uriLeft,
@@ -132,8 +166,15 @@ export const getDiffEditorVirtualDom = (state: DiffViewState): readonly VirtualD
     visibleLinesRight,
   } = state
   const canRenderInline = diffMode === 'inline' && renderModeLeft === 'text' && renderModeRight === 'text' && !errorLeftMessage && !errorRightMessage
+  const noticeDom = lineEndingNotice ? getLineEndingNoticeDom(lineEndingNotice) : []
+  const searchMatches = getSearchMatches(state)
+  const searchMatchIndex = getSearchMatchIndex(storedSearchMatchIndex, searchMatches.length)
+  // RenderCss positions the markers using the same row count.
+  const searchMarkers = getSearchScrollBarMarkers(searchMatches, totalLineCount)
   // Revert actions are only offered when the modified side is editable text.
   const hunks = renderModeRight === 'text' && !errorRightMessage ? getHunks(inlineChanges) : []
+  const wordWrap = isWordWrapActive(state)
+  const rowLineCounts = getVisibleRowLineCounts(state)
   if (canRenderInline) {
     return getInlineDiffEditorVirtualDom(
       contentLeft,
@@ -148,6 +189,14 @@ export const getDiffEditorVirtualDom = (state: DiffViewState): readonly VirtualD
       tokenizedLinesRight,
       hunks,
       hideUnchangedRegions,
+      searchMatches,
+      searchMatchIndex,
+      searchMarkers,
+      lineEndingNotice,
+      renderIndicators,
+      rowLineCounts,
+      wordWrap,
+      ariaAnnouncement,
     )
   }
   const revertRows = getSideBySideVisibleRevertRows(inlineChanges, hunks, minLineY, visibleLinesRight.length, hideUnchangedRegions)
@@ -169,6 +218,9 @@ export const getDiffEditorVirtualDom = (state: DiffViewState): readonly VirtualD
           lineNumbers: showLineNumbers,
           maxLineY,
           minLineY,
+          renderIndicators,
+          rowLineCounts,
+          searchRanges: getSearchRowRanges(searchMatches, searchMatchIndex, 'left', minLineY, maxLineY),
           tokenizedLines: tokenizedLinesLeft,
           totalLineCount: totalLineCountLeft,
           visibleLines: visibleLinesLeft,
@@ -189,26 +241,54 @@ export const getDiffEditorVirtualDom = (state: DiffViewState): readonly VirtualD
           lineNumbers: showLineNumbers,
           maxLineY,
           minLineY,
+          renderIndicators,
           revertRows,
+          rowLineCounts,
+          searchRanges: getSearchRowRanges(searchMatches, searchMatchIndex, 'right', minLineY, maxLineY),
+          secondaryCursorCount: secondaryCursorsRight.length,
           tokenizedLines: tokenizedLinesRight,
           totalLineCount: totalLineCountRight,
           visibleLines: visibleLinesRight,
         })
-  const scrollBarDom = scrollBarActive ? getScrollBarDom() : []
-  const buttonsDom = getDiffEditorButtonsDom(diffMode, showWhitespace, hideUnchangedRegions)
+  const scrollBarDom = scrollBarActive ? getScrollBarDom(searchMarkers) : []
   if (searchVisible) {
     return getDiffEditorWithSearchDom(
       diffEditorLayoutClass,
       sashLayoutClass,
       leftDom,
       rightDom,
-      buttonsDom,
       scrollBarDom,
       scrollBarActive,
-      contentLeft,
-      contentRight,
       searchQuery,
+      searchMatchIndex,
+      searchMatches.length,
+      noticeDom,
+      wordWrap,
+      ariaAnnouncement,
     )
   }
-  return getDiffEditorWithoutSearchDom(diffEditorLayoutClass, sashLayoutClass, leftDom, rightDom, buttonsDom, scrollBarDom, scrollBarActive)
+  return getDiffEditorWithoutSearchDom(
+    diffEditorLayoutClass,
+    sashLayoutClass,
+    leftDom,
+    rightDom,
+    scrollBarDom,
+    scrollBarActive,
+    noticeDom,
+    wordWrap,
+    ariaAnnouncement,
+  )
+}
+
+export const getDiffEditorVirtualDom = (state: DiffViewState): readonly VirtualDomNode[] => {
+  const { diffNotice, layout, maxComputationTime, maxFileSize } = state
+  if (!diffNotice) {
+    return withGoToLineWidgetDom(state, getComputedDiffVirtualDom(state))
+  }
+  // A stopped diff shows only the notice, never a partial or wrong diff, in both diff modes.
+  const diffEditorLayoutClass = layout === 'vertical' ? ClassNames.DiffEditorVertical : ClassNames.DiffEditorHorizontal
+  return [
+    getRootDom(1, mergeClassNames(ClassNames.Viewlet, ClassNames.DiffEditor, diffEditorLayoutClass)),
+    ...getDiffNoticeDom(diffNotice, maxFileSize, maxComputationTime),
+  ]
 }

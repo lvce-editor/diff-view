@@ -29,26 +29,47 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
 
     await expect(lineNumbers).toHaveCount(7)
     await expect(firstLineNumber).toHaveText('497')
-    await expect(changedLineNumber).toHaveText('500')
+    // Changed rows carry a +/- indicator in the line-number cell (deleted on the left, inserted on the right).
+    // The number comes first; the +/− indicator sits in its own column after it.
+    await expect(changedLineNumber).toHaveText(side === 'Left' ? '500−' : '500+')
     await expect(lineNumberAfterChange).toHaveText('501')
     await expect(lastLineNumber).toHaveText('503')
   }
 
   await DiffView.setDiffMode('inline')
 
+  // Each inline row has an original column followed by a modified column, so row N uses cells 2N and 2N + 1.
   const inlineLineNumbers = Locator('.InlineDiffEditor .DiffEditorLineNumber')
-  const hiddenBarAboveLineNumber = inlineLineNumbers.nth(0)
-  const firstContextLineNumber = inlineLineNumbers.nth(1)
-  const deletedLineNumber = inlineLineNumbers.nth(4)
-  const insertedLineNumber = inlineLineNumbers.nth(5)
-  const lastContextLineNumber = inlineLineNumbers.nth(8)
-  const hiddenBarBelowLineNumber = inlineLineNumbers.nth(9)
-
+  const inlineColumns = Locator('.InlineDiffEditor .DiffEditorLineNumberColumn')
   await expect(inlineLineNumbers).toHaveCount(10)
-  await expect(hiddenBarAboveLineNumber).toHaveText('')
-  await expect(firstContextLineNumber).toHaveText('497 497')
-  await expect(deletedLineNumber).toHaveText('500 ')
-  await expect(insertedLineNumber).toHaveText(' 500')
-  await expect(lastContextLineNumber).toHaveText('503 503')
-  await expect(hiddenBarBelowLineNumber).toHaveText('')
+  await expect(inlineColumns).toHaveCount(20)
+
+  // Hidden bar above, context rows with both numbers, a deleted row with only the original number,
+  // an inserted row with only the modified number, and a hidden bar below.
+  const expectedColumnTexts = [
+    '',
+    '',
+    '497',
+    '497',
+    '498',
+    '498',
+    '499',
+    '499',
+    '500',
+    '',
+    '',
+    '500',
+    '501',
+    '501',
+    '502',
+    '502',
+    '503',
+    '503',
+    '',
+    '',
+  ]
+  for (const [index, expectedText] of expectedColumnTexts.entries()) {
+    const column = inlineColumns.nth(index)
+    await expect(column).toHaveText(expectedText)
+  }
 }

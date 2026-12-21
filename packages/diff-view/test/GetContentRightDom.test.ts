@@ -4,6 +4,7 @@ import { defaultAllowedLinkSchemes } from '../src/parts/AllowedLinkSchemes/Allow
 import * as ClassNames from '../src/parts/ClassNames/ClassNames.ts'
 import * as DomEventListenerFunctions from '../src/parts/DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import { getContentRightDom } from '../src/parts/GetContentRightDom/GetContentRightDom.ts'
+import { getHorizontalScrollBarDom } from '../src/parts/GetHorizontalScrollBarDom/GetHorizontalScrollBarDom.ts'
 import * as InputName from '../src/parts/InputName/InputName.ts'
 import { VisibleLineType } from '../src/parts/VisibleLine/VisibleLine.ts'
 
@@ -19,9 +20,10 @@ test('getContentRightDom renders each right line inside an EditorRow', (): void 
 
   expect(result).toEqual([
     {
-      childCount: 2,
+      childCount: 3,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight}`,
       onClick: DomEventListenerFunctions.HandleClickRightSide,
+      onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
     },
     {
@@ -58,6 +60,7 @@ test('getContentRightDom renders each right line inside an EditorRow', (): void 
       type: VirtualDomElements.Div,
     },
     text('second-line'),
+    ...getHorizontalScrollBarDom('right'),
   ])
 })
 
@@ -81,9 +84,10 @@ test('getContentRightDom renders cursor for editable right content', (): void =>
 
   expect(result).toEqual([
     {
-      childCount: 4,
+      childCount: 5,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight}`,
       onClick: DomEventListenerFunctions.HandleClickRightSide,
+      onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
     },
     {
@@ -108,6 +112,7 @@ test('getContentRightDom renders cursor for editable right content', (): void =>
       type: VirtualDomElements.Div,
     },
     text('after-content'),
+    ...getHorizontalScrollBarDom('right'),
     {
       childCount: 1,
       className: ClassNames.DiffEditorSelections,
@@ -124,6 +129,7 @@ test('getContentRightDom renders cursor for editable right content', (): void =>
       type: VirtualDomElements.Div,
     },
     {
+      ariaLabel: 'Diff editor, modified side',
       childCount: 0,
       className: ClassNames.DiffEditorInput,
       name: InputName.DiffEditorInput,
@@ -147,6 +153,7 @@ test('getContentRightDom renders load errors when available', (): void => {
       childCount: 1,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight} ${ClassNames.DiffEditorError}`,
       onClick: DomEventListenerFunctions.HandleClickRightSide,
+      onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
     },
     {
@@ -175,9 +182,10 @@ test('getContentRightDom renders paired deletion and insertion on the same row',
 
   expect(result).toEqual([
     {
-      childCount: 2,
+      childCount: 3,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight}`,
       onClick: DomEventListenerFunctions.HandleClickRightSide,
+      onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
     },
     {
@@ -192,11 +200,17 @@ test('getContentRightDom renders paired deletion and insertion on the same row',
     },
     text('1'),
     {
-      childCount: 1,
+      childCount: 2,
       className: `${ClassNames.DiffEditorLineNumber} ${ClassNames.DiffEditorLineNumberInsertion}`,
       type: VirtualDomElements.Div,
     },
     text('2'),
+    {
+      childCount: 1,
+      className: ClassNames.DiffEditorLineNumberIndicator,
+      type: VirtualDomElements.Div,
+    },
+    text('+'),
     {
       childCount: 2,
       className: ClassNames.DiffEditorRows,
@@ -214,6 +228,7 @@ test('getContentRightDom renders paired deletion and insertion on the same row',
       type: VirtualDomElements.Div,
     },
     text('added-line'),
+    ...getHorizontalScrollBarDom('right'),
   ])
 })
 
@@ -231,9 +246,10 @@ test('getContentRightDom renders syntax-highlighted token spans', (): void => {
 
   expect(result).toEqual([
     {
-      childCount: 2,
+      childCount: 3,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight}`,
       onClick: DomEventListenerFunctions.HandleClickRightSide,
+      onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
     },
     {
@@ -269,5 +285,6 @@ test('getContentRightDom renders syntax-highlighted token spans', (): void => {
       type: VirtualDomElements.Span,
     },
     text(' answer = 1'),
+    ...getHorizontalScrollBarDom('right'),
   ])
 })

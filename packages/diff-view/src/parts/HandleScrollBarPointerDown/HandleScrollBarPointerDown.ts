@@ -3,6 +3,7 @@ import { getDeltaYFromScrollBarThumbTop } from '../GetDeltaYFromScrollBarThumbTo
 import { getScrollBarThumbTop } from '../GetScrollBarThumbTop/GetScrollBarThumbTop.ts'
 import { getScrollState } from '../GetScrollState/GetScrollState.ts'
 import { getVisibleLinesState } from '../GetVisibleLinesState/GetVisibleLinesState.ts'
+import { getScrollLineCount } from '../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
 
 const normalizeFloatingPointError = (value: number): number => {
   return Number(value.toPrecision(16))
@@ -18,7 +19,7 @@ export const handleScrollBarPointerDown = (state: DiffViewState, clientY: number
   if (!isThumbPointerDown) {
     const nextThumbTop = relativeY - state.scrollBarHeight / 2
     const deltaY = getDeltaYFromScrollBarThumbTop(state.height, state.scrollBarHeight, nextThumbTop, state.finalDeltaY)
-    const scrollState = getScrollState(state.height, state.itemHeight, state.totalLineCount, state.minimumSliderSize, deltaY)
+    const scrollState = getScrollState(state.height, state.itemHeight, getScrollLineCount(state), state.minimumSliderSize, deltaY)
     const nextThumbTopAfterClamp = getScrollBarThumbTop(state.height, state.scrollBarHeight, scrollState.deltaY, state.finalDeltaY)
     return {
       ...state,

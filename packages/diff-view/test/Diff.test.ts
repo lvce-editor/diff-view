@@ -32,6 +32,8 @@ test('diff returns incremental renderer when right content changes without line 
   const oldState = {
     ...createDefaultState(),
     contentRight: 'beta',
+    // Wide enough that neither line overflows, so the horizontal scroll range stays the same.
+    rightWidth: 1000,
   }
   const newState = {
     ...oldState,

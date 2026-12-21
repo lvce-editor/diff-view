@@ -15,8 +15,8 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 
-  const openFileButton = Locator('.DiffEditorButtons .DiffEditorOpenFile')
-  await expect(openFileButton).toHaveText('Open File')
+  const openFileButton = Locator('.EditorGroupHeader .DiffEditorActions .DiffEditorOpenFile')
+  await expect(openFileButton).toHaveAttribute('title', 'Open File')
   // The toolbar button dispatches this click action.
   await Command.execute('DiffView.handleClickAction', 'openFile')
 

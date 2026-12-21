@@ -1,20 +1,37 @@
 import type { VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
 import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import type { Hunk } from '../Hunk/Hunk.ts'
+import type { SearchMatch } from '../SearchMatch/SearchMatch.ts'
 import type { TokenizedLine } from '../TokenizedLine/TokenizedLine.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
-import { getDiffEditorButtonsDom } from '../GetDiffEditorButtonsDom/GetDiffEditorButtonsDom.ts'
+import { getAriaStatusDom } from '../GetAriaStatusDom/GetAriaStatusDom.ts'
 import { getDiffSearchHeaderDom } from '../GetDiffSearchHeaderDom/GetDiffSearchHeaderDom.ts'
+import { getHorizontalScrollBarDom } from '../GetHorizontalScrollBarDom/GetHorizontalScrollBarDom.ts'
 import { getInlineDiffIndicatorDom } from '../GetInlineDiffIndicatorDom/GetInlineDiffIndicatorDom.ts'
 import { getInlineDiffLineNumberDom } from '../GetInlineDiffLineNumberDom/GetInlineDiffLineNumberDom.ts'
 import { getInlineDiffRowDom } from '../GetInlineDiffRowDom/GetInlineDiffRowDom.ts'
 import { getInlineDiffRows } from '../GetInlineDiffRows/GetInlineDiffRows.ts'
+import { getInlinePairedTexts } from '../GetInlinePairedTexts/GetInlinePairedTexts.ts'
 import { getInlineRevertRows } from '../GetInlineRevertRows/GetInlineRevertRows.ts'
+import { getLineEndingNoticeDom } from '../GetLineEndingNoticeDom/GetLineEndingNoticeDom.ts'
 import { getScrollBarDom } from '../GetScrollBarDom/GetScrollBarDom.ts'
+import { getSearchRowRanges } from '../GetSearchRowRanges/GetSearchRowRanges.ts'
+import { getRowLinesClassName } from '../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
 import { mergeClassNames } from '../MergeClassNames/MergeClassNames.ts'
 
 const inlineDiffEditorClassName = mergeClassNames(ClassNames.Viewlet, ClassNames.DiffEditor, ClassNames.InlineDiffEditor)
+const inlineDiffEditorWordWrapClassName = mergeClassNames(inlineDiffEditorClassName, ClassNames.DiffEditorWordWrap)
+
+// Adds the height class of a wrapped row to the first node of a row.
+const withRowLines = (dom: readonly VirtualDomNode[], lineCount: number | undefined): readonly VirtualDomNode[] => {
+  const rowLinesClassName = getRowLinesClassName(lineCount)
+  if (!rowLinesClassName) {
+    return dom
+  }
+  const [node, ...rest] = dom
+  return [{ ...node, className: mergeClassNames(node.className, rowLinesClassName) }, ...rest]
+}
 const inlineDiffEditorContentClassName = mergeClassNames(ClassNames.DiffEditorContent, ClassNames.InlineDiffEditorContent)
 
 export const getInlineDiffEditorVirtualDom = (
@@ -30,15 +47,25 @@ export const getInlineDiffEditorVirtualDom = (
   tokenizedLinesRight: readonly TokenizedLine[],
   hunks: readonly Hunk[] = [],
   hideUnchangedRegions = false,
+  searchMatches: readonly SearchMatch[] = [],
+  searchMatchIndex = -1,
+  searchMarkers: readonly number[] = [],
+  lineEndingNotice = '',
+  renderIndicators = true,
+  // Visual line counts of wrapped rows, indexed like the visible rows. Empty without word wrap.
+  rowLineCounts: readonly number[] = [],
+  wordWrap = false,
+  ariaAnnouncement = '',
 ): readonly VirtualDomNode[] => {
   const rows = getInlineDiffRows(contentLeft, contentRight, hideUnchangedRegions)
   const visibleRows = rows.slice(minLineY, maxLineY)
+  const visiblePairedTexts = getInlinePairedTexts(rows).slice(minLineY, maxLineY)
   const revertRows = getInlineRevertRows(visibleRows, hunks)
-  // The indicator column is always rendered, even without line numbers.
-  const contentChildCount = (lineNumbers ? 1 : 0) + 2
+  // The indicator column is rendered unless diffEditor.renderIndicators is false, even without line numbers.
+  // Line numbers, indicators, rows and the horizontal scroll bar.
+  const contentChildCount = (lineNumbers ? 1 : 0) + (renderIndicators ? 3 : 2)
   const scrollBarActive = visibleRows.length < rows.length
   const rowsChildCount = visibleRows.length
-  const buttonsDom = getDiffEditorButtonsDom('inline', showWhitespace, hideUnchangedRegions)
   const lineNumberDom = lineNumbers
     ? [
         {
@@ -46,30 +73,37 @@ export const getInlineDiffEditorVirtualDom = (
           className: ClassNames.DiffEditorGutter,
           type: VirtualDomElements.Div,
         },
-        ...visibleRows.flatMap(getInlineDiffLineNumberDom),
+        ...visibleRows.flatMap((row, index) => withRowLines(getInlineDiffLineNumberDom(row), rowLineCounts[index])),
       ]
     : []
-  const indicatorDom = [
-    {
-      childCount: visibleRows.length,
-      className: ClassNames.DiffEditorIndicators,
-      type: VirtualDomElements.Div,
-    },
-    ...visibleRows.flatMap(getInlineDiffIndicatorDom),
-  ]
-  const scrollBarDom = scrollBarActive ? getScrollBarDom() : []
-  const searchHeaderDom = searchVisible ? getDiffSearchHeaderDom(contentLeft, contentRight, searchQuery) : []
+  const indicatorDom = renderIndicators
+    ? [
+        {
+          childCount: visibleRows.length,
+          className: ClassNames.DiffEditorIndicators,
+          type: VirtualDomElements.Div,
+        },
+        ...visibleRows.flatMap((row, index) => withRowLines(getInlineDiffIndicatorDom(row), rowLineCounts[index])),
+      ]
+    : []
+  const scrollBarDom = scrollBarActive ? getScrollBarDom(searchMarkers) : []
+  const searchHeaderDom = searchVisible ? getDiffSearchHeaderDom(searchQuery, searchMatchIndex, searchMatches.length) : []
+  const searchRanges = getSearchRowRanges(searchMatches, searchMatchIndex, 'inline', minLineY, maxLineY)
+  const noticeDom = lineEndingNotice ? getLineEndingNoticeDom(lineEndingNotice) : []
   return [
     {
-      childCount: (scrollBarActive ? 3 : 2) + (searchVisible ? 1 : 0),
-      className: inlineDiffEditorClassName,
+      childCount: (scrollBarActive ? 3 : 2) + (searchVisible ? 1 : 0) + (noticeDom.length > 0 ? 1 : 0),
+      className: wordWrap ? inlineDiffEditorWordWrapClassName : inlineDiffEditorClassName,
+      onContextMenu: DomEventListenerFunctions.HandleContextMenu,
       onWheel: DomEventListenerFunctions.HandleWheel,
       type: VirtualDomElements.Div,
     },
+    ...noticeDom,
     ...searchHeaderDom,
     {
       childCount: contentChildCount,
       className: inlineDiffEditorContentClassName,
+      onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
     },
     ...lineNumberDom,
@@ -80,13 +114,19 @@ export const getInlineDiffEditorVirtualDom = (
       type: VirtualDomElements.Div,
     },
     ...visibleRows.flatMap((row, index) =>
-      getInlineDiffRowDom(
-        row,
-        row.lineNumberRight === null ? tokenizedLinesLeft[row.lineNumberLeft! - 1] : tokenizedLinesRight[row.lineNumberRight - 1],
-        revertRows[index],
+      withRowLines(
+        getInlineDiffRowDom(
+          row,
+          row.lineNumberRight === null ? tokenizedLinesLeft[row.lineNumberLeft! - 1] : tokenizedLinesRight[row.lineNumberRight - 1],
+          revertRows[index],
+          searchRanges[index],
+          visiblePairedTexts[index],
+        ),
+        rowLineCounts[index],
       ),
     ),
-    ...buttonsDom,
+    ...getHorizontalScrollBarDom('right'),
     ...scrollBarDom,
+    ...getAriaStatusDom(ariaAnnouncement),
   ]
 }

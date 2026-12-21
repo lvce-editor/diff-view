@@ -23,7 +23,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
   await Command.execute('DiffView.toggleCollapseUnchangedRegions')
 
-  const activeToggle = Locator('.DiffEditorCollapseUnchangedToggleActive')
+  const activeToggle = Locator('.EditorGroupHeader .DiffEditorActions .DiffEditorCollapseUnchangedToggleActive')
   const hiddenBars = Locator('.DiffEditorHiddenLines')
   const rightRows = Locator('.DiffEditorContentRight .EditorRow')
   const firstRightRow = rightRows.nth(0)

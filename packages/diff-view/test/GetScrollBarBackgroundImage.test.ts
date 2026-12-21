@@ -14,8 +14,24 @@ test('getScrollBarBackgroundImage renders added and deleted scrollbar markers', 
       5,
     ),
   ).toBe(
-    'linear-gradient(to bottom, transparent 0%, var(--DiffOverviewRemovedForeground) 0%, var(--DiffOverviewRemovedForeground) 40%, transparent 40%), linear-gradient(to bottom, transparent 60%, var(--DiffOverviewInsertedForeground) 60%, var(--DiffOverviewInsertedForeground) 100%, transparent 100%)',
+    'linear-gradient(to bottom, transparent 0%, var(--DiffOverviewRemovedForeground) 0%, var(--DiffOverviewRemovedForeground) 40%, transparent 40%) left top / 50% 100% no-repeat, linear-gradient(to bottom, transparent 60%, var(--DiffOverviewInsertedForeground) 60%, var(--DiffOverviewInsertedForeground) 100%, transparent 100%) right top / 50% 100% no-repeat',
   )
+})
+
+test('getScrollBarBackgroundImage places deleted markers in the left column and inserted markers in the right column', (): void => {
+  const result = getScrollBarBackgroundImage(
+    [
+      { leftIndex: 0, rightIndex: 0, type: 2 },
+      { leftIndex: 1, rightIndex: 1, type: 1 },
+    ],
+    2,
+  )
+  const layers = result.split(', linear-gradient')
+  expect(layers).toHaveLength(2)
+  expect(layers[0]).toContain(' left top / 50% 100% no-repeat')
+  expect(layers[0]).not.toContain('right top')
+  expect(layers[1]).toContain(' right top / 50% 100% no-repeat')
+  expect(layers[1]).not.toContain('left top')
 })
 
 test('getScrollBarBackgroundImage returns none when there are no changes', (): void => {
@@ -25,6 +41,6 @@ test('getScrollBarBackgroundImage returns none when there are no changes', (): v
 
 test('getScrollBarBackgroundImage rounds percentage markers to four decimals', (): void => {
   expect(getScrollBarBackgroundImage([{ leftIndex: 1, rightIndex: 1, type: 1 }], 250_000)).toBe(
-    'linear-gradient(to bottom, transparent 0%, var(--DiffOverviewInsertedForeground) 0%, var(--DiffOverviewInsertedForeground) 0.0004%, transparent 0.0004%)',
+    'linear-gradient(to bottom, transparent 0%, var(--DiffOverviewInsertedForeground) 0%, var(--DiffOverviewInsertedForeground) 0.0004%, transparent 0.0004%) right top / 50% 100% no-repeat',
   )
 })

@@ -3,6 +3,7 @@ import { getScrollBarBackgroundImage } from '../GetScrollBarBackgroundImage/GetS
 import { getScrollState } from '../GetScrollState/GetScrollState.ts'
 import { getTotalLineCount } from '../GetTotalLineCount/GetTotalLineCount.ts'
 import { getVisibleLinesState } from '../GetVisibleLinesState/GetVisibleLinesState.ts'
+import { getScrollLineCount } from '../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
 
 export const setHideUnchangedRegions = (state: DiffViewState, hideUnchangedRegions: boolean): DiffViewState => {
   const {
@@ -31,6 +32,11 @@ export const setHideUnchangedRegions = (state: DiffViewState, hideUnchangedRegio
   if (oldHideUnchangedRegions === hideUnchangedRegions) {
     return state
   }
+  // A stopped diff only shows its notice, so there are no rows to recompute.
+  const { diffNotice } = state
+  if (diffNotice) {
+    return { ...state, hideUnchangedRegions }
+  }
   const totalLineCount = getTotalLineCount(
     diffMode,
     contentLeft,
@@ -46,7 +52,13 @@ export const setHideUnchangedRegions = (state: DiffViewState, hideUnchangedRegio
     inlineChanges,
     hideUnchangedRegions,
   )
-  const scrollState = getScrollState(height, itemHeight, totalLineCount, minimumSliderSize, deltaY)
+  const scrollState = getScrollState(
+    height,
+    itemHeight,
+    getScrollLineCount({ ...state, hideUnchangedRegions }, totalLineCount),
+    minimumSliderSize,
+    deltaY,
+  )
   const scrollBarBackgroundImage = getScrollBarBackgroundImage(inlineChanges, totalLineCount, hideUnchangedRegions)
   const visibleLinesState = getVisibleLinesState({
     contentLeft,

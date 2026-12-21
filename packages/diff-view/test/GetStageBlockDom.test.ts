@@ -8,6 +8,7 @@ import { getStageBlockDom } from '../src/parts/GetStageBlockDom/GetStageBlockDom
 
 test('getStageBlockDom renders an icon-only button that carries its hunk index', (): void => {
   expect(getStageBlockDom(2)).toEqual({
+    ariaLabel: 'Stage Block',
     childCount: 0,
     className: ClassNames.DiffEditorStageBlock,
     name: 'stageBlock:2',

@@ -2,9 +2,9 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { root } from './root.ts'
 
-export const threshold = 567_000
+export const threshold = 666_900
 
-export const instantiations = 8300
+export const instantiations = 8600
 
 export const instantiationsPath = join(root, 'packages', 'diff-view')
 

@@ -1,21 +1,44 @@
 import { ViewletCommand } from '@lvce-editor/constants'
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
+import type { HorizontalScrollMetrics } from '../GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
+import type { HorizontalScrollPane } from '../HorizontalScrollPane/HorizontalScrollPane.ts'
+import type { CursorPosition } from '../MultiCursor/MultiCursor.ts'
 import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import type { VisibleLine } from '../VisibleLine/VisibleLine.ts'
 import * as CursorConstants from '../CursorConstants/CursorConstants.ts'
+import { getSecondaryCursorClassName } from '../GetCursorDom/GetCursorDom.ts'
 import { getDiffRowMap } from '../GetDiffRowMap/GetDiffRowMap.ts'
+import {
+  getHorizontalScrollMetrics,
+  getWrapColumnCount,
+  InlineRowPaddingLeft,
+  WordWrapScrollBarSpace,
+} from '../GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
+import { getLines } from '../GetLines/GetLines.ts'
 import { getSashWidth } from '../GetPaneWidths/GetPaneWidths.ts'
 import { getScrollBarThumbTop } from '../GetScrollBarThumbTop/GetScrollBarThumbTop.ts'
+import { getSearchMatches } from '../GetSearchMatches/GetSearchMatches.ts'
+import { getSearchScrollBarMarkers, getSearchScrollBarMarkerTop } from '../GetSearchScrollBarMarkers/GetSearchScrollBarMarkers.ts'
+import {
+  getRowLinesClassName,
+  getVisibleRowLineCounts,
+  getVisualLineOffset,
+  getWrappedPosition,
+} from '../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
+import * as ScrollBarConstants from '../ScrollBarConstants/ScrollBarConstants.ts'
 
-const ScrollBarWidth = 44
+const getIconMaskUrl = (path: string): string => {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill-rule="evenodd" d="${path}"/></svg>`
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`
+}
 
-const getEmptyLineNumberHeights = (visibleLines: readonly VisibleLine[], itemHeight: number): readonly number[] => {
+const getEmptyLineNumberHeights = (visibleLines: readonly VisibleLine[], itemHeight: number, rowLineCounts: readonly number[]): readonly number[] => {
   const heights: number[] = []
   let emptyLineCount = 0
 
-  for (const line of visibleLines) {
+  for (const [index, line] of visibleLines.entries()) {
     if (line.lineNumber === -1) {
-      emptyLineCount++
+      emptyLineCount += rowLineCounts[index] ?? 1
       continue
     }
 
@@ -34,16 +57,136 @@ const getEmptyLineNumberHeights = (visibleLines: readonly VisibleLine[], itemHei
   return heights
 }
 
-const getEmptyLineNumberCss = (visibleLinesLeft: readonly VisibleLine[], visibleLinesRight: readonly VisibleLine[], itemHeight: number): string => {
+const getEmptyLineNumberCss = (
+  visibleLinesLeft: readonly VisibleLine[],
+  visibleLinesRight: readonly VisibleLine[],
+  itemHeight: number,
+  rowLineCounts: readonly number[],
+): string => {
   const heights = new Set<number>([
-    ...getEmptyLineNumberHeights(visibleLinesLeft, itemHeight),
-    ...getEmptyLineNumberHeights(visibleLinesRight, itemHeight),
+    ...getEmptyLineNumberHeights(visibleLinesLeft, itemHeight, rowLineCounts),
+    ...getEmptyLineNumberHeights(visibleLinesRight, itemHeight, rowLineCounts),
   ])
 
   return [...heights]
     .toSorted((a, b) => a - b)
     .map((height) => `.Height-${height} {\n  height: ${height}px;\n}`)
     .join('\n\n')
+}
+
+// Wrapped rows, their line numbers and indicators are a whole number of rows tall.
+const getRowLinesCss = (rowLineCounts: readonly number[]): string => {
+  const lineCounts = new Set(rowLineCounts.filter((lineCount) => lineCount > 1))
+  return [...lineCounts]
+    .toSorted((a, b) => a - b)
+    .map((lineCount) => `.DiffEditor .${getRowLinesClassName(lineCount)} {\n  height: calc(var(--ItemHeight) * ${lineCount});\n}`)
+    .join('\n\n')
+}
+
+interface CursorPlacement {
+  readonly column: number
+  readonly row: number
+}
+
+// Row (in item heights from the top of the rows) and column at which the cursor is drawn.
+const getCursorPlacement = (
+  state: DiffViewState,
+  cursor: CursorPosition,
+  displayRowIndex: number,
+  rowLineCounts: readonly number[],
+): CursorPlacement => {
+  const { contentRight, minLineY } = state
+  const relativeRow = displayRowIndex - minLineY
+  if (rowLineCounts.length === 0 || relativeRow < 0 || relativeRow >= rowLineCounts.length) {
+    return { column: cursor.cursorColumnIndex, row: relativeRow }
+  }
+  const lineText = getLines(contentRight)[cursor.cursorRowIndex] ?? ''
+  const { columnInLine, lineInRow } = getWrappedPosition(lineText, cursor.cursorColumnIndex, getWrapColumnCount(state, 'right'))
+  return { column: columnInLine, row: getVisualLineOffset(rowLineCounts, relativeRow) + lineInRow }
+}
+
+interface CursorCss {
+  readonly hidden: boolean
+  readonly left: number
+  readonly top: number
+}
+
+const getCursorCss = (state: DiffViewState, cursor: CursorPosition, rowLineCounts: readonly number[]): CursorCss => {
+  const { gutterWidthVariable, itemHeight, lineNumbers, renderModeLeft, renderModeRight } = state
+  const showLineNumbers = lineNumbers && renderModeLeft === 'text' && renderModeRight === 'text'
+  const gutterWidth = showLineNumbers ? gutterWidthVariable + CursorConstants.GutterPaddingWidth : 0
+  const horizontalScroll = getHorizontalScrollMetrics(state, 'right')
+  const displayRowIndex = getDiffRowMap(state).right.documentToDisplay[cursor.cursorRowIndex] ?? cursor.cursorRowIndex
+  const placement = getCursorPlacement(state, cursor, displayRowIndex, rowLineCounts)
+  const offset = CursorConstants.RowPaddingLeft + placement.column * CursorConstants.getCharWidth(state) - horizontalScroll.deltaX
+  return {
+    // The cursor is positioned in the pane, not in the rows, so hide it when it is scrolled out of the rows area.
+    hidden: offset < 0 || (horizontalScroll.viewportWidth > 0 && offset > horizontalScroll.viewportWidth),
+    left: gutterWidth + offset,
+    top: placement.row * itemHeight,
+  }
+}
+
+// Further cursors (Shift+Alt+Down, Alt+Click) are positioned by their index class.
+const getSecondaryCursorsCss = (state: DiffViewState, rowLineCounts: readonly number[]): string => {
+  const { secondaryCursorsRight } = state
+  return secondaryCursorsRight
+    .map((cursor, index) => {
+      const { hidden, left, top } = getCursorCss(state, cursor, rowLineCounts)
+      return `.DiffEditor .DiffEditorContentRight .EditorCursorRight.${getSecondaryCursorClassName(index)} {
+  --CursorLeft: ${left}px;
+  --CursorTop: ${top}px;
+  display: ${hidden ? 'none' : 'block'};
+}`
+    })
+    .join('\n\n')
+}
+
+const getSearchMarkerCss = (state: DiffViewState): string => {
+  const { totalLineCount } = state
+  const markers = getSearchScrollBarMarkers(getSearchMatches(state), totalLineCount)
+  return markers.map((marker) => `.DiffScrollBarSearchMarker-${marker} {\n  top: ${getSearchScrollBarMarkerTop(marker)};\n}`).join('\n\n')
+}
+
+const getPaneSelector = (pane: HorizontalScrollPane): string => {
+  return pane === 'left' ? '.DiffEditorContentLeft' : '.DiffEditorContentRight, .InlineDiffEditorContent'
+}
+
+const getRowsSelector = (pane: HorizontalScrollPane): string => {
+  return pane === 'left' ? '.DiffEditorContentLeft .EditorRow' : '.DiffEditorContentRight .EditorRow,\n.InlineDiffEditorContent .EditorRow'
+}
+
+const getScrollBarSelector = (pane: HorizontalScrollPane, suffix = ''): string => {
+  return getPaneSelector(pane)
+    .split(', ')
+    .map((selector) => `${selector} > .DiffEditorHorizontalScrollBar${suffix}`)
+    .join(',\n')
+}
+
+// The rows of each pane are shifted with text-indent so that row backgrounds and hunk buttons stay in place.
+// Stylesheets of other diff views use the same selectors, so every property is always set explicitly.
+const getHorizontalScrollCss = (pane: HorizontalScrollPane, metrics: HorizontalScrollMetrics): string => {
+  const { deltaX, gutterWidth, maxDeltaX, overlayWidth, thumbLeft, thumbWidth } = metrics
+  const scrollBarCss =
+    maxDeltaX > 0
+      ? `${getScrollBarSelector(pane)} {
+  display: block;
+  left: ${gutterWidth}px;
+  right: ${overlayWidth}px;
+}
+
+${getScrollBarSelector(pane, ' > .DiffEditorHorizontalScrollBarThumb')} {
+  transform: translateX(${thumbLeft}px);
+  width: ${thumbWidth}px;
+}`
+      : `${getScrollBarSelector(pane)} {
+  display: none;
+}`
+  return `${getRowsSelector(pane)} {
+  text-indent: -${deltaX}px;
+}
+
+${scrollBarCss}`
 }
 
 export const renderCss = (oldState: DiffViewState, newState: DiffViewState): RenderCommand => {
@@ -55,10 +198,6 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
     id,
     itemHeight,
     leftWidth,
-    lineNumbers,
-    minLineY,
-    renderModeLeft,
-    renderModeRight,
     rightEditor,
     rightWidth,
     scrollBarBackgroundImage,
@@ -69,28 +208,45 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   const gutterWidth = 'var(--GutterWidth)'
   const gutterPaddingWidth = CursorConstants.GutterPaddingWidth
   const inlineGutterExtraWidth = 9 + gutterPaddingWidth
-  const showLineNumbers = lineNumbers && renderModeLeft === 'text' && renderModeRight === 'text'
-  const rightCursorGutterWidth = showLineNumbers ? gutterWidthVariable + CursorConstants.GutterPaddingWidth : 0
-  const rightCursorLeft =
-    rightCursorGutterWidth + CursorConstants.RowPaddingLeft + rightEditor.cursorColumnIndex * CursorConstants.getCharWidth(newState)
-  const displayRowIndex = getDiffRowMap(newState).right.documentToDisplay[rightEditor.cursorRowIndex] ?? rightEditor.cursorRowIndex
-  const rightCursorTop = (displayRowIndex - minLineY) * CursorConstants.LineHeight
+  const leftHorizontalScroll = getHorizontalScrollMetrics(newState, 'left')
+  const rightHorizontalScroll = getHorizontalScrollMetrics(newState, 'right')
+  const rowLineCounts = getVisibleRowLineCounts(newState)
+  const { hidden: rightCursorHidden, left: rightCursorLeft, top: rightCursorTop } = getCursorCss(newState, rightEditor, rowLineCounts)
+  // The bundled static app stylesheet (ViewletDiffEditor.css) still defines an amber DiffEditor DiffToken--changed rule with a radius.
+  // The removed/inserted rules below use a more specific selector so they win over it. Comments stay out of the CSS string.
   const css = `
 :root {
   --DiffBackground: var(--MainBackground);
   --DiffForeground: var(--EditorForeground);
   --DiffGutterBackground: var(--SideBarBackground);
   --DiffGutterForeground: var(--SideBarForeground);
+  --DiffLineNumberForeground: var(--DiffEditorLineNumberForeground, rgb(133, 136, 137));
+  --DiffIndicatorForeground: var(--DiffLineNumberForeground);
   --DiffSeparatorColor: var(--SideBarBorder);
-  --DiffMissingLineBackground: rgba(255, 255, 255, 0.035);
-  --DiffDeletionBackground: rgba(248, 81, 73, 0.2);
-  --DiffDeletionForeground: #ffb3ad;
-  --DiffDeletionAccent: #ff5f6d;
-  --DiffInsertionBackground: rgba(46, 160, 67, 0.22);
-  --DiffInsertionForeground: #b7f7c0;
-  --DiffInsertionAccent: #3fb950;
+  --DiffMissingLineBackground: color-mix(in srgb, currentColor 3.5%, transparent);
+  --DiffDiagonalFill: var(--DiffEditorDiagonalFill, color-mix(in srgb, currentColor 6%, transparent));
+  --DiffDeletionBackground: var(--DiffEditorRemovedLineBackground, rgba(248, 81, 73, 0.2));
+  --DiffDeletionForeground: var(--DiffEditorRemovedLineForeground, currentColor);
+  --DiffDeletionAccent: var(--DiffEditorRemovedLineAccent, #ff5f6d);
+  --DiffInsertionBackground: var(--DiffEditorInsertedLineBackground, rgba(46, 160, 67, 0.22));
+  --DiffInsertionForeground: var(--DiffEditorInsertedLineForeground, currentColor);
+  --DiffInsertionAccent: var(--DiffEditorInsertedLineAccent, #3fb950);
   --DiffOverviewInsertedForeground: var(--DiffEditorOverviewInsertedForeground, rgba(46, 160, 67, 0.72));
   --DiffOverviewRemovedForeground: var(--DiffEditorOverviewRemovedForeground, rgba(248, 81, 73, 0.72));
+  --DiffRemovedTextBackground: var(--DiffEditorRemovedTextBackground, rgba(248, 81, 73, 0.4));
+  --DiffInsertedTextBackground: var(--DiffEditorInsertedTextBackground, rgba(46, 160, 67, 0.45));
+  --DiffGutterRemovedLineBackground: var(--DiffEditorGutterRemovedLineBackground, var(--DiffDeletionBackground));
+  --DiffGutterInsertedLineBackground: var(--DiffEditorGutterInsertedLineBackground, var(--DiffInsertionBackground));
+  --DiffButtonBackground: var(--ButtonSecondaryBackground, color-mix(in srgb, currentColor 8%, transparent));
+  --DiffButtonForeground: var(--ButtonSecondaryForeground, var(--DiffForeground));
+  --DiffButtonBorder: color-mix(in srgb, currentColor 16%, transparent);
+  --DiffButtonHoverBackground: var(--ButtonSecondaryHoverBackground, color-mix(in srgb, currentColor 14%, transparent));
+  --DiffButtonActiveBackground: var(--InputOptionActiveBackground, rgba(74, 144, 226, 0.24));
+  --DiffButtonActiveBorder: var(--InputOptionActiveBorder, rgba(116, 178, 255, 0.58));
+  --DiffSearchMatchBackground: rgba(234, 92, 0, 0.33);
+  --DiffSearchMatchCurrentBackground: rgba(81, 92, 106, 0.9);
+  --DiffSearchMatchCurrentBorder: rgba(116, 135, 159, 1);
+  --DiffSearchMatchScrollBarMarker: rgba(209, 134, 22, 0.8);
   --ItemHeight: ${itemHeight}px;
   --LeftWidth: ${leftWidth}px;
   --RightWidth: ${rightWidth}px;
@@ -99,8 +255,10 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   --ScrollBarHeight: ${scrollBarHeight}px;
   --ScrollBarBackgroundImage: ${scrollBarBackgroundImage};
   --ScrollBarThumbTop: ${scrollBarThumbTop}px;
-  --ScrollBarWidth: ${ScrollBarWidth}px;
+  --ScrollBarWidth: ${ScrollBarConstants.ScrollBarWidth}px;
   --DiffFontFamily: ${newState.fontFamily};
+  --DiffFontSize: ${newState.fontSize}px;
+  --DiffLetterSpacing: ${newState.letterSpacing}px;
 }
 
 
@@ -121,6 +279,52 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   flex: 1;
   min-height: 0;
   min-width: 0;
+}
+
+.DiffEditorAriaStatus {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.DiffLineEndingNotice {
+  background: var(--DiffGutterBackground);
+  border: 1px solid var(--DiffSeparatorColor);
+  border-radius: 4px;
+  font: 12px system-ui, sans-serif;
+  left: 50%;
+  padding: 4px 8px;
+  pointer-events: none;
+  position: absolute;
+  top: 8px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  z-index: 10;
+}
+
+.DiffComputationNotice {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  font: 13px system-ui, sans-serif;
+  gap: 12px;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+}
+
+.DiffComputationNoticeButton {
+  background: var(--DiffGutterBackground);
+  border: 1px solid var(--DiffSeparatorColor);
+  border-radius: 4px;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  padding: 4px 12px;
 }
 
 .DiffSearchHeader {
@@ -153,43 +357,90 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   border-color: rgba(116, 178, 255, 0.72);
 }
 
-.DiffEditorButtons {
+.DiffSearchWidget {
   align-items: center;
-  display: inline-flex;
+  display: flex;
   gap: 8px;
-  position: absolute;
-  right: 14px;
-  top: 8px;
-  z-index: 2;
 }
 
-.DiffEditorCollapseUnchangedToggle,
-.DiffEditorModeToggle,
-.DiffEditorOpenFile,
-.DiffEditorWhitespaceToggle {
-  align-items: center;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 4px;
-  color: var(--DiffForeground);
-  cursor: pointer;
-  display: inline-flex;
+.DiffSearchMatchCount {
   font: 12px system-ui, sans-serif;
-  height: 28px;
-  padding: 0 10px;
+  white-space: nowrap;
 }
 
-.DiffEditorCollapseUnchangedToggle:hover,
-.DiffEditorModeToggle:hover,
-.DiffEditorOpenFile:hover,
-.DiffEditorWhitespaceToggle:hover {
-  background: rgba(255, 255, 255, 0.14);
+.DiffSearchWidgetNoResults .DiffSearchInput {
+  border-color: rgba(248, 81, 73, 0.72);
+}
+
+.DiffGoToLineWidget {
+  background: var(--QuickPickBackground, var(--DiffGutterBackground));
+  border: 1px solid var(--DiffSeparatorColor);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.36);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  left: 50%;
+  max-width: calc(100% - 16px);
+  padding: 6px;
+  position: absolute;
+  top: 8px;
+  transform: translateX(-50%);
+  width: 480px;
+  z-index: 20;
+}
+
+.DiffGoToLineInput {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(116, 178, 255, 0.72);
+  border-radius: 4px;
+  box-sizing: border-box;
+  color: var(--DiffForeground);
+  font: 13px system-ui, sans-serif;
+  height: 28px;
+  outline: none;
+  padding: 0 8px;
+  width: 100%;
+}
+
+.DiffGoToLineMessage {
+  font: 12px system-ui, sans-serif;
+  padding: 0 2px;
+}
+
+.DiffEditor .DiffSearchMatch {
+  background: var(--DiffSearchMatchBackground);
+  border-radius: 2px;
+}
+
+.DiffEditor .DiffSearchMatchCurrent {
+  background: var(--DiffSearchMatchCurrentBackground);
+  outline: 1px solid var(--DiffSearchMatchCurrentBorder);
+}
+
+.DiffEditorActions {
+  gap: 2px;
+  padding: 0 4px;
 }
 
 .DiffEditorCollapseUnchangedToggleActive,
 .DiffEditorWhitespaceToggleActive {
-  background: rgba(74, 144, 226, 0.24);
-  border-color: rgba(116, 178, 255, 0.58);
+  background: var(--DiffButtonActiveBackground);
+  outline: 1px solid var(--DiffButtonActiveBorder);
+  outline-offset: -1px;
+}
+
+.DiffEditorIconInline {
+  mask-image: ${getIconMaskUrl('M2 2h12v12H2zm1 1v10h10V3zm1 1h8v1H4zm0 3h8v1H4zm0 3h8v1H4z')};
+}
+
+.DiffEditorIconSwapSides {
+  mask-image: ${getIconMaskUrl('M2 5h9.3L9.6 3.3l.7-.7L13.2 5.5l-2.9 2.9-.7-.7L11.3 6H2zm12 6H4.7l1.7 1.7-.7.7-2.9-2.9 2.9-2.9.7.7L4.7 10H14z')};
+}
+
+.DiffEditorIconWhitespace {
+  mask-image: ${getIconMaskUrl('M6.5 2a3.5 3.5 0 0 0 0 7H7v5h1V3h2v11h1V3h2V2z')};
 }
 
 .DiffEditorHorizontal {
@@ -230,6 +481,7 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   flex-direction: row;
   height: 100%;
   overflow: hidden;
+  position: relative;
 }
 
 .DiffEditorContentLeft,
@@ -252,7 +504,9 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   flex-direction: column;
   flex-shrink: 0;
   font-family: var(--DiffFontFamily, monospace);
+  font-size: var(--DiffFontSize, 12px);
   font-variant-numeric: tabular-nums;
+  letter-spacing: var(--DiffLetterSpacing, 0px);
   overflow: hidden;
   text-align: right;
   user-select: none;
@@ -263,6 +517,21 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   width: calc(${gutterWidth} * 2 + ${inlineGutterExtraWidth}px);
 }
 
+.InlineDiffEditor .DiffEditorLineNumberRow {
+  display: flex;
+  padding: 0;
+}
+
+.DiffEditorLineNumberColumn {
+  box-sizing: border-box;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0 6px;
+  text-align: right;
+  white-space: pre;
+}
+
 .DiffEditorIndicators {
   background: var(--DiffGutterBackground);
   border-right: 1px solid var(--DiffSeparatorColor);
@@ -271,64 +540,73 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   flex-direction: column;
   flex-shrink: 0;
   font-family: var(--DiffFontFamily, monospace);
+  font-size: var(--DiffFontSize, 12px);
+  letter-spacing: var(--DiffLetterSpacing, 0px);
   overflow: hidden;
   text-align: center;
   user-select: none;
-  width: 3ch;
+  width: ${CursorConstants.IndicatorColumnWidth}px;
 }
 
 .DiffEditorIndicator {
+  font-size: ${CursorConstants.IndicatorFontSize}px;
   height: var(--ItemHeight);
   line-height: var(--ItemHeight);
   white-space: pre;
 }
 
-.DiffEditor .DiffEditorIndicatorInsertion {
-  color: var(--DiffInsertionAccent);
-}
-
+.DiffEditor .DiffEditorIndicatorInsertion,
 .DiffEditor .DiffEditorIndicatorDeletion {
-  color: var(--DiffDeletionAccent);
+  color: var(--DiffIndicatorForeground);
 }
 
 .DiffEditorLineNumber {
-  border-left: 2px solid transparent;
   box-sizing: border-box;
   height: var(--ItemHeight);
   line-height: var(--ItemHeight);
-  padding: 0 10px 0 6px;
+  padding: 0 4px 0 0;
   white-space: pre;
   flex-shrink: 0;
 }
 
+.DiffEditorLineNumber:not(.DiffEditorLineNumberRow) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) ${CursorConstants.IndicatorColumnWidth}px;
+}
+
+.DiffEditorLineNumberIndicator {
+  color: var(--DiffIndicatorForeground);
+  font-size: ${CursorConstants.IndicatorFontSize}px;
+  grid-column: 2;
+  height: var(--ItemHeight);
+  line-height: var(--ItemHeight);
+  pointer-events: none;
+  text-align: center;
+  user-select: none;
+}
+
 .DiffEditor .DiffEditorLineNumber {
-  color: var(--DiffGutterForeground);
+  color: var(--DiffLineNumberForeground);
 }
 
-.DiffEditor .DiffEditorLineNumberDeletion {
-  background: var(--DiffDeletionBackground);
-  border-left-color: var(--DiffDeletionAccent);
-  color: var(--DiffDeletionAccent);
-}
-
+.DiffEditor .DiffEditorLineNumberDeletion,
 .DiffEditor .DiffEditorLineNumberInsertion {
-  background: var(--DiffInsertionBackground);
-  border-left-color: var(--DiffInsertionAccent);
-  color: var(--DiffInsertionAccent);
+  background: transparent;
+  color: var(--DiffLineNumberForeground);
 }
 
 .DiffEditor .DiffEditorLineNumberMeta {
-  color: rgba(255, 255, 255, 0.4);
+  color: color-mix(in srgb, currentColor 40%, transparent);
 }
 
 .DiffEditorLineNumberEmpty {
   background-color: var(--DiffMissingLineBackground);
-  background-image: repeating-linear-gradient(135deg, transparent 0, transparent 5px, rgba(255, 255, 255, 0.06) 5px, rgba(255, 255, 255, 0.06) 6px);
+  background-image: repeating-linear-gradient(135deg, transparent 0, transparent 5px, var(--DiffDiagonalFill) 5px, var(--DiffDiagonalFill) 6px);
   box-sizing: border-box;
   flex-shrink: 0;
 }
 
-${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, itemHeight)}
+${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, itemHeight, rowLineCounts)}
 
 .DiffEditorRows {
   background: var(--DiffBackground);
@@ -336,7 +614,9 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
   cursor: text;
   flex: 1 1 auto;
   font-family: var(--DiffFontFamily, monospace);
+  font-size: var(--DiffFontSize, 12px);
   height: 100%;
+  letter-spacing: var(--DiffLetterSpacing, 0px);
   min-width: 0;
   overflow: hidden;
 }
@@ -376,7 +656,7 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
 .DiffEditor .EditorRow:hover > .DiffEditorRevertBlock,
 .DiffEditorRevertBlock:hover,
 .DiffEditorRevertBlock:focus-visible {
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--DiffButtonHoverBackground);
   opacity: 1;
 }
 
@@ -399,6 +679,12 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
   width: 12px;
 }
 
+.DiffEditorRevertBlock,
+.DiffEditorStageBlock,
+.DiffEditor .EditorRow.DiffEditorHiddenLines {
+  text-indent: 0;
+}
+
 .DiffEditorStageBlock::before {
   content: '+';
 }
@@ -406,7 +692,7 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
 .DiffEditor .EditorRow:hover > .DiffEditorStageBlock,
 .DiffEditorStageBlock:hover,
 .DiffEditorStageBlock:focus-visible {
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--DiffButtonHoverBackground);
   opacity: 1;
 }
 
@@ -429,6 +715,19 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
 .EditorCursorRight {
   --CursorLeft: ${rightCursorLeft}px;
   --CursorTop: ${rightCursorTop}px;
+}
+
+/* The caret is drawn only while the diff text input owns DOM focus. */
+.DiffEditor .EditorCursorRight {
+  visibility: hidden;
+}
+
+.DiffEditor:has(.DiffEditorInput:focus) .EditorCursorRight {
+  visibility: visible;
+}
+
+.DiffEditor .DiffEditorContentRight .EditorCursorRight {
+  display: ${rightCursorHidden ? 'none' : 'block'};
 }
 
 .DiffEditorInputWrapper {
@@ -464,35 +763,40 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
 }
 
 .DiffEditor .GitButtons {
-  background: rgba(255, 255, 255, 0.06);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.75);
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  color: color-mix(in srgb, currentColor 75%, transparent);
   font-size: 12px;
 }
 
 .DiffEditor .IncomingChange {
-  background: rgba(46, 160, 67, 0.16);
+  background: var(--DiffInsertionBackground);
   box-shadow: inset 3px 0 var(--DiffInsertionAccent);
-  color: rgba(183, 247, 192, 0.95);
+  color: var(--DiffInsertionForeground);
   font-size: 12px;
 }
 
-.DiffToken--changed {
-  background: rgba(245, 158, 11, 0.22);
-  border-radius: 4px;
+.DiffEditor .DiffToken--changed.DiffToken--removed {
+  background: var(--DiffRemovedTextBackground);
+  border-radius: 0;
+}
+
+.DiffEditor .DiffToken--changed.DiffToken--inserted {
+  background: var(--DiffInsertedTextBackground);
+  border-radius: 0;
 }
 
 .DiffEditorLineMissing {
   background-color: var(--DiffMissingLineBackground);
-  background-image: repeating-linear-gradient(135deg, transparent 0, transparent 5px, rgba(255, 255, 255, 0.06) 5px, rgba(255, 255, 255, 0.06) 6px);
+  background-image: repeating-linear-gradient(135deg, transparent 0, transparent 5px, var(--DiffDiagonalFill) 5px, var(--DiffDiagonalFill) 6px);
   box-shadow: none;
 }
 
 .DiffEditor .DiffEditorHiddenLines {
-  background: rgba(116, 178, 255, 0.1);
+  background: var(--DiffEditorUnchangedRegionBackground, rgba(116, 178, 255, 0.1));
   border-bottom: 1px solid rgba(116, 178, 255, 0.24);
   border-top: 1px solid rgba(116, 178, 255, 0.24);
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--DiffEditorUnchangedRegionForeground, color-mix(in srgb, currentColor 60%, transparent));
   font: 12px system-ui, sans-serif;
   line-height: calc(var(--ItemHeight) - 2px);
   user-select: none;
@@ -517,11 +821,11 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
 }
 
 .Insertion {
-  background: rgba(46, 160, 67, 0.18);
+  background: var(--DiffInsertionBackground);
 }
 
 .Deletion {
-  background: rgba(248, 81, 73, 0.18);
+  background: var(--DiffDeletionBackground);
 }
 
 .ImageElement {
@@ -558,14 +862,28 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
   width: ${getSashWidth()}px;
 }
 
+.SashVertical::before {
+  content: '';
+  inset: 0 -3px;
+  position: absolute;
+  z-index: 1;
+}
+
 .SashHorizontal {
   cursor: row-resize;
   height: ${getSashWidth()}px;
 }
 
+.SashHorizontal::before {
+  content: '';
+  inset: -3px 0;
+  position: absolute;
+  z-index: 1;
+}
+
 .DiffScrollBar {
+  background: var(--ScrollBarBackgroundImage);
   background-color: rgba(128, 128, 128, 0.15);
-  background-image: var(--ScrollBarBackgroundImage);
   border-radius: 4px;
   cursor: default;
   height: 100%;
@@ -580,9 +898,49 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
   position: absolute;
 }
 
+.DiffScrollBarSearchMarker {
+  background: var(--DiffSearchMatchScrollBarMarker);
+  height: 2px;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+}
+
+${getSearchMarkerCss(newState)}
+
+.DiffEditorHorizontalScrollBar {
+  bottom: 0;
+  cursor: default;
+  user-select: none;
+  height: ${ScrollBarConstants.HorizontalScrollBarHeight}px;
+  left: 0;
+  position: absolute;
+  right: 0;
+  z-index: 2;
+}
+
+.DiffEditorHorizontalScrollBarThumb {
+  background: var(--ScrollBarSliderBackground, rgba(121, 121, 121, 0.4));
+  height: 100%;
+  left: 0;
+  position: absolute;
+  top: 0;
+}
+
+.DiffEditorHorizontalScrollBarThumb:hover {
+  background: var(--ScrollBarSliderHoverBackground, rgba(100, 100, 100, 0.7));
+}
+
+${getHorizontalScrollCss('left', leftHorizontalScroll)}
+
+${getHorizontalScrollCss('right', rightHorizontalScroll)}
+
 .DiffScrollBarThumb {
-  background: rgba(128, 128, 128, 0.45);
-  border-radius: 4px;
+  background: rgba(128, 128, 128, 0.22);
+  border: 1px solid rgba(200, 200, 200, 0.55);
+  border-radius: 2px;
+  box-sizing: border-box;
   cursor: default;
   height: var(--ScrollBarHeight);
   position: absolute;
@@ -591,17 +949,22 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
   z-index: 1;
 }
 
-:root {
- --DiffSeparatorBackground: gray;
- --DiffSeparatorWidth: 6px;
+.DiffEditor .Sash {
+  contain: none;
+  position: relative;
+  background: var(--SashBackground, var(--DiffSeparatorColor));
+}
 
+.DiffEditor .Sash:hover {
+  background: var(--SashHoverBackground, var(--SashHoverBorder, #3d5252));
 }
 
 .DiffEditor .Sash {
-  position: relative;
-  width: var(--DiffSeparatorWidth);
-  background: var(--DiffSeparatorBackground);
+  opacity: 0;
+}
 
+.DiffEditor .Sash:hover {
+  opacity: 1;
 }
 
 .DiffEditorErrorCodeFrame,
@@ -631,7 +994,22 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
   white-space: nowrap;
 }
 
+.DiffEditorWordWrap .EditorRow:not(.DiffEditorHiddenLines) {
+  line-break: anywhere;
+  overflow: hidden;
+  padding-right: ${CursorConstants.RowPaddingLeft + WordWrapScrollBarSpace}px;
+  text-indent: 0;
+  white-space: break-spaces;
+  word-break: break-all;
+}
 
+.InlineDiffEditor.DiffEditorWordWrap .EditorRow:not(.DiffEditorHiddenLines) {
+  padding-right: ${InlineRowPaddingLeft + WordWrapScrollBarSpace}px;
+}
+
+${getRowLinesCss(rowLineCounts)}
+
+${getSecondaryCursorsCss(newState, rowLineCounts)}
 `
   return [ViewletCommand.SetCss, id, css]
 }

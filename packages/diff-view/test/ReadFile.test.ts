@@ -117,3 +117,36 @@ test('readFile rejects when no isolated extension provides the protocol', async 
 
   await expect(readFile('missing:///workspace/file.txt')).rejects.toThrow('no file system provider found for missing')
 })
+
+test('readFile reads the HEAD version of a source control uri from its provider', async (): Promise<void> => {
+  const extensionManagementWorkerRpc = ExtensionManagementWorker.registerMockRpc({
+    'ExtensionHostSourceControl.getFileBefore': async (providerId: string, file: string): Promise<string> => {
+      if (providerId !== 'git' || file !== 'src/my file.ts') {
+        throw new Error(`unexpected params: ${providerId} ${file}`)
+      }
+      return 'head content\n'
+    },
+  })
+
+  const result = await readFile('scm://?provider=git&group=working-tree&ref=HEAD&file=src%2Fmy+file.ts')
+
+  expect(result).toBe('head content\n')
+  expect(extensionManagementWorkerRpc.invocations).toEqual([['ExtensionHostSourceControl.getFileBefore', 'git', 'src/my file.ts']])
+})
+
+test('readFile rejects source control versions other than HEAD', async (): Promise<void> => {
+  await expect(readFile('scm://?provider=git&ref=index&file=src%2Fa.ts')).rejects.toThrow('unsupported source control version: index')
+})
+
+test('readFile rejects source control uris without a provider or file', async (): Promise<void> => {
+  await expect(readFile('scm://?ref=HEAD&file=src%2Fa.ts')).rejects.toThrow('invalid source control uri: scm://?ref=HEAD&file=src%2Fa.ts')
+  await expect(readFile('scm://?provider=git&ref=HEAD')).rejects.toThrow('invalid source control uri: scm://?provider=git&ref=HEAD')
+})
+
+test('readFile rejects invalid source control provider results', async (): Promise<void> => {
+  ExtensionManagementWorker.registerMockRpc({
+    'ExtensionHostSourceControl.getFileBefore': async (): Promise<unknown> => undefined,
+  })
+
+  await expect(readFile('scm://?provider=git&ref=HEAD&file=a.ts')).rejects.toThrow('expected source control provider git to return a string')
+})

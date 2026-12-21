@@ -1,0 +1,13 @@
+{
+  "id": "test.diff-color-theme",
+  "name": "Diff Color Theme Test",
+  "description": "Color theme that overrides the diff editor theme colors",
+  "categories": ["Themes"],
+  "colorThemes": [
+    {
+      "id": "test-diff-color-theme",
+      "label": "Diff Color Theme Test",
+      "path": "color-theme.json"
+    }
+  ]
+}

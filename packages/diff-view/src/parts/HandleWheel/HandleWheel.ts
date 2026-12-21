@@ -2,9 +2,11 @@ import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import { getScrollState } from '../GetScrollState/GetScrollState.ts'
 import { getVisibleLinesState } from '../GetVisibleLinesState/GetVisibleLinesState.ts'
 import { getWheelDeltaY } from '../GetWheelDeltaY/GetWheelDeltaY.ts'
+import { getScrollLineCount } from '../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
 
-export const handleWheel = (state: DiffViewState, deltaMode: number, eventDeltaY: number): DiffViewState => {
-  if (!state.scrollBarActive) {
+export const handleWheel = (state: DiffViewState, deltaMode: number, eventDeltaY: number, shiftKey = false): DiffViewState => {
+  // Shift + wheel scrolls the pane under the pointer horizontally; see handleHorizontalWheel.
+  if (shiftKey || !state.scrollBarActive) {
     return state
   }
   const {
@@ -23,7 +25,7 @@ export const handleWheel = (state: DiffViewState, deltaMode: number, eventDeltaY
     totalLineCountRight,
   } = state
   const nextDeltaY = deltaY + getWheelDeltaY(deltaMode, eventDeltaY, itemHeight, height)
-  const scrollState = getScrollState(height, itemHeight, totalLineCount, minimumSliderSize, nextDeltaY)
+  const scrollState = getScrollState(height, itemHeight, getScrollLineCount(state, totalLineCount), minimumSliderSize, nextDeltaY)
   const { visibleLinesLeft, visibleLinesRight } = getVisibleLinesState({
     contentLeft,
     contentRight,

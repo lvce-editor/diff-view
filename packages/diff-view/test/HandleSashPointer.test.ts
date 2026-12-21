@@ -24,13 +24,13 @@ test('sash pointer handlers resize left and right panes while dragging', (): voi
   expect(moveState).toMatchObject({
     isResizing: true,
     leftWidth: 187,
-    rightWidth: 107,
+    rightWidth: 112,
   })
   expect(upState).toMatchObject({
     isResizing: false,
     leftWidth: 187,
     resizeOffsetX: 0,
-    rightWidth: 107,
+    rightWidth: 112,
   })
 })
 
@@ -49,7 +49,7 @@ test('sash pointer move clamps widths to keep both panes visible', (): void => {
 
   expect(result).toMatchObject({
     leftWidth: 50,
-    rightWidth: 244,
+    rightWidth: 249,
   })
 })
 
@@ -75,12 +75,12 @@ test('sash pointer handlers resize stacked panes vertically', (): void => {
   expect(moveState).toMatchObject({
     isResizing: true,
     leftWidth: 187,
-    rightWidth: 107,
+    rightWidth: 112,
   })
   expect(upState).toMatchObject({
     isResizing: false,
     leftWidth: 187,
     resizeOffsetY: 0,
-    rightWidth: 107,
+    rightWidth: 112,
   })
 })

@@ -1,5 +1,6 @@
 import { ExtensionManagementWorker, FileSystemWorker, RendererWorker } from '@lvce-editor/rpc-registry'
 import { getProtocol } from '../GetProtocol/GetProtocol.ts'
+import { readSourceControlFile } from '../ReadSourceControlFile/ReadSourceControlFile.ts'
 import { toFileUri } from '../ToFileUri/ToFileUri.ts'
 
 interface FileSystemProviderResult {
@@ -45,6 +46,9 @@ export const readFile = async (uri: string): Promise<string> => {
   }
   if (protocol === 'file') {
     return FileSystemWorker.readFile(toFileUri(uri))
+  }
+  if (protocol === 'scm') {
+    return readSourceControlFile(uri)
   }
   if (protocol === 'fetch' || protocol === 'memfs') {
     return RendererWorker.readFile(uri)

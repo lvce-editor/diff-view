@@ -3,10 +3,16 @@ import { getScrollBarBackgroundImage } from '../GetScrollBarBackgroundImage/GetS
 import { getScrollState } from '../GetScrollState/GetScrollState.ts'
 import { getTotalLineCount } from '../GetTotalLineCount/GetTotalLineCount.ts'
 import { getVisibleLinesState } from '../GetVisibleLinesState/GetVisibleLinesState.ts'
+import { getScrollLineCount } from '../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
 
 export const setDiffMode = (state: DiffViewState, diffMode: DiffMode): DiffViewState => {
   if (state.diffMode === diffMode) {
     return state
+  }
+  // A stopped diff only shows its notice, so there are no rows to recompute.
+  const { diffNotice } = state
+  if (diffNotice) {
+    return { ...state, diffMode }
   }
 
   const totalLineCount = getTotalLineCount(
@@ -24,7 +30,13 @@ export const setDiffMode = (state: DiffViewState, diffMode: DiffMode): DiffViewS
     state.inlineChanges,
     state.hideUnchangedRegions,
   )
-  const scrollState = getScrollState(state.height, state.itemHeight, totalLineCount, state.minimumSliderSize, state.deltaY)
+  const scrollState = getScrollState(
+    state.height,
+    state.itemHeight,
+    getScrollLineCount({ ...state, diffMode }, totalLineCount),
+    state.minimumSliderSize,
+    state.deltaY,
+  )
   const scrollBarBackgroundImage = getScrollBarBackgroundImage(state.inlineChanges, totalLineCount, state.hideUnchangedRegions)
   const nextState = {
     ...state,

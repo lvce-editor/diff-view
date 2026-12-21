@@ -1,4 +1,5 @@
 import { expect, test } from '@jest/globals'
+import type { DiffViewState } from '../src/parts/DiffViewState/DiffViewState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { handleResize } from '../src/parts/HandleResize/HandleResize.ts'
 import { VisibleLineType } from '../src/parts/VisibleLine/VisibleLine.ts'
@@ -28,10 +29,10 @@ test('handleResize updates scroll bounds and visible lines for a smaller viewpor
     deltaY: 20,
     finalDeltaY: 20,
     height: 40,
-    leftWidth: 127,
+    leftWidth: 129,
     maxLineY: 3,
     minLineY: 1,
-    rightWidth: 127,
+    rightWidth: 130,
     scrollBarActive: true,
     scrollBarHeight: 30,
     visibleLinesLeft: [
@@ -44,4 +45,58 @@ test('handleResize updates scroll bounds and visible lines for a smaller viewpor
     ],
     width: 260,
   })
+})
+
+const createDiffState = (overrides: Partial<DiffViewState> = {}): DiffViewState => ({
+  ...createDefaultState(),
+  contentLeft: 'left-1\nleft-2',
+  contentRight: 'right-1\nright-2',
+  height: 100,
+  itemHeight: 20,
+  totalLineCount: 2,
+  totalLineCountLeft: 2,
+  totalLineCountRight: 2,
+  uri: 'diff://a<->b',
+  width: 1200,
+  ...overrides,
+})
+
+test('handleResize switches a diff:// view to inline below the breakpoint', (): void => {
+  const result = handleResize(createDiffState(), { height: 100, width: 800 })
+
+  expect(result.diffMode).toBe('inline')
+  expect(result.width).toBe(800)
+})
+
+test('handleResize switches an inline diff:// view back to side by side at the breakpoint', (): void => {
+  const state = createDiffState({ diffMode: 'inline', width: 800 })
+
+  const result = handleResize(state, { height: 100, width: 900 })
+
+  expect(result.diffMode).toBe('side-by-side')
+  expect(result.width).toBe(900)
+})
+
+test('handleResize keeps an explicit inline choice when the view is wide', (): void => {
+  const state = createDiffState({ diffMode: 'inline', diffModeExplicit: true, width: 800 })
+
+  const result = handleResize(state, { height: 100, width: 1200 })
+
+  expect(result.diffMode).toBe('inline')
+})
+
+test('handleResize keeps an explicit side-by-side choice when the view is narrow', (): void => {
+  const state = createDiffState({ diffModeExplicit: true })
+
+  const result = handleResize(state, { height: 100, width: 800 })
+
+  expect(result.diffMode).toBe('side-by-side')
+})
+
+test('handleResize does not change the mode for non diff:// uris', (): void => {
+  const state = createDiffState({ uri: '/tmp/file.txt' })
+
+  const result = handleResize(state, { height: 100, width: 800 })
+
+  expect(result.diffMode).toBe('side-by-side')
 })

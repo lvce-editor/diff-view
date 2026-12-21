@@ -42,7 +42,9 @@ test('loadContent loads both sides of an inline diff uri', async (): Promise<voi
 
   const result = await loadContent(state, { minLineY: 1 })
 
-  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['before-content'], ['after-content', 'second-line']]])
+  expect(diffWorkerRpc.invocations).toEqual([
+    ['Diff.diffInline', ['before-content'], ['after-content', 'second-line'], { ignoreTrimWhitespace: false }],
+  ])
   expect(fileSystemWorkerRpc.invocations).toEqual([['FileSystem.readFile', 'file:///tmp/after.txt']])
   expect(result).toMatchObject({
     contentLeft: 'before-content',
@@ -77,9 +79,9 @@ test('loadContent loads both sides of an inline diff uri', async (): Promise<voi
       {
         lineNumber: 1,
         tokens: [
-          { text: 'be', type: 'DiffToken--changed' },
+          { text: 'be', type: 'DiffToken--changed DiffToken--removed' },
           { text: 'f', type: '' },
-          { text: 'or', type: 'DiffToken--changed' },
+          { text: 'or', type: 'DiffToken--changed DiffToken--removed' },
           { text: 'e-content', type: '' },
         ],
         type: VisibleLineType.Removed,
@@ -94,7 +96,7 @@ test('loadContent loads both sides of an inline diff uri', async (): Promise<voi
       {
         lineNumber: 1,
         tokens: [
-          { text: 'aft', type: 'DiffToken--changed' },
+          { text: 'aft', type: 'DiffToken--changed DiffToken--inserted' },
           { text: 'er-content', type: '' },
         ],
         type: VisibleLineType.Added,
@@ -276,7 +278,9 @@ test('loadContent expands total line count for inline mode when replacements spl
 
   const result = await loadContent(state, { minLineY: 0 })
 
-  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['same', 'before', 'shared'], ['same', 'after', 'shared']]])
+  expect(diffWorkerRpc.invocations).toEqual([
+    ['Diff.diffInline', ['same', 'before', 'shared'], ['same', 'after', 'shared'], { ignoreTrimWhitespace: false }],
+  ])
   expect(fileSystemWorkerRpc.invocations).toEqual([
     ['FileSystem.readFile', 'file:///tmp/before.txt'],
     ['FileSystem.readFile', 'file:///tmp/after.txt'],
@@ -298,9 +302,9 @@ test('loadContent expands total line count for inline mode when replacements spl
       {
         lineNumber: 2,
         tokens: [
-          { text: 'be', type: 'DiffToken--changed' },
+          { text: 'be', type: 'DiffToken--changed DiffToken--removed' },
           { text: 'f', type: '' },
-          { text: 'or', type: 'DiffToken--changed' },
+          { text: 'or', type: 'DiffToken--changed DiffToken--removed' },
           { text: 'e', type: '' },
         ],
         type: VisibleLineType.Removed,
@@ -320,7 +324,7 @@ test('loadContent expands total line count for inline mode when replacements spl
       {
         lineNumber: 2,
         tokens: [
-          { text: 'aft', type: 'DiffToken--changed' },
+          { text: 'aft', type: 'DiffToken--changed DiffToken--inserted' },
           { text: 'er', type: '' },
         ],
         type: VisibleLineType.Added,
@@ -400,7 +404,7 @@ test('loadContent resolves language ids and tokenizes both panes when syntax met
 
   const result = await loadContent(state, { minLineY: 0 })
 
-  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['const left = 1'], ['const right = 2']]])
+  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['const left = 1'], ['const right = 2'], { ignoreTrimWhitespace: false }]])
   expect(extensionManagementWorkerRpc.invocations).toEqual([['Extensions.getLanguages', 7, '/tmp/assets']])
   expect(fileSystemWorkerRpc.invocations).toEqual([
     ['FileSystem.readFile', 'file:///tmp/left.ts'],
@@ -462,11 +466,47 @@ test.each([
   expect(result.diffMode).toBe(expectedDiffMode)
 })
 
+test.each([
+  [undefined, 'side-by-side', false],
+  [true, 'side-by-side', false],
+  [false, 'inline', true],
+] as const)(
+  'loadContent opens a wide diff with diffEditor.renderSideBySide %p in %s mode',
+  async (renderSideBySide, expectedDiffMode, expectedDiffModeExplicit): Promise<void> => {
+    using _rendererWorkerRpc = RendererWorker.registerMockRpc({
+      'Preferences.get': async (key: string): Promise<unknown> => (key === 'diffEditor.renderSideBySide' ? renderSideBySide : undefined),
+    })
+    using _fileSystemWorkerRpc = FileSystemWorker.registerMockRpc({
+      'FileSystem.readFile': async (): Promise<string> => 'after-content',
+    })
+    using _diffWorkerRpc = DiffWorker.registerMockRpc({
+      'Diff.diffInline': async (): Promise<readonly unknown[]> => [
+        { leftIndex: 0, rightIndex: 0, type: 2 },
+        { leftIndex: 0, rightIndex: 0, type: 1 },
+      ],
+    })
+
+    const state = {
+      ...createDefaultState(),
+      height: 60,
+      itemHeight: 20,
+      minimumSliderSize: 30,
+      uri: 'diff://data://before-content<->/tmp/after.txt',
+      width: 1600,
+    }
+
+    const result = await loadContent(state, undefined)
+
+    expect(result.diffMode).toBe(expectedDiffMode)
+    expect(result.diffModeExplicit).toBe(expectedDiffModeExplicit)
+  },
+)
+
 test('loadContent collapses unchanged regions when diffEditor.hideUnchangedRegions.enabled is set', async (): Promise<void> => {
   const before = Array.from({ length: 20 }, (_, index) => `line ${index + 1}`)
   const after = before.map((line, index) => (index === 9 ? 'changed' : line))
   using rendererWorkerRpc = RendererWorker.registerMockRpc({
-    'Preferences.get': async (key: string): Promise<boolean> => key === 'diffEditor.hideUnchangedRegions.enabled',
+    'Preferences.get': async (key: string): Promise<boolean | undefined> => (key === 'diffEditor.hideUnchangedRegions.enabled' ? true : undefined),
   })
   using _fileSystemWorkerRpc = FileSystemWorker.registerMockRpc({
     'FileSystem.readFile': async (): Promise<string> => after.join('\n'),
@@ -489,11 +529,79 @@ test('loadContent collapses unchanged regions when diffEditor.hideUnchangedRegio
 
   const result = await loadContent(state, undefined)
 
-  expect(rendererWorkerRpc.invocations).toEqual([['Preferences.get', 'diffEditor.hideUnchangedRegions.enabled']])
+  expect(rendererWorkerRpc.invocations).toEqual([
+    ['Preferences.get', 'diffEditor.hideUnchangedRegions.enabled'],
+    ['Preferences.get', 'editor.fontFamily'],
+    ['Preferences.get', 'editor.fontSize'],
+    ['Preferences.get', 'editor.letterSpacing'],
+    ['Preferences.get', 'editor.lineHeight'],
+    ['Preferences.get', 'diffEditor.maxFileSize'],
+    ['Preferences.get', 'diffEditor.maxComputationTime'],
+    ['Preferences.get', 'diffEditor.renderIndicators'],
+    ['Preferences.get', 'diffEditor.renderSideBySide'],
+    ['Preferences.get', 'diffEditor.wordWrap'],
+    ['Preferences.get', 'editor.wordWrap'],
+  ])
   expect(result.hideUnchangedRegions).toBe(true)
   // 6 hidden + 3 context + 1 changed row + 3 context + 7 hidden
   expect(result.totalLineCount).toBe(9)
   expect(result.visibleLinesRight.map((line) => line.lineNumber)).toEqual([-1, 7, 8, 9, 10, 11, 12, 13, -1])
   expect(result.visibleLinesRight[0]).toEqual({ lineNumber: -1, tokens: [{ text: '6 hidden lines', type: '' }], type: VisibleLineType.Hidden })
   expect(result.visibleLinesRight[8].tokens).toEqual([{ text: '7 hidden lines', type: '' }])
+})
+
+const createDistantChangeFixture = (): {
+  readonly contentLeft: string
+  readonly contentRight: string
+  readonly inlineChanges: readonly { readonly leftIndex: number; readonly rightIndex: number; readonly type: number }[]
+} => {
+  const linesLeft = Array.from({ length: 100 }, (_, index) => `line ${index}`)
+  const linesRight = linesLeft.map((line, index) => (index === 50 ? 'changed 50' : line))
+  const inlineChanges = []
+  for (let index = 0; index < 50; index++) {
+    inlineChanges.push({ leftIndex: index, rightIndex: index, type: 0 })
+  }
+  inlineChanges.push({ leftIndex: 50, rightIndex: 50, type: 2 }, { leftIndex: 50, rightIndex: 50, type: 1 })
+  for (let index = 51; index < 100; index++) {
+    inlineChanges.push({ leftIndex: index, rightIndex: index, type: 0 })
+  }
+  return { contentLeft: linesLeft.join('\n'), contentRight: linesRight.join('\n'), inlineChanges }
+}
+
+const registerDistantChangeMocks = (): void => {
+  const { contentLeft, contentRight, inlineChanges } = createDistantChangeFixture()
+  FileSystemWorker.registerMockRpc({
+    'FileSystem.readFile': async (uri: string): Promise<string> => {
+      return uri.includes('after') ? contentRight : contentLeft
+    },
+  })
+  DiffWorker.registerMockRpc({
+    'Diff.diffInline': async (): Promise<readonly unknown[]> => inlineChanges,
+  })
+}
+
+test('loadContent reveals the first change of a fresh diff with context above it', async (): Promise<void> => {
+  registerDistantChangeMocks()
+  const state = {
+    ...createDefaultState(),
+    height: 100,
+    itemHeight: 20,
+    minimumSliderSize: 30,
+    uri: 'diff://file:///tmp/before.txt<->/tmp/after.txt',
+  }
+  const result = await loadContent(state, undefined)
+  expect(result).toMatchObject({ deltaY: 940, maxLineY: 52, minLineY: 47 })
+})
+
+test('loadContent keeps a restored deltaY instead of revealing the first change', async (): Promise<void> => {
+  registerDistantChangeMocks()
+  const state = {
+    ...createDefaultState(),
+    height: 100,
+    itemHeight: 20,
+    minimumSliderSize: 30,
+    uri: 'diff://file:///tmp/before.txt<->/tmp/after.txt',
+  }
+  const result = await loadContent(state, { deltaY: 200 })
+  expect(result).toMatchObject({ deltaY: 200, minLineY: 10 })
 })

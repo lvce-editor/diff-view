@@ -41,8 +41,9 @@ test('getDiffEditorVirtualDom renders left and right lines inside EditorRow wrap
     {
       childCount: 3,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentLeft}`,
-      onClick: DomEventListenerFunctions.HandleClickLeftSide,
+      onPointerDown: DomEventListenerFunctions.HandleClickLeftSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelLeft,
+      tabIndex: -1,
       type: VirtualDomElements.Div,
     },
     {
@@ -183,8 +184,9 @@ test('getDiffEditorVirtualDom omits line number gutters when disabled in state',
     {
       childCount: 2,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentLeft}`,
-      onClick: DomEventListenerFunctions.HandleClickLeftSide,
+      onPointerDown: DomEventListenerFunctions.HandleClickLeftSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelLeft,
+      tabIndex: -1,
       type: VirtualDomElements.Div,
     },
     {
@@ -361,7 +363,7 @@ test('getDiffEditorVirtualDom renders image panes when render mode is image', ()
     {
       childCount: 1,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentLeft}`,
-      onClick: DomEventListenerFunctions.HandleClickLeftSide,
+      onPointerDown: DomEventListenerFunctions.HandleClickLeftSide,
       type: VirtualDomElements.Div,
     },
     {
@@ -452,8 +454,9 @@ test('getDiffEditorVirtualDom only renders existing gutter numbers for an empty 
     {
       childCount: 3,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentLeft}`,
-      onClick: DomEventListenerFunctions.HandleClickLeftSide,
+      onPointerDown: DomEventListenerFunctions.HandleClickLeftSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelLeft,
+      tabIndex: -1,
       type: VirtualDomElements.Div,
     },
     {
@@ -514,8 +517,9 @@ test('getDiffEditorVirtualDom renders pane errors without crashing', (): void =>
     {
       childCount: 3,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentLeft}`,
-      onClick: DomEventListenerFunctions.HandleClickLeftSide,
+      onPointerDown: DomEventListenerFunctions.HandleClickLeftSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelLeft,
+      tabIndex: -1,
       type: VirtualDomElements.Div,
     },
     {

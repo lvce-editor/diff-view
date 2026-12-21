@@ -37,6 +37,21 @@ const getSelectionNode = (index: number): VirtualDomNode => {
   }
 }
 
+// The original side has no cursor, only the highlights of its selection.
+export const getSelectionsDom = (selectionRectCount: number): readonly VirtualDomNode[] => {
+  if (selectionRectCount === 0) {
+    return []
+  }
+  return [
+    {
+      childCount: selectionRectCount,
+      className: ClassNames.DiffEditorSelections,
+      type: VirtualDomElements.Div,
+    },
+    ...Array.from({ length: selectionRectCount }, (_, index) => getSelectionNode(index)),
+  ]
+}
+
 // Selection highlights come first, so the cursors are drawn on top of them.
 export const getCursorDom = (secondaryCursorCount = 0, selectionRectCount = 0): readonly VirtualDomNode[] => {
   const secondaryCursorNodes = Array.from({ length: secondaryCursorCount }, (_, index) => getSecondaryCursorNode(index))

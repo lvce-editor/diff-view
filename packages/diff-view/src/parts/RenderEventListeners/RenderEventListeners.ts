@@ -4,6 +4,8 @@ import * as DomEventListenersFunctions from '../DomEventListenerFunctions/DomEve
 
 // Not exported by the pinned @lvce-editor/constants, but supported by the renderer.
 const DeltaX = 'event.deltaX'
+const InputType = 'event.inputType'
+const Data = 'event.data'
 
 export const renderEventListeners = (): readonly DomEventListener[] => {
   return [
@@ -28,7 +30,8 @@ export const renderEventListeners = (): readonly DomEventListener[] => {
     },
     {
       name: DomEventListenersFunctions.HandleClickLeftSide,
-      params: ['handleClickLeftSide'],
+      params: ['handleClickLeftSide', EventExpression.ClientX, EventExpression.ClientY, EventExpression.EventTargetClassName, EventExpression.Button],
+      trackPointerEvents: [DomEventListenersFunctions.HandleSelectionPointerMove, DomEventListenersFunctions.HandleSelectionPointerUp],
     },
     {
       name: DomEventListenersFunctions.HandleClickRightSide,
@@ -38,7 +41,17 @@ export const renderEventListeners = (): readonly DomEventListener[] => {
         EventExpression.ClientY,
         EventExpression.EventTargetClassName,
         EventExpression.AltKey,
+        EventExpression.Button,
       ],
+      trackPointerEvents: [DomEventListenersFunctions.HandleSelectionPointerMove, DomEventListenersFunctions.HandleSelectionPointerUp],
+    },
+    {
+      name: DomEventListenersFunctions.HandleSelectionPointerMove,
+      params: ['handleSelectionPointerMove', EventExpression.ClientX, EventExpression.ClientY],
+    },
+    {
+      name: DomEventListenersFunctions.HandleSelectionPointerUp,
+      params: ['handleSelectionPointerUp'],
     },
     {
       name: DomEventListenersFunctions.HandleMouseOverAt,
@@ -59,7 +72,7 @@ export const renderEventListeners = (): readonly DomEventListener[] => {
     },
     {
       name: DomEventListenersFunctions.HandleInput,
-      params: ['handleInput', EventExpression.TargetValue],
+      params: ['handleInput', EventExpression.TargetValue, InputType, Data],
     },
     {
       name: DomEventListenersFunctions.HandleSearchInput,

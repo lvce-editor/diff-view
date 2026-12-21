@@ -24,3 +24,5 @@ export const HandleHorizontalScrollBarPointerMove = 25
 export const HandleHorizontalScrollBarPointerUp = 26
 export const HandleGoToLineInput = 27
 export const HandleSashDoubleClick = 28
+export const HandleSelectionPointerMove = 29
+export const HandleSelectionPointerUp = 30

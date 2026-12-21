@@ -127,3 +127,47 @@ test('handleInput returns the same state for unchanged input value', async (): P
   expect(diffWorkerRpc.invocations).toEqual([])
   expect(result).toBe(state)
 })
+
+test('handleInput inserts a typed key after the keys typed before it, even when the textarea value lacks them', (): void => {
+  const state = {
+    ...createDefaultState(),
+    contentLeft: 'one ',
+    contentRight: 'one ab',
+    inputValue: 'ab',
+    rightEditor: {
+      ...createDefaultState().rightEditor,
+      cursorColumnIndex: 6,
+      cursorRowIndex: 0,
+    },
+    totalLineCountLeft: 1,
+    totalLineCountRight: 1,
+  }
+
+  // A render reset the textarea to 'a' before 'c' was typed, so the textarea holds 'ac'.
+  const result = handleInput(state, 'ac', 'insertText', 'c')
+
+  expect(result.contentRight).toBe('one abc')
+  expect(result.inputValue).toBe('abc')
+  expect(result.rightEditor).toMatchObject({ cursorColumnIndex: 7, cursorRowIndex: 0 })
+})
+
+test('handleInput uses the textarea value for input without typed text', (): void => {
+  const state = {
+    ...createDefaultState(),
+    contentLeft: 'one ',
+    contentRight: 'one ab',
+    inputValue: 'ab',
+    rightEditor: {
+      ...createDefaultState().rightEditor,
+      cursorColumnIndex: 6,
+      cursorRowIndex: 0,
+    },
+    totalLineCountLeft: 1,
+    totalLineCountRight: 1,
+  }
+
+  const result = handleInput(state, 'abç', 'insertCompositionText', 'ç')
+
+  expect(result.contentRight).toBe('one abç')
+  expect(result.inputValue).toBe('abç')
+})

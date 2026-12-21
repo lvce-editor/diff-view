@@ -19,6 +19,21 @@ const comparePositions = (a: CursorPosition, b: CursorPosition): number => {
   return a.cursorRowIndex - b.cursorRowIndex || a.cursorColumnIndex - b.cursorColumnIndex
 }
 
+// Orders a selection from start to end, clamped to the lines; an empty selection is no selection.
+export const getOrderedSelection = (
+  lines: readonly string[],
+  anchorPosition: CursorPosition,
+  activePosition: CursorPosition,
+): SelectionRange | undefined => {
+  const anchor = clampPosition(lines, anchorPosition)
+  const active = clampPosition(lines, activePosition)
+  const order = comparePositions(anchor, active)
+  if (order === 0) {
+    return undefined
+  }
+  return order < 0 ? { end: active, start: anchor } : { end: anchor, start: active }
+}
+
 /**
 The selection of the modified side, from its anchor to the primary cursor, ordered from start to end.
 Only a single cursor can select; an empty selection is no selection.
@@ -28,14 +43,15 @@ export const getSelectionRight = (state: DiffViewState): SelectionRange | undefi
   if (!selectionAnchorRight || secondaryCursorsRight.length > 0) {
     return undefined
   }
-  const lines = getLines(contentRight)
-  const anchor = clampPosition(lines, selectionAnchorRight)
-  const active = clampPosition(lines, rightEditor)
-  const order = comparePositions(anchor, active)
-  if (order === 0) {
-    return undefined
+  return getOrderedSelection(getLines(contentRight), selectionAnchorRight, rightEditor)
+}
+
+// Whether a position lies inside the selection, including its ends.
+export const isPositionInSelection = (selection: SelectionRange | undefined, position: CursorPosition): boolean => {
+  if (!selection) {
+    return false
   }
-  return order < 0 ? { end: active, start: anchor } : { end: anchor, start: active }
+  return comparePositions(selection.start, position) <= 0 && comparePositions(position, selection.end) <= 0
 }
 
 const getOffset = (lines: readonly string[], position: CursorPosition): number => {

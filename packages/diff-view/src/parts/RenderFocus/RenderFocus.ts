@@ -7,6 +7,8 @@ export const renderFocus = (oldState: DiffViewState, newState: DiffViewState): R
   switch (newState.focus) {
     case DiffEditorWhenExpression.FocusDiffAccessibleViewer:
       return [ViewletCommand.FocusSelector, newState.id, '.DiffAccessibleViewerRowFocused']
+    case DiffEditorWhenExpression.FocusDiffEditorOriginal:
+      return [ViewletCommand.FocusSelector, newState.id, '.DiffEditorContentLeft']
     case DiffEditorWhenExpression.FocusDiffEditorText:
       return [ViewletCommand.FocusSelector, newState.id, '.DiffEditorInput']
     case DiffEditorWhenExpression.FocusDiffGoToLineInput:

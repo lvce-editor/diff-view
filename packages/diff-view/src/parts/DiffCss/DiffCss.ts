@@ -93,6 +93,21 @@ const isSelectionCssEqual = (oldState: DiffViewState, newState: DiffViewState): 
   )
 }
 
+// The original side's selection is drawn from its anchor to leftEditor.
+const isSelectionLeftCssEqual = (oldState: DiffViewState, newState: DiffViewState): boolean => {
+  if (!oldState.selectionAnchorLeft && !newState.selectionAnchorLeft) {
+    return true
+  }
+  return (
+    oldState.selectionAnchorLeft === newState.selectionAnchorLeft &&
+    oldState.leftEditor.cursorColumnIndex === newState.leftEditor.cursorColumnIndex &&
+    oldState.leftEditor.cursorRowIndex === newState.leftEditor.cursorRowIndex &&
+    oldState.contentLeft === newState.contentLeft &&
+    oldState.hideUnchangedRegions === newState.hideUnchangedRegions &&
+    oldState.inlineChanges === newState.inlineChanges
+  )
+}
+
 export const isEqual = (oldState: DiffViewState, newState: DiffViewState): boolean => {
   return (
     oldState.charWidth === newState.charWidth &&
@@ -122,6 +137,7 @@ export const isEqual = (oldState: DiffViewState, newState: DiffViewState): boole
     getDiffRowMap(oldState).right.documentToDisplay[oldState.rightEditor.cursorRowIndex] ===
       getDiffRowMap(newState).right.documentToDisplay[newState.rightEditor.cursorRowIndex] &&
     areSecondaryCursorsCssEqual(oldState, newState) &&
-    isSelectionCssEqual(oldState, newState)
+    isSelectionCssEqual(oldState, newState) &&
+    isSelectionLeftCssEqual(oldState, newState)
   )
 }

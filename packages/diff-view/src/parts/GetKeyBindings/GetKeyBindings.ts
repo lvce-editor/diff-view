@@ -2,6 +2,25 @@ import { KeyCode, KeyModifier } from '@lvce-editor/virtual-dom-worker'
 import type { KeyBinding } from '../KeyBinding/KeyBinding.ts'
 import * as DiffEditorWhenExpression from '../DiffEditorWhenExpression/DiffEditorWhenExpression.ts'
 
+// The read-only original side selects and copies; navigation that does not edit works there too.
+const getOriginalSideKeyBindings = (): readonly KeyBinding[] => {
+  const when = DiffEditorWhenExpression.FocusDiffEditorOriginal
+  return [
+    { command: 'DiffView.selectAll', key: KeyModifier.CtrlCmd | KeyCode.KeyA, when },
+    { command: 'DiffView.handleCopy', key: KeyModifier.CtrlCmd | KeyCode.KeyC, when },
+    { command: 'DiffView.showSearch', key: KeyModifier.CtrlCmd | KeyCode.KeyF, when },
+    { command: 'DiffView.findNextMatch', key: KeyCode.F3, when },
+    { command: 'DiffView.findPreviousMatch', key: KeyModifier.Shift | KeyCode.F3, when },
+    { command: 'DiffView.jumpToNextChange', key: KeyModifier.Alt | KeyCode.F5, when },
+    { command: 'DiffView.jumpToPreviousChange', key: KeyModifier.Shift | KeyModifier.Alt | KeyCode.F5, when },
+    { command: 'DiffView.accessibleDiffViewerNext', key: KeyCode.F7, when },
+    { command: 'DiffView.accessibleDiffViewerPrevious', key: KeyModifier.Shift | KeyCode.F7, when },
+    { command: 'DiffView.save', key: KeyModifier.CtrlCmd | KeyCode.KeyS, when },
+    { command: 'DiffView.showGoToLine', key: KeyModifier.CtrlCmd | KeyCode.KeyG, when },
+    { command: 'DiffView.toggleWordWrap', key: KeyModifier.Alt | KeyCode.KeyZ, when },
+  ]
+}
+
 export const getKeyBindings = (): readonly KeyBinding[] => {
   return [
     {
@@ -249,5 +268,16 @@ export const getKeyBindings = (): readonly KeyBinding[] => {
       key: KeyModifier.Alt | KeyCode.KeyZ,
       when: DiffEditorWhenExpression.FocusDiffEditorText,
     },
+    {
+      command: 'DiffView.selectAll',
+      key: KeyModifier.CtrlCmd | KeyCode.KeyA,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.handleCopy',
+      key: KeyModifier.CtrlCmd | KeyCode.KeyC,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    ...getOriginalSideKeyBindings(),
   ]
 }

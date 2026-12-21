@@ -57,3 +57,14 @@ test('renderFocus returns no command for non-editor focus', (): void => {
 
   expect(renderFocus(oldState, newState)).toEqual([])
 })
+
+test('renderFocus focuses the original pane when the original side receives focus', (): void => {
+  const oldState = createDefaultState()
+  const newState = {
+    ...oldState,
+    focus: DiffEditorWhenExpression.FocusDiffEditorOriginal,
+    id: 7,
+  }
+
+  expect(renderFocus(oldState, newState)).toEqual([ViewletCommand.FocusSelector, 7, '.DiffEditorContentLeft'])
+})

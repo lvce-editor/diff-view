@@ -2,7 +2,7 @@ import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import type { HorizontalScrollPane } from '../HorizontalScrollPane/HorizontalScrollPane.ts'
 import { getHorizontalScrollMetrics } from '../GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
 import { getDeltaXFromThumbLeft } from '../HandleHorizontalScrollBarPointerMove/HandleHorizontalScrollBarPointerMove.ts'
-import { setDeltaX } from '../SetDeltaX/SetDeltaX.ts'
+import { setSyncedDeltaX } from '../SetSyncedDeltaX/SetSyncedDeltaX.ts'
 
 export const handleHorizontalScrollBarPointerDown = (state: DiffViewState, pane: HorizontalScrollPane, clientX: number): DiffViewState => {
   const metrics = getHorizontalScrollMetrics(state, pane)
@@ -19,7 +19,7 @@ export const handleHorizontalScrollBarPointerDown = (state: DiffViewState, pane:
     }
   }
   // Clicking the track centers the thumb on the pointer, then dragging continues from there.
-  const scrolledState = setDeltaX(state, pane, getDeltaXFromThumbLeft(metrics, relativeX - metrics.thumbWidth / 2))
+  const scrolledState = setSyncedDeltaX(state, pane, getDeltaXFromThumbLeft(metrics, relativeX - metrics.thumbWidth / 2))
   const nextMetrics = getHorizontalScrollMetrics(scrolledState, pane)
   return {
     ...scrolledState,

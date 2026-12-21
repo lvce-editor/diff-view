@@ -24,7 +24,7 @@ test('pointer down on the track centers the thumb on the pointer', (): void => {
   const result = handleHorizontalScrollBarPointerDown(state, 'right', 338 + 263)
 
   expect(result.deltaXRight).toBe(761)
-  expect(result.deltaXLeft).toBe(0)
+  expect(result.deltaXLeft).toBe(761)
   expect(result.horizontalScrollBarDragPane).toBe('right')
   expect(result.horizontalScrollBarDragOffsetX).toBeCloseTo(thumbWidth)
 })
@@ -35,7 +35,7 @@ test('pointer down does nothing when the pane does not overflow', (): void => {
   expect(handleHorizontalScrollBarPointerDown(state, 'left', 100)).toBe(state)
 })
 
-test('dragging the thumb scrolls only the dragged pane', (): void => {
+test('dragging the thumb scrolls both panes', (): void => {
   const state = createHorizontalScrollState()
   const { thumbWidth } = getHorizontalScrollMetrics(state, 'left')
   const dragging = handleHorizontalScrollBarPointerDown(state, 'left', 37)
@@ -43,12 +43,13 @@ test('dragging the thumb scrolls only the dragged pane', (): void => {
   const moved = handleHorizontalScrollBarPointerMove(dragging, 37 + (263 - thumbWidth) / 2)
 
   expect(moved.deltaXLeft).toBe(Math.round(761 / 2))
-  expect(moved.deltaXRight).toBe(0)
+  expect(moved.deltaXRight).toBe(Math.round(761 / 2))
 
   const released = handleHorizontalScrollBarPointerUp(moved, 37 + 263)
 
   expect(released).toMatchObject({
     deltaXLeft: 761,
+    deltaXRight: 761,
     horizontalScrollBarDragOffsetX: 0,
     horizontalScrollBarDragPane: '',
   })

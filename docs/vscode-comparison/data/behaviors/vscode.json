@@ -1,38 +1,862 @@
 [
   {
-    "behavior": "whitespace",
-    "ok": true
-  },
-  {
-    "behavior": "navigation",
-    "ok": true
-  },
-  {
-    "behavior": "collapse",
-    "ok": true
-  },
-  {
-    "behavior": "narrow",
-    "ok": true
-  },
-  {
-    "behavior": "edit",
+    "behavior": "open-default",
+    "fixture": "edge/many-hunks.ts",
     "notes": {
-      "1-typed-100ms-per-key": "export\u00a0const\u00a0added\u00a0=\u00a042",
-      "2-typed-20ms-per-key": "export\u00a0const\u00a0added\u00a0=\u00a042"
+      "mode": "side",
+      "first visible line": 1,
+      "focused element": "div.monaco-list.list_id_2.mouse-support [Source Control Management]",
+      "cursor": "Ln 10, Col 1",
+      "tabs": ["many-hunks.ts (Working Tree)"],
+      "toolbar actions": [
+        "Open File",
+        "Previous Change (Shift+Alt+F5)",
+        "Next Change (Alt+F5)",
+        "Show Leading/Trailing Whitespace Differences",
+        "Toggle Collapse Unchanged Regions",
+        "Split Editor Right (Ctrl+\\)\n[Alt] Split Editor Down",
+        "More Actions..."
+      ]
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 800,
+      "tab": "many-hunks.ts (Working Tree)"
     },
     "ok": true
   },
   {
-    "behavior": "search",
+    "behavior": "reveal-first-change",
+    "fixture": "edge/change-at-end.ts",
+    "notes": {
+      "first visible line (change is at line 1950)": 1928
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 684,
+      "tab": "change-at-end.ts (Working Tree)"
+    },
     "ok": true
   },
   {
-    "behavior": "truncation",
+    "behavior": "toolbar-more-actions",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "toolbar actions": [
+        "Open File",
+        "Previous Change (Shift+Alt+F5)",
+        "Next Change (Alt+F5)",
+        "Show Leading/Trailing Whitespace Differences",
+        "Toggle Collapse Unchanged Regions",
+        "Split Editor Right (Ctrl+\\)\n[Alt] Split Editor Down",
+        "More Actions..."
+      ],
+      "more actions menu": [
+        "Diff View",
+        "Show Moved Code Blocks",
+        "---",
+        "Open Accessible Diff Viewer  [F7]",
+        "---",
+        "Stage Changes",
+        "Stage Selected Ranges  [Ctrl+K Ctrl+Alt+S]",
+        "Revert Selected Ranges  [Ctrl+K Ctrl+R]",
+        "---",
+        "Show Opened Editors",
+        "---",
+        "Close All  [Ctrl+K W]",
+        "Close Saved  [Ctrl+K U]",
+        "---",
+        "Enable Preview Editors",
+        "---",
+        "Lock Group",
+        "---",
+        "Configure Editors"
+      ]
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 505,
+      "tab": "greeter.ts (Working Tree)"
+    },
     "ok": true
   },
   {
-    "behavior": "contextmenu",
+    "behavior": "command-palette-diff",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "commands matching \"diff\"": [
+        "Accessible Diff Viewer: Go to Next Difference, F7",
+        "Accessible Diff Viewer: Go to Previous Difference, Shift+F7",
+        "Diff Editor: Collapse All Unchanged Regions",
+        "Diff Editor: Revert",
+        "Diff Editor: Show All Unchanged Regions",
+        "Diff Editor: Switch Side",
+        "Git: Close All Diff Editors",
+        "Open Active Diff Side, Control+K Shift+O",
+        "File: Compare Active File with Clipboard, Control+K C, similar commands",
+        "File: Compare Active File with Saved, Control+K D",
+        "File: Compare Active File With..."
+      ],
+      "commands matching \"compare\"": [
+        "Compare: Toggle Inline View",
+        "File: Compare Active File with Clipboard, Control+K C",
+        "File: Compare Active File with Saved, Control+K D",
+        "File: Compare Active File With...",
+        "File: Compare New Untitled Text Files",
+        "Git: Compare with Workspace",
+        "Merge Conflict: Compare Current Conflict"
+      ],
+      "commands matching \"change\"": [
+        "Change End of Line Sequence",
+        "Change File Encoding",
+        "Change Language Mode, Control+K M",
+        "Change Tab Display Size",
+        "Cloud Changes: Resume Latest Changes from Cloud",
+        "Cloud Changes: Show Cloud Changes",
+        "Cloud Changes: Store Working Changes in Cloud",
+        "Cloud Changes: Turn on Cloud Changes...",
+        "Diff Editor: Collapse All Unchanged Regions",
+        "Diff Editor: Show All Unchanged Regions",
+        "Git: Discard All Changes",
+        "Git: Discard All Tracked Changes",
+        "Git: Discard All Untracked Changes",
+        "Git: Discard Changes",
+        "Git: Migrate Worktree Changes...",
+        "Git: Open All Changes",
+        "Git: Open Changes",
+        "Git: Open Changes",
+        "Git: Open Staged Changes"
+      ]
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 357,
+      "tab": "greeter.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "layout-toggle",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "mode at open": "side",
+      "mode after toggle": "inline"
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 373,
+      "tab": "greeter.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "responsive",
+    "fixture": "medium/service.ts",
+    "notes": {
+      "window 1200px": {
+        "diffWidth": 842,
+        "mode": "inline"
+      },
+      "window 1000px": {
+        "diffWidth": 642,
+        "mode": "inline"
+      },
+      "window 900px": {
+        "diffWidth": 542,
+        "mode": "inline"
+      },
+      "window 760px": {
+        "diffWidth": 402,
+        "mode": "inline"
+      },
+      "window 600px": {
+        "diffWidth": 242,
+        "mode": "inline"
+      },
+      "window 1600px": {
+        "diffWidth": 1241,
+        "mode": "side"
+      }
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 1091,
+      "tab": "service.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "navigate-alt-f5",
+    "fixture": "edge/many-hunks.ts",
+    "notes": {
+      "start": {
+        "cursor": "Ln 1, Col 3",
+        "first": 1
+      },
+      "after Alt+F5 x1": {
+        "cursor": "Ln 10, Col 1",
+        "first": 1
+      },
+      "after Alt+F5 x2": {
+        "cursor": "Ln 30, Col 1",
+        "first": 8
+      },
+      "after Alt+F5 x3": {
+        "cursor": "Ln 50, Col 1",
+        "first": 28
+      },
+      "after Shift+Alt+F5": {
+        "cursor": "Ln 30, Col 1",
+        "first": 8
+      },
+      "after 14 more Alt+F5 (past the last change)": {
+        "cursor": "Ln 10, Col 1",
+        "first": 1
+      }
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 594,
+      "tab": "many-hunks.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "navigate-toolbar",
+    "fixture": "edge/many-hunks.ts",
+    "notes": {
+      "click next change x1": {
+        "action": "Next Change (Alt+F5)",
+        "cursor": "Ln 30, Col 1",
+        "first": 8
+      },
+      "click next change x2": {
+        "action": "Next Change (Alt+F5)",
+        "cursor": "Ln 50, Col 1",
+        "first": 28
+      },
+      "click next change x3": {
+        "action": "Next Change (Alt+F5)",
+        "cursor": "Ln 70, Col 1",
+        "first": 48
+      },
+      "click previous change": {
+        "action": "Previous Change (Shift+Alt+F5)",
+        "cursor": "Ln 50, Col 1",
+        "first": 28
+      }
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 441,
+      "tab": "many-hunks.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "accessible-diff-viewer",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "focused after F7": "div.diff-review-row [Difference 1 of 1: original line 6, 10 lines changed, modified line 6, 12 lines ]",
+      "accessible diff viewer text": "1/1: @@ -6,10 +6,12 @@33\u00a0\u00a0export\u00a0interface\u00a0Greeting\u00a0{44\u00a0\u00a0\u00a0\u00a0readonly\u00a0name:\u00a0string55\u00a0\u00a0\u00a0\u00a0readonly\u00a0language:\u00a0string\u00a06\u00a0\u00a0\u00a0\u00a0readonly\u00a0excited?:\u00a0boolean67\u00a0\u00a0}78\u00a0\u00a089\u00a0\u00a0export\u00a0const\u00a0greet\u00a0=\u00a0(greeting:\u00a0Greeting):\u00a0string\u00a0=>\u00a0{9\u00a0\u00a0\u00a0\u00a0\u00a0const\u00a0name\u00a0=\u00a0formatName(greeting.name)\u00a010\u00a0\u00a0\u00a0\u00a0const\u00a0name\u00a0=\u00a0formatName(greeting.name.trim())\u00a011\u00a0\u00a0\u00a0\u00a0const\u00a0suffix\u00a0=\u00a0greeting.excited\u00a0?\u00a0'!'\u00a0:\u00a0'.'1012\u00a0\u00a0\u00a0\u00a0if\u00a0(greeting.language\u00a0===\u00a0'de')\u00a0{11\u00a0"
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 313,
+      "tab": "greeter.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "collapse-unchanged",
+    "fixture": "edge/many-hunks.ts",
+    "notes": {
+      "action": "Toggle Collapse Unchanged Regions",
+      "hidden region labels": ["6 hidden lines", "13 hidden lines", "13 hidden lines", "13 hidden lines", "13 hidden lines", "13 hidden lines"],
+      "hidden region count": 32,
+      "after clicking the first hidden region": ["13 hidden lines", "13 hidden lines", "13 hidden lines", "13 hidden lines"]
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 584,
+      "tab": "many-hunks.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "whitespace",
+    "fixture": "edge/reindent.ts",
+    "notes": {
+      "toolbar actions": [
+        "Open File",
+        "Previous Change (Shift+Alt+F5)",
+        "Next Change (Alt+F5)",
+        "Show Leading/Trailing Whitespace Differences",
+        "Toggle Collapse Unchanged Regions",
+        "Split Editor Right (Ctrl+\\)\n[Alt] Split Editor Down",
+        "More Actions..."
+      ],
+      "action": "Show Leading/Trailing Whitespace Differences"
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 485,
+      "tab": "reindent.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "swap-sides",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "action": "command palette: [\"No matching commands\"]",
+      "tabs": ["greeter.ts (Working Tree)"]
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 362,
+      "tab": "greeter.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "open-file",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "action": "Open File",
+      "tabs": ["greeter.ts (Working Tree)", "greeter.ts"]
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 271,
+      "tab": "greeter.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "hunk-actions-hover",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "visible buttons near the change": [
+        "Revert Block",
+        "Stage Block",
+        "Revert Block",
+        "Stage Block",
+        "Revert Block",
+        "Stage Block",
+        "Revert Block",
+        "Stage Block"
+      ]
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 338,
+      "tab": "greeter.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "revert-block",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "clicked": "revert block",
+      "git diff --numstat before": "5\t5\tlang/Main.java\n4\t4\tlang/build.sh\n7\t3\tlang/config.yaml\n6\t5\tlang/index.html\n6\t4\tlang/query.sql\n3\t6\tlang/util.cpp\n402\t382\tlarge/huge.ts\n145\t140\tlarge/pipeline.py\n363\t575\tlarge/records.json\n130\t128\tlarge/renderer.ts\n13\t19\tmedium/data.json\n13\t19\tmedium/handlers.go\n12\t15\tmedium/models.py\n15\t19\tmedium/service.ts\n3\t2\tsmall/README.md\n10\t4\tsmall/button.css\n4\t3\tsmall/config.json\n5\t7\tsmall/greeter.ts\n2\t4\tsmall/inventory.py\n3\t4\tsmall/parser.rs\n7\t2\tsmall/server.go",
+      "git diff --numstat after (working tree is saved?)": "5\t5\tlang/Main.java\n4\t4\tlang/build.sh\n7\t3\tlang/config.yaml\n6\t5\tlang/index.html\n6\t4\tlang/query.sql\n3\t6\tlang/util.cpp\n402\t382\tlarge/huge.ts\n145\t140\tlarge/pipeline.py\n363\t575\tlarge/records.json\n130\t128\tlarge/renderer.ts\n13\t19\tmedium/data.json\n13\t19\tmedium/handlers.go\n12\t15\tmedium/models.py\n15\t19\tmedium/service.ts\n3\t2\tsmall/README.md\n10\t4\tsmall/button.css\n4\t3\tsmall/config.json\n5\t7\tsmall/greeter.ts\n2\t4\tsmall/inventory.py\n3\t4\tsmall/parser.rs\n7\t2\tsmall/server.go",
+      "tabs": ["greeter.ts (Working Tree) (dirty)"]
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 287,
+      "tab": "greeter.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "stage-block",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "clicked": "stage block",
+      "git diff --cached --numstat after": "1\t0\tsmall/greeter.ts"
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 337,
+      "tab": "greeter.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "edit-typing",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "modified side lines 1-4 after typing": [
+        "1 equal import { formatName } from './format.ts'",
+        "2 equal ",
+        "3 insert export const added = 42",
+        "4 equal export interface Greeting {"
+      ],
+      "tabs (dirty?)": ["greeter.ts (Working Tree) (dirty)"],
+      "lines 1-4 after one Ctrl+Z": [
+        "1 equal import { formatName } from './format.ts'",
+        "2 equal ",
+        "3 insert export const added =",
+        "4 equal export interface Greeting {"
+      ],
+      "line 3 of the file on disk after Ctrl+S": "export const added = 42",
+      "tabs after save": ["greeter.ts (Working Tree)"]
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 349,
+      "tab": "greeter.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "edit-original-side",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "first original line after typing \"xyz\"": "import\u00a0{\u00a0formatName\u00a0}\u00a0from\u00a0'./format.ts'",
+      "read-only message": "Cannot edit in read-only editor"
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 716,
+      "tab": "greeter.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "find",
+    "fixture": "medium/service.ts",
+    "notes": {
+      "match count": "1 of 2",
+      "first visible line": 41,
+      "after Enter x2": {
+        "count": "1 of 2",
+        "first": 40
+      },
+      "focused after Escape": "div.native-edit-context [The editor is not accessible at this time. To enable screen reader optimized mod]",
+      "search for text that only exists in the original": "No results"
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 406,
+      "tab": "service.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "go-to-line",
+    "fixture": "medium/service.ts",
+    "notes": {
+      "first visible line after Ctrl+G 250": 227,
+      "cursor": "Ln 250, Col 1"
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 434,
+      "tab": "service.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "copy-inline",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "clipboard after drag-select and Ctrl+C": "clipboard-unchanged",
+      "clipboard after Ctrl+A, Ctrl+C (first 200 chars)": "import { formatName } from './format.ts'\n\nexport interface Greeting {\n  readonly name: string\n  readonly language: string\n  readonly excited?: boolean\n}\n\nexport const greet = (greeting: Greeting): str"
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 605,
+      "tab": "greeter.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "copy-side",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "clipboard after Ctrl+A, Ctrl+C in the original side (first 120 chars)": "import { formatName } from './format.ts'\n\nexport interface Greeting {\n  readonly name: string\n  readonly language: strin"
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 335,
+      "tab": "greeter.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "context-menu",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "modified side menu": [
+        "Go to Definition  [F12]",
+        "Go to Type Definition",
+        "Go to Source Definition",
+        "Go to Implementations  [Ctrl+F12]",
+        "Go to References  [Shift+F12]",
+        "Peek",
+        "---",
+        "Find All References  [Shift+Alt+F12]",
+        "Find All Implementations",
+        "Show Call Hierarchy  [Shift+Alt+H]",
+        "---",
+        "Rename Symbol  [F2]",
+        "Change All Occurrences  [Ctrl+F2]",
+        "Format Document  [Ctrl+Shift+I]",
+        "Refactor...  [Ctrl+Shift+R]",
+        "Source Action...",
+        "---",
+        "Stage Selected Ranges  [Ctrl+K Ctrl+Alt+S]",
+        "Revert Selected Ranges  [Ctrl+K Ctrl+R]",
+        "---",
+        "Cut  [Ctrl+X]",
+        "Copy  [Ctrl+C]",
+        "Paste  [Ctrl+V]",
+        "---",
+        "Command Palette...  [Ctrl+Shift+P]"
+      ],
+      "original side menu": [
+        "Go to Definition  [F12]",
+        "Go to Type Definition",
+        "Go to Source Definition",
+        "Go to References  [Shift+F12]",
+        "Peek",
+        "---",
+        "Find All References  [Shift+Alt+F12]",
+        "---",
+        "Stage Selected Ranges  [Ctrl+K Ctrl+Alt+S]",
+        "Revert Selected Ranges  [Ctrl+K Ctrl+R]",
+        "---",
+        "Copy  [Ctrl+C]",
+        "---",
+        "Command Palette...  [Ctrl+Shift+P]"
+      ]
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 373,
+      "tab": "greeter.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "word-wrap",
+    "fixture": "edge/long-lines.ts",
+    "notes": {
+      "after Alt+Z: rendered rows and tallest row in px (a wrapped line is taller, or split into more rows)": {
+        "renderedRows": 12,
+        "tallestRow": 19
+      }
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 307,
+      "tab": "long-lines.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "keyboard-scroll",
+    "fixture": "medium/service.ts",
+    "notes": {
+      "after Ctrl+End": {
+        "cursor": "Ln 506, Col 1",
+        "scroll": {
+          "leftFirstLine": 470,
+          "leftScrollX": 0,
+          "rightFirstLine": 466,
+          "rightScrollX": 0
+        }
+      },
+      "after PageUp": {
+        "cursor": "Ln 462, Col 1",
+        "scroll": {
+          "leftFirstLine": 461,
+          "leftScrollX": 0,
+          "rightFirstLine": 457,
+          "rightScrollX": 0
+        }
+      },
+      "after Ctrl+Home": {
+        "cursor": "Ln 1, Col 1",
+        "scroll": {
+          "leftFirstLine": 1,
+          "leftScrollX": 0,
+          "rightFirstLine": 1,
+          "rightScrollX": 0
+        }
+      },
+      "after 12x ArrowDown": {
+        "cursor": "Ln 13, Col 1"
+      }
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 707,
+      "tab": "service.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "inline-caret",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "cursor at line 1, then after each ArrowDown in inline mode": [
+        "Ln 1, Col 1",
+        "Ln 2, Col 1",
+        "Ln 3, Col 1",
+        "Ln 4, Col 1",
+        "Ln 5, Col 1",
+        "Ln 6, Col 1",
+        "Ln 7, Col 1",
+        "Ln 8, Col 1",
+        "Ln 9, Col 1",
+        "Ln 10, Col 1",
+        "Ln 11, Col 1",
+        "Ln 12, Col 1",
+        "Ln 13, Col 1"
+      ]
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 619,
+      "tab": "greeter.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "scroll-sync",
+    "fixture": "medium/service.ts",
+    "notes": {
+      "after wheel over the original side": {
+        "leftFirstLine": 43,
+        "leftScrollX": 0,
+        "rightFirstLine": 43,
+        "rightScrollX": 0
+      }
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 676,
+      "tab": "service.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "horizontal-scroll",
+    "fixture": "edge/long-lines.ts",
+    "notes": {
+      "after horizontal wheel over the modified side": {
+        "leftFirstLine": 1,
+        "leftScrollX": 50,
+        "rightFirstLine": 1,
+        "rightScrollX": 50
+      }
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 556,
+      "tab": "long-lines.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "sash-resize",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "sash x before/after (diff width)": {
+        "after": 370,
+        "before": 603,
+        "width": 1241
+      },
+      "sash x after double click": 603
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 675,
+      "tab": "greeter.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "overview-ruler-click",
+    "fixture": "edge/change-at-end.ts",
+    "notes": {
+      "first visible line before": 1917,
+      "first visible line after clicking the scroll bar at the change marker": 1974
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 674,
+      "tab": "change-at-end.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "theme-high-contrast",
+    "fixture": "small/greeter.ts",
+    "notes": {},
+    "opened": {
+      "kind": "diff",
+      "ms": 428,
+      "tab": "greeter.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "font-settings",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "typography with editor.fontSize 18 and editor.lineHeight 28": {
+        "fontFamily": "\"Droid Sans Mono\", monospace",
+        "fontSize": "18px",
+        "letterSpacing": "normal",
+        "lineHeight": "28px",
+        "rowHeight": 28
+      }
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 390,
+      "tab": "greeter.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "diff-settings",
+    "fixture": "edge/long-lines.ts",
+    "notes": {},
+    "opened": {
+      "kind": "diff",
+      "ms": 369,
+      "tab": "long-lines.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "external-change",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "diff shows the line appended on disk after 4 s": true
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 695,
+      "tab": "greeter.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "stage-file-while-open",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "tabs after `git add` from outside": ["greeter.ts (Working Tree)"],
+      "changed rows still shown": 0
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 358,
+      "tab": "greeter.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "reopen-restore",
+    "fixture": "medium/service.ts",
+    "notes": {
+      "before closing": {
+        "first": 43,
+        "mode": "inline"
+      },
+      "after reopening": {
+        "first": 42,
+        "mode": "inline"
+      }
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 793,
+      "tab": "service.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "selection-highlight",
+    "fixture": "medium/service.ts",
+    "notes": {
+      "highlighted occurrences of the selected word": 18,
+      "selection on the modified side": 1
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 352,
+      "tab": "service.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "accessibility",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "focused element": "div.native-edit-context [The editor is not accessible at this time. To enable screen reader optimized mod]",
+      "ARIA roles and labels in the diff": [
+        "div role=- aria-label=-",
+        "div role=presentation aria-label=-",
+        "ul role=toolbar aria-label=-",
+        "li role=presentation aria-label=-",
+        "a role=button aria-label=Revert Block",
+        "a role=button aria-label=Stage Block",
+        "div role=code aria-label=-",
+        "div role=textbox aria-label=The editor is not accessible at this time. To enable screen ",
+        "textarea role=- aria-label=-",
+        "div role=none aria-label=-",
+        "div role=list aria-label=-",
+        "input role=- aria-label=Press desired key combination and then press ENTER.",
+        "div role=listbox aria-label=-",
+        "div role=tooltip aria-label=-"
+      ]
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 370,
+      "tab": "greeter.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "multi-cursor",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "first 3 modified lines after Shift+Alt+Down x2 and typing \"// \"": [
+        "// import { formatName } from './format.ts'",
+        "// ",
+        "// export interface Greeting {"
+      ]
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 698,
+      "tab": "greeter.ts (Working Tree)"
+    },
+    "ok": true
+  },
+  {
+    "behavior": "typing-speed",
+    "fixture": "small/greeter.ts",
+    "notes": {
+      "100 ms per key": "40 of 40 characters arrived: abcdefghijklmnopqrstuvwxyz0123456789ABCD",
+      "50 ms per key": "40 of 40 characters arrived: abcdefghijklmnopqrstuvwxyz0123456789ABCD",
+      "20 ms per key": "40 of 40 characters arrived: abcdefghijklmnopqrstuvwxyz0123456789ABCD",
+      "5 ms per key": "40 of 40 characters arrived: abcdefghijklmnopqrstuvwxyz0123456789ABCD"
+    },
+    "opened": {
+      "kind": "diff",
+      "ms": 258,
+      "tab": "greeter.ts (Working Tree)"
+    },
     "ok": true
   }
 ]

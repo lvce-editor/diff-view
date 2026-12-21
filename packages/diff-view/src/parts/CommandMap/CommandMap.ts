@@ -87,6 +87,7 @@ import { selectDiffMode } from '../SelectDiffMode/SelectDiffMode.ts'
 import { setCursorPosition } from '../SetCursorPosition/SetCursorPosition.ts'
 import { setFontFamily } from '../SetFontFamily/SetFontFamily.ts'
 import { setLayout } from '../SetLayout/SetLayout.ts'
+import { setSelection } from '../SetSelection/SetSelection.ts'
 import { setWordWrap } from '../SetWordWrap/SetWordWrap.ts'
 import { showGoToLine } from '../ShowGoToLine/ShowGoToLine.ts'
 import { showSearch } from '../ShowSearch/ShowSearch.ts'
@@ -192,6 +193,7 @@ export const commandMap = {
   'DiffView.setDiffMode': wrapCommand(selectDiffMode),
   'DiffView.setFontFamily': wrapCommand(setFontFamily),
   'DiffView.setLayout': wrapCommand(setLayout),
+  'DiffView.setSelection': wrapCommand(setSelection),
   'DiffView.setWordWrap': wrapCommand(setWordWrap),
   'DiffView.showGoToLine': wrapCommand(showGoToLine),
   'DiffView.showSearch': wrapCommand(showSearch),

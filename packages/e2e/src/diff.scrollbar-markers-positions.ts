@@ -22,9 +22,10 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
 
   // The insertion is row 75 of 100, so its change marker covers 75% to 76% of the scroll bar.
   // Checked as the generated gradient stops (the scroll bar's background image), not as a pixel position.
+  // The marker color comes from the theme's overview ruler color (--DiffOverviewInsertedForeground), which the test theme sets to #3fb950.
   const scrollBar = Locator('.DiffScrollBar')
   await expect(scrollBar).toHaveCSS(
     'background-image',
-    'linear-gradient(rgba(0, 0, 0, 0) 75%, rgba(46, 160, 67, 0.72) 75%, rgba(46, 160, 67, 0.72) 76%, rgba(0, 0, 0, 0) 76%)',
+    'linear-gradient(rgba(0, 0, 0, 0) 75%, rgb(63, 185, 80) 75%, rgb(63, 185, 80) 76%, rgba(0, 0, 0, 0) 76%)',
   )
 }

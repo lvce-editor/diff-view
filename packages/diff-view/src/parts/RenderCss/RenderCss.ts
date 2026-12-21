@@ -6,7 +6,7 @@ import type { CursorPosition } from '../MultiCursor/MultiCursor.ts'
 import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import type { VisibleLine } from '../VisibleLine/VisibleLine.ts'
 import * as CursorConstants from '../CursorConstants/CursorConstants.ts'
-import { getSecondaryCursorClassName } from '../GetCursorDom/GetCursorDom.ts'
+import { getSecondaryCursorClassName, getSelectionClassName } from '../GetCursorDom/GetCursorDom.ts'
 import { getDiffRowMap } from '../GetDiffRowMap/GetDiffRowMap.ts'
 import {
   getHorizontalScrollMetrics,
@@ -19,6 +19,7 @@ import { getSashWidth } from '../GetPaneWidths/GetPaneWidths.ts'
 import { getScrollBarThumbTop } from '../GetScrollBarThumbTop/GetScrollBarThumbTop.ts'
 import { getSearchMatches } from '../GetSearchMatches/GetSearchMatches.ts'
 import { getSearchScrollBarMarkers, getSearchScrollBarMarkerTop } from '../GetSearchScrollBarMarkers/GetSearchScrollBarMarkers.ts'
+import { getSelectionRects } from '../GetSelectionRects/GetSelectionRects.ts'
 import {
   getRowLinesClassName,
   getVisibleRowLineCounts,
@@ -142,6 +143,19 @@ const getSecondaryCursorsCss = (state: DiffViewState, rowLineCounts: readonly nu
     .join('\n\n')
 }
 
+// Selection highlights (Shift+PageDown, Ctrl+Shift+End) are positioned by their index class.
+const getSelectionCss = (state: DiffViewState, rowLineCounts: readonly number[]): string => {
+  return getSelectionRects(state, rowLineCounts)
+    .map(({ left, top, width }, index) => {
+      return `.DiffEditor .DiffEditorContentRight .${getSelectionClassName(index)} {
+  left: ${left}px;
+  top: ${top}px;
+  width: ${width}px;
+}`
+    })
+    .join('\n\n')
+}
+
 const getSearchMarkerCss = (state: DiffViewState): string => {
   const { totalLineCount } = state
   const markers = getSearchScrollBarMarkers(getSearchMatches(state), totalLineCount)
@@ -231,6 +245,8 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   --DiffInsertionBackground: var(--DiffEditorInsertedLineBackground, rgba(46, 160, 67, 0.22));
   --DiffInsertionForeground: var(--DiffEditorInsertedLineForeground, currentColor);
   --DiffInsertionAccent: var(--DiffEditorInsertedLineAccent, #3fb950);
+  --DiffOverviewInsertedForeground: var(--DiffEditorOverviewInsertedForeground, rgba(46, 160, 67, 0.72));
+  --DiffOverviewRemovedForeground: var(--DiffEditorOverviewRemovedForeground, rgba(248, 81, 73, 0.72));
   --DiffRemovedTextBackground: var(--DiffEditorRemovedTextBackground, rgba(248, 81, 73, 0.4));
   --DiffInsertedTextBackground: var(--DiffEditorInsertedTextBackground, rgba(46, 160, 67, 0.45));
   --DiffGutterRemovedLineBackground: var(--DiffEditorGutterRemovedLineBackground, var(--DiffDeletionBackground));
@@ -701,6 +717,12 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
   z-index: 1;
 }
 
+.DiffEditor .DiffEditorSelection {
+  background: color-mix(in srgb, var(--EditorSelectionBackground, rgb(38, 79, 120)) 60%, transparent);
+  height: var(--ItemHeight);
+  position: absolute;
+}
+
 .DiffEditor .EditorCursor {
   background: var(--EditorCursorBackground);
   height: var(--ItemHeight);
@@ -1008,6 +1030,8 @@ ${getHorizontalScrollCss('right', rightHorizontalScroll)}
 ${getRowLinesCss(rowLineCounts)}
 
 ${getSecondaryCursorsCss(newState, rowLineCounts)}
+
+${getSelectionCss(newState, rowLineCounts)}
 `
   return [ViewletCommand.SetCss, id, css]
 }

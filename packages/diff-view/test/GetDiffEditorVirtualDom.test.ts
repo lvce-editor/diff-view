@@ -91,7 +91,7 @@ test('getDiffEditorVirtualDom renders left and right lines inside EditorRow wrap
     {
       childCount: 5,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight}`,
-      onClick: DomEventListenerFunctions.HandleClickRightSide,
+      onPointerDown: DomEventListenerFunctions.HandleClickRightSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
     },
@@ -205,7 +205,7 @@ test('getDiffEditorVirtualDom omits line number gutters when disabled in state',
     {
       childCount: 4,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight}`,
-      onClick: DomEventListenerFunctions.HandleClickRightSide,
+      onPointerDown: DomEventListenerFunctions.HandleClickRightSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
     },
@@ -267,8 +267,8 @@ test('getDiffEditorVirtualDom renders the hidden right editor input for text pan
     className: ClassNames.DiffEditorInput,
     name: InputName.DiffEditorInput,
     onInput: DomEventListenerFunctions.HandleInput,
-    selectionEnd: 0,
-    selectionStart: 0,
+    selectionEnd: 5,
+    selectionStart: 5,
     type: VirtualDomElements.TextArea,
     value: 'typed',
   })
@@ -387,7 +387,7 @@ test('getDiffEditorVirtualDom renders image panes when render mode is image', ()
     {
       childCount: 4,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight}`,
-      onClick: DomEventListenerFunctions.HandleClickRightSide,
+      onPointerDown: DomEventListenerFunctions.HandleClickRightSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
     },
@@ -552,7 +552,7 @@ test('getDiffEditorVirtualDom renders pane errors without crashing', (): void =>
     {
       childCount: 2,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight} ${ClassNames.DiffEditorError}`,
-      onClick: DomEventListenerFunctions.HandleClickRightSide,
+      onPointerDown: DomEventListenerFunctions.HandleClickRightSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
     },

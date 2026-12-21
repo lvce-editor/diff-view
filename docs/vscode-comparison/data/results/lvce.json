@@ -1,0 +1,1099 @@
+[
+  {
+    "id": "edge/edge/added-file.ts",
+    "firstContentMs": 252,
+    "kind": "diff",
+    "tab": "added-file.ts",
+    "openedMode": "side",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "edge/edge/bidi-combining.txt",
+    "firstContentMs": 69,
+    "kind": "diff",
+    "tab": "bidi-combining.txt",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "edge/edge/binary.png",
+    "firstContentMs": 97,
+    "kind": "diff",
+    "tab": "",
+    "openedMode": "side",
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "notices": []
+      },
+      "inline": {
+        "actual": "side",
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "edge/edge/bom.txt",
+    "firstContentMs": 71,
+    "kind": "diff",
+    "tab": "bom.txt",
+    "openedMode": "side",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "edge/edge/change-at-end.ts",
+    "firstContentMs": 191,
+    "kind": "diff",
+    "tab": "change-at-end.ts",
+    "openedMode": "inline",
+    "openedFirstLine": 1947,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "edge/edge/content-to-empty.txt",
+    "firstContentMs": 73,
+    "kind": "diff",
+    "tab": "content-to-empty.txt",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "edge/edge/crlf.txt",
+    "firstContentMs": 81,
+    "kind": "diff",
+    "tab": "",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": ["Only line endings differ (LF → CRLF)"],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": ["Only line endings differ (LF → CRLF)"]
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": ["Only line endings differ (LF → CRLF)"]
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "edge/edge/deleted-file.ts",
+    "firstContentMs": 68,
+    "kind": "diff",
+    "tab": "",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "edge/edge/empty-to-content.txt",
+    "firstContentMs": 64,
+    "kind": "diff",
+    "tab": "empty-to-content.txt",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "edge/edge/first-and-last-line.ts",
+    "firstContentMs": 68,
+    "kind": "diff",
+    "tab": "first-and-last-line.ts",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "edge/edge/long-lines.ts",
+    "firstContentMs": 67,
+    "kind": "diff",
+    "tab": "long-lines.ts",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "edge/edge/many-hunks.ts",
+    "firstContentMs": 105,
+    "kind": "diff",
+    "tab": "",
+    "openedMode": "inline",
+    "openedFirstLine": 7,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "edge/edge/minified.js",
+    "firstContentMs": 353,
+    "kind": "diff",
+    "tab": "",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "edge/edge/mixed-eol.txt",
+    "firstContentMs": 70,
+    "kind": "diff",
+    "tab": "mixed-eol.txt",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "edge/edge/moved-block.ts",
+    "firstContentMs": 91,
+    "kind": "diff",
+    "tab": "moved-block.ts",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "edge/edge/no-final-newline-both.txt",
+    "firstContentMs": 72,
+    "kind": "diff",
+    "tab": "no-final-newline-both.txt",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "edge/edge/only-deletions.ts",
+    "firstContentMs": 64,
+    "kind": "diff",
+    "tab": "only-deletions.ts",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "edge/edge/only-insertions.ts",
+    "firstContentMs": 69,
+    "kind": "diff",
+    "tab": "only-insertions.ts",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "edge/edge/reindent.ts",
+    "firstContentMs": 66,
+    "kind": "diff",
+    "tab": "reindent.ts",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "edge/edge/renamed-after.ts#staged",
+    "firstContentMs": 82,
+    "kind": "diff",
+    "tab": "renamed-after.ts",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "edge/edge/split-join.ts",
+    "firstContentMs": 70,
+    "kind": "diff",
+    "tab": "split-join.ts",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "edge/edge/staged.ts",
+    "firstContentMs": 71,
+    "kind": "diff",
+    "tab": "staged.ts",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "edge/edge/staged.ts#staged",
+    "firstContentMs": 139,
+    "kind": "diff",
+    "tab": "staged.ts",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "edge/edge/tabs.go",
+    "firstContentMs": 68,
+    "kind": "diff",
+    "tab": "tabs.go",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "edge/edge/trailing-newline.txt",
+    "firstContentMs": 66,
+    "kind": "diff",
+    "tab": "trailing-newline.txt",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "edge/edge/trailing-whitespace.ts",
+    "firstContentMs": 65,
+    "kind": "diff",
+    "tab": "trailing-whitespace.ts",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "edge/edge/unicode.txt",
+    "firstContentMs": 69,
+    "kind": "diff",
+    "tab": "unicode.txt",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "edge/edge/whitespace-only.ts",
+    "firstContentMs": 71,
+    "kind": "diff",
+    "tab": "whitespace-only.ts",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "edge/edge/word-changes.ts",
+    "firstContentMs": 69,
+    "kind": "diff",
+    "tab": "word-changes.ts",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "files/lang/build.sh",
+    "firstContentMs": 187,
+    "kind": "diff",
+    "tab": "build.sh",
+    "openedMode": "side",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "files/lang/config.yaml",
+    "firstContentMs": 76,
+    "kind": "diff",
+    "tab": "config.yaml",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "files/lang/index.html",
+    "firstContentMs": 104,
+    "kind": "diff",
+    "tab": "",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "files/lang/Main.java",
+    "firstContentMs": 85,
+    "kind": "diff",
+    "tab": "Main.java",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "files/lang/query.sql",
+    "firstContentMs": 83,
+    "kind": "diff",
+    "tab": "query.sql",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "files/lang/util.cpp",
+    "firstContentMs": 64,
+    "kind": "diff",
+    "tab": "util.cpp",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "files/large/huge.ts",
+    "firstContentMs": 918,
+    "kind": "diff",
+    "tab": "",
+    "openedMode": "inline",
+    "openedFirstLine": 60,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "files/large/pipeline.py",
+    "firstContentMs": 255,
+    "kind": "diff",
+    "tab": "pipeline.py",
+    "openedMode": "inline",
+    "openedFirstLine": 44,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "files/large/records.json",
+    "firstContentMs": 485,
+    "kind": "diff",
+    "tab": "records.json",
+    "openedMode": "inline",
+    "openedFirstLine": 38,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "files/large/renderer.ts",
+    "firstContentMs": 362,
+    "kind": "diff",
+    "tab": "",
+    "openedMode": "inline",
+    "openedFirstLine": 60,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "files/medium/data.json",
+    "firstContentMs": 87,
+    "kind": "diff",
+    "tab": "",
+    "openedMode": "inline",
+    "openedFirstLine": 38,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "files/medium/handlers.go",
+    "firstContentMs": 96,
+    "kind": "diff",
+    "tab": "",
+    "openedMode": "inline",
+    "openedFirstLine": 51,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "files/medium/models.py",
+    "firstContentMs": 74,
+    "kind": "diff",
+    "tab": "models.py",
+    "openedMode": "inline",
+    "openedFirstLine": 44,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "files/medium/service.ts",
+    "firstContentMs": 90,
+    "kind": "diff",
+    "tab": "",
+    "openedMode": "inline",
+    "openedFirstLine": 60,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "files/small/button.css",
+    "firstContentMs": 73,
+    "kind": "diff",
+    "tab": "button.css",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "files/small/config.json",
+    "firstContentMs": 65,
+    "kind": "diff",
+    "tab": "config.json",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "files/small/greeter.ts",
+    "firstContentMs": 149,
+    "kind": "diff",
+    "tab": "greeter.ts",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "files/small/inventory.py",
+    "firstContentMs": 70,
+    "kind": "diff",
+    "tab": "inventory.py",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "files/small/parser.rs",
+    "firstContentMs": 67,
+    "kind": "diff",
+    "tab": "parser.rs",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "files/small/README.md",
+    "firstContentMs": 66,
+    "kind": "diff",
+    "tab": "README.md",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  },
+  {
+    "id": "files/small/server.go",
+    "firstContentMs": 66,
+    "kind": "diff",
+    "tab": "server.go",
+    "openedMode": "inline",
+    "openedFirstLine": 1,
+    "notices": [],
+    "modes": {
+      "side": {
+        "actual": "side",
+        "firstLine": 1,
+        "notices": []
+      },
+      "inline": {
+        "actual": "inline",
+        "firstLine": 1,
+        "notices": []
+      }
+    },
+    "ok": true
+  }
+]

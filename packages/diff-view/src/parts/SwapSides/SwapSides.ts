@@ -33,6 +33,7 @@ export const swapSides = (state: DiffViewState): Promise<DiffViewState> => {
       ...state,
       leftEditor: rightEditor,
       rightEditor: leftEditor,
+      selectionAnchorRight: undefined,
       uriLeft: uriRight,
       uriRight: uriLeft,
     },

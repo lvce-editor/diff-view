@@ -76,6 +76,46 @@ test('getKeyBindings includes diff editor editing and search keybindings', (): v
       when: DiffEditorWhenExpression.FocusDiffEditorText,
     },
     {
+      command: 'DiffView.cursorTop',
+      key: KeyModifier.CtrlCmd | KeyCode.Home,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.cursorBottom',
+      key: KeyModifier.CtrlCmd | KeyCode.End,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.cursorPageUp',
+      key: KeyCode.PageUp,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.cursorPageDown',
+      key: KeyCode.PageDown,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.cursorTopSelect',
+      key: KeyModifier.CtrlCmd | KeyModifier.Shift | KeyCode.Home,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.cursorBottomSelect',
+      key: KeyModifier.CtrlCmd | KeyModifier.Shift | KeyCode.End,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.cursorPageUpSelect',
+      key: KeyModifier.Shift | KeyCode.PageUp,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.cursorPageDownSelect',
+      key: KeyModifier.Shift | KeyCode.PageDown,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
       command: 'DiffView.undo',
       key: KeyModifier.CtrlCmd | KeyCode.KeyZ,
       when: DiffEditorWhenExpression.FocusDiffEditorText,
@@ -128,6 +168,26 @@ test('getKeyBindings includes diff editor editing and search keybindings', (): v
     {
       command: 'DiffView.findPreviousMatch',
       key: KeyModifier.Shift | KeyCode.F3,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.jumpToNextChange',
+      key: KeyModifier.Alt | KeyCode.F5,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.jumpToPreviousChange',
+      key: KeyModifier.Shift | KeyModifier.Alt | KeyCode.F5,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.jumpToNextChange',
+      key: KeyCode.F7,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.jumpToPreviousChange',
+      key: KeyModifier.Shift | KeyCode.F7,
       when: DiffEditorWhenExpression.FocusDiffEditorText,
     },
     {

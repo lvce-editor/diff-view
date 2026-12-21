@@ -1,10 +1,17 @@
-// Generates the diff fixtures used by the LVCE vs VS Code diff view comparison.
+// Generates the diff fixtures used by the Lvce Editor vs VS Code diff view comparison.
 //
 // Usage: node generate-fixtures.js <targetDir>
 //
-// Creates a git repository at <targetDir>, commits every "before" file and then
-// writes the "after" files as unstaged working tree changes. Both editors then
-// open the same diffs through their Source Control view.
+// Creates two git repositories, <targetDir>/files (content fixtures: small,
+// medium, large and per-language files) and <targetDir>/edge (edge cases), so
+// that every changed file fits in the Source Control view without scrolling.
+// Each repository commits the "before" files and then writes the "after" files
+// as working tree changes. A few edge cases also get a staged state (a staged
+// rename, and a file with both staged and unstaged changes). Both editors open
+// the same diffs through their Source Control view.
+//
+// The fixture contents are also exported (getFixtures) so that reference-diff.js
+// can compute VS Code's diff for each one.
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -408,6 +415,171 @@ pub fn parse(input: &str) -> HashMap<String, String> {
 }
 
 // ---------------------------------------------------------------------------
+// More languages (syntax highlighting inside diffs)
+
+const lang = {
+  'lang/index.html': {
+    before: join2([
+      '<!doctype html>',
+      '<html lang="en">',
+      '  <head>',
+      '    <meta charset="utf-8" />',
+      '    <title>Dashboard</title>',
+      '    <link rel="stylesheet" href="style.css" />',
+      '  </head>',
+      '  <body>',
+      '    <main id="app">',
+      '      <h1>Dashboard</h1>',
+      '      <p class="muted">Loading…</p>',
+      '    </main>',
+      '    <script src="app.js"></script>',
+      '  </body>',
+      '</html>',
+    ]),
+    after: join2([
+      '<!doctype html>',
+      '<html lang="en">',
+      '  <head>',
+      '    <meta charset="utf-8" />',
+      '    <meta name="viewport" content="width=device-width, initial-scale=1" />',
+      '    <title>Team dashboard</title>',
+      '    <link rel="stylesheet" href="style.css" />',
+      '  </head>',
+      '  <body>',
+      '    <main id="app" data-theme="dark">',
+      '      <h1>Team dashboard</h1>',
+      '      <p class="muted" aria-live="polite">Loading…</p>',
+      '    </main>',
+      '    <script type="module" src="app.js"></script>',
+      '  </body>',
+      '</html>',
+    ]),
+  },
+  'lang/config.yaml': {
+    before: join2([
+      'name: build',
+      'on:',
+      '  push:',
+      '    branches: [main]',
+      'jobs:',
+      '  test:',
+      '    runs-on: ubuntu-latest',
+      '    steps:',
+      '      - uses: actions/checkout@v4',
+      '      - run: npm ci',
+      '      - run: npm test',
+    ]),
+    after: join2([
+      'name: build',
+      'on:',
+      '  push:',
+      '    branches: [main]',
+      '  pull_request:',
+      'jobs:',
+      '  test:',
+      '    runs-on: ${{ matrix.os }}',
+      '    strategy:',
+      '      matrix:',
+      '        os: [ubuntu-latest, macos-latest]',
+      '    steps:',
+      '      - uses: actions/checkout@v5',
+      '      - run: npm ci',
+      '      - run: npm test -- --coverage',
+    ]),
+  },
+  'lang/build.sh': {
+    before: join2([
+      '#!/usr/bin/env bash',
+      'set -e',
+      '',
+      'OUT=dist',
+      'rm -rf "$OUT"',
+      'mkdir -p "$OUT"',
+      'for f in src/*.js; do',
+      '  cp "$f" "$OUT/"',
+      'done',
+      'echo "done"',
+    ]),
+    after: join2([
+      '#!/usr/bin/env bash',
+      'set -euo pipefail',
+      '',
+      'OUT="${OUT:-dist}"',
+      'rm -rf "$OUT"',
+      'mkdir -p "$OUT"',
+      'for f in src/*.js; do',
+      '  cp "$f" "$OUT/$(basename "$f")"',
+      'done',
+      'echo "copied $(ls "$OUT" | wc -l) files to $OUT"',
+    ]),
+  },
+  'lang/Main.java': {
+    before: join2([
+      'package app;',
+      '',
+      'import java.util.List;',
+      '',
+      'public class Main {',
+      '  public static void main(String[] args) {',
+      '    List<String> names = List.of("a", "b");',
+      '    for (String name : names) {',
+      '      System.out.println(name);',
+      '    }',
+      '  }',
+      '}',
+    ]),
+    after: join2([
+      'package app;',
+      '',
+      'import java.util.List;',
+      'import java.util.stream.Collectors;',
+      '',
+      'public final class Main {',
+      '  public static void main(String[] args) {',
+      '    List<String> names = List.of("a", "b", "c");',
+      '    String joined = names.stream().map(String::toUpperCase).collect(Collectors.joining(", "));',
+      '    System.out.println(joined);',
+      '  }',
+      '}',
+    ]),
+  },
+  'lang/util.cpp': {
+    before: join2([
+      '#include <vector>',
+      '#include <numeric>',
+      '',
+      'int sum(const std::vector<int>& values) {',
+      '  int total = 0;',
+      '  for (int v : values) {',
+      '    total += v;',
+      '  }',
+      '  return total;',
+      '}',
+    ]),
+    after: join2([
+      '#include <vector>',
+      '#include <numeric>',
+      '',
+      '// Sum of all values; returns 0 for an empty vector.',
+      'long long sum(const std::vector<int>& values) {',
+      '  return std::accumulate(values.begin(), values.end(), 0LL);',
+      '}',
+    ]),
+  },
+  'lang/query.sql': {
+    before: join2(['SELECT id, name, email', 'FROM users', "WHERE status = 'active'", 'ORDER BY name;']),
+    after: join2([
+      'SELECT u.id, u.name, u.email, count(o.id) AS orders',
+      'FROM users u',
+      'LEFT JOIN orders o ON o.user_id = u.id',
+      "WHERE u.status = 'active'",
+      'GROUP BY u.id, u.name, u.email',
+      'ORDER BY orders DESC, u.name;',
+    ]),
+  },
+}
+
+// ---------------------------------------------------------------------------
 // Edge cases
 
 const movedFunction = [
@@ -425,6 +597,79 @@ for (let i = 0; i < 6; i++) {
 }
 
 const longLine = (word) => `export const longLine = [${Array.from({ length: 40 }, (_, i) => `'${i === 21 ? word : 'value' + i}'`).join(', ')}]`
+
+const numbered = (count, prefix = 'line') => Array.from({ length: count }, (_, i) => `export const ${prefix}${i + 1} = ${i + 1}`)
+
+// 300 lines with 15 scattered one-line changes (navigation, collapse unchanged regions)
+const manyHunksBefore = numbered(300, 'value')
+const trailingNumberRe = /= (\d+)$/
+const manyHunksAfter = manyHunksBefore.map((line, i) => (i % 20 === 9 ? line.replace(trailingNumberRe, '= $1 * 10') : line))
+
+// 2000 lines with one change near the end (initial position: reveal the first change)
+const changeAtEndBefore = numbered(2000, 'entry')
+const changeAtEndAfter = changeAtEndBefore.map((line, i) => (i === 1949 ? 'export const entry1950 = computeEntry(1950)' : line))
+
+// one minified line of about 20,000 characters with a change in the middle
+const minified = (variant) =>
+  Array.from({ length: 400 }, (_, i) => `function f${i}(a,b){return a${i === 200 ? variant : '+'}b*${i}}`).join(';') + ';\n'
+
+// 8x8 PNG images that differ in color
+const png = (r, g, b) => {
+  // minimal valid PNG built by hand (zlib stored block, no compression)
+  const crcTable = Array.from({ length: 256 }, (_, n) => {
+    let c = n
+    for (let k = 0; k < 8; k++) {
+      c = c & 1 ? 0xed_b8_83_20 ^ (c >>> 1) : c >>> 1
+    }
+    return c >>> 0
+  })
+  const crc = (buf) => {
+    let c = 0xff_ff_ff_ff
+    for (const byte of buf) {
+      c = crcTable[(c ^ byte) & 0xff] ^ (c >>> 8)
+    }
+    return (c ^ 0xff_ff_ff_ff) >>> 0
+  }
+  const chunk = (type, data) => {
+    const len = Buffer.alloc(4)
+    len.writeUInt32BE(data.length)
+    const body = Buffer.concat([Buffer.from(type), data])
+    const c = Buffer.alloc(4)
+    c.writeUInt32BE(crc(body))
+    return Buffer.concat([len, body, c])
+  }
+  const width = 8
+  const raw = Buffer.alloc((width * 3 + 1) * width)
+  for (let y = 0; y < width; y++) {
+    raw[y * (width * 3 + 1)] = 0
+    for (let x = 0; x < width; x++) {
+      raw.set([r, g, b], y * (width * 3 + 1) + 1 + x * 3)
+    }
+  }
+  let adler1 = 1
+  let adler2 = 0
+  for (const byte of raw) {
+    adler1 = (adler1 + byte) % 65_521
+    adler2 = (adler2 + adler1) % 65_521
+  }
+  const stored = Buffer.alloc(5)
+  stored[0] = 1
+  stored.writeUInt16LE(raw.length, 1)
+  stored.writeUInt16LE(~raw.length & 0xff_ff, 3)
+  const adler = Buffer.alloc(4)
+  adler.writeUInt32BE(((adler2 << 16) | adler1) >>> 0)
+  const idat = Buffer.concat([Buffer.from([0x78, 0x01]), stored, raw, adler])
+  const ihdr = Buffer.alloc(13)
+  ihdr.writeUInt32BE(width, 0)
+  ihdr.writeUInt32BE(width, 4)
+  ihdr.set([8, 2, 0, 0, 0], 8)
+  return Buffer.concat([
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    chunk('IHDR', ihdr),
+    chunk('IDAT', idat),
+    chunk('IEND', Buffer.alloc(0)),
+  ])
+}
 
 const edge = {
   'edge/whitespace-only.ts': {
@@ -459,9 +704,22 @@ const edge = {
     before: 'one\ntwo\nthree\n',
     after: 'one\r\ntwo\r\nthree\r\n',
   },
+  'edge/mixed-eol.txt': {
+    before: 'alpha\nbeta\ngamma\ndelta\n',
+    after: 'alpha\nbeta changed\r\ngamma\r\ndelta\n',
+  },
   'edge/unicode.txt': {
     before: 'Hello world\n你好，世界\nEmoji: 👍 🎉\nCafé crème\n',
     after: 'Hello world!\n你好，美丽的世界\nEmoji: 👍🏽 🎉 🚀\nCafé crème brûlée\n',
+  },
+  'edge/bidi-combining.txt': {
+    before: 'English then עברית then English\nمرحبا بالعالم\nCombining: e\u0301 a\u0308 o\u0302\nFamily: 👨‍👩‍👧\nZero\u200bwidth space\n',
+    after:
+      'English then עברית חדשה then English\nمرحبا يا عالم\nCombining: e\u0301 a\u0308 o\u0302 u\u0308\nFamily: 👨‍👩‍👧‍👦\nZero\u200bwidth\u200bspaces\n',
+  },
+  'edge/bom.txt': {
+    before: 'no byte order mark\nsecond line\n',
+    after: '\ufeffno byte order mark\nsecond line\n',
   },
   'edge/moved-block.ts': {
     before: join2([...movedFunction, ...otherFunctions]),
@@ -471,27 +729,195 @@ const edge = {
     before: join2(['export const removed = true', 'export const reason = "this file is deleted in the working tree"']),
     after: undefined,
   },
+  'edge/added-file.ts': {
+    before: undefined,
+    after: join2(['// a new, untracked file', 'export const added = true', 'export const lines = [1, 2, 3]']),
+  },
+  'edge/empty-to-content.txt': {
+    before: '',
+    after: join2(['the file was empty', 'and now has three lines', 'of text']),
+  },
+  'edge/content-to-empty.txt': {
+    before: join2(['this file had three lines', 'and is now empty', 'but still exists']),
+    after: '',
+  },
+  'edge/only-insertions.ts': {
+    before: join2(numbered(20)),
+    after: join2([
+      ...numbered(20).slice(0, 5),
+      '// inserted block',
+      'export const insertedA = 1',
+      'export const insertedB = 2',
+      ...numbered(20).slice(5, 15),
+      'export const insertedC = 3',
+      ...numbered(20).slice(15),
+    ]),
+  },
+  'edge/only-deletions.ts': {
+    before: join2(numbered(20)),
+    after: join2([...numbered(20).slice(0, 3), ...numbered(20).slice(8, 14), ...numbered(20).slice(15)]),
+  },
+  'edge/first-and-last-line.ts': {
+    before: join2(['// header comment, version 1', ...numbered(10), '// footer comment, version 1']),
+    after: join2(['// header comment, version 2', ...numbered(10), '// footer comment, version 2']),
+  },
+  'edge/many-hunks.ts': {
+    before: join2(manyHunksBefore),
+    after: join2(manyHunksAfter),
+  },
+  'edge/change-at-end.ts': {
+    before: join2(changeAtEndBefore),
+    after: join2(changeAtEndAfter),
+  },
+  'edge/word-changes.ts': {
+    before: join2([
+      'export const createUser = (name: string, age: number) => {',
+      '  const user = { name, age, createdAt: Date.now() }',
+      '  validateUser(user)',
+      '  return saveUser(user)',
+      '}',
+      '',
+      'export const MAX_RETRIES = 3',
+      'export const TIMEOUT_MS = 1000',
+    ]),
+    after: join2([
+      'export const createAccount = (name: string, age: number) => {',
+      '  const account = { name, age, createdAt: performance.now() }',
+      '  validateAccount(account)',
+      '  return saveAccount(account)',
+      '}',
+      '',
+      'export const MAX_RETRIES = 5',
+      'export const TIMEOUT_MS = 10_000',
+    ]),
+  },
+  'edge/reindent.ts': {
+    before: join2([
+      'export const run = (items: string[]) => {',
+      '  for (const item of items) {',
+      '    process(item)',
+      '    log(item)',
+      '  }',
+      '  done()',
+      '}',
+    ]),
+    after: join2([
+      'export const run = (items: string[]) => {',
+      '  if (items.length > 0) {',
+      '    for (const item of items) {',
+      '      process(item)',
+      '      log(item)',
+      '    }',
+      '  }',
+      '  done()',
+      '}',
+    ]),
+  },
+  'edge/split-join.ts': {
+    before: join2([
+      'export const options = { verbose: true, retries: 3, timeout: 1000 }',
+      'export const a = 1',
+      'export const b = 2',
+      'export const c = 3',
+    ]),
+    after: join2(['export const options = {', '  verbose: true,', '  retries: 3,', '  timeout: 1000,', '}', 'export const a = 1, b = 2, c = 3']),
+  },
+  'edge/tabs.go': {
+    before: 'package main\n\nfunc main() {\n\tif ok {\n\t\tprintln("tabs")\n\t}\n}\n',
+    after: 'package main\n\nfunc main() {\n\tif ok {\n\t\tprintln("tabs and more tabs")\n\t\t\tprintln("deeper")\n\t}\n}\n',
+  },
+  'edge/trailing-whitespace.ts': {
+    before: join2(['export const a = 1', 'export const b = 2', 'export const c = 3']),
+    after: join2(['export const a = 1   ', 'export const b = 2', 'export const c = 3\t']),
+  },
+  'edge/no-final-newline-both.txt': {
+    before: 'first\nsecond\nlast line before',
+    after: 'first\nsecond\nlast line after',
+  },
+  'edge/minified.js': {
+    before: minified('+'),
+    after: minified('-'),
+  },
+  'edge/binary.png': {
+    before: png(200, 40, 40),
+    after: png(40, 120, 220),
+  },
+}
+
+// staged states, applied after the working tree changes (see main)
+const staged = {
+  // a staged rename with a content change: git shows "R" in Staged Changes
+  rename: {
+    from: 'edge/renamed-before.ts',
+    to: 'edge/renamed-after.ts',
+    before: join2(['export const name = "before"', 'export const kept = 1', 'export const alsoKept = 2']),
+    after: join2(['export const name = "after"', 'export const kept = 1', 'export const alsoKept = 2']),
+  },
+  // staged and unstaged changes in the same file: "Index" vs "Working Tree" diffs
+  partial: {
+    path: 'edge/staged.ts',
+    head: join2(['export const a = 1', 'export const b = 2', 'export const c = 3']),
+    index: join2(['export const a = 10', 'export const b = 2', 'export const c = 3']),
+    working: join2(['export const a = 10', 'export const b = 2', 'export const c = 30']),
+  },
 }
 
 // ---------------------------------------------------------------------------
 
 export const getFixtures = () => {
-  const fixtures = { ...small }
-  const medium = generate('ts', 500)
-  fixtures['medium/service.ts'] = medium
-  fixtures['medium/models.py'] = generate('py', 500)
-  fixtures['medium/handlers.go'] = generate('go', 500)
-  fixtures['medium/data.json'] = generate('json', 500)
-  fixtures['large/renderer.ts'] = generate('ts', 10_000)
-  fixtures['large/pipeline.py'] = generate('py', 10_000)
-  fixtures['large/records.json'] = generate('json', 20_000)
-  // larger than the 500,000 character stdout limit of the LVCE git extension
-  fixtures['large/huge.ts'] = generate('ts', 30_000)
-  Object.assign(fixtures, edge)
-  return fixtures
+  const files = { ...small, ...lang }
+  files['medium/service.ts'] = generate('ts', 500)
+  files['medium/models.py'] = generate('py', 500)
+  files['medium/handlers.go'] = generate('go', 500)
+  files['medium/data.json'] = generate('json', 500)
+  files['large/renderer.ts'] = generate('ts', 10_000)
+  files['large/pipeline.py'] = generate('py', 10_000)
+  files['large/records.json'] = generate('json', 20_000)
+  // larger than the 500,000 character stdout limit that the LVCE git extension had
+  files['large/huge.ts'] = generate('ts', 30_000)
+  const edges = { ...edge }
+  edges[staged.rename.to] = { before: staged.rename.before, after: staged.rename.after, renamedFrom: staged.rename.from }
+  edges[staged.partial.path] = { before: staged.partial.head, after: staged.partial.working, index: staged.partial.index }
+  return { edge: edges, files }
 }
 
 const git = (cwd, ...args) => execFileSync('git', args, { cwd, stdio: 'pipe' })
+const commit = (cwd, message) => git(cwd, '-c', 'user.name=fixtures', '-c', 'user.email=fixtures@example.com', 'commit', '-q', '-m', message)
+
+const write = (root, path, content) => {
+  mkdirSync(dirname(join(root, path)), { recursive: true })
+  writeFileSync(join(root, path), content)
+}
+
+const createRepo = (root, fixtures) => {
+  mkdirSync(root, { recursive: true })
+  git(root, 'init', '-q', '-b', 'main')
+  git(root, 'config', 'core.autocrlf', 'false')
+  for (const [path, fixture] of Object.entries(fixtures)) {
+    if (fixture.renamedFrom) {
+      write(root, fixture.renamedFrom, fixture.before)
+    } else if (fixture.before !== undefined) {
+      write(root, path, fixture.before)
+    }
+  }
+  git(root, 'add', '-A')
+  commit(root, 'before')
+  for (const [path, fixture] of Object.entries(fixtures)) {
+    if (fixture.renamedFrom) {
+      git(root, 'mv', fixture.renamedFrom, path)
+      write(root, path, fixture.after)
+      git(root, 'add', path)
+    } else if (fixture.index !== undefined) {
+      write(root, path, fixture.index)
+      git(root, 'add', path)
+      write(root, path, fixture.after)
+    } else if (fixture.after === undefined) {
+      rmSync(join(root, path))
+    } else {
+      write(root, path, fixture.after)
+    }
+  }
+}
 
 const main = () => {
   const target = process.argv[2]
@@ -500,26 +926,13 @@ const main = () => {
     process.exit(1)
   }
   rmSync(target, { force: true, recursive: true })
-  mkdirSync(target, { recursive: true })
-  git(target, 'init', '-q', '-b', 'main')
-  git(target, 'config', 'core.autocrlf', 'false')
   const fixtures = getFixtures()
-  for (const [path, { before }] of Object.entries(fixtures)) {
-    mkdirSync(dirname(join(target, path)), { recursive: true })
-    writeFileSync(join(target, path), before)
-  }
-  git(target, 'add', '-A')
-  git(target, '-c', 'user.name=fixtures', '-c', 'user.email=fixtures@example.com', 'commit', '-q', '-m', 'before')
-  for (const [path, { after }] of Object.entries(fixtures)) {
-    if (after === undefined) {
-      rmSync(join(target, path))
-    } else {
-      writeFileSync(join(target, path), after)
+  for (const [name, set] of Object.entries(fixtures)) {
+    createRepo(join(target, name), set)
+    const lines = (s) => (s === undefined ? 0 : s.toString().split('\n').length)
+    for (const [path, { before, after }] of Object.entries(set)) {
+      console.log(`${name}/${path}\t${lines(before)} -> ${lines(after)} lines`)
     }
-  }
-  for (const [path, { before, after }] of Object.entries(fixtures)) {
-    const lines = (s) => (s === undefined ? 0 : s.split('\n').length)
-    console.log(`${path}\t${lines(before)} -> ${lines(after)} lines`)
   }
 }
 

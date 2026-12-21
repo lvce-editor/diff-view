@@ -1,0 +1,6167 @@
+[
+  {
+    "fixture": "small/greeter.ts",
+    "run": 1,
+    "baseline": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 368671,
+          "pss": 71796,
+          "rss": 158160,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 369187,
+          "pss": 33340,
+          "rss": 101064,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 369131,
+          "pss": 35142,
+          "rss": 103392,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 369014,
+          "pss": 32666,
+          "rss": 100576,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 368856,
+          "pss": 192,
+          "rss": 2328,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 368857,
+          "pss": 158,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 368858,
+          "pss": 7801,
+          "rss": 17384,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 368720,
+          "pss": 45202,
+          "rss": 114452,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 368719,
+          "pss": 21657,
+          "rss": 76604,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 368675,
+          "pss": 9855,
+          "rss": 54888,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 368818,
+          "pss": 152431,
+          "rss": 204192,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 368674,
+          "pss": 9799,
+          "rss": 54824,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 368715,
+          "pss": 63382,
+          "rss": 152164,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 483421,
+      "rssKiB": 1141408
+    },
+    "firstContentMs": 508,
+    "openedMode": "side",
+    "open": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 368671,
+          "pss": 72905,
+          "rss": 159372,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 369187,
+          "pss": 33338,
+          "rss": 101064,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 369131,
+          "pss": 35215,
+          "rss": 103468,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 369014,
+          "pss": 32702,
+          "rss": 100664,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 368856,
+          "pss": 192,
+          "rss": 2328,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 368857,
+          "pss": 158,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 368858,
+          "pss": 7801,
+          "rss": 17384,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 368720,
+          "pss": 45198,
+          "rss": 114452,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 368719,
+          "pss": 21861,
+          "rss": 76812,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 368675,
+          "pss": 9855,
+          "rss": 54888,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 368818,
+          "pss": 169007,
+          "rss": 221144,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 368674,
+          "pss": 9801,
+          "rss": 54824,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 368715,
+          "pss": 68035,
+          "rss": 156900,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 506068,
+      "rssKiB": 1164680
+    },
+    "scroll": {
+      "fps": 60,
+      "framesOver50ms": 0,
+      "longestFrameMs": 17,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.7
+    },
+    "scrolled": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 368671,
+          "pss": 72966,
+          "rss": 159468,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 369187,
+          "pss": 33337,
+          "rss": 101064,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 369131,
+          "pss": 35208,
+          "rss": 103468,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 369014,
+          "pss": 32701,
+          "rss": 100664,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 368856,
+          "pss": 192,
+          "rss": 2328,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 368857,
+          "pss": 158,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 368858,
+          "pss": 7801,
+          "rss": 17384,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 368720,
+          "pss": 45195,
+          "rss": 114452,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 368719,
+          "pss": 21864,
+          "rss": 76816,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 368675,
+          "pss": 9855,
+          "rss": 54888,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 368818,
+          "pss": 172526,
+          "rss": 224640,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 368674,
+          "pss": 9801,
+          "rss": 54824,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 368715,
+          "pss": 63454,
+          "rss": 152236,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 505058,
+      "rssKiB": 1163612
+    },
+    "typing": {
+      "latenciesMs": [123.6, 65.4, 50.2, 60.7, 28.4, 51.9, 42.3, 40.1, 47.5, 66.3],
+      "medianMs": 51.9,
+      "missed": 0
+    },
+    "closedX10": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 368671,
+          "pss": 69408,
+          "rss": 159036,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 369187,
+          "pss": 31357,
+          "rss": 99884,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 369131,
+          "pss": 33200,
+          "rss": 102156,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 369014,
+          "pss": 31367,
+          "rss": 100184,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 368856,
+          "pss": 192,
+          "rss": 2328,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 368857,
+          "pss": 158,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 368858,
+          "pss": 7899,
+          "rss": 17532,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 368720,
+          "pss": 37937,
+          "rss": 108112,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 368719,
+          "pss": 21808,
+          "rss": 76932,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 368675,
+          "pss": 9847,
+          "rss": 54888,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 368818,
+          "pss": 163624,
+          "rss": 216984,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 368674,
+          "pss": 9792,
+          "rss": 54824,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 368715,
+          "pss": 63599,
+          "rss": 152584,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 480188,
+      "rssKiB": 1146824
+    },
+    "ok": true
+  },
+  {
+    "fixture": "small/greeter.ts",
+    "run": 2,
+    "baseline": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 370166,
+          "pss": 71191,
+          "rss": 157904,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370664,
+          "pss": 33531,
+          "rss": 101036,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 370626,
+          "pss": 35347,
+          "rss": 103744,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 370579,
+          "pss": 32774,
+          "rss": 100604,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 370429,
+          "pss": 199,
+          "rss": 2352,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370430,
+          "pss": 160,
+          "rss": 1376,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370431,
+          "pss": 7806,
+          "rss": 17316,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370272,
+          "pss": 45218,
+          "rss": 114340,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 370271,
+          "pss": 21779,
+          "rss": 77052,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370191,
+          "pss": 9830,
+          "rss": 54696,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370387,
+          "pss": 150727,
+          "rss": 202932,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370182,
+          "pss": 9872,
+          "rss": 54752,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370266,
+          "pss": 66104,
+          "rss": 152480,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 484538,
+      "rssKiB": 1140584
+    },
+    "firstContentMs": 203,
+    "openedMode": "side",
+    "open": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 370166,
+          "pss": 72236,
+          "rss": 159096,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370664,
+          "pss": 33488,
+          "rss": 101036,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 370626,
+          "pss": 35361,
+          "rss": 103800,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 370579,
+          "pss": 32767,
+          "rss": 100692,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 370429,
+          "pss": 175,
+          "rss": 2352,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370430,
+          "pss": 160,
+          "rss": 1376,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370431,
+          "pss": 7793,
+          "rss": 17316,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370272,
+          "pss": 45175,
+          "rss": 114340,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 370271,
+          "pss": 21927,
+          "rss": 77244,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370191,
+          "pss": 9789,
+          "rss": 54696,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370387,
+          "pss": 170357,
+          "rss": 222760,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370182,
+          "pss": 9831,
+          "rss": 54752,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370266,
+          "pss": 69164,
+          "rss": 156876,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 508223,
+      "rssKiB": 1166336
+    },
+    "scroll": {
+      "fps": 60,
+      "framesOver50ms": 0,
+      "longestFrameMs": 17,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.7
+    },
+    "scrolled": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 370166,
+          "pss": 72296,
+          "rss": 159244,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370664,
+          "pss": 33475,
+          "rss": 101036,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 370626,
+          "pss": 35342,
+          "rss": 103800,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 370579,
+          "pss": 32752,
+          "rss": 100692,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 370429,
+          "pss": 196,
+          "rss": 2352,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370430,
+          "pss": 159,
+          "rss": 1376,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370431,
+          "pss": 7783,
+          "rss": 17316,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370272,
+          "pss": 45156,
+          "rss": 114340,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 370271,
+          "pss": 21912,
+          "rss": 77244,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370191,
+          "pss": 9775,
+          "rss": 54696,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370387,
+          "pss": 171803,
+          "rss": 224184,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370182,
+          "pss": 9818,
+          "rss": 54752,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370266,
+          "pss": 63596,
+          "rss": 152276,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 504063,
+      "rssKiB": 1163308
+    },
+    "typing": {
+      "latenciesMs": [69.4, 41.9, 28.4, 22.4, 22.8, 38.9, 27.2, 26.2, 30.3, 14.8],
+      "medianMs": 28.4,
+      "missed": 0
+    },
+    "closedX10": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 370166,
+          "pss": 69456,
+          "rss": 158360,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370664,
+          "pss": 31609,
+          "rss": 99900,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 370626,
+          "pss": 33115,
+          "rss": 102240,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 370579,
+          "pss": 31376,
+          "rss": 99992,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 370429,
+          "pss": 154,
+          "rss": 2352,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370430,
+          "pss": 144,
+          "rss": 1376,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370431,
+          "pss": 5552,
+          "rss": 17456,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370272,
+          "pss": 37322,
+          "rss": 107404,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 370271,
+          "pss": 21872,
+          "rss": 77360,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370191,
+          "pss": 9777,
+          "rss": 54696,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370387,
+          "pss": 157659,
+          "rss": 211196,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370182,
+          "pss": 9823,
+          "rss": 54752,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 370266,
+          "pss": 64665,
+          "rss": 152496,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 472524,
+      "rssKiB": 1139580
+    },
+    "ok": true
+  },
+  {
+    "fixture": "small/greeter.ts",
+    "run": 3,
+    "baseline": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 372176,
+          "pss": 71827,
+          "rss": 158880,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372547,
+          "pss": 33655,
+          "rss": 101252,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 372509,
+          "pss": 35358,
+          "rss": 103784,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 372478,
+          "pss": 32728,
+          "rss": 100488,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 372330,
+          "pss": 196,
+          "rss": 2332,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372331,
+          "pss": 155,
+          "rss": 1376,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372332,
+          "pss": 7869,
+          "rss": 17432,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372224,
+          "pss": 45071,
+          "rss": 114076,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 372222,
+          "pss": 21658,
+          "rss": 76500,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372179,
+          "pss": 9768,
+          "rss": 54576,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372308,
+          "pss": 151934,
+          "rss": 203964,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372178,
+          "pss": 9873,
+          "rss": 55148,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372219,
+          "pss": 64393,
+          "rss": 151900,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 484485,
+      "rssKiB": 1141708
+    },
+    "firstContentMs": 239,
+    "openedMode": "side",
+    "open": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 372176,
+          "pss": 72351,
+          "rss": 159488,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372547,
+          "pss": 33655,
+          "rss": 101252,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 372509,
+          "pss": 35401,
+          "rss": 103828,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 372478,
+          "pss": 32744,
+          "rss": 100504,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 372330,
+          "pss": 197,
+          "rss": 2332,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372331,
+          "pss": 155,
+          "rss": 1376,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372332,
+          "pss": 7869,
+          "rss": 17432,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372224,
+          "pss": 45070,
+          "rss": 114076,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 372222,
+          "pss": 21867,
+          "rss": 76708,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372179,
+          "pss": 9769,
+          "rss": 54576,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372308,
+          "pss": 169262,
+          "rss": 221636,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372178,
+          "pss": 9872,
+          "rss": 55148,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372219,
+          "pss": 69162,
+          "rss": 156760,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 507374,
+      "rssKiB": 1165116
+    },
+    "scroll": {
+      "fps": 60,
+      "framesOver50ms": 0,
+      "longestFrameMs": 17,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.7
+    },
+    "scrolled": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 372176,
+          "pss": 72455,
+          "rss": 159628,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372547,
+          "pss": 33654,
+          "rss": 101252,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 372509,
+          "pss": 35400,
+          "rss": 103828,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 372478,
+          "pss": 32743,
+          "rss": 100504,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 372330,
+          "pss": 197,
+          "rss": 2332,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372331,
+          "pss": 155,
+          "rss": 1376,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372332,
+          "pss": 7869,
+          "rss": 17432,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372224,
+          "pss": 45066,
+          "rss": 114076,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 372222,
+          "pss": 21866,
+          "rss": 76708,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372179,
+          "pss": 9769,
+          "rss": 54576,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372308,
+          "pss": 169148,
+          "rss": 221488,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372178,
+          "pss": 9872,
+          "rss": 55148,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372219,
+          "pss": 64504,
+          "rss": 152020,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 502698,
+      "rssKiB": 1160368
+    },
+    "typing": {
+      "latenciesMs": [57, 25.3, 22, 24.4, 27.8, 18.4, 22.3, 12.3, 20.5, 26.9],
+      "medianMs": 24.4,
+      "missed": 0
+    },
+    "closedX10": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 372176,
+          "pss": 70009,
+          "rss": 159116,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372547,
+          "pss": 31641,
+          "rss": 99972,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 372509,
+          "pss": 33292,
+          "rss": 102368,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 372478,
+          "pss": 31338,
+          "rss": 99736,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 372330,
+          "pss": 198,
+          "rss": 2332,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372331,
+          "pss": 156,
+          "rss": 1376,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372332,
+          "pss": 7976,
+          "rss": 17572,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372224,
+          "pss": 37628,
+          "rss": 107508,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 372222,
+          "pss": 21880,
+          "rss": 76824,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372179,
+          "pss": 9791,
+          "rss": 54576,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372308,
+          "pss": 156323,
+          "rss": 209944,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372178,
+          "pss": 9889,
+          "rss": 55148,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 372219,
+          "pss": 65969,
+          "rss": 152220,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 476090,
+      "rssKiB": 1138692
+    },
+    "ok": true
+  },
+  {
+    "fixture": "medium/service.ts",
+    "run": 1,
+    "baseline": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 374184,
+          "pss": 71590,
+          "rss": 158132,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374615,
+          "pss": 33669,
+          "rss": 101332,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 374563,
+          "pss": 35199,
+          "rss": 103044,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 374520,
+          "pss": 32764,
+          "rss": 100764,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 374362,
+          "pss": 199,
+          "rss": 2352,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374363,
+          "pss": 154,
+          "rss": 1376,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374364,
+          "pss": 7808,
+          "rss": 17472,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374222,
+          "pss": 45155,
+          "rss": 114528,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 374221,
+          "pss": 21749,
+          "rss": 76360,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374187,
+          "pss": 9925,
+          "rss": 55000,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374328,
+          "pss": 153004,
+          "rss": 205080,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374186,
+          "pss": 9816,
+          "rss": 54428,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374217,
+          "pss": 66120,
+          "rss": 152596,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 487152,
+      "rssKiB": 1142464
+    },
+    "firstContentMs": 256,
+    "openedMode": "side",
+    "open": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 374184,
+          "pss": 72751,
+          "rss": 159400,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374615,
+          "pss": 33650,
+          "rss": 101332,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 374563,
+          "pss": 35264,
+          "rss": 103152,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 374520,
+          "pss": 32789,
+          "rss": 100824,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 374362,
+          "pss": 176,
+          "rss": 2352,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374363,
+          "pss": 154,
+          "rss": 1376,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374364,
+          "pss": 7808,
+          "rss": 17472,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374222,
+          "pss": 44715,
+          "rss": 114528,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 374221,
+          "pss": 21919,
+          "rss": 76548,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374187,
+          "pss": 9913,
+          "rss": 55000,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374328,
+          "pss": 177072,
+          "rss": 230176,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374186,
+          "pss": 9808,
+          "rss": 54428,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374217,
+          "pss": 70779,
+          "rss": 157276,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 516798,
+      "rssKiB": 1173864
+    },
+    "scroll": {
+      "fps": 60,
+      "framesOver50ms": 0,
+      "longestFrameMs": 17,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.7
+    },
+    "scrolled": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 374184,
+          "pss": 72777,
+          "rss": 159552,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374615,
+          "pss": 33620,
+          "rss": 101332,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 374563,
+          "pss": 35235,
+          "rss": 103152,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 374520,
+          "pss": 32755,
+          "rss": 100824,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 374362,
+          "pss": 198,
+          "rss": 2352,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374363,
+          "pss": 153,
+          "rss": 1376,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374364,
+          "pss": 7796,
+          "rss": 17472,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374222,
+          "pss": 44675,
+          "rss": 114528,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 374221,
+          "pss": 21893,
+          "rss": 76548,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374187,
+          "pss": 9891,
+          "rss": 55000,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374328,
+          "pss": 292363,
+          "rss": 348728,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374186,
+          "pss": 9782,
+          "rss": 54428,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374217,
+          "pss": 67912,
+          "rss": 158956,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 629050,
+      "rssKiB": 1294248
+    },
+    "typing": {
+      "latenciesMs": [63.1, 35.1, 20.1, 25.9, 49.5, 35.7, 23.9, 30.8, 36.5, 24.9],
+      "medianMs": 35.1,
+      "missed": 0
+    },
+    "closedX10": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 374184,
+          "pss": 69921,
+          "rss": 158948,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374615,
+          "pss": 31731,
+          "rss": 100088,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 374563,
+          "pss": 33264,
+          "rss": 101848,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 374520,
+          "pss": 31623,
+          "rss": 100400,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 374362,
+          "pss": 201,
+          "rss": 2352,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374363,
+          "pss": 155,
+          "rss": 1376,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374364,
+          "pss": 7899,
+          "rss": 17592,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374222,
+          "pss": 37368,
+          "rss": 107652,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 374221,
+          "pss": 21941,
+          "rss": 76716,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374187,
+          "pss": 9958,
+          "rss": 55000,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374328,
+          "pss": 171347,
+          "rss": 225044,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374186,
+          "pss": 9846,
+          "rss": 54428,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 374217,
+          "pss": 68411,
+          "rss": 152928,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 493665,
+      "rssKiB": 1154372
+    },
+    "ok": true
+  },
+  {
+    "fixture": "medium/service.ts",
+    "run": 2,
+    "baseline": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 376882,
+          "pss": 72116,
+          "rss": 158112,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 377276,
+          "pss": 33396,
+          "rss": 101012,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 377236,
+          "pss": 35467,
+          "rss": 103548,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 377199,
+          "pss": 32761,
+          "rss": 100464,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 377048,
+          "pss": 201,
+          "rss": 2352,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 377049,
+          "pss": 155,
+          "rss": 1376,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 377050,
+          "pss": 7721,
+          "rss": 17248,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 376921,
+          "pss": 45124,
+          "rss": 114016,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 376919,
+          "pss": 21815,
+          "rss": 76688,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 376886,
+          "pss": 9864,
+          "rss": 54584,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 377028,
+          "pss": 152618,
+          "rss": 204256,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 376885,
+          "pss": 9896,
+          "rss": 54356,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 376916,
+          "pss": 68062,
+          "rss": 152116,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 489196,
+      "rssKiB": 1140128
+    },
+    "firstContentMs": 227,
+    "openedMode": "side",
+    "open": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 376882,
+          "pss": 73222,
+          "rss": 159344,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 377276,
+          "pss": 33391,
+          "rss": 101012,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 377236,
+          "pss": 35554,
+          "rss": 103676,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 377199,
+          "pss": 32828,
+          "rss": 100536,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 377048,
+          "pss": 201,
+          "rss": 2352,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 377049,
+          "pss": 155,
+          "rss": 1376,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 377050,
+          "pss": 7721,
+          "rss": 17248,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 376921,
+          "pss": 44706,
+          "rss": 114016,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 376919,
+          "pss": 22011,
+          "rss": 76888,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 376886,
+          "pss": 9863,
+          "rss": 54584,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 377028,
+          "pss": 184789,
+          "rss": 238504,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 376885,
+          "pss": 9893,
+          "rss": 54356,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 376916,
+          "pss": 72930,
+          "rss": 157208,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 527264,
+      "rssKiB": 1181100
+    },
+    "scroll": {
+      "fps": 59,
+      "framesOver50ms": 0,
+      "longestFrameMs": 33,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.7
+    },
+    "scrolled": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 376882,
+          "pss": 74714,
+          "rss": 159420,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 377276,
+          "pss": 33389,
+          "rss": 101012,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 377236,
+          "pss": 35558,
+          "rss": 103676,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 377199,
+          "pss": 32826,
+          "rss": 100536,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 377048,
+          "pss": 202,
+          "rss": 2352,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 377049,
+          "pss": 155,
+          "rss": 1376,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 377050,
+          "pss": 7722,
+          "rss": 17248,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 376921,
+          "pss": 44702,
+          "rss": 114016,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 376919,
+          "pss": 22012,
+          "rss": 76888,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 376886,
+          "pss": 9866,
+          "rss": 54584,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 377028,
+          "pss": 307397,
+          "rss": 363256,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 376885,
+          "pss": 9893,
+          "rss": 54356,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 376916,
+          "pss": 71434,
+          "rss": 158740,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 649870,
+      "rssKiB": 1307460
+    },
+    "typing": {
+      "latenciesMs": [77.2, 34.4, 32.2, 35.5, 57.5, 29, 35.7, 41.3, 29.8, 38],
+      "medianMs": 35.7,
+      "missed": 0
+    },
+    "closedX10": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 376882,
+          "pss": 71304,
+          "rss": 158460,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 377276,
+          "pss": 31399,
+          "rss": 99708,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 377236,
+          "pss": 33620,
+          "rss": 102388,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 377199,
+          "pss": 31557,
+          "rss": 99900,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 377048,
+          "pss": 202,
+          "rss": 2352,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 377049,
+          "pss": 155,
+          "rss": 1376,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 377050,
+          "pss": 7819,
+          "rss": 17396,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 376921,
+          "pss": 37596,
+          "rss": 107468,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 376919,
+          "pss": 21994,
+          "rss": 77004,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 376886,
+          "pss": 9863,
+          "rss": 54584,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 377028,
+          "pss": 171982,
+          "rss": 225312,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 376885,
+          "pss": 9887,
+          "rss": 54356,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 376916,
+          "pss": 68372,
+          "rss": 152712,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 495750,
+      "rssKiB": 1153016
+    },
+    "ok": true
+  },
+  {
+    "fixture": "medium/service.ts",
+    "run": 3,
+    "baseline": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 378122,
+          "pss": 71648,
+          "rss": 158092,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378505,
+          "pss": 33486,
+          "rss": 100508,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 378463,
+          "pss": 35189,
+          "rss": 102968,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 378433,
+          "pss": 33045,
+          "rss": 100788,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 378274,
+          "pss": 201,
+          "rss": 2324,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378275,
+          "pss": 163,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378276,
+          "pss": 7749,
+          "rss": 17188,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378170,
+          "pss": 45436,
+          "rss": 114648,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 378169,
+          "pss": 21791,
+          "rss": 76232,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378125,
+          "pss": 9930,
+          "rss": 54876,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378253,
+          "pss": 152695,
+          "rss": 204588,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378124,
+          "pss": 9988,
+          "rss": 55132,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378164,
+          "pss": 67979,
+          "rss": 152408,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 489300,
+      "rssKiB": 1141132
+    },
+    "firstContentMs": 246,
+    "openedMode": "side",
+    "open": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 378122,
+          "pss": 72757,
+          "rss": 159300,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378505,
+          "pss": 33461,
+          "rss": 100508,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 378463,
+          "pss": 35283,
+          "rss": 103088,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 378433,
+          "pss": 33118,
+          "rss": 100872,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 378274,
+          "pss": 201,
+          "rss": 2324,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378275,
+          "pss": 163,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378276,
+          "pss": 7749,
+          "rss": 17188,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378170,
+          "pss": 45024,
+          "rss": 114648,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 378169,
+          "pss": 21949,
+          "rss": 76396,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378125,
+          "pss": 9930,
+          "rss": 54876,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378253,
+          "pss": 186040,
+          "rss": 239132,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378124,
+          "pss": 9986,
+          "rss": 55132,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378164,
+          "pss": 72868,
+          "rss": 157544,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 528529,
+      "rssKiB": 1182388
+    },
+    "scroll": {
+      "fps": 59,
+      "framesOver50ms": 0,
+      "longestFrameMs": 33,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.7
+    },
+    "scrolled": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 378122,
+          "pss": 72852,
+          "rss": 159476,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378505,
+          "pss": 33457,
+          "rss": 100508,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 378463,
+          "pss": 35279,
+          "rss": 103088,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 378433,
+          "pss": 33105,
+          "rss": 100872,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 378274,
+          "pss": 201,
+          "rss": 2324,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378275,
+          "pss": 163,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378276,
+          "pss": 7749,
+          "rss": 17188,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378170,
+          "pss": 45013,
+          "rss": 114648,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 378169,
+          "pss": 21945,
+          "rss": 76396,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378125,
+          "pss": 9930,
+          "rss": 54876,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378253,
+          "pss": 307100,
+          "rss": 363460,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378124,
+          "pss": 9984,
+          "rss": 55132,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378164,
+          "pss": 71399,
+          "rss": 159156,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 648177,
+      "rssKiB": 1308504
+    },
+    "typing": {
+      "latenciesMs": [79.9, 47.7, 29.8, 45.2, 45.9, 47.8, 28.8, 47, 33.1, 37.2],
+      "medianMs": 45.9,
+      "missed": 0
+    },
+    "closedX10": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 378122,
+          "pss": 71227,
+          "rss": 158736,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378505,
+          "pss": 31452,
+          "rss": 99356,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 378463,
+          "pss": 33361,
+          "rss": 102088,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 378433,
+          "pss": 31763,
+          "rss": 100192,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 378274,
+          "pss": 201,
+          "rss": 2324,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378275,
+          "pss": 165,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378276,
+          "pss": 7843,
+          "rss": 17328,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378170,
+          "pss": 37938,
+          "rss": 108268,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 378169,
+          "pss": 21894,
+          "rss": 76500,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378125,
+          "pss": 9920,
+          "rss": 54876,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378253,
+          "pss": 173142,
+          "rss": 226728,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378124,
+          "pss": 9974,
+          "rss": 55132,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 378164,
+          "pss": 68367,
+          "rss": 153124,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 497247,
+      "rssKiB": 1156032
+    },
+    "ok": true
+  },
+  {
+    "fixture": "large/renderer.ts",
+    "run": 1,
+    "baseline": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 379576,
+          "pss": 73199,
+          "rss": 158228,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379949,
+          "pss": 33739,
+          "rss": 101140,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 379910,
+          "pss": 35209,
+          "rss": 103276,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 379880,
+          "pss": 32983,
+          "rss": 100724,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 379723,
+          "pss": 201,
+          "rss": 2352,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379724,
+          "pss": 162,
+          "rss": 1376,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379725,
+          "pss": 7705,
+          "rss": 17096,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379615,
+          "pss": 45105,
+          "rss": 113560,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 379614,
+          "pss": 21742,
+          "rss": 75980,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379579,
+          "pss": 9925,
+          "rss": 54904,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379699,
+          "pss": 152137,
+          "rss": 203972,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379578,
+          "pss": 9919,
+          "rss": 54896,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379610,
+          "pss": 67853,
+          "rss": 151664,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 489879,
+      "rssKiB": 1139168
+    },
+    "firstContentMs": 620,
+    "openedMode": "side",
+    "open": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 379576,
+          "pss": 74324,
+          "rss": 159444,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379949,
+          "pss": 33736,
+          "rss": 101140,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 379910,
+          "pss": 35795,
+          "rss": 103884,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 379880,
+          "pss": 33799,
+          "rss": 101552,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 379723,
+          "pss": 201,
+          "rss": 2352,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379724,
+          "pss": 161,
+          "rss": 1376,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379725,
+          "pss": 7705,
+          "rss": 17096,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379615,
+          "pss": 44701,
+          "rss": 113560,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 379614,
+          "pss": 21918,
+          "rss": 76156,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379579,
+          "pss": 9929,
+          "rss": 54904,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379699,
+          "pss": 245522,
+          "rss": 298580,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379578,
+          "pss": 9919,
+          "rss": 54896,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379610,
+          "pss": 72710,
+          "rss": 156752,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 590420,
+      "rssKiB": 1241692
+    },
+    "scroll": {
+      "fps": 59,
+      "framesOver50ms": 0,
+      "longestFrameMs": 33,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.7
+    },
+    "scrolled": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 379576,
+          "pss": 74351,
+          "rss": 159516,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379949,
+          "pss": 33729,
+          "rss": 101140,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 379910,
+          "pss": 35792,
+          "rss": 103884,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 379880,
+          "pss": 33792,
+          "rss": 101552,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 379723,
+          "pss": 202,
+          "rss": 2352,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379724,
+          "pss": 162,
+          "rss": 1376,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379725,
+          "pss": 7705,
+          "rss": 17096,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379615,
+          "pss": 44695,
+          "rss": 113560,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 379614,
+          "pss": 21916,
+          "rss": 76156,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379579,
+          "pss": 9929,
+          "rss": 54904,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379699,
+          "pss": 368018,
+          "rss": 424312,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379578,
+          "pss": 9918,
+          "rss": 54896,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379610,
+          "pss": 71255,
+          "rss": 158320,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 711464,
+      "rssKiB": 1369064
+    },
+    "typing": {
+      "latenciesMs": [269.2, 204.4, 210.1, 197.8, 189.5, 177.2, 198, null, 9.7, 148.9],
+      "medianMs": 197.8,
+      "missed": 1
+    },
+    "closedX10": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 379576,
+          "pss": 69500,
+          "rss": 158632,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379949,
+          "pss": 31843,
+          "rss": 100000,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 379910,
+          "pss": 37239,
+          "rss": 106116,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 379880,
+          "pss": 33153,
+          "rss": 101736,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 379723,
+          "pss": 149,
+          "rss": 2352,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379724,
+          "pss": 146,
+          "rss": 1376,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379725,
+          "pss": 5434,
+          "rss": 17236,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379615,
+          "pss": 37175,
+          "rss": 106756,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 379614,
+          "pss": 21826,
+          "rss": 76228,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379579,
+          "pss": 9899,
+          "rss": 54904,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379699,
+          "pss": 217318,
+          "rss": 271020,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379578,
+          "pss": 9887,
+          "rss": 54896,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 379610,
+          "pss": 68185,
+          "rss": 152320,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 541754,
+      "rssKiB": 1203572
+    },
+    "ok": true
+  },
+  {
+    "fixture": "large/renderer.ts",
+    "run": 2,
+    "baseline": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 381255,
+          "pss": 73212,
+          "rss": 158004,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381641,
+          "pss": 33842,
+          "rss": 101212,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 381574,
+          "pss": 35419,
+          "rss": 103572,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 381544,
+          "pss": 32852,
+          "rss": 100768,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 381394,
+          "pss": 152,
+          "rss": 2352,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381395,
+          "pss": 147,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381396,
+          "pss": 5390,
+          "rss": 17224,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381293,
+          "pss": 45268,
+          "rss": 114204,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 381291,
+          "pss": 21890,
+          "rss": 76528,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381258,
+          "pss": 9961,
+          "rss": 54752,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381375,
+          "pss": 152846,
+          "rss": 204408,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381257,
+          "pss": 9988,
+          "rss": 54940,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381288,
+          "pss": 71763,
+          "rss": 152264,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 492730,
+      "rssKiB": 1141608
+    },
+    "firstContentMs": 482,
+    "openedMode": "side",
+    "open": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 381255,
+          "pss": 74412,
+          "rss": 159264,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381641,
+          "pss": 33825,
+          "rss": 101212,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 381574,
+          "pss": 36043,
+          "rss": 104196,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 381544,
+          "pss": 33657,
+          "rss": 101572,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 381394,
+          "pss": 181,
+          "rss": 2352,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381395,
+          "pss": 162,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381396,
+          "pss": 7756,
+          "rss": 17224,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381293,
+          "pss": 44854,
+          "rss": 114204,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 381291,
+          "pss": 22081,
+          "rss": 76728,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381258,
+          "pss": 9972,
+          "rss": 54752,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381375,
+          "pss": 247576,
+          "rss": 301068,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381257,
+          "pss": 9999,
+          "rss": 54940,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381288,
+          "pss": 76655,
+          "rss": 157396,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 597173,
+      "rssKiB": 1246288
+    },
+    "scroll": {
+      "fps": 60,
+      "framesOver50ms": 0,
+      "longestFrameMs": 17,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.7
+    },
+    "scrolled": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 381255,
+          "pss": 74256,
+          "rss": 159420,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381641,
+          "pss": 33737,
+          "rss": 101212,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 381574,
+          "pss": 35971,
+          "rss": 104196,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 381544,
+          "pss": 33578,
+          "rss": 101572,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 381394,
+          "pss": 179,
+          "rss": 2352,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381395,
+          "pss": 161,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381396,
+          "pss": 7734,
+          "rss": 17224,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381293,
+          "pss": 44776,
+          "rss": 114204,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 381291,
+          "pss": 21994,
+          "rss": 76732,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381258,
+          "pss": 9906,
+          "rss": 54752,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381375,
+          "pss": 368474,
+          "rss": 424480,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381257,
+          "pss": 9932,
+          "rss": 54940,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381288,
+          "pss": 71315,
+          "rss": 158932,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 712013,
+      "rssKiB": 1371396
+    },
+    "typing": {
+      "latenciesMs": [247.5, 201, 236.1, 207.3, 197.8, 189.5, 147.2, 169.6, 190.1, 171.6],
+      "medianMs": 197.8,
+      "missed": 0
+    },
+    "closedX10": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 381255,
+          "pss": 70957,
+          "rss": 158692,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381641,
+          "pss": 31849,
+          "rss": 100016,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 381574,
+          "pss": 37576,
+          "rss": 106524,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 381544,
+          "pss": 33070,
+          "rss": 101804,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 381394,
+          "pss": 149,
+          "rss": 2352,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381395,
+          "pss": 145,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381396,
+          "pss": 5506,
+          "rss": 17396,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381293,
+          "pss": 37283,
+          "rss": 107200,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 381291,
+          "pss": 21953,
+          "rss": 76836,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381258,
+          "pss": 9889,
+          "rss": 54752,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381375,
+          "pss": 219548,
+          "rss": 273008,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381257,
+          "pss": 9915,
+          "rss": 54940,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 381288,
+          "pss": 68206,
+          "rss": 152880,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 546046,
+      "rssKiB": 1207780
+    },
+    "ok": true
+  },
+  {
+    "fixture": "large/renderer.ts",
+    "run": 3,
+    "baseline": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 382949,
+          "pss": 71625,
+          "rss": 158028,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 383311,
+          "pss": 33759,
+          "rss": 101540,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 383269,
+          "pss": 35394,
+          "rss": 103336,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 383240,
+          "pss": 32868,
+          "rss": 100624,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 383089,
+          "pss": 174,
+          "rss": 2348,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 383090,
+          "pss": 155,
+          "rss": 1376,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 383091,
+          "pss": 7864,
+          "rss": 17204,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 382988,
+          "pss": 45567,
+          "rss": 114832,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 382986,
+          "pss": 21719,
+          "rss": 76640,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 382952,
+          "pss": 9908,
+          "rss": 54848,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 383068,
+          "pss": 152523,
+          "rss": 204152,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 382951,
+          "pss": 9915,
+          "rss": 54744,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 382983,
+          "pss": 67948,
+          "rss": 152316,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 489419,
+      "rssKiB": 1141988
+    },
+    "firstContentMs": 615,
+    "openedMode": "side",
+    "open": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 382949,
+          "pss": 72769,
+          "rss": 159292,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 383311,
+          "pss": 33745,
+          "rss": 101540,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 383269,
+          "pss": 36002,
+          "rss": 103960,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 383240,
+          "pss": 33682,
+          "rss": 101456,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 383089,
+          "pss": 174,
+          "rss": 2348,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 383090,
+          "pss": 154,
+          "rss": 1376,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 383091,
+          "pss": 7863,
+          "rss": 17204,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 382988,
+          "pss": 45171,
+          "rss": 114832,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 382986,
+          "pss": 21912,
+          "rss": 76844,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 382952,
+          "pss": 9904,
+          "rss": 54848,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 383068,
+          "pss": 241754,
+          "rss": 294580,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 382951,
+          "pss": 9911,
+          "rss": 54744,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 382983,
+          "pss": 72843,
+          "rss": 157476,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 585884,
+      "rssKiB": 1240500
+    },
+    "scroll": {
+      "fps": 59,
+      "framesOver50ms": 0,
+      "longestFrameMs": 33,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.7
+    },
+    "scrolled": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 382949,
+          "pss": 72776,
+          "rss": 159380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 383311,
+          "pss": 33740,
+          "rss": 101540,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 383269,
+          "pss": 35984,
+          "rss": 103960,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 383240,
+          "pss": 33674,
+          "rss": 101456,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 383089,
+          "pss": 174,
+          "rss": 2348,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 383090,
+          "pss": 154,
+          "rss": 1376,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 383091,
+          "pss": 7863,
+          "rss": 17204,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 382988,
+          "pss": 45164,
+          "rss": 114832,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 382986,
+          "pss": 21894,
+          "rss": 76844,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 382952,
+          "pss": 9905,
+          "rss": 54848,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 383068,
+          "pss": 371852,
+          "rss": 430956,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 382951,
+          "pss": 9911,
+          "rss": 54744,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 382983,
+          "pss": 74331,
+          "rss": 164980,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 717422,
+      "rssKiB": 1384468
+    },
+    "typing": {
+      "latenciesMs": [249.2, 236, 185.7, 202.8, 231.4, 190.7, 196.2, 169, 231.7, 193.2],
+      "medianMs": 202.8,
+      "missed": 0
+    },
+    "closedX10": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 382949,
+          "pss": 69345,
+          "rss": 158248,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 383311,
+          "pss": 31784,
+          "rss": 100408,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 383269,
+          "pss": 37761,
+          "rss": 106440,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 383240,
+          "pss": 32989,
+          "rss": 101496,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 383089,
+          "pss": 195,
+          "rss": 2348,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 383090,
+          "pss": 154,
+          "rss": 1376,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 383091,
+          "pss": 7956,
+          "rss": 17344,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 382988,
+          "pss": 37886,
+          "rss": 108240,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 382986,
+          "pss": 21859,
+          "rss": 76920,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 382952,
+          "pss": 9895,
+          "rss": 54848,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 383068,
+          "pss": 215705,
+          "rss": 269168,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 382951,
+          "pss": 9908,
+          "rss": 54744,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 382983,
+          "pss": 68296,
+          "rss": 152992,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 543733,
+      "rssKiB": 1204572
+    },
+    "ok": true
+  },
+  {
+    "fixture": "large/records.json",
+    "run": 1,
+    "baseline": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 385601,
+          "pss": 72980,
+          "rss": 157816,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385983,
+          "pss": 33735,
+          "rss": 101520,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 385942,
+          "pss": 34957,
+          "rss": 103128,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 385897,
+          "pss": 33075,
+          "rss": 101120,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 385746,
+          "pss": 195,
+          "rss": 2304,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385747,
+          "pss": 155,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385748,
+          "pss": 7722,
+          "rss": 17152,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385640,
+          "pss": 45101,
+          "rss": 114428,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 385639,
+          "pss": 21770,
+          "rss": 76992,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385604,
+          "pss": 9840,
+          "rss": 55012,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385726,
+          "pss": 152294,
+          "rss": 203968,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385603,
+          "pss": 9852,
+          "rss": 54516,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385634,
+          "pss": 65927,
+          "rss": 152300,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 487603,
+      "rssKiB": 1141636
+    },
+    "firstContentMs": 1113,
+    "openedMode": "side",
+    "open": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 385601,
+          "pss": 73816,
+          "rss": 158776,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385983,
+          "pss": 33686,
+          "rss": 101520,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 385942,
+          "pss": 36017,
+          "rss": 104200,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 385897,
+          "pss": 34385,
+          "rss": 102460,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 385746,
+          "pss": 173,
+          "rss": 2304,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385747,
+          "pss": 155,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385748,
+          "pss": 7722,
+          "rss": 17152,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385640,
+          "pss": 44668,
+          "rss": 114428,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 385639,
+          "pss": 21930,
+          "rss": 77188,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385604,
+          "pss": 9836,
+          "rss": 55012,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385726,
+          "pss": 292364,
+          "rss": 346376,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385603,
+          "pss": 9844,
+          "rss": 54516,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385634,
+          "pss": 70788,
+          "rss": 157396,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 635384,
+      "rssKiB": 1292708
+    },
+    "scroll": {
+      "fps": 59,
+      "framesOver50ms": 0,
+      "longestFrameMs": 50,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.7
+    },
+    "scrolled": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 385601,
+          "pss": 73850,
+          "rss": 158932,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385983,
+          "pss": 33666,
+          "rss": 101520,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 385942,
+          "pss": 35995,
+          "rss": 104200,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 385897,
+          "pss": 34368,
+          "rss": 102460,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 385746,
+          "pss": 194,
+          "rss": 2304,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385747,
+          "pss": 155,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385748,
+          "pss": 7710,
+          "rss": 17152,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385640,
+          "pss": 44647,
+          "rss": 114428,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 385639,
+          "pss": 21913,
+          "rss": 77188,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385604,
+          "pss": 9818,
+          "rss": 55012,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385726,
+          "pss": 441379,
+          "rss": 500500,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385603,
+          "pss": 9830,
+          "rss": 54516,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385634,
+          "pss": 70860,
+          "rss": 164880,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 784385,
+      "rssKiB": 1454472
+    },
+    "typing": {
+      "latenciesMs": [226, 243.1, 204.4, 177.4, 194.4, 184.1, 174.6, 211.5, 200.8, 187.8],
+      "medianMs": 200.8,
+      "missed": 0
+    },
+    "closedX10": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 385601,
+          "pss": 69392,
+          "rss": 158368,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385983,
+          "pss": 31774,
+          "rss": 100452,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 385942,
+          "pss": 36093,
+          "rss": 104984,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 385897,
+          "pss": 33355,
+          "rss": 101996,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 385746,
+          "pss": 174,
+          "rss": 2304,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385747,
+          "pss": 155,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385748,
+          "pss": 7805,
+          "rss": 17300,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385640,
+          "pss": 37370,
+          "rss": 107712,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 385639,
+          "pss": 21876,
+          "rss": 77292,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385604,
+          "pss": 9803,
+          "rss": 55012,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385726,
+          "pss": 247951,
+          "rss": 301460,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385603,
+          "pss": 9813,
+          "rss": 54516,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 385634,
+          "pss": 64822,
+          "rss": 152928,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 570383,
+      "rssKiB": 1235704
+    },
+    "ok": true
+  },
+  {
+    "fixture": "large/records.json",
+    "run": 2,
+    "baseline": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 388136,
+          "pss": 71171,
+          "rss": 157832,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388534,
+          "pss": 33486,
+          "rss": 100696,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 388497,
+          "pss": 35136,
+          "rss": 103428,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 388466,
+          "pss": 32822,
+          "rss": 100760,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 388315,
+          "pss": 195,
+          "rss": 2304,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388316,
+          "pss": 156,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388317,
+          "pss": 7696,
+          "rss": 17232,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388191,
+          "pss": 45553,
+          "rss": 115192,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 388189,
+          "pss": 21534,
+          "rss": 76088,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388139,
+          "pss": 9857,
+          "rss": 54848,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388294,
+          "pss": 152329,
+          "rss": 204316,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388138,
+          "pss": 9815,
+          "rss": 54424,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388186,
+          "pss": 65919,
+          "rss": 152492,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 485669,
+      "rssKiB": 1140992
+    },
+    "firstContentMs": 604,
+    "openedMode": "side",
+    "open": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 388136,
+          "pss": 71977,
+          "rss": 158776,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388534,
+          "pss": 33446,
+          "rss": 100696,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 388497,
+          "pss": 36212,
+          "rss": 104508,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 388466,
+          "pss": 34170,
+          "rss": 102164,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 388315,
+          "pss": 195,
+          "rss": 2304,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388316,
+          "pss": 156,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388317,
+          "pss": 7696,
+          "rss": 17232,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388191,
+          "pss": 45111,
+          "rss": 115192,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 388189,
+          "pss": 21687,
+          "rss": 76264,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388139,
+          "pss": 9856,
+          "rss": 54848,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388294,
+          "pss": 298146,
+          "rss": 351340,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388138,
+          "pss": 9813,
+          "rss": 54424,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388186,
+          "pss": 70809,
+          "rss": 157660,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 639274,
+      "rssKiB": 1296788
+    },
+    "scroll": {
+      "fps": 59,
+      "framesOver50ms": 0,
+      "longestFrameMs": 33,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.7
+    },
+    "scrolled": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 388136,
+          "pss": 72676,
+          "rss": 158972,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388534,
+          "pss": 33488,
+          "rss": 100696,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 388497,
+          "pss": 36262,
+          "rss": 104508,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 388466,
+          "pss": 34215,
+          "rss": 102164,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 388315,
+          "pss": 198,
+          "rss": 2304,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388316,
+          "pss": 157,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388317,
+          "pss": 7713,
+          "rss": 17232,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388191,
+          "pss": 45155,
+          "rss": 115192,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 388189,
+          "pss": 21730,
+          "rss": 76264,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388139,
+          "pss": 9900,
+          "rss": 54848,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388294,
+          "pss": 432388,
+          "rss": 491596,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388138,
+          "pss": 9856,
+          "rss": 54424,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388186,
+          "pss": 74423,
+          "rss": 165104,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 778161,
+      "rssKiB": 1444684
+    },
+    "typing": {
+      "latenciesMs": [231.5, 237, 203, 216.6, 220.2, 199.4, 202.6, 206, 190.6, 194.1],
+      "medianMs": 206,
+      "missed": 0
+    },
+    "closedX10": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 388136,
+          "pss": 69545,
+          "rss": 158312,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388534,
+          "pss": 31602,
+          "rss": 99488,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 388497,
+          "pss": 32449,
+          "rss": 101444,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 388466,
+          "pss": 32064,
+          "rss": 100872,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 388315,
+          "pss": 196,
+          "rss": 2304,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388316,
+          "pss": 156,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388317,
+          "pss": 7804,
+          "rss": 17372,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388191,
+          "pss": 37871,
+          "rss": 108416,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 388189,
+          "pss": 21690,
+          "rss": 76424,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388139,
+          "pss": 9878,
+          "rss": 54848,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388294,
+          "pss": 247998,
+          "rss": 301604,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388138,
+          "pss": 9837,
+          "rss": 54424,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 388186,
+          "pss": 68373,
+          "rss": 153188,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 569463,
+      "rssKiB": 1230076
+    },
+    "ok": true
+  },
+  {
+    "fixture": "large/records.json",
+    "run": 3,
+    "baseline": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 390127,
+          "pss": 73366,
+          "rss": 158432,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390503,
+          "pss": 33477,
+          "rss": 101092,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 390465,
+          "pss": 35131,
+          "rss": 103588,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 390431,
+          "pss": 32740,
+          "rss": 100964,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 390281,
+          "pss": 196,
+          "rss": 2352,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390282,
+          "pss": 157,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390283,
+          "pss": 7862,
+          "rss": 17404,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390174,
+          "pss": 45235,
+          "rss": 114404,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 390173,
+          "pss": 21717,
+          "rss": 76408,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390133,
+          "pss": 9843,
+          "rss": 55104,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390260,
+          "pss": 152477,
+          "rss": 203868,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390132,
+          "pss": 9855,
+          "rss": 54992,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390169,
+          "pss": 65738,
+          "rss": 151896,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 487794,
+      "rssKiB": 1141884
+    },
+    "firstContentMs": 558,
+    "openedMode": "side",
+    "open": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 390127,
+          "pss": 74119,
+          "rss": 159312,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390503,
+          "pss": 33452,
+          "rss": 101092,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 390465,
+          "pss": 36174,
+          "rss": 104660,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 390431,
+          "pss": 34085,
+          "rss": 102316,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 390281,
+          "pss": 195,
+          "rss": 2352,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390282,
+          "pss": 157,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390283,
+          "pss": 7860,
+          "rss": 17404,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390174,
+          "pss": 44743,
+          "rss": 114404,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 390173,
+          "pss": 21886,
+          "rss": 76616,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390133,
+          "pss": 9839,
+          "rss": 55104,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390260,
+          "pss": 299047,
+          "rss": 352768,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390132,
+          "pss": 9850,
+          "rss": 54992,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390169,
+          "pss": 69598,
+          "rss": 157080,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 641005,
+      "rssKiB": 1299480
+    },
+    "scroll": {
+      "fps": 52,
+      "framesOver50ms": 0,
+      "longestFrameMs": 50,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 33.3
+    },
+    "scrolled": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 390127,
+          "pss": 74139,
+          "rss": 159372,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390503,
+          "pss": 33445,
+          "rss": 101092,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 390465,
+          "pss": 36170,
+          "rss": 104660,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 390431,
+          "pss": 34079,
+          "rss": 102316,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 390281,
+          "pss": 195,
+          "rss": 2352,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390282,
+          "pss": 157,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390283,
+          "pss": 7860,
+          "rss": 17404,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390174,
+          "pss": 44738,
+          "rss": 114404,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 390173,
+          "pss": 21883,
+          "rss": 76616,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390133,
+          "pss": 9830,
+          "rss": 55104,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390260,
+          "pss": 436542,
+          "rss": 495296,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390132,
+          "pss": 9846,
+          "rss": 54992,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390169,
+          "pss": 72126,
+          "rss": 164568,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 781010,
+      "rssKiB": 1449556
+    },
+    "typing": {
+      "latenciesMs": [null, null, null, null, null, null, null, null, null, 125.5],
+      "medianMs": 125.5,
+      "missed": 9
+    },
+    "closedX10": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 390127,
+          "pss": 69054,
+          "rss": 158700,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390503,
+          "pss": 31466,
+          "rss": 99828,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 390465,
+          "pss": 36295,
+          "rss": 105456,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 390431,
+          "pss": 33193,
+          "rss": 102176,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 390281,
+          "pss": 195,
+          "rss": 2352,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390282,
+          "pss": 157,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390283,
+          "pss": 7912,
+          "rss": 17468,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390174,
+          "pss": 37206,
+          "rss": 107388,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 390173,
+          "pss": 21821,
+          "rss": 76712,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390133,
+          "pss": 9810,
+          "rss": 55104,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390260,
+          "pss": 247586,
+          "rss": 300812,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390132,
+          "pss": 9819,
+          "rss": 54992,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 390169,
+          "pss": 64765,
+          "rss": 152672,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 569279,
+      "rssKiB": 1235040
+    },
+    "ok": true
+  },
+  {
+    "fixture": "large/huge.ts",
+    "run": 1,
+    "baseline": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 392962,
+          "pss": 71171,
+          "rss": 158364,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 393298,
+          "pss": 33709,
+          "rss": 101620,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 393257,
+          "pss": 35092,
+          "rss": 103032,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 393227,
+          "pss": 32542,
+          "rss": 100256,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 393104,
+          "pss": 190,
+          "rss": 2304,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 393105,
+          "pss": 155,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 393106,
+          "pss": 7695,
+          "rss": 17248,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 393000,
+          "pss": 45125,
+          "rss": 114328,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 392997,
+          "pss": 21948,
+          "rss": 77220,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 392965,
+          "pss": 9794,
+          "rss": 54688,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 393084,
+          "pss": 152665,
+          "rss": 204348,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 392964,
+          "pss": 9797,
+          "rss": 54516,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 392995,
+          "pss": 64424,
+          "rss": 152180,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 484307,
+      "rssKiB": 1141484
+    },
+    "firstContentMs": 1101,
+    "openedMode": "side",
+    "open": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 392962,
+          "pss": 72260,
+          "rss": 159596,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 393298,
+          "pss": 33697,
+          "rss": 101620,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 393257,
+          "pss": 36457,
+          "rss": 104492,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 393227,
+          "pss": 34308,
+          "rss": 102088,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 393104,
+          "pss": 190,
+          "rss": 2304,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 393105,
+          "pss": 155,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 393106,
+          "pss": 7695,
+          "rss": 17248,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 393000,
+          "pss": 44698,
+          "rss": 114328,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 392997,
+          "pss": 22093,
+          "rss": 77396,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 392965,
+          "pss": 9792,
+          "rss": 54688,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 393084,
+          "pss": 329402,
+          "rss": 383356,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 392964,
+          "pss": 9795,
+          "rss": 54516,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 392995,
+          "pss": 68272,
+          "rss": 157268,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 668814,
+      "rssKiB": 1330280
+    },
+    "scroll": {
+      "fps": 59,
+      "framesOver50ms": 0,
+      "longestFrameMs": 33,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.7
+    },
+    "scrolled": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 392962,
+          "pss": 72354,
+          "rss": 159692,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 393298,
+          "pss": 33725,
+          "rss": 101620,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 393257,
+          "pss": 36486,
+          "rss": 104492,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 393227,
+          "pss": 34338,
+          "rss": 102088,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 393104,
+          "pss": 191,
+          "rss": 2304,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 393105,
+          "pss": 155,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 393106,
+          "pss": 7707,
+          "rss": 17248,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 393000,
+          "pss": 44727,
+          "rss": 114328,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 392997,
+          "pss": 22122,
+          "rss": 77396,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 392965,
+          "pss": 9819,
+          "rss": 54688,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 393084,
+          "pss": 455000,
+          "rss": 513988,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 392964,
+          "pss": 9823,
+          "rss": 54516,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 392995,
+          "pss": 72214,
+          "rss": 164820,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 798661,
+      "rssKiB": 1468560
+    },
+    "typing": {
+      "latenciesMs": [null, null, null, null, null, null, null, null, null, null],
+      "medianMs": null,
+      "missed": 10
+    },
+    "closedX10": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 392962,
+          "pss": 69562,
+          "rss": 158820,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 393298,
+          "pss": 31900,
+          "rss": 100604,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 393257,
+          "pss": 37618,
+          "rss": 106216,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 393227,
+          "pss": 39683,
+          "rss": 107448,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 393104,
+          "pss": 191,
+          "rss": 2304,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 393105,
+          "pss": 155,
+          "rss": 1380,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 393106,
+          "pss": 7884,
+          "rss": 17472,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 393000,
+          "pss": 37237,
+          "rss": 107372,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 392997,
+          "pss": 22047,
+          "rss": 77476,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 392965,
+          "pss": 9812,
+          "rss": 54688,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 393084,
+          "pss": 286438,
+          "rss": 339756,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 392964,
+          "pss": 9815,
+          "rss": 54516,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 392995,
+          "pss": 66195,
+          "rss": 152832,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 618537,
+      "rssKiB": 1280884
+    },
+    "ok": true
+  },
+  {
+    "fixture": "large/huge.ts",
+    "run": 2,
+    "baseline": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 396319,
+          "pss": 72037,
+          "rss": 158252,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396828,
+          "pss": 33505,
+          "rss": 101504,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 396737,
+          "pss": 35315,
+          "rss": 103408,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 396669,
+          "pss": 32646,
+          "rss": 100712,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 396500,
+          "pss": 194,
+          "rss": 2304,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396501,
+          "pss": 154,
+          "rss": 1376,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396502,
+          "pss": 7743,
+          "rss": 17268,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396383,
+          "pss": 44896,
+          "rss": 113500,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 396381,
+          "pss": 21675,
+          "rss": 76056,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396328,
+          "pss": 9853,
+          "rss": 54916,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396477,
+          "pss": 152717,
+          "rss": 204440,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396327,
+          "pss": 9876,
+          "rss": 54784,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396378,
+          "pss": 65841,
+          "rss": 152220,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 486452,
+      "rssKiB": 1140740
+    },
+    "firstContentMs": 1016,
+    "openedMode": "side",
+    "open": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 396319,
+          "pss": 73193,
+          "rss": 159468,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396828,
+          "pss": 33526,
+          "rss": 101504,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 396737,
+          "pss": 36679,
+          "rss": 104784,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 396669,
+          "pss": 34449,
+          "rss": 102540,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 396500,
+          "pss": 195,
+          "rss": 2304,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396501,
+          "pss": 155,
+          "rss": 1376,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396502,
+          "pss": 7759,
+          "rss": 17268,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396383,
+          "pss": 44495,
+          "rss": 113500,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 396381,
+          "pss": 21902,
+          "rss": 76252,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396328,
+          "pss": 9893,
+          "rss": 54916,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396477,
+          "pss": 326310,
+          "rss": 380268,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396327,
+          "pss": 9915,
+          "rss": 54784,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396378,
+          "pss": 72868,
+          "rss": 157376,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 671339,
+      "rssKiB": 1326340
+    },
+    "scroll": {
+      "fps": 60,
+      "framesOver50ms": 0,
+      "longestFrameMs": 33,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.7
+    },
+    "scrolled": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 396319,
+          "pss": 73211,
+          "rss": 159532,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396828,
+          "pss": 33514,
+          "rss": 101504,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 396737,
+          "pss": 36670,
+          "rss": 104784,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 396669,
+          "pss": 34439,
+          "rss": 102540,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 396500,
+          "pss": 194,
+          "rss": 2304,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396501,
+          "pss": 154,
+          "rss": 1376,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396502,
+          "pss": 7757,
+          "rss": 17268,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396383,
+          "pss": 44486,
+          "rss": 113500,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 396381,
+          "pss": 21891,
+          "rss": 76252,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396328,
+          "pss": 9884,
+          "rss": 54916,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396477,
+          "pss": 457537,
+          "rss": 516720,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396327,
+          "pss": 9908,
+          "rss": 54784,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396378,
+          "pss": 74334,
+          "rss": 164888,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 803979,
+      "rssKiB": 1470368
+    },
+    "typing": {
+      "latenciesMs": [null, null, null, null, null, null, null, null, null, null],
+      "medianMs": null,
+      "missed": 10
+    },
+    "closedX10": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 396319,
+          "pss": 69956,
+          "rss": 158712,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396828,
+          "pss": 31465,
+          "rss": 100168,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 396737,
+          "pss": 42582,
+          "rss": 111336,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 396669,
+          "pss": 36782,
+          "rss": 105556,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 396500,
+          "pss": 175,
+          "rss": 2304,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396501,
+          "pss": 154,
+          "rss": 1376,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396502,
+          "pss": 7854,
+          "rss": 17416,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396383,
+          "pss": 36810,
+          "rss": 106376,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 396381,
+          "pss": 21839,
+          "rss": 76364,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396328,
+          "pss": 9879,
+          "rss": 54916,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396477,
+          "pss": 307151,
+          "rss": 360748,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396327,
+          "pss": 9901,
+          "rss": 54784,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 396378,
+          "pss": 68365,
+          "rss": 152968,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 642913,
+      "rssKiB": 1303024
+    },
+    "ok": true
+  },
+  {
+    "fixture": "large/huge.ts",
+    "run": 3,
+    "baseline": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 399122,
+          "pss": 73296,
+          "rss": 158316,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399586,
+          "pss": 33459,
+          "rss": 100988,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 399492,
+          "pss": 35383,
+          "rss": 103936,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 399433,
+          "pss": 32742,
+          "rss": 100512,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 399269,
+          "pss": 201,
+          "rss": 2336,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399270,
+          "pss": 154,
+          "rss": 1356,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399276,
+          "pss": 7707,
+          "rss": 17184,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399160,
+          "pss": 45411,
+          "rss": 114592,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 399158,
+          "pss": 21863,
+          "rss": 76492,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399125,
+          "pss": 9874,
+          "rss": 54976,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399247,
+          "pss": 152497,
+          "rss": 204124,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399124,
+          "pss": 9890,
+          "rss": 54912,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399155,
+          "pss": 67957,
+          "rss": 152076,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 490434,
+      "rssKiB": 1141800
+    },
+    "firstContentMs": 1099,
+    "openedMode": "side",
+    "open": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 399122,
+          "pss": 74274,
+          "rss": 159492,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399586,
+          "pss": 33446,
+          "rss": 100988,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 399492,
+          "pss": 36720,
+          "rss": 105356,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 399433,
+          "pss": 34489,
+          "rss": 102316,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 399269,
+          "pss": 201,
+          "rss": 2336,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399270,
+          "pss": 154,
+          "rss": 1356,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399276,
+          "pss": 7707,
+          "rss": 17184,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399160,
+          "pss": 45025,
+          "rss": 114592,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 399158,
+          "pss": 22045,
+          "rss": 76700,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399125,
+          "pss": 9878,
+          "rss": 54976,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399247,
+          "pss": 326183,
+          "rss": 380112,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399124,
+          "pss": 9892,
+          "rss": 54912,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399155,
+          "pss": 74795,
+          "rss": 159076,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 674809,
+      "rssKiB": 1329396
+    },
+    "scroll": {
+      "fps": 59,
+      "framesOver50ms": 0,
+      "longestFrameMs": 33,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.7
+    },
+    "scrolled": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 399122,
+          "pss": 74292,
+          "rss": 159552,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399586,
+          "pss": 33442,
+          "rss": 100988,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 399492,
+          "pss": 36718,
+          "rss": 105356,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 399433,
+          "pss": 34484,
+          "rss": 102316,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 399269,
+          "pss": 201,
+          "rss": 2336,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399270,
+          "pss": 154,
+          "rss": 1356,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399276,
+          "pss": 7706,
+          "rss": 17184,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399160,
+          "pss": 45021,
+          "rss": 114592,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 399158,
+          "pss": 22044,
+          "rss": 76700,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399125,
+          "pss": 9877,
+          "rss": 54976,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399247,
+          "pss": 459528,
+          "rss": 518572,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399124,
+          "pss": 9891,
+          "rss": 54912,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399155,
+          "pss": 74287,
+          "rss": 164664,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 807645,
+      "rssKiB": 1473504
+    },
+    "typing": {
+      "latenciesMs": [null, null, null, null, null, null, null, null, null, null],
+      "medianMs": null,
+      "missed": 10
+    },
+    "closedX10": {
+      "processCount": 13,
+      "processes": [
+        {
+          "name": "",
+          "pid": 399122,
+          "pss": 69624,
+          "rss": 158712,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399586,
+          "pss": 31588,
+          "rss": 99824,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 399492,
+          "pss": 42229,
+          "rss": 111388,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 399433,
+          "pss": 39862,
+          "rss": 107744,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 399269,
+          "pss": 202,
+          "rss": 2336,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399270,
+          "pss": 155,
+          "rss": 1356,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399276,
+          "pss": 7801,
+          "rss": 17324,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399160,
+          "pss": 37541,
+          "rss": 107588,
+          "type": "utility"
+        },
+        {
+          "name": "",
+          "pid": 399158,
+          "pss": 22015,
+          "rss": 76792,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399125,
+          "pss": 9874,
+          "rss": 54976,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399247,
+          "pss": 335094,
+          "rss": 388508,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399124,
+          "pss": 9886,
+          "rss": 54912,
+          "type": "main"
+        },
+        {
+          "name": "",
+          "pid": 399155,
+          "pss": 68345,
+          "rss": 152776,
+          "type": "main"
+        }
+      ],
+      "pssKiB": 674216,
+      "rssKiB": 1334236
+    },
+    "ok": true
+  }
+]

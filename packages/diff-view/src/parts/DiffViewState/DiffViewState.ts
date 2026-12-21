@@ -13,8 +13,6 @@ export type DiffMode = 'inline' | 'side-by-side'
 interface EditorState {
   readonly cursorColumnIndex: number
   readonly cursorRowIndex: number
-  readonly selectionEnd: number
-  readonly selectionStart: number
 }
 
 export interface DiffViewState {
@@ -122,6 +120,8 @@ export interface DiffViewState {
   readonly searchVisible: boolean
   // Further cursors on the modified side, besides rightEditor (Shift+Alt+Down, Alt+Click). Sorted, without the primary cursor.
   readonly secondaryCursorsRight: readonly CursorPosition[]
+  // Where the selection of the modified side started (Shift+PageDown, Ctrl+Shift+End); it ends at the primary cursor. See getSelectionRight.
+  readonly selectionAnchorRight: CursorPosition | undefined
   readonly showWhitespace: boolean
   readonly splitButtonEnabled: boolean
   readonly tokenizedLinesLeft: readonly TokenizedLine[]

@@ -3,6 +3,16 @@ import type { TextEdit } from '../EditCommand/EditCommand.ts'
 import { acceptGoToLine } from '../AcceptGoToLine/AcceptGoToLine.ts'
 import { computeDiffAnyway } from '../ComputeDiffAnyway/ComputeDiffAnyway.ts'
 import * as Create2 from '../Create2/Create2.ts'
+import {
+  cursorBottom,
+  cursorBottomSelect,
+  cursorPageDown,
+  cursorPageDownSelect,
+  cursorPageUp,
+  cursorPageUpSelect,
+  cursorTop,
+  cursorTopSelect,
+} from '../CursorPageNavigation/CursorPageNavigation.ts'
 import { deleteLeft } from '../DeleteLeft/DeleteLeft.ts'
 import { deleteRight } from '../DeleteRight/DeleteRight.ts'
 import { diff2 } from '../Diff2/Diff2.ts'
@@ -96,6 +106,14 @@ export const commandMap = {
   'DiffView.addCursorBelow': wrapCommand(addCursorBelow),
   'DiffView.computeDiffAnyway': wrapCommand(computeDiffAnyway),
   'DiffView.create': Create2.create2,
+  'DiffView.cursorBottom': wrapCommand(cursorBottom),
+  'DiffView.cursorBottomSelect': wrapCommand(cursorBottomSelect),
+  'DiffView.cursorPageDown': wrapCommand(cursorPageDown),
+  'DiffView.cursorPageDownSelect': wrapCommand(cursorPageDownSelect),
+  'DiffView.cursorPageUp': wrapCommand(cursorPageUp),
+  'DiffView.cursorPageUpSelect': wrapCommand(cursorPageUpSelect),
+  'DiffView.cursorTop': wrapCommand(cursorTop),
+  'DiffView.cursorTopSelect': wrapCommand(cursorTopSelect),
   'DiffView.deleteLeft': wrapEditCommand(deleteLeft),
   'DiffView.deleteRight': wrapEditCommand(deleteRight),
   'DiffView.diff2': diff2,

@@ -80,6 +80,7 @@ const withCursors = (state: DiffViewState, primary: CursorPosition, secondary: r
       cursorRowIndex: clampedPrimary.cursorRowIndex,
     },
     secondaryCursorsRight: normalizeSecondaryCursors(lines, clampedPrimary, secondary),
+    selectionAnchorRight: undefined,
     // Like a cursor move, changing the cursors starts a new undo stop.
     undoHistory: endUndoStop(undoHistory),
   }

@@ -30,8 +30,7 @@ interface GetContentRightDomOptions {
   readonly rowLineCounts?: readonly number[]
   readonly searchRanges?: readonly (readonly HighlightRange[] | undefined)[]
   readonly secondaryCursorCount?: number
-  readonly selectionEnd?: number
-  readonly selectionStart?: number
+  readonly selectionRectCount?: number
   readonly tokenizedLines?: readonly TokenizedLine[]
   readonly totalLineCount?: number
   readonly visibleLines?: readonly VisibleLine[]
@@ -43,7 +42,7 @@ const diffEditorInputWrapperNode: VirtualDomNode = {
   type: VirtualDomElements.Div,
 }
 
-const getInputWrapperDom = (inputValue: string, selectionStart = inputValue.length, selectionEnd = selectionStart): readonly VirtualDomNode[] => [
+const getInputWrapperDom = (inputValue: string, caretPosition = inputValue.length): readonly VirtualDomNode[] => [
   diffEditorInputWrapperNode,
   {
     ariaLabel: DiffStrings.diffEditorModifiedSide(),
@@ -51,8 +50,8 @@ const getInputWrapperDom = (inputValue: string, selectionStart = inputValue.leng
     className: ClassNames.DiffEditorInput,
     name: InputName.DiffEditorInput,
     onInput: DomEventListenerFunctions.HandleInput,
-    selectionEnd: selectionEnd,
-    selectionStart: selectionStart,
+    selectionEnd: caretPosition,
+    selectionStart: caretPosition,
     type: VirtualDomElements.TextArea,
     value: inputValue,
   },
@@ -76,8 +75,7 @@ export const getContentRightDom = ({
   rowLineCounts = [],
   searchRanges,
   secondaryCursorCount = 0,
-  selectionEnd,
-  selectionStart,
+  selectionRectCount = 0,
   tokenizedLines = [],
   totalLineCount,
   visibleLines = [],
@@ -111,23 +109,23 @@ export const getContentRightDom = ({
     return [
       {
         ...content,
-        onClick: DomEventListenerFunctions.HandleClickRightSide,
+        onPointerDown: DomEventListenerFunctions.HandleClickRightSide,
         onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       },
       ...rest,
     ]
   }
   const [content, ...rest] = contentDom
-  const cursorDom = getCursorDom(secondaryCursorCount)
+  const cursorDom = getCursorDom(secondaryCursorCount, selectionRectCount)
   return [
     {
       ...content,
       childCount: content.childCount + 2,
-      onClick: DomEventListenerFunctions.HandleClickRightSide,
+      onPointerDown: DomEventListenerFunctions.HandleClickRightSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
     },
     ...rest,
     ...cursorDom,
-    ...getInputWrapperDom(inputValue, selectionStart ?? inputValue.length, selectionEnd ?? selectionStart ?? inputValue.length),
+    ...getInputWrapperDom(inputValue),
   ]
 }

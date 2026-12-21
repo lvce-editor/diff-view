@@ -1,0 +1,143 @@
+import { expect, test } from '@jest/globals'
+import type { DiffViewState } from '../src/parts/DiffViewState/DiffViewState.ts'
+import * as ClassNames from '../src/parts/ClassNames/ClassNames.ts'
+import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
+import { isEqual as isCssEqual } from '../src/parts/DiffCss/DiffCss.ts'
+import { isEqual as isItemsEqual } from '../src/parts/DiffItems/DiffItems.ts'
+import { getDiffEditorVirtualDom } from '../src/parts/GetDiffEditorVirtualDom/GetDiffEditorVirtualDom.ts'
+import { WordWrapScrollBarSpace } from '../src/parts/GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
+import { getSelectionRects } from '../src/parts/GetSelectionRects/GetSelectionRects.ts'
+import { renderCss } from '../src/parts/RenderCss/RenderCss.ts'
+
+const content = 'alpha\nbeta\ngamma'
+
+const createState = (overrides: Partial<DiffViewState> = {}): DiffViewState => {
+  return {
+    ...createDefaultState(),
+    contentLeft: content,
+    contentRight: content,
+    gutterWidthVariable: 18,
+    leftWidth: 600,
+    maxLineY: 3,
+    minLineY: 0,
+    rightEditor: { cursorColumnIndex: 3, cursorRowIndex: 2 },
+    rightWidth: 600,
+    selectionAnchorRight: { cursorColumnIndex: 2, cursorRowIndex: 0 },
+    totalLineCount: 3,
+    totalLineCountLeft: 3,
+    totalLineCountRight: 3,
+    width: 1200,
+    ...overrides,
+  }
+}
+
+// Gutter (18 + 28) plus the row padding of 12; characters are 9px wide.
+const textLeft = 58
+const charWidth = 9
+
+test('getSelectionRects highlights each selected line, including selected line breaks', (): void => {
+  expect(getSelectionRects(createState(), [])).toEqual([
+    { left: textLeft + 2 * charWidth, top: 0, width: 4 * charWidth },
+    { left: textLeft, top: 20, width: 5 * charWidth },
+    { left: textLeft, top: 40, width: 3 * charWidth },
+  ])
+})
+
+test('getSelectionRects is the same when the cursor is before the anchor', (): void => {
+  const state = createState({
+    rightEditor: { cursorColumnIndex: 2, cursorRowIndex: 0 },
+    selectionAnchorRight: { cursorColumnIndex: 3, cursorRowIndex: 2 },
+  })
+
+  expect(getSelectionRects(state, [])).toEqual(getSelectionRects(createState(), []))
+})
+
+test('getSelectionRects skips rows outside of the viewport', (): void => {
+  const state = createState({ maxLineY: 3, minLineY: 1 })
+
+  expect(getSelectionRects(state, [])).toEqual([
+    { left: textLeft, top: 0, width: 5 * charWidth },
+    { left: textLeft, top: 20, width: 3 * charWidth },
+  ])
+})
+
+test('getSelectionRects returns nothing without a selection or in inline mode', (): void => {
+  expect(getSelectionRects(createState({ selectionAnchorRight: undefined }), [])).toEqual([])
+  expect(getSelectionRects(createState({ selectionAnchorRight: { cursorColumnIndex: 3, cursorRowIndex: 2 } }), [])).toEqual([])
+  expect(getSelectionRects(createState({ diffMode: 'inline' }), [])).toEqual([])
+})
+
+test('getSelectionRects splits wrapped lines into one rectangle per visual line', (): void => {
+  // Four characters fit on a visual line.
+  const rightWidth = 2 * 12 + WordWrapScrollBarSpace + 1 + 4 * charWidth
+  const state = createState({
+    contentLeft: 'abcdefghij\nxy',
+    contentRight: 'abcdefghij\nxy',
+    lineNumbers: false,
+    maxLineY: 2,
+    rightEditor: { cursorColumnIndex: 1, cursorRowIndex: 1 },
+    rightWidth,
+    selectionAnchorRight: { cursorColumnIndex: 2, cursorRowIndex: 0 },
+    totalLineCount: 2,
+    totalLineCountLeft: 2,
+    totalLineCountRight: 2,
+    wordWrap: true,
+  })
+
+  // The wrapped line shows four characters per visual line, then xy is on the next row. cspell:disable-line
+  expect(getSelectionRects(state, [3, 1])).toEqual([
+    { left: 12 + 2 * charWidth, top: 0, width: 2 * charWidth },
+    { left: 12, top: 20, width: 4 * charWidth },
+    { left: 12, top: 40, width: 3 * charWidth },
+    { left: 12, top: 60, width: charWidth },
+  ])
+})
+
+test('getSelectionRects cuts off parts that are scrolled out of the pane', (): void => {
+  const longLine = 'x'.repeat(200)
+  const state = createState({
+    contentLeft: longLine,
+    contentRight: longLine,
+    deltaXRight: 100,
+    maxLineY: 1,
+    rightEditor: { cursorColumnIndex: 200, cursorRowIndex: 0 },
+    rightWidth: 300,
+    selectionAnchorRight: { cursorColumnIndex: 0, cursorRowIndex: 0 },
+    totalLineCount: 1,
+    totalLineCountLeft: 1,
+    totalLineCountRight: 1,
+    width: 600,
+  })
+
+  const [rect] = getSelectionRects(state, [])
+
+  expect(rect.left).toBe(46)
+  expect(rect.left + rect.width).toBeLessThanOrEqual(300)
+})
+
+test('the selection is rendered as elements before the cursor and positioned by css', (): void => {
+  const state = { ...createState(), id: 1 }
+
+  const dom = getDiffEditorVirtualDom(state)
+  const classNames = dom.map((node) => node.className ?? '')
+  const firstSelection = classNames.indexOf(`${ClassNames.DiffEditorSelection} ${ClassNames.DiffEditorSelection}-0`)
+  const cursor = classNames.findIndex((className) => className.includes('EditorCursorRight'))
+  expect(classNames.filter((className) => className.startsWith(`${ClassNames.DiffEditorSelection} `))).toHaveLength(3)
+  expect(firstSelection).toBeGreaterThan(-1)
+  expect(firstSelection).toBeLessThan(cursor)
+
+  const css = renderCss(createDefaultState(), state)[2]
+  expect(css).toContain(
+    `.DiffEditor .DiffEditorContentRight .DiffEditorSelection-0 {\n  left: ${textLeft + 2 * charWidth}px;\n  top: 0px;\n  width: ${4 * charWidth}px;\n}`,
+  )
+})
+
+test('changing the selection updates the rendered elements and css', (): void => {
+  const oldState = createState({ selectionAnchorRight: undefined })
+  const newState = createState()
+
+  expect(isItemsEqual(oldState, newState)).toBe(false)
+  expect(isCssEqual(oldState, newState)).toBe(false)
+  expect(isItemsEqual(newState, { ...newState })).toBe(true)
+  expect(isCssEqual(newState, { ...newState })).toBe(true)
+})

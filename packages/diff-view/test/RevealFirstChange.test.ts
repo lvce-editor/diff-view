@@ -5,6 +5,9 @@ import { revealFirstChange } from '../src/parts/RevealFirstChange/RevealFirstCha
 
 const lineCount = 100
 
+// 600px at 20px per row shows 30 rows, so a third of the viewport is 10 rows of context.
+const viewportHeight = 600
+
 const createState = (changedRow: number): DiffViewState => {
   const linesLeft = Array.from({ length: lineCount }, (_, index) => `line ${index}`)
   const linesRight = linesLeft.map((line, index) => (index === changedRow ? `changed ${index}` : line))
@@ -20,6 +23,7 @@ const createState = (changedRow: number): DiffViewState => {
     ...createDefaultState(),
     contentLeft: linesLeft.join('\n'),
     contentRight: linesRight.join('\n'),
+    height: viewportHeight,
     inlineChanges,
     totalLineCount: lineCount,
     totalLineCountLeft: lineCount,
@@ -27,19 +31,32 @@ const createState = (changedRow: number): DiffViewState => {
   }
 }
 
-test('revealFirstChange scrolls a distant first change into view with context above it', (): void => {
+test('revealFirstChange scrolls a distant first change into view with a third of the viewport above it', (): void => {
   const state = createState(50)
   const result = revealFirstChange(state)
   expect(result).toMatchObject({
-    deltaY: 940,
-    maxLineY: 52,
-    minLineY: 47,
+    maxLineY: 70,
+    minLineY: 40,
   })
 })
 
 test('revealFirstChange keeps the top of the file when the first change is near the top', (): void => {
   const state = createState(2)
   expect(revealFirstChange(state)).toBe(state)
+})
+
+test('revealFirstChange does not scroll when the first change is already in the first screen', (): void => {
+  const state = createState(25)
+  expect(revealFirstChange(state)).toBe(state)
+})
+
+test('revealFirstChange clamps the context at the end of the file', (): void => {
+  const state = createState(95)
+  const result = revealFirstChange(state)
+  expect(result).toMatchObject({
+    maxLineY: 100,
+    minLineY: 70,
+  })
 })
 
 test('revealFirstChange keeps the state unchanged when there are no changes', (): void => {

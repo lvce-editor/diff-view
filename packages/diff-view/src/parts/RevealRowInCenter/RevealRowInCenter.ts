@@ -12,7 +12,8 @@ export const getRowsHeight = (state: DiffViewState): number => {
   return height - (searchVisible ? SearchHeaderHeight : 0)
 }
 
-const getFullyVisibleRowCount = (state: DiffViewState): number => {
+// Number of rows that fit completely in the rows area, always at least one.
+export const getFullyVisibleRowCount = (state: DiffViewState): number => {
   const { itemHeight } = state
   return Math.max(Math.floor(getRowsHeight(state) / Math.max(itemHeight, 1)), 1)
 }

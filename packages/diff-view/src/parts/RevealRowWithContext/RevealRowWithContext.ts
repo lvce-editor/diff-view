@@ -4,10 +4,10 @@ import { getVisibleLinesState } from '../GetVisibleLinesState/GetVisibleLinesSta
 import { getScrollLineCount } from '../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
 
 // Unchanged rows kept above a revealed change so the change is not flush with the top edge.
-const contextRowCount = 3
+const defaultContextRowCount = 3
 
 // Scrolls so the display row has a few unchanged rows of context above it. Returns the same state when the scroll position does not change.
-export const revealRowWithContext = (state: DiffViewState, row: number): DiffViewState => {
+export const revealRowWithContext = (state: DiffViewState, row: number, contextRowCount = defaultContextRowCount): DiffViewState => {
   const {
     contentLeft,
     contentRight,

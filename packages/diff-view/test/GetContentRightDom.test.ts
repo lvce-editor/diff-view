@@ -129,6 +129,7 @@ test('getContentRightDom renders cursor for editable right content', (): void =>
       type: VirtualDomElements.Div,
     },
     {
+      ariaLabel: 'Diff editor, modified side',
       childCount: 0,
       className: ClassNames.DiffEditorInput,
       name: InputName.DiffEditorInput,

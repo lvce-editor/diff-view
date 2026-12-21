@@ -5,6 +5,7 @@ import type { SearchMatch } from '../SearchMatch/SearchMatch.ts'
 import type { TokenizedLine } from '../TokenizedLine/TokenizedLine.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
+import { getAriaStatusDom } from '../GetAriaStatusDom/GetAriaStatusDom.ts'
 import { getDiffSearchHeaderDom } from '../GetDiffSearchHeaderDom/GetDiffSearchHeaderDom.ts'
 import { getHorizontalScrollBarDom } from '../GetHorizontalScrollBarDom/GetHorizontalScrollBarDom.ts'
 import { getInlineDiffIndicatorDom } from '../GetInlineDiffIndicatorDom/GetInlineDiffIndicatorDom.ts'
@@ -54,6 +55,7 @@ export const getInlineDiffEditorVirtualDom = (
   // Visual line counts of wrapped rows, indexed like the visible rows. Empty without word wrap.
   rowLineCounts: readonly number[] = [],
   wordWrap = false,
+  ariaAnnouncement = '',
 ): readonly VirtualDomNode[] => {
   const rows = getInlineDiffRows(contentLeft, contentRight, hideUnchangedRegions)
   const visibleRows = rows.slice(minLineY, maxLineY)
@@ -90,7 +92,7 @@ export const getInlineDiffEditorVirtualDom = (
   const noticeDom = lineEndingNotice ? getLineEndingNoticeDom(lineEndingNotice) : []
   return [
     {
-      childCount: (scrollBarActive ? 2 : 1) + (searchVisible ? 1 : 0) + (noticeDom.length > 0 ? 1 : 0),
+      childCount: (scrollBarActive ? 3 : 2) + (searchVisible ? 1 : 0) + (noticeDom.length > 0 ? 1 : 0),
       className: wordWrap ? inlineDiffEditorWordWrapClassName : inlineDiffEditorClassName,
       onContextMenu: DomEventListenerFunctions.HandleContextMenu,
       onWheel: DomEventListenerFunctions.HandleWheel,
@@ -125,5 +127,6 @@ export const getInlineDiffEditorVirtualDom = (
     ),
     ...getHorizontalScrollBarDom('right'),
     ...scrollBarDom,
+    ...getAriaStatusDom(ariaAnnouncement),
   ]
 }

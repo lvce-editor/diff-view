@@ -40,11 +40,15 @@ test('renderCss moves the cursor with the horizontal offset', (): void => {
 
   // Gutter 37px + padding 12px + 20 columns * 10px - 100px offset.
   expect(css).toContain('--CursorLeft: 149px;')
-  expect(css).toContain('.DiffEditor .DiffEditorContentRight .EditorCursorRight {\n  display: block;\n}')
+  expect(css).toContain(
+    '.DiffEditor .DiffEditorContentRight .EditorCursorRight,\n.InlineDiffEditor .InlineDiffEditorContent .EditorCursorRight {\n  display: block;\n}',
+  )
 })
 
 test('renderCss hides the cursor when it is scrolled out of view', (): void => {
   const css = getCss({ deltaXRight: 500, rightEditor: { cursorColumnIndex: 0, cursorRowIndex: 1 } })
 
-  expect(css).toContain('.DiffEditor .DiffEditorContentRight .EditorCursorRight {\n  display: none;\n}')
+  expect(css).toContain(
+    '.DiffEditor .DiffEditorContentRight .EditorCursorRight,\n.InlineDiffEditor .InlineDiffEditorContent .EditorCursorRight {\n  display: none;\n}',
+  )
 })

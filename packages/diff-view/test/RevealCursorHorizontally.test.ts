@@ -1,4 +1,5 @@
 import { expect, test } from '@jest/globals'
+import { getHorizontalScrollMetrics } from '../src/parts/GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
 import { moveCursorToEndOfLine, moveCursorToStartOfLine } from '../src/parts/MoveCursor/MoveCursor.ts'
 import { revealColumnRange, revealCursorHorizontally } from '../src/parts/RevealCursorHorizontally/RevealCursorHorizontally.ts'
 import { createHorizontalScrollState } from './HorizontalScrollTestState/HorizontalScrollTestState.ts'
@@ -36,10 +37,16 @@ test('revealCursorHorizontally keeps the state when the cursor is visible', (): 
   expect(revealCursorHorizontally(state)).toBe(state)
 })
 
-test('revealCursorHorizontally does nothing in inline mode', (): void => {
+test('revealCursorHorizontally scrolls the single pane in inline mode', (): void => {
   const state = createHorizontalScrollState({ diffMode: 'inline', rightEditor: { cursorColumnIndex: 100, cursorRowIndex: 1 } })
 
-  expect(revealCursorHorizontally(state)).toBe(state)
+  const result = revealCursorHorizontally(state)
+
+  const { maxDeltaX, viewportWidth } = getHorizontalScrollMetrics(state, 'right')
+  // The cursor is at the end of the longest line, so the pane scrolls as far as it can, like the side-by-side pane.
+  expect(maxDeltaX).toBe(8 + 1000 + 8 - viewportWidth)
+  expect(result.deltaXRight).toBe(maxDeltaX)
+  expect(result.deltaXLeft).toBe(0)
 })
 
 test('revealColumnRange shows a range to the right of the visible area', (): void => {

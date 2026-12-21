@@ -17,9 +17,10 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   await expect(input).toHaveCount(1)
   await expect(cursor).toHaveCSS('visibility', 'hidden')
 
-  // Inline mode renders no caret, so switching to it must not reveal one.
+  // Inline mode has a caret too; switching to it must not reveal the caret before the text input is focused.
   await DiffView.setDiffMode('inline')
   const inlineEditor = Locator('.InlineDiffEditor')
   await expect(inlineEditor).toBeVisible()
-  await expect(cursor).toHaveCount(0)
+  await expect(cursor).toHaveCount(1)
+  await expect(cursor).toHaveCSS('visibility', 'hidden')
 }

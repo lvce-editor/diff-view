@@ -25,7 +25,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoa
 
   await Command.execute('DiffView.handleClickRightSide')
 
-  // Inline mode has no caret element, so the position is checked through the revealed rows.
+  // The position is checked through the revealed rows.
   await KeyBoard.press('Control+End')
   await expect(inlineRows).toContainText('line 500')
 

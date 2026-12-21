@@ -1,7 +1,7 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import type { HorizontalScrollPane } from '../HorizontalScrollPane/HorizontalScrollPane.ts'
 import * as CursorConstants from '../CursorConstants/CursorConstants.ts'
-import { getHorizontalScrollMetrics, isInlineDiffRendered } from '../GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
+import { getHorizontalScrollMetrics } from '../GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
 import { setDeltaX } from '../SetDeltaX/SetDeltaX.ts'
 
 const CursorWidth = 2
@@ -33,11 +33,8 @@ export const revealColumnRange = (
   return state
 }
 
-// Scrolls the modified (right) pane so that the cursor column is visible.
+// Scrolls the modified (right) pane, or the single inline pane, so that the cursor column is visible.
 export const revealCursorHorizontally = (state: DiffViewState): DiffViewState => {
-  if (isInlineDiffRendered(state)) {
-    return state
-  }
   const { rightEditor } = state
   const { cursorColumnIndex } = rightEditor
   return revealColumnRange(state, 'right', cursorColumnIndex, cursorColumnIndex, CursorWidth)

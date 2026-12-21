@@ -13,7 +13,9 @@ import { hasSavedScrollPosition } from '../HasSavedScrollPosition/HasSavedScroll
 import { loadFileContents } from '../LoadFileContents/LoadFileContents.ts'
 import { reloadContent } from '../ReloadContent/ReloadContent.ts'
 import { getRenderSideBySide } from '../RenderSideBySide/RenderSideBySide.ts'
+import { restoreScrollPosition } from '../RestoreScrollPosition/RestoreScrollPosition.ts'
 import { revealFirstChange } from '../RevealFirstChange/RevealFirstChange.ts'
+import * as ScrollPositionCache from '../ScrollPositionCache/ScrollPositionCache.ts'
 
 export const loadContent = async (state: DiffViewState, savedState: unknown): Promise<DiffViewState> => {
   const { diffMode, diffModeExplicit, uri, width } = state
@@ -64,6 +66,11 @@ export const loadContent = async (state: DiffViewState, savedState: unknown): Pr
     errorRightCodeFrame,
     errorRightStack,
   )
-  // A restored session keeps its saved scroll position. Only a fresh open scrolls to the first change.
-  return hasSavedScrollPosition(savedState) ? loadedState : revealFirstChange(loadedState)
+  // A restored session keeps its saved scroll position.
+  if (hasSavedScrollPosition(savedState)) {
+    return loadedState
+  }
+  // A diff that is opened again with unchanged content returns to where it was scrolled. Otherwise it scrolls to the first change.
+  const rememberedPosition = ScrollPositionCache.get(uri, loadedState.contentLeft, loadedState.contentRight)
+  return rememberedPosition ? restoreScrollPosition(loadedState, rememberedPosition) : revealFirstChange(loadedState)
 }

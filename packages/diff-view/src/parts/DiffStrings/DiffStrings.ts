@@ -228,3 +228,35 @@ export const accessibleDiffViewerUnchangedLine = (text: string, originalLine: nu
     PH3: String(modifiedLine),
   })
 }
+
+export const commandToggleInlineView = (): string => {
+  return I18nString.i18nString(UiStrings.CommandToggleInlineView)
+}
+
+export const commandToggleCollapseUnchangedRegions = (): string => {
+  return I18nString.i18nString(UiStrings.CommandToggleCollapseUnchangedRegions)
+}
+
+export const commandGoToNextChange = (): string => {
+  return I18nString.i18nString(UiStrings.CommandGoToNextChange)
+}
+
+export const commandGoToPreviousChange = (): string => {
+  return I18nString.i18nString(UiStrings.CommandGoToPreviousChange)
+}
+
+export const commandSwapSides = (): string => {
+  return I18nString.i18nString(UiStrings.CommandSwapSides)
+}
+
+export const commandToggleWhitespaceDifferences = (): string => {
+  return I18nString.i18nString(UiStrings.CommandToggleWhitespaceDifferences)
+}
+
+export const commandAccessibleDiffViewerNext = (): string => {
+  return I18nString.i18nString(UiStrings.CommandAccessibleDiffViewerNext)
+}
+
+export const commandAccessibleDiffViewerPrevious = (): string => {
+  return I18nString.i18nString(UiStrings.CommandAccessibleDiffViewerPrevious)
+}

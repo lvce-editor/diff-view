@@ -31,6 +31,7 @@ import { getKeyBindings } from '../GetKeyBindings/GetKeyBindings.ts'
 import { getMenuEntries2 } from '../GetMenuEntries2/GetMenuEntries2.ts'
 import { getMenuEntriesForUid } from '../GetMenuEntriesForUid/GetMenuEntriesForUid.ts'
 import { getMenuIds } from '../GetMenuIds/GetMenuIds.ts'
+import { getQuickPickMenuEntries } from '../GetQuickPickMenuEntries/GetQuickPickMenuEntries.ts'
 import { handleBeforeInput } from '../HandleBeforeInput/HandleBeforeInput.ts'
 import { handleClickAction } from '../HandleClickAction/HandleClickAction.ts'
 import { handleClickAt } from '../HandleClickAt/HandleClickAt.ts'
@@ -140,6 +141,7 @@ export const commandMap = {
   'DiffView.getMenuEntries': getMenuEntriesForUid,
   'DiffView.getMenuEntries2': getMenuEntries2,
   'DiffView.getMenuIds': getMenuIds,
+  'DiffView.getQuickPickMenuEntries': getQuickPickMenuEntries,
   'DiffView.handleBeforeInput': wrapEditCommand(handleBeforeInput),
   // Click actions include revert block and swap sides, which change the modified side.
   'DiffView.handleClickAction': wrapCommand(withModifiedStatus(handleClickAction)),

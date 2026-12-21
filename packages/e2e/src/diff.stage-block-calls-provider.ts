@@ -14,9 +14,9 @@ export const test: Test = async ({ Command, DiffView, expect, Extension, FileSys
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 
-  // One button per changed row: the replaced row and the two inserted rows.
-  const stageButtons = Locator('.DiffEditorContentRight .DiffEditorStageBlock')
-  await expect(stageButtons).toHaveCount(3)
+  // One button per hunk: the replaced row is hunk 0, and the two inserted rows are hunk 1.
+  const stageButtons = Locator('.DiffEditorHunkMargin .DiffEditorStageBlock')
+  await expect(stageButtons).toHaveCount(2)
   await Command.execute('DiffView.handleClickAction', 'stageBlock:1')
 
   // The provider receives the modified file and the 0-based, end-exclusive range of the second hunk only.

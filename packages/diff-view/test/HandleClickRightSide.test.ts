@@ -1,6 +1,7 @@
 import { expect, test } from '@jest/globals'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as DiffEditorWhenExpression from '../src/parts/DiffEditorWhenExpression/DiffEditorWhenExpression.ts'
+import { HunkMarginWidth } from '../src/parts/GetHunkMarginWidth/GetHunkMarginWidth.ts'
 import { handleClickRightSide } from '../src/parts/HandleClickRightSide/HandleClickRightSide.ts'
 
 test('handleClickRightSide focuses the editable right side', (): void => {
@@ -31,7 +32,7 @@ test('handleClickRightSide increments focusVersion when already focused', (): vo
     totalLineCountRight: 3,
   }
 
-  const result = handleClickRightSide(state, 106, 40)
+  const result = handleClickRightSide(state, 106 + 1 + HunkMarginWidth, 40)
 
   expect(result).toMatchObject({
     focus: DiffEditorWhenExpression.FocusDiffEditorText,

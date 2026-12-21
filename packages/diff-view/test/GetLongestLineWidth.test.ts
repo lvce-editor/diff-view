@@ -31,3 +31,7 @@ test('getLongestLineColumnCount returns the cached result for repeated content',
   }
   expect(getLongestLineColumnCount(content)).toBe(50)
 })
+
+test('getLongestLineColumnCount counts a shorter line with tabs that is wider than the longest line', (): void => {
+  expect(getLongestLineColumnCount('abcdefghij\n\t\tx')).toBe(17)
+})

@@ -5,10 +5,9 @@ import type { InlineDiffChange } from '../src/parts/InlineDiffChange/InlineDiffC
 import { applyEditDecorations } from '../src/parts/ApplyEditDecorations/ApplyEditDecorations.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { deleteLeft } from '../src/parts/DeleteLeft/DeleteLeft.ts'
-import { runEditCommand } from '../src/parts/EditCommand/EditCommand.ts'
 import { handleBeforeInput } from '../src/parts/HandleBeforeInput/HandleBeforeInput.ts'
 import { insertLineBreak } from '../src/parts/InsertLineBreak/InsertLineBreak.ts'
-import { createStateStore } from './RunEdit/RunEdit.ts'
+import { createStateStore, runEditCommandNow } from './RunEdit/RunEdit.ts'
 
 interface DelayedDiff {
   readonly afterLines: readonly (readonly string[])[]
@@ -79,7 +78,7 @@ test('concurrent typing keeps every character when re-diffs finish out of order'
   const store = createStateStore(createEditableState('', 0, 0))
 
   const results = await delayedDiff.runInReverseOrder(() =>
-    Array.from(text, (char) => runEditCommand(store.context, handleBeforeInput, 'insertText', char)),
+    Array.from(text, (char) => runEditCommandNow(store.context, handleBeforeInput, 'insertText', char)),
   )
 
   const result = store.getState()
@@ -98,10 +97,10 @@ test('Enter followed by quick typing keeps the first character on the new line',
   const store = createStateStore(createEditableState('alpha\nbeta', 5, 0))
 
   const results = await delayedDiff.runInReverseOrder(() => [
-    runEditCommand(store.context, insertLineBreak),
-    runEditCommand(store.context, handleBeforeInput, 'insertText', 'a'),
-    runEditCommand(store.context, handleBeforeInput, 'insertText', 'b'),
-    runEditCommand(store.context, handleBeforeInput, 'insertText', 'c'),
+    runEditCommandNow(store.context, insertLineBreak),
+    runEditCommandNow(store.context, handleBeforeInput, 'insertText', 'a'),
+    runEditCommandNow(store.context, handleBeforeInput, 'insertText', 'b'),
+    runEditCommandNow(store.context, handleBeforeInput, 'insertText', 'c'),
   ])
 
   const result = store.getState()
@@ -118,7 +117,7 @@ test('quick Backspace presses remove exactly one character each', async (): Prom
   using mockRpc = DiffWorker.registerMockRpc({ 'Diff.diffInline': delayedDiff.diffInline })
   const store = createStateStore(createEditableState('alpha beta gamma delta', 16, 0))
 
-  const results = await delayedDiff.runInReverseOrder(() => Array.from({ length: 10 }, () => runEditCommand(store.context, deleteLeft)))
+  const results = await delayedDiff.runInReverseOrder(() => Array.from({ length: 10 }, () => runEditCommandNow(store.context, deleteLeft)))
 
   const result = store.getState()
   expect(mockRpc.invocations).toHaveLength(10)
@@ -132,7 +131,7 @@ test('Backspace at the start of a line joins it with the previous line', async (
   using mockRpc = DiffWorker.registerMockRpc({ 'Diff.diffInline': delayedDiff.diffInline })
   const store = createStateStore(createEditableState('alpha\nBeta', 0, 1))
 
-  await delayedDiff.runInReverseOrder(() => [runEditCommand(store.context, deleteLeft)])
+  await delayedDiff.runInReverseOrder(() => [runEditCommandNow(store.context, deleteLeft)])
 
   expect(mockRpc.invocations).toHaveLength(1)
   expect(store.getState().contentRight).toBe('alphaBeta')
@@ -145,7 +144,7 @@ test('state changes made by other commands during a re-diff are kept', async ():
   const store = createStateStore(createEditableState('beta', 4, 0))
 
   const results = await delayedDiff.runInReverseOrder(() => {
-    const command = runEditCommand(store.context, handleBeforeInput, 'insertText', '!')
+    const command = runEditCommandNow(store.context, handleBeforeInput, 'insertText', '!')
     // Another command changes the state while the re-diff is still running.
     store.setState({ ...store.getState(), searchQuery: 'be', searchVisible: true })
     return [command]

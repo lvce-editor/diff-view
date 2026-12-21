@@ -17,17 +17,19 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoa
   await Command.execute('Layout.handleResize', defaultWidth, defaultHeight)
   try {
     const tmpDir = await FileSystem.getTmpDir()
-    await FileSystem.writeFile(`${tmpDir}/before.txt`, getLines({}))
-    await FileSystem.writeFile(`${tmpDir}/after.txt`, getLines({ 3: 'changed 3' }))
+    // Own file names, because a diff with the same files and content that an earlier test scrolled reopens at that position.
+    await FileSystem.writeFile(`${tmpDir}/before-page-up-page-down.txt`, getLines({}))
+    await FileSystem.writeFile(`${tmpDir}/after-page-up-page-down.txt`, getLines({ 3: 'changed 3' }))
     // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
     await Command.execute('Workspace.setUri', tmpDir)
 
-    await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
+    await DiffView.open(`${tmpDir}/before-page-up-page-down.txt`, `${tmpDir}/after-page-up-page-down.txt`)
 
     const rightRows = Locator('.DiffEditorContentRight .DiffEditorRows')
     const editorInput = Locator('.DiffEditorInput')
     const cursor = Locator('.EditorCursorRight')
-    await expect(rightRows).toContainText('changed 3')
+    const changedRow = Locator('.DiffEditorContentRight .EditorRow', { hasText: 'changed 3' })
+    await expect(changedRow).toHaveCount(1)
 
     await Command.execute('DiffView.handleClickRightSide')
     // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
@@ -38,6 +40,8 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoa
     await KeyBoard.press('PageDown')
     await KeyBoard.press('PageDown')
     await KeyBoard.press('PageDown')
+    // The changed line 3 is scrolled out of view before anything is typed.
+    await expect(changedRow).toHaveCount(0)
     await editorInput.type('X')
     await expect(rightRows).toContainText('Xline')
     await expect(cursor).toBeVisible()
@@ -46,9 +50,9 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoa
     await KeyBoard.press('PageUp')
     await KeyBoard.press('PageUp')
     await KeyBoard.press('PageUp')
+    await expect(changedRow).toHaveCount(1)
     await editorInput.type('Y')
     await expect(rightRows).toContainText('lYine 1')
-    await expect(rightRows).toContainText('changed 3')
   } finally {
     await Command.execute('Layout.handleResize', defaultWidth, defaultHeight)
   }

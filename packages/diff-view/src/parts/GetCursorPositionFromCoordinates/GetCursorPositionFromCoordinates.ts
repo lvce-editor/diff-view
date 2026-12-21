@@ -47,7 +47,6 @@ const getTextOrigin = (state: DiffViewState, side: HorizontalScrollPane): TextOr
     return { left: clientLeft + rowPadding, top: state.y }
   }
   // The original pane comes first: left of the modified pane, or above it in the vertical layout.
-  // In the horizontal layout the modified pane starts after the sash and the hunk margin, as in getHorizontalScrollMetrics.
   const contentLeft =
     side === 'left' || state.layout === 'vertical' ? state.x : state.x + state.leftWidth + getSashWidth() + getHunkMarginWidth(state.layout)
   const contentTop = side === 'right' && state.layout === 'vertical' ? state.y + state.leftWidth : state.y

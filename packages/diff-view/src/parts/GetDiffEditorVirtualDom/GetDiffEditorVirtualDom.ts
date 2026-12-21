@@ -29,7 +29,6 @@ import { getVisibleRevertRows } from '../GetVisibleRevertRows/GetVisibleRevertRo
 import { getVisibleRowLineCounts } from '../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
 import { mergeClassNames } from '../MergeClassNames/MergeClassNames.ts'
 
-// Horizontal layouts keep each hunk's buttons in a margin column between the panes. The vertical layout has no such column, so its buttons stay in the rows.
 const getHunkActions = (
   state: DiffViewState,
 ): { readonly hunkMarginDom: readonly VirtualDomNode[]; readonly rowRevertRows: readonly (number | undefined)[] } => {

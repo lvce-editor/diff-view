@@ -2,9 +2,6 @@ import type { Hunk } from '../Hunk/Hunk.ts'
 import type { InlineDiffChange } from '../InlineDiffChange/InlineDiffChange.ts'
 import { getVisibleInlineDiffRows } from '../GetVisibleInlineDiffRows/GetVisibleInlineDiffRows.ts'
 
-// Maps the side-by-side display row of each hunk's first change to the hunk, so each hunk has one
-// Revert and one Stage button. Rows match getVisibleInlineDiffRows: a deletion directly followed by
-// an insertion shares one display row, and collapsed unchanged regions occupy a single placeholder row.
 const computeSideBySideRevertRows = (
   inlineChanges: readonly InlineDiffChange[],
   hunks: readonly Hunk[],

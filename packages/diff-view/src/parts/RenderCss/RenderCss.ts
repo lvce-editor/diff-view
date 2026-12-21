@@ -213,7 +213,6 @@ ${getScrollBarSelector(pane, ' > .DiffEditorHorizontalScrollBarThumb')} {
 ${scrollBarCss}`
 }
 
-// Each hunk's button pair is placed at the top of its first visible row. Wrapped rows are taller, so the offset counts visual lines.
 const getHunkMarginRowCss = (state: DiffViewState, rowLineCounts: readonly number[]): string => {
   const { layout } = state
   if (getHunkMarginWidth(layout) === 0) {
@@ -831,18 +830,12 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
 .DiffEditorHunkMargin {
   flex-shrink: 0;
   position: relative;
-  /* Above the sash hit area, which reaches 3px into the margin, so the Revert button is not a drag handle. */
   z-index: 2;
   width: ${HunkMarginWidth}px;
 }
 
-.DiffEditorHunkMargin .DiffEditorRevertBlock {
-  left: 0;
-}
-
 .DiffEditorHunkMargin .DiffEditorStageBlock {
   left: ${HunkMarginButtonWidth}px;
-  right: auto;
 }
 
 .DiffEditor:hover .DiffEditorHunkMargin .DiffEditorRevertBlock,

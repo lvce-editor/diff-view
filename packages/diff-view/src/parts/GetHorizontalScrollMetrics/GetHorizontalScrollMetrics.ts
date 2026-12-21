@@ -85,7 +85,6 @@ const getSideBySideGeometry = (state: DiffViewState, pane: HorizontalScrollPane)
   const { contentLeft, contentRight, gutterWidthVariable, layout, leftWidth, lineNumbers, renderModeLeft, renderModeRight, rightWidth, width, x } =
     state
   const showLineNumbers = lineNumbers && renderModeLeft === 'text' && renderModeRight === 'text'
-  // The right pane starts after the hunk margin, so its scroll origin and width exclude it.
   const hunkMarginWidth = pane === 'right' ? getHunkMarginWidth(layout) : 0
   const sideWidth = pane === 'left' ? leftWidth : rightWidth - hunkMarginWidth
   const paneWidth = layout === 'vertical' ? width : sideWidth

@@ -3,10 +3,13 @@ import { collapseUnchangedRows } from '../CollapseUnchangedRows/CollapseUnchange
 import * as DiffStrings from '../DiffStrings/DiffStrings.ts'
 import { getContextRow } from '../GetContextRow/GetContextRow.ts'
 import { getDeletionRow } from '../GetDeletionRow/GetDeletionRow.ts'
+import { getDeletionRows } from '../GetDeletionRows/GetDeletionRows.ts'
 import { getInsertionRow } from '../GetInsertionRow/GetInsertionRow.ts'
+import { getInsertionRows } from '../GetInsertionRows/GetInsertionRows.ts'
 import { getLines } from '../GetLines/GetLines.ts'
 import { getLookAheadRows } from '../GetLookAheadRows/GetLookAheadRows.ts'
 import { InlineDiffRowType as InlineDiffRowTypeValue } from '../InlineDiffRowType/InlineDiffRowType.ts'
+import { isEmptySideDiff } from '../IsEmptySideDiff/IsEmptySideDiff.ts'
 
 export { type InlineDiffRow } from '../InlineDiffRow/InlineDiffRow.ts'
 export const InlineDiffRowType = InlineDiffRowTypeValue
@@ -154,9 +157,7 @@ const addConflictDecoratorRows = (rows: readonly InlineDiffRow[]): readonly Inli
   return decoratedRows
 }
 
-export const getInlineDiffRows = (contentLeft: string, contentRight: string, hideUnchangedRegions = false): readonly InlineDiffRow[] => {
-  const leftLines = getLines(contentLeft)
-  const rightLines = getLines(contentRight)
+const getMatchedRows = (leftLines: readonly string[], rightLines: readonly string[]): readonly InlineDiffRow[] => {
   const rows: InlineDiffRow[] = []
   let position = startPosition
 
@@ -174,6 +175,20 @@ export const getInlineDiffRows = (contentLeft: string, contentRight: string, hid
     position = nextPosition
   }
 
+  return rows
+}
+
+// An empty side is not matched with the other side (see isEmptySideDiff): all of its lines are deleted and all lines
+// of the other side are inserted.
+const getRows = (leftLines: readonly string[], rightLines: readonly string[]): readonly InlineDiffRow[] => {
+  if (isEmptySideDiff(leftLines, rightLines)) {
+    return [...getDeletionRows(leftLines, 0, leftLines.length, 1), ...getInsertionRows(rightLines, 0, rightLines.length, 1)]
+  }
+  return getMatchedRows(leftLines, rightLines)
+}
+
+export const getInlineDiffRows = (contentLeft: string, contentRight: string, hideUnchangedRegions = false): readonly InlineDiffRow[] => {
+  const rows = getRows(getLines(contentLeft), getLines(contentRight))
   const decoratedRows = addConflictDecoratorRows(rows)
   if (!hideUnchangedRegions) {
     return decoratedRows

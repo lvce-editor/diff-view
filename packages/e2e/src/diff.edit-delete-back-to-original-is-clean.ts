@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.edit-delete-back-to-original-is-clean'
 
-// The diff view has no undo yet (see viewlet.diff-editor-undo-redo), so the edit is taken back with Backspace.
+// The edit is taken back with Backspace.
 // The tab is dirty only while the modified side differs from the file on disk.
 export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()

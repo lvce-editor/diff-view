@@ -5,7 +5,7 @@ import { endUndoStop } from '../UndoHistory/UndoHistory.ts'
 // The selection reuses the shared selection anchor, so rendering and Shift-movement behave as they do for keyboard selection.
 // The cursor is placed at selectionEnd, and an empty range clears the selection.
 export const setSelection = (state: DiffViewState, selectionStart: number, selectionEnd: number): DiffViewState => {
-  const { rightEditor } = state
+  const { rightEditor, undoHistory } = state
   return {
     ...state,
     rightEditor: {
@@ -20,6 +20,6 @@ export const setSelection = (state: DiffViewState, selectionStart: number, selec
             cursorColumnIndex: selectionStart,
             cursorRowIndex: rightEditor.cursorRowIndex,
           },
-    undoHistory: endUndoStop(state.undoHistory),
+    undoHistory: endUndoStop(undoHistory),
   }
 }

@@ -75,6 +75,46 @@ export const getKeyBindings = (): readonly KeyBinding[] => {
       when: DiffEditorWhenExpression.FocusDiffEditorText,
     },
     {
+      command: 'DiffView.cursorTop',
+      key: KeyModifier.CtrlCmd | KeyCode.Home,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.cursorBottom',
+      key: KeyModifier.CtrlCmd | KeyCode.End,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.cursorPageUp',
+      key: KeyCode.PageUp,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.cursorPageDown',
+      key: KeyCode.PageDown,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.cursorTopSelect',
+      key: KeyModifier.CtrlCmd | KeyModifier.Shift | KeyCode.Home,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.cursorBottomSelect',
+      key: KeyModifier.CtrlCmd | KeyModifier.Shift | KeyCode.End,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.cursorPageUpSelect',
+      key: KeyModifier.Shift | KeyCode.PageUp,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
+      command: 'DiffView.cursorPageDownSelect',
+      key: KeyModifier.Shift | KeyCode.PageDown,
+      when: DiffEditorWhenExpression.FocusDiffEditorText,
+    },
+    {
       command: 'DiffView.undo',
       key: KeyModifier.CtrlCmd | KeyCode.KeyZ,
       when: DiffEditorWhenExpression.FocusDiffEditorText,

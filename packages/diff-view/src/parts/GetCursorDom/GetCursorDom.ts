@@ -25,14 +25,29 @@ const getSecondaryCursorNode = (index: number): VirtualDomNode => {
   }
 }
 
-export const getCursorDom = (secondaryCursorCount = 0): readonly VirtualDomNode[] => {
+export const getSelectionClassName = (index: number): string => {
+  return `${ClassNames.DiffEditorSelection}-${index}`
+}
+
+const getSelectionNode = (index: number): VirtualDomNode => {
+  return {
+    childCount: 0,
+    className: mergeClassNames(ClassNames.DiffEditorSelection, getSelectionClassName(index)),
+    type: VirtualDomElements.Div,
+  }
+}
+
+// Selection highlights come first, so the cursors are drawn on top of them.
+export const getCursorDom = (secondaryCursorCount = 0, selectionRectCount = 0): readonly VirtualDomNode[] => {
   const secondaryCursorNodes = Array.from({ length: secondaryCursorCount }, (_, index) => getSecondaryCursorNode(index))
+  const selectionNodes = Array.from({ length: selectionRectCount }, (_, index) => getSelectionNode(index))
   return [
     {
-      childCount: 1 + secondaryCursorCount,
+      childCount: selectionRectCount + 1 + secondaryCursorCount,
       className: ClassNames.DiffEditorSelections,
       type: VirtualDomElements.Div,
     },
+    ...selectionNodes,
     editorCursorNode,
     ...secondaryCursorNodes,
   ]

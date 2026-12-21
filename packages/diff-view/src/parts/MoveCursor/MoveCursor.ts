@@ -65,7 +65,11 @@ const moveCursor = (state: DiffViewState, move: MoveCursorFunction): DiffViewSta
   }
   const lines = getLines(state.contentRight)
   const { cursorColumnIndex, cursorRowIndex } = clampCursor(lines, move(lines, state.rightEditor))
-  if (state.rightEditor.cursorColumnIndex === cursorColumnIndex && state.rightEditor.cursorRowIndex === cursorRowIndex) {
+  if (
+    state.rightEditor.cursorColumnIndex === cursorColumnIndex &&
+    state.rightEditor.cursorRowIndex === cursorRowIndex &&
+    state.selectionAnchorRight === undefined
+  ) {
     return state
   }
   return revealCursorHorizontally({
@@ -75,6 +79,8 @@ const moveCursor = (state: DiffViewState, move: MoveCursorFunction): DiffViewSta
       cursorColumnIndex,
       cursorRowIndex,
     },
+    // Moving without Shift ends the selection.
+    selectionAnchorRight: undefined,
     undoHistory: endUndoStop(state.undoHistory),
   })
 }

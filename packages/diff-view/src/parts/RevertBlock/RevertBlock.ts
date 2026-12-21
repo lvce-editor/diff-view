@@ -76,6 +76,7 @@ const applyRevert = async (state: DiffViewState, hunks: readonly Hunk[]): Promis
     modified: contentRight !== savedContentRight,
     rightEditor: nextRightEditor,
     scrollBarBackgroundImage: getScrollBarBackgroundImage(inlineChanges, totalLineCount, hideUnchangedRegions),
+    selectionAnchorRight: undefined,
     tokenizedLinesLeft: syntaxHighlightingState.tokenizedLinesLeft,
     tokenizedLinesRight: syntaxHighlightingState.tokenizedLinesRight,
     totalLineCount,

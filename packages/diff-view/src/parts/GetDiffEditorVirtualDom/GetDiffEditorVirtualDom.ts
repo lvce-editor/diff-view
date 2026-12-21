@@ -23,6 +23,7 @@ import { getSearchMatches } from '../GetSearchMatches/GetSearchMatches.ts'
 import { getSearchMatchIndex } from '../GetSearchMatchIndex/GetSearchMatchIndex.ts'
 import { getSearchRowRanges } from '../GetSearchRowRanges/GetSearchRowRanges.ts'
 import { getSearchScrollBarMarkers } from '../GetSearchScrollBarMarkers/GetSearchScrollBarMarkers.ts'
+import { getSelectionRectCount } from '../GetSelectionRectCount/GetSelectionRectCount.ts'
 import { getSideBySideRevertRows } from '../GetSideBySideRevertRows/GetSideBySideRevertRows.ts'
 import { getVisibleRowLineCounts } from '../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
 import { mergeClassNames } from '../MergeClassNames/MergeClassNames.ts'
@@ -246,6 +247,7 @@ const getComputedDiffVirtualDom = (state: DiffViewState): readonly VirtualDomNod
           rowLineCounts,
           searchRanges: getSearchRowRanges(searchMatches, searchMatchIndex, 'right', minLineY, maxLineY),
           secondaryCursorCount: secondaryCursorsRight.length,
+          selectionRectCount: getSelectionRectCount(state),
           tokenizedLines: tokenizedLinesRight,
           totalLineCount: totalLineCountRight,
           visibleLines: visibleLinesRight,

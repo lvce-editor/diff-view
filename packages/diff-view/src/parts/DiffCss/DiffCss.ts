@@ -79,6 +79,20 @@ const areSecondaryCursorsCssEqual = (oldState: DiffViewState, newState: DiffView
   })
 }
 
+// Selection highlights span the rows between the anchor and the cursor; the cursor itself is compared below.
+const isSelectionCssEqual = (oldState: DiffViewState, newState: DiffViewState): boolean => {
+  if (!oldState.selectionAnchorRight && !newState.selectionAnchorRight) {
+    return true
+  }
+  return (
+    oldState.selectionAnchorRight === newState.selectionAnchorRight &&
+    oldState.contentRight === newState.contentRight &&
+    oldState.hideUnchangedRegions === newState.hideUnchangedRegions &&
+    oldState.inlineChanges === newState.inlineChanges &&
+    oldState.secondaryCursorsRight.length === newState.secondaryCursorsRight.length
+  )
+}
+
 export const isEqual = (oldState: DiffViewState, newState: DiffViewState): boolean => {
   return (
     oldState.charWidth === newState.charWidth &&
@@ -107,6 +121,7 @@ export const isEqual = (oldState: DiffViewState, newState: DiffViewState): boole
     isWordWrapCssEqual(oldState, newState) &&
     getDiffRowMap(oldState).right.documentToDisplay[oldState.rightEditor.cursorRowIndex] ===
       getDiffRowMap(newState).right.documentToDisplay[newState.rightEditor.cursorRowIndex] &&
-    areSecondaryCursorsCssEqual(oldState, newState)
+    areSecondaryCursorsCssEqual(oldState, newState) &&
+    isSelectionCssEqual(oldState, newState)
   )
 }

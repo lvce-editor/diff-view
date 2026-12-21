@@ -11,7 +11,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 
-  const revertButtons = Locator('.DiffEditorContentRight .DiffEditorRevertBlock')
+  const revertButtons = Locator('.DiffEditorHunkMargin .DiffEditorRevertBlock')
   // The inserted line is the only changed row, so it has one revert action.
   await expect(revertButtons).toHaveCount(1)
   // The button dispatches this action with its hunk index; the single hunk is index 0.

@@ -83,9 +83,10 @@ test('getInlineRowLineCounts wraps text rows only', (): void => {
 })
 
 test('getWrapColumnCount fits the text between the gutter, the row padding and the scroll bar', (): void => {
-  // 300 - 37 gutter - 2 * 12 padding - 46 scroll bar - 1 slack = 192px, 19 characters of 10px.
+  // Left: 300 - 37 gutter - 2 * 12 padding - 46 scroll bar - 1 slack = 192px, 19 characters of 10px.
+  // Right: the same, less the 24px hunk margin = 168px, 16 characters.
   expect(getWrapColumnCount(createHorizontalScrollState({ wordWrap: true }), 'left')).toBe(19)
-  expect(getWrapColumnCount(createHorizontalScrollState({ wordWrap: true }), 'right')).toBe(19)
+  expect(getWrapColumnCount(createHorizontalScrollState({ wordWrap: true }), 'right')).toBe(16)
 })
 
 test('getWrapColumnCount uses the inline gutter and indicator columns', (): void => {
@@ -114,7 +115,8 @@ test('getVisibleRowLineCounts measures the rendered side-by-side rows', (): void
     wordWrap: true,
   })
 
-  expect(getVisibleRowLineCounts(state)).toEqual([1, 6])
+  // The right line wraps into 7 visual lines of 16 characters, which is taller than the left line.
+  expect(getVisibleRowLineCounts(state)).toEqual([1, 7])
 })
 
 test('getVisibleRowLineCounts measures the rendered inline rows', (): void => {

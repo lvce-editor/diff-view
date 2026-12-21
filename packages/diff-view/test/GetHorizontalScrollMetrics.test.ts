@@ -17,14 +17,15 @@ test('getHorizontalScrollMetrics computes the scroll range of the left pane', ()
   expect(metrics.thumbWidth).toBeCloseTo((263 * 263) / 1024)
 })
 
-test('getHorizontalScrollMetrics accounts for the sash and the vertical scroll bar in the right pane', (): void => {
+test('getHorizontalScrollMetrics accounts for the sash, the hunk margin and the vertical scroll bar in the right pane', (): void => {
   const metrics = getHorizontalScrollMetrics(createHorizontalScrollState({ scrollBarActive: true }), 'right')
 
+  // The 24px hunk margin sits between the sash and the right pane, so the pane starts 24px further right and is 24px narrower.
   expect(metrics).toMatchObject({
-    clientLeft: 338,
-    maxDeltaX: 807,
+    clientLeft: 362,
+    maxDeltaX: 831,
     overlayWidth: 46,
-    viewportWidth: 217,
+    viewportWidth: 193,
   })
 })
 

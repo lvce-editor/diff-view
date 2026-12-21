@@ -132,6 +132,10 @@ export const isEqual = (oldState: DiffViewState, newState: DiffViewState): boole
     oldState.scrollBarBackgroundImage === newState.scrollBarBackgroundImage &&
     oldState.scrollBarHeight === newState.scrollBarHeight &&
     isSearchMarkerCssEqual(oldState, newState) &&
+    // The hunk margin rows are placed from the hunks of the visible rows, so a change to them needs new CSS.
+    oldState.hideUnchangedRegions === newState.hideUnchangedRegions &&
+    oldState.inlineChanges === newState.inlineChanges &&
+    oldState.visibleLinesRight === newState.visibleLinesRight &&
     oldState.totalLineCount === newState.totalLineCount &&
     isWordWrapCssEqual(oldState, newState) &&
     getDiffRowMap(oldState).right.documentToDisplay[oldState.rightEditor.cursorRowIndex] ===

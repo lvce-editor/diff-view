@@ -1,6 +1,7 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import type { HorizontalScrollPane } from '../HorizontalScrollPane/HorizontalScrollPane.ts'
 import * as CursorConstants from '../CursorConstants/CursorConstants.ts'
+import { getHunkMarginWidth } from '../GetHunkMarginWidth/GetHunkMarginWidth.ts'
 import { getLongestLineColumnCount } from '../GetLongestLineWidth/GetLongestLineWidth.ts'
 import { getSashWidth } from '../GetPaneWidths/GetPaneWidths.ts'
 import * as ScrollBarConstants from '../ScrollBarConstants/ScrollBarConstants.ts'
@@ -84,9 +85,11 @@ const getSideBySideGeometry = (state: DiffViewState, pane: HorizontalScrollPane)
   const { contentLeft, contentRight, gutterWidthVariable, layout, leftWidth, lineNumbers, renderModeLeft, renderModeRight, rightWidth, width, x } =
     state
   const showLineNumbers = lineNumbers && renderModeLeft === 'text' && renderModeRight === 'text'
-  const sideWidth = pane === 'left' ? leftWidth : rightWidth
+  // The right pane starts after the hunk margin, so its scroll origin and width exclude it.
+  const hunkMarginWidth = pane === 'right' ? getHunkMarginWidth(layout) : 0
+  const sideWidth = pane === 'left' ? leftWidth : rightWidth - hunkMarginWidth
   const paneWidth = layout === 'vertical' ? width : sideWidth
-  const paneLeft = layout === 'vertical' || pane === 'left' ? x : x + leftWidth + getSashWidth()
+  const paneLeft = layout === 'vertical' || pane === 'left' ? x : x + leftWidth + getSashWidth() + hunkMarginWidth
   const gutterWidth = showLineNumbers ? gutterWidthVariable + CursorConstants.GutterPaddingWidth : 0
   return {
     clientLeft: paneLeft + gutterWidth,

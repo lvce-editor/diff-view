@@ -3,6 +3,8 @@ import type { HorizontalScrollPane } from '../HorizontalScrollPane/HorizontalScr
 import * as CursorConstants from '../CursorConstants/CursorConstants.ts'
 import { getDiffRowMap } from '../GetDiffRowMap/GetDiffRowMap.ts'
 import { getHorizontalScrollMetrics, getWrapColumnCount, isInlineDiffRendered } from '../GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
+import { getHunkMarginWidth } from '../GetHunkMarginWidth/GetHunkMarginWidth.ts'
+import { getSashWidth } from '../GetPaneWidths/GetPaneWidths.ts'
 import { getColumnFromWrappedPosition, getVisibleRowLineCounts } from '../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
 
 export interface CursorPosition {
@@ -45,7 +47,9 @@ const getTextOrigin = (state: DiffViewState, side: HorizontalScrollPane): TextOr
     return { left: clientLeft + rowPadding, top: state.y }
   }
   // The original pane comes first: left of the modified pane, or above it in the vertical layout.
-  const contentLeft = side === 'left' || state.layout === 'vertical' ? state.x : state.x + state.leftWidth
+  // In the horizontal layout the modified pane starts after the sash and the hunk margin, as in getHorizontalScrollMetrics.
+  const contentLeft =
+    side === 'left' || state.layout === 'vertical' ? state.x : state.x + state.leftWidth + getSashWidth() + getHunkMarginWidth(state.layout)
   const contentTop = side === 'right' && state.layout === 'vertical' ? state.y + state.leftWidth : state.y
   const gutterWidth = state.lineNumbers ? state.gutterWidthVariable + CursorConstants.GutterPaddingWidth : 0
   return { left: contentLeft + gutterWidth + CursorConstants.RowPaddingLeft, top: contentTop }

@@ -9,6 +9,7 @@ import { getGutterDom } from '../src/parts/GetContentDomWithLineNumbers/GetGutte
 import { getCursorPositionFromCoordinates } from '../src/parts/GetCursorPositionFromCoordinates/GetCursorPositionFromCoordinates.ts'
 import { getDiffEditorVirtualDom } from '../src/parts/GetDiffEditorVirtualDom/GetDiffEditorVirtualDom.ts'
 import { getHorizontalScrollMetrics } from '../src/parts/GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
+import { HunkMarginWidth } from '../src/parts/GetHunkMarginWidth/GetHunkMarginWidth.ts'
 import { getLineDom } from '../src/parts/GetVisibleLinesDom/GetLineDom/GetLineDom.ts'
 import { handleSettingsChanged } from '../src/parts/HandleSettingsChanged/HandleSettingsChanged.ts'
 import { renderCss } from '../src/parts/RenderCss/RenderCss.ts'
@@ -98,7 +99,7 @@ test('getDiffEditorVirtualDom renders wrapped side-by-side rows with the wrap cl
   const classNames = getClassNames(getDiffEditorVirtualDom(createWrappedState()))
 
   expect(classNames[0]).toContain('DiffEditorWordWrap')
-  expect(classNames.filter((className) => className.includes('DiffEditorRowLines-6'))).toHaveLength(4)
+  expect(classNames.filter((className) => className.includes('DiffEditorRowLines-7'))).toHaveLength(4)
 })
 
 test('getDiffEditorVirtualDom renders unwrapped rows without the wrap classes', (): void => {
@@ -131,12 +132,12 @@ test('renderCss sizes wrapped rows and places the cursor on its visual line', ()
 
   const css = renderCss(oldState, newState)[2]
 
-  expect(css).toContain('.DiffEditor .DiffEditorRowLines-6 {\n  height: calc(var(--ItemHeight) * 6);\n}')
+  expect(css).toContain('.DiffEditor .DiffEditorRowLines-7 {\n  height: calc(var(--ItemHeight) * 7);\n}')
   expect(css).toContain('.DiffEditorWordWrap .EditorRow:not(.DiffEditorHiddenLines) {')
   expect(css).toContain('white-space: break-spaces;')
-  // Row 0 is 1 line tall; column 25 is column 6 of the second visual line of row 1.
+  // Row 0 is 1 line tall; column 25 is column 9 of the second visual line of row 1, which starts at column 16.
   expect(css).toContain('--CursorTop: 40px;')
-  expect(css).toContain('--CursorLeft: 109px;')
+  expect(css).toContain('--CursorLeft: 139px;')
 })
 
 test('getCursorPositionFromCoordinates maps a click on a wrapped visual line to its column', (): void => {
@@ -145,10 +146,10 @@ test('getCursorPositionFromCoordinates maps a click on a wrapped visual line to 
     contentRight: `short\n${'b'.repeat(100)}`,
     totalLineCountRight: 2,
   }
-  // Third visual line from the top: the second visual line of row 1, which starts at column 19.
-  const result = getCursorPositionFromCoordinates(state, 300 + 37 + 12 + 3 * 10 + 2, 2 * 20 + 5)
+  // Third visual line from the top: the second visual line of row 1, which starts at column 16. The right pane starts after the sash and the hunk margin.
+  const result = getCursorPositionFromCoordinates(state, 300 + 1 + HunkMarginWidth + 37 + 12 + 3 * 10 + 2, 2 * 20 + 5)
 
-  expect(result).toEqual({ cursorColumnIndex: 22, cursorRowIndex: 1 })
+  expect(result).toEqual({ cursorColumnIndex: 19, cursorRowIndex: 1 })
 })
 
 test('render diffing notices word wrap and wrapped width changes', (): void => {

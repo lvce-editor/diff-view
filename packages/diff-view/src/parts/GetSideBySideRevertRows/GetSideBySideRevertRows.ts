@@ -2,9 +2,9 @@ import type { Hunk } from '../Hunk/Hunk.ts'
 import type { InlineDiffChange } from '../InlineDiffChange/InlineDiffChange.ts'
 import { getVisibleInlineDiffRows } from '../GetVisibleInlineDiffRows/GetVisibleInlineDiffRows.ts'
 
-// Maps each side-by-side display row to the hunk it belongs to. Rows match getVisibleInlineDiffRows:
-// a deletion directly followed by an insertion shares one display row, and collapsed unchanged
-// regions occupy a single placeholder row.
+// Maps the side-by-side display row of each hunk's first change to the hunk, so each hunk has one
+// Revert and one Stage button. Rows match getVisibleInlineDiffRows: a deletion directly followed by
+// an insertion shares one display row, and collapsed unchanged regions occupy a single placeholder row.
 const computeSideBySideRevertRows = (
   inlineChanges: readonly InlineDiffChange[],
   hunks: readonly Hunk[],
@@ -21,11 +21,15 @@ const computeSideBySideRevertRows = (
   }
   const rows: (number | undefined)[] = []
   for (const [hunkIndex, hunk] of hunks.entries()) {
+    let firstDisplayRow: number | undefined
     for (let index = hunk.changeStart; index < hunk.changeEnd; index++) {
       const displayRow = displayRowOfChange.get(inlineChanges[index])
-      if (displayRow !== undefined) {
-        rows[displayRow] = hunkIndex
+      if (displayRow !== undefined && (firstDisplayRow === undefined || displayRow < firstDisplayRow)) {
+        firstDisplayRow = displayRow
       }
+    }
+    if (firstDisplayRow !== undefined) {
+      rows[firstDisplayRow] = hunkIndex
     }
   }
   return rows

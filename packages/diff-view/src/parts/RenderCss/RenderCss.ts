@@ -15,12 +15,15 @@ import {
   InlineRowPaddingLeft,
   WordWrapScrollBarSpace,
 } from '../GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
+import { getHunkMarginRowClassName } from '../GetHunkMarginDom/GetHunkMarginDom.ts'
+import { getHunkMarginWidth, HunkMarginButtonWidth, HunkMarginWidth } from '../GetHunkMarginWidth/GetHunkMarginWidth.ts'
 import { getLines } from '../GetLines/GetLines.ts'
 import { getSashWidth } from '../GetPaneWidths/GetPaneWidths.ts'
 import { getScrollBarThumbTop } from '../GetScrollBarThumbTop/GetScrollBarThumbTop.ts'
 import { getSearchMatches } from '../GetSearchMatches/GetSearchMatches.ts'
 import { getSearchScrollBarMarkers, getSearchScrollBarMarkerTop } from '../GetSearchScrollBarMarkers/GetSearchScrollBarMarkers.ts'
 import { getSelectionRects } from '../GetSelectionRects/GetSelectionRects.ts'
+import { getVisibleRevertRows } from '../GetVisibleRevertRows/GetVisibleRevertRows.ts'
 import {
   getRowLinesClassName,
   getVisibleRowLineCounts,
@@ -208,6 +211,24 @@ ${getScrollBarSelector(pane, ' > .DiffEditorHorizontalScrollBarThumb')} {
 }
 
 ${scrollBarCss}`
+}
+
+// Each hunk's button pair is placed at the top of its first visible row. Wrapped rows are taller, so the offset counts visual lines.
+const getHunkMarginRowCss = (state: DiffViewState, rowLineCounts: readonly number[]): string => {
+  const { layout } = state
+  if (getHunkMarginWidth(layout) === 0) {
+    return ''
+  }
+  const rules: string[] = []
+  for (const [relativeRow, hunkIndex] of getVisibleRevertRows(state).entries()) {
+    if (hunkIndex === undefined) {
+      continue
+    }
+    rules.push(`.DiffEditorHunkMargin .${getHunkMarginRowClassName(relativeRow)} {
+  top: calc(var(--ItemHeight) * ${getVisualLineOffset(rowLineCounts, relativeRow)});
+}`)
+  }
+  return rules.join('\n\n')
 }
 
 export const renderCss = (oldState: DiffViewState, newState: DiffViewState): RenderCommand => {
@@ -807,6 +828,28 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
   opacity: 1;
 }
 
+.DiffEditorHunkMargin {
+  flex-shrink: 0;
+  position: relative;
+  /* Above the sash hit area, which reaches 3px into the margin, so the Revert button is not a drag handle. */
+  z-index: 2;
+  width: ${HunkMarginWidth}px;
+}
+
+.DiffEditorHunkMargin .DiffEditorRevertBlock {
+  left: 0;
+}
+
+.DiffEditorHunkMargin .DiffEditorStageBlock {
+  left: ${HunkMarginButtonWidth}px;
+  right: auto;
+}
+
+.DiffEditor:hover .DiffEditorHunkMargin .DiffEditorRevertBlock,
+.DiffEditor:hover .DiffEditorHunkMargin .DiffEditorStageBlock {
+  opacity: 1;
+}
+
 .DiffEditorSelections {
   inset: 0;
   pointer-events: none;
@@ -958,7 +1001,7 @@ ${getEmptyLineNumberCss(newState.visibleLinesLeft, newState.visibleLinesRight, i
 }
 
 .DiffEditorContentRight {
-  ${layout === 'vertical' ? 'height: var(--RightWidth);' : 'width: var(--RightWidth);'}
+  ${layout === 'vertical' ? 'height: var(--RightWidth);' : `width: calc(var(--RightWidth) - ${getHunkMarginWidth(layout)}px);`}
 }
 
 .DiffEditorError {
@@ -1126,6 +1169,8 @@ ${getHorizontalScrollCss('right', rightHorizontalScroll)}
 }
 
 ${getRowLinesCss(rowLineCounts)}
+
+${getHunkMarginRowCss(newState, rowLineCounts)}
 
 ${getSecondaryCursorsCss(newState, rowLineCounts)}
 

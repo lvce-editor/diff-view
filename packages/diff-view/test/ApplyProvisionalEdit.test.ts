@@ -59,7 +59,7 @@ const runEditBeforeDiff = async (state: DiffViewState, edit: (state: DiffViewSta
     },
     edit,
   )
-  expect(scheduled).toEqual([store.getState()])
+  expect(scheduled).toStrictEqual([store.getState()])
   return store.getState()
 }
 
@@ -69,9 +69,9 @@ test('typing shows the edited line before the re-diff, keeping the diff rows and
 
   expect(result.contentRight).toBe('let a = 9\nlet b = 20\nlet c = 3')
   expect(result.inlineChanges).toBe(inlineChanges)
-  expect(getRowTexts(result)).toEqual(['let a = 9', 'let b = 20', 'let c = 3'])
+  expect(getRowTexts(result)).toStrictEqual(['let a = 9', 'let b = 20', 'let c = 3'])
   const { tokenizedLinesRight } = result
-  expect(tokenizedLinesRight[1]).toEqual(['let', 'Token Keyword', ' b = 20', 'Token Text'])
+  expect(tokenizedLinesRight[1]).toStrictEqual(['let', 'Token Keyword', ' b = 20', 'Token Text'])
   const { tokenizedLinesRight: originalTokens } = state
   expect(tokenizedLinesRight[2]).toBe(originalTokens[2])
 })
@@ -80,8 +80,8 @@ test('Enter shows the new line before the re-diff and moves the following rows d
   const result = await runEditBeforeDiff(createLoadedState(), insertLineBreak)
 
   expect(result.contentRight).toBe('let a = 9\nlet b = 2\n\nlet c = 3')
-  expect(getRowTexts(result)).toEqual(['let a = 9', 'let b = 2', '', 'let c = 3'])
-  expect(result.inlineChanges).toEqual([
+  expect(getRowTexts(result)).toStrictEqual(['let a = 9', 'let b = 2', '', 'let c = 3'])
+  expect(result.inlineChanges).toStrictEqual([
     ...inlineChanges.slice(0, 3),
     { leftIndex: -1, rightIndex: 2, type: Insertion },
     { leftIndex: 2, rightIndex: 3, type: None },
@@ -89,7 +89,7 @@ test('Enter shows the new line before the re-diff and moves the following rows d
   expect(result.totalLineCount).toBe(4)
   const { tokenizedLinesRight } = result
   expect(tokenizedLinesRight).toHaveLength(4)
-  expect(tokenizedLinesRight[3]).toEqual(['let', 'Token Keyword', ' c = 3', 'Token Text'])
+  expect(tokenizedLinesRight[3]).toStrictEqual(['let', 'Token Keyword', ' c = 3', 'Token Text'])
 })
 
 test('applyProvisionalEdit returns the edited state when the modified side did not change', (): void => {

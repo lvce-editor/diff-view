@@ -39,8 +39,8 @@ test('addCursorBelow adds a cursor on the next line in the same column', (): voi
 
   const result = addCursorBelow(state)
 
-  expect(result.rightEditor).toEqual(cursor(2, 0))
-  expect(result.secondaryCursorsRight).toEqual([cursor(2, 1)])
+  expect(result.rightEditor).toStrictEqual(cursor(2, 0))
+  expect(result.secondaryCursorsRight).toStrictEqual([cursor(2, 1)])
 })
 
 test('addCursorBelow twice adds cursors on the next two lines', (): void => {
@@ -48,7 +48,7 @@ test('addCursorBelow twice adds cursors on the next two lines', (): void => {
 
   const result = addCursorBelow(addCursorBelow(state))
 
-  expect(result.secondaryCursorsRight).toEqual([cursor(0, 1), cursor(0, 2)])
+  expect(result.secondaryCursorsRight).toStrictEqual([cursor(0, 1), cursor(0, 2)])
 })
 
 test('addCursorBelow keeps the column of the primary cursor across short lines', (): void => {
@@ -56,7 +56,7 @@ test('addCursorBelow keeps the column of the primary cursor across short lines',
 
   const result = addCursorBelow(addCursorBelow(state))
 
-  expect(result.secondaryCursorsRight).toEqual([cursor(2, 1), cursor(5, 2)])
+  expect(result.secondaryCursorsRight).toStrictEqual([cursor(2, 1), cursor(5, 2)])
 })
 
 test('addCursorBelow does nothing on the last line', (): void => {
@@ -85,7 +85,7 @@ test('addCursorAbove adds a cursor on the line above the highest cursor', (): vo
 
   const result = addCursorAbove(addCursorAbove(state))
 
-  expect(result.secondaryCursorsRight).toEqual([cursor(1, 0), cursor(1, 1)])
+  expect(result.secondaryCursorsRight).toStrictEqual([cursor(1, 0), cursor(1, 1)])
   expect(addCursorAbove(result)).toBe(result)
 })
 
@@ -94,8 +94,8 @@ test('toggleCursorAt adds a cursor and makes it the primary cursor', (): void =>
 
   const result = toggleCursorAt(state, cursor(3, 2))
 
-  expect(result.rightEditor).toEqual(cursor(3, 2))
-  expect(result.secondaryCursorsRight).toEqual([cursor(1, 0)])
+  expect(result.rightEditor).toStrictEqual(cursor(3, 2))
+  expect(result.secondaryCursorsRight).toStrictEqual([cursor(1, 0)])
 })
 
 test('toggleCursorAt removes an existing secondary cursor', (): void => {
@@ -103,8 +103,8 @@ test('toggleCursorAt removes an existing secondary cursor', (): void => {
 
   const result = toggleCursorAt(state, cursor(2, 1))
 
-  expect(result.rightEditor).toEqual(cursor(1, 0))
-  expect(result.secondaryCursorsRight).toEqual([cursor(2, 2)])
+  expect(result.rightEditor).toStrictEqual(cursor(1, 0))
+  expect(result.secondaryCursorsRight).toStrictEqual([cursor(2, 2)])
 })
 
 test('toggleCursorAt on the primary cursor removes it when there are other cursors', (): void => {
@@ -112,8 +112,8 @@ test('toggleCursorAt on the primary cursor removes it when there are other curso
 
   const result = toggleCursorAt(state, cursor(1, 0))
 
-  expect(result.rightEditor).toEqual(cursor(2, 2))
-  expect(result.secondaryCursorsRight).toEqual([cursor(2, 1)])
+  expect(result.rightEditor).toStrictEqual(cursor(2, 2))
+  expect(result.secondaryCursorsRight).toStrictEqual([cursor(2, 1)])
 })
 
 test('toggleCursorAt on the only cursor keeps it', (): void => {
@@ -127,8 +127,8 @@ test('removeSecondaryCursors keeps only the primary cursor', (): void => {
 
   const result = removeSecondaryCursors(state)
 
-  expect(result.rightEditor).toEqual(cursor(1, 0))
-  expect(result.secondaryCursorsRight).toEqual([])
+  expect(result.rightEditor).toStrictEqual(cursor(1, 0))
+  expect(result.secondaryCursorsRight).toStrictEqual([])
   expect(removeSecondaryCursors(result)).toBe(result)
 })
 
@@ -140,8 +140,8 @@ test('typing inserts the text at every cursor', (): void => {
   const result = applyEditInput(afterSlashSlash, '// ')
 
   expect(result.contentRight).toBe('// alpha\n// beta\n// gamma\ndelta')
-  expect(result.rightEditor).toEqual(cursor(3, 0))
-  expect(result.secondaryCursorsRight).toEqual([cursor(3, 1), cursor(3, 2)])
+  expect(result.rightEditor).toStrictEqual(cursor(3, 0))
+  expect(result.secondaryCursorsRight).toStrictEqual([cursor(3, 1), cursor(3, 2)])
   expect(result.inputValue).toBe('// ')
   expect(result.modified).toBe(true)
 })
@@ -152,8 +152,8 @@ test('typing on several cursors in one line inserts at each of them', (): void =
   const result = applyEditInput(state, '-')
 
   expect(result.contentRight).toBe('-a-b-')
-  expect(result.rightEditor).toEqual(cursor(1, 0))
-  expect(result.secondaryCursorsRight).toEqual([cursor(3, 0), cursor(5, 0)])
+  expect(result.rightEditor).toStrictEqual(cursor(1, 0))
+  expect(result.secondaryCursorsRight).toStrictEqual([cursor(3, 0), cursor(5, 0)])
 })
 
 test('insertLineBreak breaks the line at every cursor', (): void => {
@@ -162,8 +162,8 @@ test('insertLineBreak breaks the line at every cursor', (): void => {
   const result = insertLineBreak(state)
 
   expect(result.contentRight).toBe('a\nb\nc\nd')
-  expect(result.rightEditor).toEqual(cursor(0, 1))
-  expect(result.secondaryCursorsRight).toEqual([cursor(0, 3)])
+  expect(result.rightEditor).toStrictEqual(cursor(0, 1))
+  expect(result.secondaryCursorsRight).toStrictEqual([cursor(0, 3)])
 })
 
 test('deleteLeft deletes the character before every cursor', (): void => {
@@ -172,8 +172,8 @@ test('deleteLeft deletes the character before every cursor', (): void => {
   const result = deleteLeft(state)
 
   expect(result.contentRight).toBe('//a\n//b')
-  expect(result.rightEditor).toEqual(cursor(2, 0))
-  expect(result.secondaryCursorsRight).toEqual([cursor(2, 1)])
+  expect(result.rightEditor).toStrictEqual(cursor(2, 0))
+  expect(result.secondaryCursorsRight).toStrictEqual([cursor(2, 1)])
 })
 
 test('deleteLeft undoes the text typed at every cursor', (): void => {
@@ -182,7 +182,7 @@ test('deleteLeft undoes the text typed at every cursor', (): void => {
   const result = deleteLeft(typed)
 
   expect(result.contentRight).toBe('xa\nxb')
-  expect(result.secondaryCursorsRight).toEqual([cursor(1, 1)])
+  expect(result.secondaryCursorsRight).toStrictEqual([cursor(1, 1)])
 })
 
 test('deleteLeft at the start of the document only deletes for the other cursors', (): void => {
@@ -191,8 +191,8 @@ test('deleteLeft at the start of the document only deletes for the other cursors
   const result = deleteLeft(state)
 
   expect(result.contentRight).toBe('ab\nd')
-  expect(result.rightEditor).toEqual(cursor(0, 0))
-  expect(result.secondaryCursorsRight).toEqual([cursor(0, 1)])
+  expect(result.rightEditor).toStrictEqual(cursor(0, 0))
+  expect(result.secondaryCursorsRight).toStrictEqual([cursor(0, 1)])
 })
 
 test('deleteRight deletes the character after every cursor', (): void => {
@@ -201,8 +201,8 @@ test('deleteRight deletes the character after every cursor', (): void => {
   const result = deleteRight(state)
 
   expect(result.contentRight).toBe('a\nb')
-  expect(result.rightEditor).toEqual(cursor(0, 0))
-  expect(result.secondaryCursorsRight).toEqual([cursor(0, 1)])
+  expect(result.rightEditor).toStrictEqual(cursor(0, 0))
+  expect(result.secondaryCursorsRight).toStrictEqual([cursor(0, 1)])
 })
 
 test('deleteRight at the end of the document returns the same state', (): void => {
@@ -218,16 +218,16 @@ test('moving the cursors moves every cursor', (): void => {
   const state: DiffViewState = { ...createState('abc\ndef\nghi', 1, 0), secondaryCursorsRight: [cursor(1, 1)] }
 
   const right = moveCursorRight(state)
-  expect(right.rightEditor).toEqual(cursor(2, 0))
-  expect(right.secondaryCursorsRight).toEqual([cursor(2, 1)])
+  expect(right.rightEditor).toStrictEqual(cursor(2, 0))
+  expect(right.secondaryCursorsRight).toStrictEqual([cursor(2, 1)])
 
   const end = moveCursorToEndOfLine(right)
-  expect(end.rightEditor).toEqual(cursor(3, 0))
-  expect(end.secondaryCursorsRight).toEqual([cursor(3, 1)])
+  expect(end.rightEditor).toStrictEqual(cursor(3, 0))
+  expect(end.secondaryCursorsRight).toStrictEqual([cursor(3, 1)])
 
   const left = moveCursorLeft(end)
-  expect(left.rightEditor).toEqual(cursor(2, 0))
-  expect(left.secondaryCursorsRight).toEqual([cursor(2, 1)])
+  expect(left.rightEditor).toStrictEqual(cursor(2, 0))
+  expect(left.secondaryCursorsRight).toStrictEqual([cursor(2, 1)])
 })
 
 test('cursors that move to the same position merge', (): void => {
@@ -235,8 +235,8 @@ test('cursors that move to the same position merge', (): void => {
 
   const result = moveCursorDown(state)
 
-  expect(result.rightEditor).toEqual(cursor(1, 1))
-  expect(result.secondaryCursorsRight).toEqual([])
+  expect(result.rightEditor).toStrictEqual(cursor(1, 1))
+  expect(result.secondaryCursorsRight).toStrictEqual([])
 })
 
 test('alt click adds a cursor', (): void => {
@@ -245,8 +245,8 @@ test('alt click adds a cursor', (): void => {
   // x 49 is column 0 behind the default gutter, y 20 is line 1.
   const result = handleClickRightSide(state, 49, 20, 'EditorRow', true)
 
-  expect(result.rightEditor).toEqual(cursor(0, 1))
-  expect(result.secondaryCursorsRight).toEqual([cursor(0, 0)])
+  expect(result.rightEditor).toStrictEqual(cursor(0, 1))
+  expect(result.secondaryCursorsRight).toStrictEqual([cursor(0, 0)])
 })
 
 test('a click without alt keeps only one cursor', (): void => {
@@ -254,14 +254,14 @@ test('a click without alt keeps only one cursor', (): void => {
 
   const result = handleClickRightSide(state, 49, 20, 'EditorRow', false)
 
-  expect(result.rightEditor).toEqual(cursor(0, 1))
-  expect(result.secondaryCursorsRight).toEqual([])
+  expect(result.rightEditor).toStrictEqual(cursor(0, 1))
+  expect(result.secondaryCursorsRight).toStrictEqual([])
 })
 
 test('setCursorPosition removes secondary cursors', (): void => {
   const state: DiffViewState = { ...createState('zero\none'), secondaryCursorsRight: [cursor(0, 1)] }
 
-  expect(setCursorPosition(state, 1, 0).secondaryCursorsRight).toEqual([])
+  expect(setCursorPosition(state, 1, 0).secondaryCursorsRight).toStrictEqual([])
 })
 
 test('getCursorDom renders one caret per cursor', (): void => {
@@ -313,8 +313,8 @@ test('undo after typing at several cursors restores the content and one cursor',
   }
 
   expect(result.contentRight).toBe('alpha\nbeta\ngamma\ndelta')
-  expect(result.rightEditor).toEqual(cursor(0, 0))
-  expect(result.secondaryCursorsRight).toEqual([])
+  expect(result.rightEditor).toStrictEqual(cursor(0, 0))
+  expect(result.secondaryCursorsRight).toStrictEqual([])
   expect(redo(result).contentRight).toBe('/alpha\n/beta\n/gamma\ndelta')
 })
 

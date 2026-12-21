@@ -27,7 +27,7 @@ test('readFile reads file content through file system worker', async (): Promise
   const result = await readFile('/tmp/after.txt')
 
   expect(result).toBe('after-content')
-  expect(fileSystemWorkerRpc.invocations).toEqual([['FileSystem.readFile', 'file:///tmp/after.txt']])
+  expect(fileSystemWorkerRpc.invocations).toStrictEqual([['FileSystem.readFile', 'file:///tmp/after.txt']])
 })
 
 test('readFile reads memfs content through the renderer file system', async (): Promise<void> => {
@@ -43,7 +43,7 @@ test('readFile reads memfs content through the renderer file system', async (): 
   const result = await readFile('memfs:///workspace/file.txt')
 
   expect(result).toBe('memfs-content')
-  expect(rendererWorkerRpc.invocations).toEqual([['FileSystem.readFile', 'memfs:///workspace/file.txt']])
+  expect(rendererWorkerRpc.invocations).toStrictEqual([['FileSystem.readFile', 'memfs:///workspace/file.txt']])
 })
 
 test('readFile reads fetch content through renderer file system', async (): Promise<void> => {
@@ -59,7 +59,7 @@ test('readFile reads fetch content through renderer file system', async (): Prom
   const result = await readFile('fetch:///playground/package-lock.json')
 
   expect(result).toBe('fetch-content')
-  expect(rendererWorkerRpc.invocations).toEqual([['FileSystem.readFile', 'fetch:///playground/package-lock.json']])
+  expect(rendererWorkerRpc.invocations).toStrictEqual([['FileSystem.readFile', 'fetch:///playground/package-lock.json']])
 })
 
 test('readFile reads extension protocols through extension management worker', async (): Promise<void> => {
@@ -75,7 +75,7 @@ test('readFile reads extension protocols through extension management worker', a
   const result = await readFile('git-file-before://file:///workspace/src/file.ts')
 
   expect(result).toBe('git-content')
-  expect(extensionManagementWorkerRpc.invocations).toEqual([
+  expect(extensionManagementWorkerRpc.invocations).toStrictEqual([
     ['Extensions.executeFileSystemProviderReadFile', 'git-file-before', 'git-file-before://file:///workspace/src/file.ts'],
   ])
 })
@@ -131,7 +131,7 @@ test('readFile reads the HEAD version of a source control uri from its provider'
   const result = await readFile('scm://?provider=git&group=working-tree&ref=HEAD&file=src%2Fmy+file.ts')
 
   expect(result).toBe('head content\n')
-  expect(extensionManagementWorkerRpc.invocations).toEqual([['ExtensionHostSourceControl.getFileBefore', 'git', 'src/my file.ts', 'HEAD']])
+  expect(extensionManagementWorkerRpc.invocations).toStrictEqual([['ExtensionHostSourceControl.getFileBefore', 'git', 'src/my file.ts', 'HEAD']])
 })
 
 test('readFile reads the staged version of a source control uri from its provider', async (): Promise<void> => {
@@ -144,7 +144,7 @@ test('readFile reads the staged version of a source control uri from its provide
   const result = await readFile('scm://?provider=git&group=index&ref=INDEX&file=src%2Fa.ts')
 
   expect(result).toBe('index content\n')
-  expect(extensionManagementWorkerRpc.invocations).toEqual([['ExtensionHostSourceControl.getFileBefore', 'git', 'src/a.ts', 'INDEX']])
+  expect(extensionManagementWorkerRpc.invocations).toStrictEqual([['ExtensionHostSourceControl.getFileBefore', 'git', 'src/a.ts', 'INDEX']])
 })
 
 test('readFile rejects source control versions other than HEAD and INDEX', async (): Promise<void> => {

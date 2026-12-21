@@ -10,7 +10,7 @@ test('renderItems returns an empty dom update for initial render', (): void => {
     initial: true,
   })
 
-  expect(result).toEqual([ViewletCommand.SetDom2, 1, []])
+  expect(result).toStrictEqual([ViewletCommand.SetDom2, 1, []])
 })
 
 test('renderItems returns the diff editor dom for normal renders', (): void => {
@@ -27,5 +27,5 @@ test('renderItems returns the diff editor dom for normal renders', (): void => {
 
   expect(result[0]).toBe(ViewletCommand.SetDom2)
   expect(result[1]).toBe(3)
-  expect(result[2]).toEqual(getDiffEditorVirtualDom(state))
+  expect(result[2]).toStrictEqual(getDiffEditorVirtualDom(state))
 })

@@ -4,7 +4,7 @@ import { getMenuEntries } from '../src/parts/GetMenuEntries/GetMenuEntries.ts'
 import * as MenuItemFlags from '../src/parts/MenuItemFlags/MenuItemFlags.ts'
 
 test('getMenuEntries', (): void => {
-  expect(getMenuEntries(createDefaultState())).toEqual([
+  expect(getMenuEntries(createDefaultState())).toStrictEqual([
     {
       command: 'DiffView.openFile',
       flags: MenuItemFlags.None,
@@ -59,7 +59,7 @@ test('getMenuEntries', (): void => {
 test('getMenuEntries - left side omits cut and paste', (): void => {
   const result = getMenuEntries(createDefaultState(), 'left')
 
-  expect(result.map((entry) => entry.id)).toEqual([
+  expect(result.map((entry) => entry.id)).toStrictEqual([
     'openFile',
     'copy',
     'stageSelectedRanges',

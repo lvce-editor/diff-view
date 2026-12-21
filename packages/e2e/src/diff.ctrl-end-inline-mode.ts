@@ -13,7 +13,6 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoa
   // Own file names, because a diff with the same files and content that an earlier test scrolled reopens at that position.
   await FileSystem.writeFile(`${tmpDir}/before-ctrl-end-inline-mode.txt`, getLines({}))
   await FileSystem.writeFile(`${tmpDir}/after-ctrl-end-inline-mode.txt`, getLines({ 3: 'changed 3' }))
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before-ctrl-end-inline-mode.txt`, `${tmpDir}/after-ctrl-end-inline-mode.txt`)

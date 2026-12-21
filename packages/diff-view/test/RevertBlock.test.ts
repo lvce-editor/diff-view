@@ -101,5 +101,5 @@ test('revertBlock can be undone', async (): Promise<void> => {
 
   expect(reverted.contentRight).toBe('a\nc')
   expect(result.contentRight).toBe('a\nb\nc')
-  expect(result.rightEditor).toEqual({ cursorColumnIndex: 0, cursorRowIndex: 1 })
+  expect(result.rightEditor).toStrictEqual({ cursorColumnIndex: 0, cursorRowIndex: 1 })
 })

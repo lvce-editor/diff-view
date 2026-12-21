@@ -8,7 +8,6 @@ export const name = 'diff.stage-selected-ranges-context-menu'
 // entry dispatches. The entry itself is covered by the GetMenuEntries unit tests.
 export const test: Test = async ({ Command, DiffView, Extension, FileSystem }) => {
   const tmpDir = await FileSystem.getTmpDir()
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
   // The fixture stands in for the Git extension and records git.stageRanges calls.
   await Extension.addWebExtension(import.meta.resolve('../fixtures/mock-source-control'))

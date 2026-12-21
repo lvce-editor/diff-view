@@ -165,7 +165,7 @@ test('getAccessibleDiffViewerContent lists the hunk with context and both line n
   expect(content).toBeDefined()
   expect(content?.header).toBe('1/3: @@ -8,7 +8,7 @@')
   expect(content?.ariaLabel).toBe('Difference 1 of 3: original line 8, 7 lines changed, modified line 8, 7 lines changed')
-  expect(content?.rows.map((row) => [row.originalLine, row.modifiedLine, row.text])).toEqual([
+  expect(content?.rows.map((row) => [row.originalLine, row.modifiedLine, row.text])).toStrictEqual([
     [8, 8, 'line 7'],
     [9, 9, 'line 8'],
     [10, 10, 'line 9'],
@@ -175,7 +175,7 @@ test('getAccessibleDiffViewerContent lists the hunk with context and both line n
     [13, 13, 'line 12'],
     [14, 14, 'line 13'],
   ])
-  expect(content?.rows.map((row) => row.ariaLabel).slice(2, 5)).toEqual([
+  expect(content?.rows.map((row) => row.ariaLabel).slice(2, 5)).toStrictEqual([
     'line 9 original line 10 modified line 10',
     '- line 10 original line 11',
     '+ changed 10 modified line 11',
@@ -247,7 +247,7 @@ test('getDiffEditorVirtualDom renders the viewer below the diff with labelled ro
   expect(rows[4].className).toBe('DiffAccessibleViewerRow DiffAccessibleViewerRowDeletion')
   expect(rows[5].className).toBe('DiffAccessibleViewerRow DiffAccessibleViewerRowInsertion')
   const texts = viewerDom.filter((node) => typeof node.text === 'string').map((node) => node.text)
-  expect(texts.slice(0, 5)).toEqual(['1/3: @@ -8,7 +8,7 @@', '8', '8', ' ', 'line 7'])
+  expect(texts.slice(0, 5)).toStrictEqual(['1/3: @@ -8,7 +8,7 @@', '8', '8', ' ', 'line 7'])
 })
 
 test('getDiffEditorVirtualDom renders the viewer in inline mode too', (): void => {

@@ -15,7 +15,7 @@ test('handleSourceControlProgressChange keeps diffs of files that are not source
 
   const result = await handleSourceControlProgressChange(state)
 
-  expect(fileSystemRpc.invocations).toEqual([])
+  expect(fileSystemRpc.invocations).toStrictEqual([])
   expect(result).toBe(state)
 })
 
@@ -43,7 +43,7 @@ test('handleSourceControlProgressChange reloads the staged version of a file aft
   const result = await handleSourceControlProgressChange(state)
 
   expect(extensionManagementWorkerRpc.invocations).toContainEqual(['ExtensionHostSourceControl.getFileBefore', 'git', 'a.ts', 'INDEX'])
-  expect(fileSystemRpc.invocations).toEqual([['FileSystem.readFile', 'file:///repo/a.ts']])
+  expect(fileSystemRpc.invocations).toStrictEqual([['FileSystem.readFile', 'file:///repo/a.ts']])
   expect(diffWorkerRpc.invocations.length).toBeGreaterThan(0)
   expect(result).toMatchObject({
     contentLeft: 'one\nstaged',

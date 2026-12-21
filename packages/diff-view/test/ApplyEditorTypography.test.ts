@@ -12,7 +12,7 @@ test('applyEditorTypography maps line height onto the row height without measuri
 
   const result = await applyEditorTypography(state, { ...defaultEditorTypography, lineHeight: 26 })
 
-  expect(textMeasurementWorkerRpc.invocations).toEqual([])
+  expect(textMeasurementWorkerRpc.invocations).toStrictEqual([])
   expect(result).toMatchObject({ charWidth: 9, itemHeight: 26 })
 })
 
@@ -24,7 +24,7 @@ test('applyEditorTypography re-measures the character width when the font size c
 
   const result = await applyEditorTypography(state, { ...defaultEditorTypography, fontSize: 18 })
 
-  expect(textMeasurementWorkerRpc.invocations).toEqual([['TextMeasurement.measureTextWidth', 'MMMMMMMMMM', 400, 18, 'monospace', 0, false, 0]])
+  expect(textMeasurementWorkerRpc.invocations).toStrictEqual([['TextMeasurement.measureTextWidth', 'MMMMMMMMMM', 400, 18, 'monospace', 0, false, 0]])
   expect(result).toMatchObject({ charWidth: 10.8, fontFamily: 'monospace', fontSize: 18, itemHeight: 20, letterSpacing: 0 })
 })
 

@@ -6,7 +6,7 @@ import { getRowDom } from '../src/parts/GetRowDom/GetRowDom.ts'
 test('getRowDom renders a single line inside an EditorRow', (): void => {
   const result = getRowDom('first-line')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.EditorRow,
@@ -23,7 +23,7 @@ test('getRowDom renders a single line inside an EditorRow', (): void => {
 test('getRowDom can render a styled diff row', (): void => {
   const result = getRowDom('deleted-line', ClassNames.EditorRowDeletion)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.EditorRowDeletion,
@@ -43,7 +43,7 @@ test('getRowDom can render syntax token spans', (): void => {
     { className: 'Token Text', text: ' answer = 1' },
   ])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 4,
       className: ClassNames.EditorRow,

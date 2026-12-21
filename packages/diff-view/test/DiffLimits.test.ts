@@ -31,8 +31,8 @@ test('getDiffLimits uses the VS Code defaults for missing or invalid settings', 
     'Preferences.get': getPreferences({ 'diffEditor.maxComputationTime': -1, 'diffEditor.maxFileSize': 'big' }),
   })
 
-  expect(await getDiffLimits()).toEqual(defaultDiffLimits)
-  expect(defaultDiffLimits).toEqual({ maxComputationTime: 5000, maxFileSize: 50 })
+  expect(await getDiffLimits()).toStrictEqual(defaultDiffLimits)
+  expect(defaultDiffLimits).toStrictEqual({ maxComputationTime: 5000, maxFileSize: 50 })
 })
 
 test('getDiffLimits reads both settings, where 0 disables a limit', async (): Promise<void> => {
@@ -40,7 +40,7 @@ test('getDiffLimits reads both settings, where 0 disables a limit', async (): Pr
     'Preferences.get': getPreferences({ 'diffEditor.maxComputationTime': 0, 'diffEditor.maxFileSize': 0.5 }),
   })
 
-  expect(await getDiffLimits()).toEqual({ maxComputationTime: 0, maxFileSize: 0.5 })
+  expect(await getDiffLimits()).toStrictEqual({ maxComputationTime: 0, maxFileSize: 0.5 })
 })
 
 test('getDiffNotice reports sides above the size limit unless limits are ignored', (): void => {
@@ -72,8 +72,8 @@ test('getInlineDiffChangesWithTimeout returns the changes without a limit', asyn
     'Diff.diffInline': async (): Promise<readonly unknown[]> => changes,
   })
 
-  expect(await getInlineDiffChangesWithTimeout(['a'], ['b'], 0)).toEqual(changes)
-  expect(await getInlineDiffChangesWithTimeout(['a'], ['b'], 1000)).toEqual(changes)
+  expect(await getInlineDiffChangesWithTimeout(['a'], ['b'], 0)).toStrictEqual(changes)
+  expect(await getInlineDiffChangesWithTimeout(['a'], ['b'], 1000)).toStrictEqual(changes)
 })
 
 test('getInlineDiffChangesWithTimeout resolves to undefined when the diff takes too long', async (): Promise<void> => {
@@ -111,8 +111,8 @@ test('loadContent shows a too large notice instead of computing the diff', async
 
   const result = await loadContent(createLoadState(), undefined)
 
-  expect(diffWorkerRpc.invocations).toEqual([])
-  expect(syntaxHighlightingWorkerRpc.invocations).toEqual([])
+  expect(diffWorkerRpc.invocations).toStrictEqual([])
+  expect(syntaxHighlightingWorkerRpc.invocations).toStrictEqual([])
   expect(result).toMatchObject({
     diffLimitsIgnored: false,
     diffNotice: 'tooLarge',
@@ -163,7 +163,7 @@ test('compute anyway reloads both sides and computes the diff without limits', a
 
   const result = await handleClickAction(state, ActionName.ComputeDiffAnyway)
 
-  expect(fileSystemWorkerRpc.invocations).toEqual([
+  expect(fileSystemWorkerRpc.invocations).toStrictEqual([
     ['FileSystem.readFile', 'file:///tmp/before.txt'],
     ['FileSystem.readFile', 'file:///tmp/after.txt'],
   ])
@@ -184,7 +184,7 @@ test('getDiffEditorVirtualDom renders only the notice with a compute anyway butt
     maxFileSize: 0.001,
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: `${ClassNames.Viewlet} ${ClassNames.DiffEditor} ${ClassNames.DiffEditorHorizontal}`,
@@ -225,7 +225,7 @@ test('getDiffEditorVirtualDom renders the timeout notice in inline mode and the 
   })
 
   expect(result[0].className).toBe(`${ClassNames.Viewlet} ${ClassNames.DiffEditor} ${ClassNames.DiffEditorVertical}`)
-  expect(result[3]).toEqual(text('Diff computation stopped after 5000 ms.'))
+  expect(result[3]).toStrictEqual(text('Diff computation stopped after 5000 ms.'))
   expect(result).toHaveLength(6)
 })
 
@@ -236,7 +236,7 @@ test('getDiffEditorVirtualDom offers no compute anyway button when the provider 
   })
 
   expect(result[1]).toMatchObject({ childCount: 1, className: ClassNames.DiffComputationNotice })
-  expect(result[3]).toEqual(text('Diff not computed: the file is too large to read.'))
+  expect(result[3]).toStrictEqual(text('Diff not computed: the file is too large to read.'))
   expect(result).toHaveLength(4)
 })
 
@@ -249,8 +249,8 @@ test('setDiffMode and setHideUnchangedRegions do not lay out rows for a stopped 
     totalLineCount: 2,
   }
 
-  expect(setDiffMode(state, 'inline')).toEqual({ ...state, diffMode: 'inline' })
-  expect(setHideUnchangedRegions(state, true)).toEqual({ ...state, hideUnchangedRegions: true })
+  expect(setDiffMode(state, 'inline')).toStrictEqual({ ...state, diffMode: 'inline' })
+  expect(setHideUnchangedRegions(state, true)).toStrictEqual({ ...state, hideUnchangedRegions: true })
 })
 
 test('getSearchMatches finds nothing in a stopped diff', (): void => {
@@ -262,5 +262,5 @@ test('getSearchMatches finds nothing in a stopped diff', (): void => {
     searchQuery: 'needle',
   }
 
-  expect(getSearchMatches(state)).toEqual([])
+  expect(getSearchMatches(state)).toStrictEqual([])
 })

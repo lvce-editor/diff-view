@@ -5,7 +5,7 @@ import { getTokenDom } from '../../src/parts/GetVisibleLinesDom/GetTokenDom/GetT
 test('getTokenDom renders plain token text without a span', (): void => {
   const result = getTokenDom({ text: 'first-line', type: '' })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 0,
       text: 'first-line',
@@ -17,7 +17,7 @@ test('getTokenDom renders plain token text without a span', (): void => {
 test('getTokenDom renders token text inside a span when type is present', (): void => {
   const result = getTokenDom({ text: 'const', type: 'Token Keyword' })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'Token Keyword',

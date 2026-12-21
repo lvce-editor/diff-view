@@ -7,7 +7,6 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoa
   const longRight = `${'alt z right wrap '.repeat(40)}RIGHTEND`
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'first')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, `first\n${longRight}`)
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   // diffEditor.wordWrap stays at its default ('off'), so the long row starts unwrapped.

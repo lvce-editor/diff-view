@@ -36,7 +36,6 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before-latency.ts`, getContent('before'))
   await FileSystem.writeFile(`${tmpDir}/after-latency.ts`, getContent('after'))
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before-latency.ts`, `${tmpDir}/after-latency.ts`)

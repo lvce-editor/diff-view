@@ -11,5 +11,5 @@ test('renderFocusContext forwards the focus value', (): void => {
     id: 5,
   }
 
-  expect(renderFocusContext(oldState, newState)).toEqual([ViewletCommand.SetFocusContext, 5, 3])
+  expect(renderFocusContext(oldState, newState)).toStrictEqual([ViewletCommand.SetFocusContext, 5, 3])
 })

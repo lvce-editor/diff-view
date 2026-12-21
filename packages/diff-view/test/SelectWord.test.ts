@@ -10,8 +10,8 @@ test('selectWordRight selects the word under the cursor on the modified side', (
     rightEditor: { cursorColumnIndex: 7, cursorRowIndex: 0 },
   }
   const result = selectWordRight(state)
-  expect(result.rightEditor).toEqual({ cursorColumnIndex: 10, cursorRowIndex: 0 })
-  expect(result.selectionAnchorRight).toEqual({ cursorColumnIndex: 6, cursorRowIndex: 0 })
+  expect(result.rightEditor).toStrictEqual({ cursorColumnIndex: 10, cursorRowIndex: 0 })
+  expect(result.selectionAnchorRight).toStrictEqual({ cursorColumnIndex: 6, cursorRowIndex: 0 })
 })
 
 test('selectWordRight selects a word at explicit row and column arguments', (): void => {
@@ -20,8 +20,8 @@ test('selectWordRight selects a word at explicit row and column arguments', (): 
     contentRight: 'alpha\nbeta',
   }
   const result = selectWordRight(state, 1, 2)
-  expect(result.rightEditor).toEqual({ cursorColumnIndex: 4, cursorRowIndex: 1 })
-  expect(result.selectionAnchorRight).toEqual({ cursorColumnIndex: 0, cursorRowIndex: 1 })
+  expect(result.rightEditor).toStrictEqual({ cursorColumnIndex: 4, cursorRowIndex: 1 })
+  expect(result.selectionAnchorRight).toStrictEqual({ cursorColumnIndex: 0, cursorRowIndex: 1 })
 })
 
 test('selectWordRight keeps the state when the position has no word', (): void => {
@@ -39,8 +39,8 @@ test('selectWordLeft selects the word on the original side in side-by-side mode'
     contentLeft: 'one two',
   }
   const result = selectWordLeft(state, 0, 5)
-  expect(result.leftEditor).toEqual({ cursorColumnIndex: 7, cursorRowIndex: 0 })
-  expect(result.selectionAnchorLeft).toEqual({ cursorColumnIndex: 4, cursorRowIndex: 0 })
+  expect(result.leftEditor).toStrictEqual({ cursorColumnIndex: 7, cursorRowIndex: 0 })
+  expect(result.selectionAnchorLeft).toStrictEqual({ cursorColumnIndex: 4, cursorRowIndex: 0 })
   expect(result.focus).toBe(DiffEditorWhenExpression.FocusDiffEditorOriginal)
 })
 

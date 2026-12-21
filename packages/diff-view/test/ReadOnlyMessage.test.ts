@@ -41,7 +41,7 @@ test('typing in the original side shows the read-only message at its cursor and 
 
   const result = handleOriginalBeforeInput(state, 'insertText')
 
-  expect(result.readOnlyMessage).toEqual({ cursorColumnIndex: 2, cursorRowIndex: 1 })
+  expect(result.readOnlyMessage).toStrictEqual({ cursorColumnIndex: 2, cursorRowIndex: 1 })
   expect(result.contentLeft).toBe(contentLeft)
   expect(result.contentRight).toBe(contentRight)
   expect(isReadOnlyMessageVisible(result)).toBe(true)
@@ -49,12 +49,12 @@ test('typing in the original side shows the read-only message at its cursor and 
 
 test('deleting, pasting, cutting and line breaks in the original side show the read-only message', (): void => {
   for (const inputType of ['deleteContentBackward', 'deleteContentForward', 'insertFromPaste', 'deleteByCut', 'insertLineBreak']) {
-    expect(handleOriginalBeforeInput(createState(), inputType).readOnlyMessage).toEqual({ cursorColumnIndex: 2, cursorRowIndex: 1 })
+    expect(handleOriginalBeforeInput(createState(), inputType).readOnlyMessage).toStrictEqual({ cursorColumnIndex: 2, cursorRowIndex: 1 })
   }
 })
 
 test('input that could not be prevented also shows the read-only message', (): void => {
-  expect(handleOriginalInput(createState(), 'insertCompositionText').readOnlyMessage).toEqual({ cursorColumnIndex: 2, cursorRowIndex: 1 })
+  expect(handleOriginalInput(createState(), 'insertCompositionText').readOnlyMessage).toStrictEqual({ cursorColumnIndex: 2, cursorRowIndex: 1 })
 })
 
 test('native undo and redo in the original side show no read-only message', (): void => {
@@ -142,7 +142,11 @@ test('the original side is focused through its hidden text area, whose edits are
   const listeners = renderEventListeners()
   const beforeInput = listeners.find((listener) => listener.params[0] === 'handleOriginalBeforeInput')
 
-  expect(renderFocus(createDefaultState(), createState())).toEqual([expect.anything(), expect.anything(), `.${ClassNames.DiffEditorOriginalInput}`])
+  expect(renderFocus(createDefaultState(), createState())).toStrictEqual([
+    expect.anything(),
+    expect.anything(),
+    `.${ClassNames.DiffEditorOriginalInput}`,
+  ])
   expect(beforeInput?.preventDefault).toBe(true)
   expect(listeners.find((listener) => listener.params[0] === 'handleOriginalInput')).toBeDefined()
   expect(listeners.find((listener) => listener.params[0] === 'handleOriginalBlur')).toBeDefined()

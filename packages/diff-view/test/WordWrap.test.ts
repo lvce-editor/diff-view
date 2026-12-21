@@ -85,7 +85,7 @@ test('getLineDom marks a wrapped row with its visual line count', (): void => {
 test('getGutterDom gives wrapped line numbers and empty blocks the height of their rows', (): void => {
   const dom = getGutterDom([line(1, 'a'), line(-1, ''), line(-1, ''), line(2, 'b')], 20, true, [3, 2, 1, 1])
 
-  expect(getClassNames(dom)).toEqual([
+  expect(getClassNames(dom)).toStrictEqual([
     'DiffEditorGutter',
     'DiffEditorLineNumber DiffEditorRowLines-3',
     '',
@@ -149,7 +149,7 @@ test('getCursorPositionFromCoordinates maps a click on a wrapped visual line to 
   // Third visual line from the top: the second visual line of row 1, which starts at column 16. The right pane starts after the sash and the hunk margin.
   const result = getCursorPositionFromCoordinates(state, 300 + 1 + HunkMarginWidth + 37 + 12 + 3 * 10 + 2, 2 * 20 + 5)
 
-  expect(result).toEqual({ cursorColumnIndex: 19, cursorRowIndex: 1 })
+  expect(result).toStrictEqual({ cursorColumnIndex: 19, cursorRowIndex: 1 })
 })
 
 test('render diffing notices word wrap and wrapped width changes', (): void => {

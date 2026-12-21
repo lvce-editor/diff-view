@@ -5,7 +5,7 @@ import * as DomEventListenerFunctions from '../src/parts/DomEventListenerFunctio
 import { getRevertBlockDom } from '../src/parts/GetRevertBlockDom/GetRevertBlockDom.ts'
 
 test('getRevertBlockDom renders an icon-only button that carries its hunk index', (): void => {
-  expect(getRevertBlockDom(2)).toEqual({
+  expect(getRevertBlockDom(2)).toStrictEqual({
     ariaLabel: 'Revert Block',
     childCount: 0,
     className: ClassNames.DiffEditorRevertBlock,

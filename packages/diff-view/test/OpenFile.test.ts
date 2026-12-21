@@ -19,7 +19,7 @@ test('openFile opens the modified file at the cursor position', async (): Promis
 
   const result = await openFile(state)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'Main.openUri',
       {
@@ -46,6 +46,6 @@ test('openFile does nothing without a modified file', async (): Promise<void> =>
 
   const result = await openFile(state)
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
   expect(result).toBe(state)
 })

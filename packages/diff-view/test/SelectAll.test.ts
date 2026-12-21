@@ -22,9 +22,9 @@ test('selectAll selects the whole modified file and drops secondary cursors', ()
 
   const result = selectAll(state)
 
-  expect(result.selectionAnchorRight).toEqual({ cursorColumnIndex: 0, cursorRowIndex: 0 })
-  expect(result.rightEditor).toEqual({ cursorColumnIndex: 0, cursorRowIndex: 4 })
-  expect(result.secondaryCursorsRight).toEqual([])
+  expect(result.selectionAnchorRight).toStrictEqual({ cursorColumnIndex: 0, cursorRowIndex: 0 })
+  expect(result.rightEditor).toStrictEqual({ cursorColumnIndex: 0, cursorRowIndex: 4 })
+  expect(result.secondaryCursorsRight).toStrictEqual([])
   expect(result.selectionAnchorLeft).toBeUndefined()
   expect(getSelectedText(result)).toBe('one\n\nthree\nfour\n')
 })
@@ -37,8 +37,8 @@ test('selectAll selects the whole original file when the original side has focus
 
   const result = selectAll(state)
 
-  expect(result.selectionAnchorLeft).toEqual({ cursorColumnIndex: 0, cursorRowIndex: 0 })
-  expect(result.leftEditor).toEqual({ cursorColumnIndex: 5, cursorRowIndex: 2 })
+  expect(result.selectionAnchorLeft).toStrictEqual({ cursorColumnIndex: 0, cursorRowIndex: 0 })
+  expect(result.leftEditor).toStrictEqual({ cursorColumnIndex: 5, cursorRowIndex: 2 })
   expect(result.selectionAnchorRight).toBeUndefined()
   expect(getSelectedText(result)).toBe('one\r\n\r\nthree')
 })

@@ -27,7 +27,6 @@ export const test: Test = async ({ ClipBoard, Command, DiffView, expect, FileSys
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before-copy-inline.ts`, before)
   await FileSystem.writeFile(`${tmpDir}/after-copy-inline.ts`, after)
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
   await ClipBoard.enableMemoryClipBoard()
 

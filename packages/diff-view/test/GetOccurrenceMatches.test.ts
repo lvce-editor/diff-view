@@ -13,7 +13,7 @@ test('getOccurrenceMatches highlights the other whole-word occurrences on both s
     selectionAnchorRight: { cursorColumnIndex: 0, cursorRowIndex: 0 },
   }
   // The selected instance (right, row 0, column 0) is left out; every other occurrence is listed in row order.
-  expect(getOccurrenceMatches(state)).toEqual([
+  expect(getOccurrenceMatches(state)).toStrictEqual([
     { end: 3, row: 0, side: 'left', start: 0 },
     { end: 11, row: 0, side: 'right', start: 8 },
     { end: 3, row: 1, side: 'left', start: 0 },
@@ -27,7 +27,7 @@ test('getOccurrenceMatches has no matches without a selection', (): void => {
     contentLeft: 'foo',
     contentRight: 'foo foo',
   }
-  expect(getOccurrenceMatches(state)).toEqual([])
+  expect(getOccurrenceMatches(state)).toStrictEqual([])
 })
 
 test('getOccurrenceMatches has no matches for a selection that is not a single word', (): void => {
@@ -38,7 +38,7 @@ test('getOccurrenceMatches has no matches for a selection that is not a single w
     rightEditor: { cursorColumnIndex: 4, cursorRowIndex: 0 },
     selectionAnchorRight: { cursorColumnIndex: 0, cursorRowIndex: 0 },
   }
-  expect(getOccurrenceMatches(state)).toEqual([])
+  expect(getOccurrenceMatches(state)).toStrictEqual([])
 })
 
 test('getOccurrenceMatches ignores occurrences inside a longer identifier', (): void => {
@@ -49,7 +49,7 @@ test('getOccurrenceMatches ignores occurrences inside a longer identifier', (): 
     rightEditor: { cursorColumnIndex: 3, cursorRowIndex: 0 },
     selectionAnchorRight: { cursorColumnIndex: 0, cursorRowIndex: 0 },
   }
-  expect(getOccurrenceMatches(state)).toEqual([{ end: 3, row: 0, side: 'left', start: 0 }])
+  expect(getOccurrenceMatches(state)).toStrictEqual([{ end: 3, row: 0, side: 'left', start: 0 }])
 })
 
 test('getOccurrenceMatches highlights occurrences of a word selected on the original side', (): void => {
@@ -62,7 +62,7 @@ test('getOccurrenceMatches highlights occurrences of a word selected on the orig
     selectionAnchorLeft: { cursorColumnIndex: 0, cursorRowIndex: 0 },
   }
   expect(getOccurrenceSelection(state)?.side).toBe('left')
-  expect(getOccurrenceMatches(state)).toEqual([
+  expect(getOccurrenceMatches(state)).toStrictEqual([
     { end: 16, row: 0, side: 'left', start: 11 },
     { end: 5, row: 0, side: 'right', start: 0 },
   ])
@@ -78,7 +78,7 @@ test('getOccurrenceMatches uses the inline rows of the modified side and skips t
     rightEditor: { cursorColumnIndex: 3, cursorRowIndex: 0 },
     selectionAnchorRight: { cursorColumnIndex: 0, cursorRowIndex: 0 },
   }
-  expect(getOccurrenceMatches(state)).toEqual([{ end: 3, row: 1, side: 'inline', start: 0 }])
+  expect(getOccurrenceMatches(state)).toStrictEqual([{ end: 3, row: 1, side: 'inline', start: 0 }])
 })
 
 test('getOccurrenceMatches has no matches while the diff shows a notice', (): void => {
@@ -90,5 +90,5 @@ test('getOccurrenceMatches has no matches while the diff shows a notice', (): vo
     rightEditor: { cursorColumnIndex: 3, cursorRowIndex: 0 },
     selectionAnchorRight: { cursorColumnIndex: 0, cursorRowIndex: 0 },
   }
-  expect(getOccurrenceMatches(state)).toEqual([])
+  expect(getOccurrenceMatches(state)).toStrictEqual([])
 })

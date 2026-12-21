@@ -53,11 +53,11 @@ test.each([
     name: 'getSyntaxLanguage handles language with no tokenizer',
   },
 ] as const)('$name', ({ args, expected }) => {
-  expect(getSyntaxLanguage(args[0], args[1])).toEqual(expected)
+  expect(getSyntaxLanguage(args[0], args[1])).toStrictEqual(expected)
 })
 
 test('getSyntaxLanguage reads the file name of a source control uri from its query', () => {
-  expect(getSyntaxLanguage('scm://?file=src%2Fa.ts&group=index&provider=git&ref=INDEX&root=repo', languages)).toEqual({
+  expect(getSyntaxLanguage('scm://?file=src%2Fa.ts&group=index&provider=git&ref=INDEX&root=repo', languages)).toStrictEqual({
     languageId: 'typescript',
     tokenizerPath: 'typescript',
   })

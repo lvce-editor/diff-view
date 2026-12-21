@@ -15,7 +15,6 @@ body { color: blue; }
 
   await FileSystem.writeFile(`${tmpDir}/before.css`, content)
   await FileSystem.writeFile(`${tmpDir}/after.css`, content)
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
   // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ColorTheme.setColorTheme', 'ayu')

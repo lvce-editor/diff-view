@@ -17,7 +17,7 @@ test('getInlineRevertRows maps deleted and inserted rows to their hunks', (): vo
     { changeEnd: 5, changeStart: 4, leftEnd: 3, leftStart: 3, rightEnd: 4, rightStart: 3 },
   ]
 
-  expect(getInlineRevertRows(rows, hunks)).toEqual([undefined, 0, 0, undefined, 1])
+  expect(getInlineRevertRows(rows, hunks)).toStrictEqual([undefined, 0, 0, undefined, 1])
 })
 
 test('getInlineRevertRows maps grouped deletions and insertions of one replaced block to the same hunk', (): void => {
@@ -31,5 +31,5 @@ test('getInlineRevertRows maps grouped deletions and insertions of one replaced 
   ]
   const hunks: readonly Hunk[] = [{ changeEnd: 5, changeStart: 1, leftEnd: 3, leftStart: 1, rightEnd: 3, rightStart: 1 }]
 
-  expect(getInlineRevertRows(rows, hunks)).toEqual([undefined, 0, 0, 0, 0, undefined])
+  expect(getInlineRevertRows(rows, hunks)).toStrictEqual([undefined, 0, 0, 0, 0, undefined])
 })

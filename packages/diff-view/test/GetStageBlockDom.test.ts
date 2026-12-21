@@ -7,7 +7,7 @@ import { getRevertBlockDom } from '../src/parts/GetRevertBlockDom/GetRevertBlock
 import { getStageBlockDom } from '../src/parts/GetStageBlockDom/GetStageBlockDom.ts'
 
 test('getStageBlockDom renders an icon-only button that carries its hunk index', (): void => {
-  expect(getStageBlockDom(2)).toEqual({
+  expect(getStageBlockDom(2)).toStrictEqual({
     ariaLabel: 'Stage Block',
     childCount: 0,
     className: ClassNames.DiffEditorStageBlock,
@@ -19,9 +19,9 @@ test('getStageBlockDom renders an icon-only button that carries its hunk index',
 })
 
 test('getHunkActionsDom renders revert and stage buttons for a hunk row', (): void => {
-  expect(getHunkActionsDom(1)).toEqual([getRevertBlockDom(1), getStageBlockDom(1)])
+  expect(getHunkActionsDom(1)).toStrictEqual([getRevertBlockDom(1), getStageBlockDom(1)])
 })
 
 test('getHunkActionsDom renders nothing for rows outside a hunk', (): void => {
-  expect(getHunkActionsDom(undefined)).toEqual([])
+  expect(getHunkActionsDom(undefined)).toStrictEqual([])
 })

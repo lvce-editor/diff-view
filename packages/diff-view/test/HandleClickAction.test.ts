@@ -14,7 +14,7 @@ test('handleClickAction toggles diff mode for the mode toggle action and remembe
   const result = await handleClickAction(state, ActionName.ToggleDiffMode)
 
   expect(result.diffMode).toBe('inline')
-  expect(mockRpc.invocations).toEqual([['Preferences.update', { 'diffEditor.renderSideBySide': false }]])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.update', { 'diffEditor.renderSideBySide': false }]])
 })
 
 test('handleClickAction opens the modified file for the open file action', async (): Promise<void> => {
@@ -28,7 +28,7 @@ test('handleClickAction opens the modified file for the open file action', async
 
   const result = await handleClickAction(state, ActionName.OpenFile)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Main.openUri', { endColumnIndex: 0, endRowIndex: 0, focus: true, startColumnIndex: 0, startRowIndex: 0, uri: '/tmp/after.txt' }],
   ])
   expect(result).toBe(state)
@@ -91,7 +91,7 @@ test('handleClickAction stages the hunk named by a stage action', async (): Prom
 
   const result = await handleClickAction(state, 'stageBlock:0')
 
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.stageRanges', '/tmp/after.txt', [{ end: 2, start: 1 }]]])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.stageRanges', '/tmp/after.txt', [{ end: 2, start: 1 }]]])
   expect(result).toBe(state)
 })
 
@@ -111,6 +111,6 @@ test('handleClickAction opens the More Actions menu at the click position and do
 
   const result = await handleClickAction(state, ActionName.MoreActions, 640, 24)
 
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', 1, 321_679, 640, 24, { menuId: 321_679 }]])
+  expect(mockRpc.invocations).toStrictEqual([['ContextMenu.show2', 1, 321_679, 640, 24, { menuId: 321_679 }]])
   expect(result).toBe(state)
 })

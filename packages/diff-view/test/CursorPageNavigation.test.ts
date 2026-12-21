@@ -58,7 +58,7 @@ const createScrolledState = (deltaY: number, cursorRowIndex: number, cursorColum
 test('cursorBottom moves to the end of the last line and scrolls it into view', (): void => {
   const result = cursorBottom(createState({ rightEditor: { cursorColumnIndex: 2, cursorRowIndex: 3 } }))
 
-  expect(result.rightEditor).toEqual({ cursorColumnIndex: 'line 500'.length, cursorRowIndex: 499 })
+  expect(result.rightEditor).toStrictEqual({ cursorColumnIndex: 'line 500'.length, cursorRowIndex: 499 })
   expect(result.deltaY).toBe(finalDeltaY)
   expect(result.minLineY).toBe(480)
   expect(result.selectionAnchorRight).toBeUndefined()
@@ -67,7 +67,7 @@ test('cursorBottom moves to the end of the last line and scrolls it into view', 
 test('cursorTop moves to the start of the first line and scrolls to the top', (): void => {
   const result = cursorTop(createScrolledState(finalDeltaY, 499, 8))
 
-  expect(result.rightEditor).toEqual({ cursorColumnIndex: 0, cursorRowIndex: 0 })
+  expect(result.rightEditor).toStrictEqual({ cursorColumnIndex: 0, cursorRowIndex: 0 })
   expect(result.deltaY).toBe(0)
   expect(result.minLineY).toBe(0)
 })
@@ -75,7 +75,7 @@ test('cursorTop moves to the start of the first line and scrolls to the top', ()
 test('cursorPageDown moves the cursor and the view down by a page and keeps the column', (): void => {
   const result = cursorPageDown(createState({ rightEditor: { cursorColumnIndex: 3, cursorRowIndex: 0 } }))
 
-  expect(result.rightEditor).toEqual({ cursorColumnIndex: 3, cursorRowIndex: pageSize })
+  expect(result.rightEditor).toStrictEqual({ cursorColumnIndex: 3, cursorRowIndex: pageSize })
   expect(result.deltaY).toBe(pageSize * itemHeight)
   expect(result.minLineY).toBe(pageSize)
   expect(result.visibleLinesRight[0].lineNumber).toBe(pageSize + 1)
@@ -84,21 +84,21 @@ test('cursorPageDown moves the cursor and the view down by a page and keeps the 
 test('cursorPageUp moves the cursor and the view up by a page', (): void => {
   const result = cursorPageUp(createScrolledState(400, 30, 2))
 
-  expect(result.rightEditor).toEqual({ cursorColumnIndex: 2, cursorRowIndex: 30 - pageSize })
+  expect(result.rightEditor).toStrictEqual({ cursorColumnIndex: 2, cursorRowIndex: 30 - pageSize })
   expect(result.deltaY).toBe(400 - pageSize * itemHeight)
 })
 
 test('cursorPageUp on the first page goes to the start of the first line', (): void => {
   const result = cursorPageUp(createState({ rightEditor: { cursorColumnIndex: 4, cursorRowIndex: 5 } }))
 
-  expect(result.rightEditor).toEqual({ cursorColumnIndex: 0, cursorRowIndex: 0 })
+  expect(result.rightEditor).toStrictEqual({ cursorColumnIndex: 0, cursorRowIndex: 0 })
   expect(result.deltaY).toBe(0)
 })
 
 test('cursorPageDown on the last page goes to the end of the last line', (): void => {
   const result = cursorPageDown(createScrolledState(finalDeltaY, 495, 1))
 
-  expect(result.rightEditor).toEqual({ cursorColumnIndex: 'line 500'.length, cursorRowIndex: 499 })
+  expect(result.rightEditor).toStrictEqual({ cursorColumnIndex: 'line 500'.length, cursorRowIndex: 499 })
   expect(result.deltaY).toBe(finalDeltaY)
 })
 
@@ -121,7 +121,7 @@ test('cursorBottom without a scroll bar only moves the cursor', (): void => {
 
   const result = cursorBottom(state)
 
-  expect(result.rightEditor).toEqual({ cursorColumnIndex: 4, cursorRowIndex: 1 })
+  expect(result.rightEditor).toStrictEqual({ cursorColumnIndex: 4, cursorRowIndex: 1 })
   expect(result.deltaY).toBe(0)
 })
 
@@ -134,7 +134,7 @@ test('navigation keeps a single cursor and clears the typing buffer', (): void =
 
   const result = cursorTop(state)
 
-  expect(result.secondaryCursorsRight).toEqual([])
+  expect(result.secondaryCursorsRight).toStrictEqual([])
   expect(result.inputValue).toBe('')
 })
 
@@ -148,21 +148,21 @@ test('cursorPageDownSelect selects from the cursor and extends the selection on 
   const state = createState({ rightEditor: { cursorColumnIndex: 2, cursorRowIndex: 1 } })
 
   const first = cursorPageDownSelect(state)
-  expect(first.selectionAnchorRight).toEqual({ cursorColumnIndex: 2, cursorRowIndex: 1 })
-  expect(getSelectionRight(first)).toEqual({
+  expect(first.selectionAnchorRight).toStrictEqual({ cursorColumnIndex: 2, cursorRowIndex: 1 })
+  expect(getSelectionRight(first)).toStrictEqual({
     end: { cursorColumnIndex: 2, cursorRowIndex: 1 + pageSize },
     start: { cursorColumnIndex: 2, cursorRowIndex: 1 },
   })
 
   const second = cursorPageDownSelect(first)
-  expect(second.selectionAnchorRight).toEqual({ cursorColumnIndex: 2, cursorRowIndex: 1 })
+  expect(second.selectionAnchorRight).toStrictEqual({ cursorColumnIndex: 2, cursorRowIndex: 1 })
   expect(second.rightEditor.cursorRowIndex).toBe(1 + 2 * pageSize)
 })
 
 test('cursorPageUpSelect selects upwards from the cursor', (): void => {
   const result = cursorPageUpSelect(createScrolledState(400, 30, 2))
 
-  expect(getSelectionRight(result)).toEqual({
+  expect(getSelectionRight(result)).toStrictEqual({
     end: { cursorColumnIndex: 2, cursorRowIndex: 30 },
     start: { cursorColumnIndex: 2, cursorRowIndex: 30 - pageSize },
   })
@@ -171,11 +171,11 @@ test('cursorPageUpSelect selects upwards from the cursor', (): void => {
 test('cursorTopSelect and cursorBottomSelect select to the start and the end of the document', (): void => {
   const state = createState({ rightEditor: { cursorColumnIndex: 3, cursorRowIndex: 10 } })
 
-  expect(getSelectionRight(cursorTopSelect(state))).toEqual({
+  expect(getSelectionRight(cursorTopSelect(state))).toStrictEqual({
     end: { cursorColumnIndex: 3, cursorRowIndex: 10 },
     start: { cursorColumnIndex: 0, cursorRowIndex: 0 },
   })
-  expect(getSelectionRight(cursorBottomSelect(state))).toEqual({
+  expect(getSelectionRight(cursorBottomSelect(state))).toStrictEqual({
     end: { cursorColumnIndex: 'line 500'.length, cursorRowIndex: 499 },
     start: { cursorColumnIndex: 3, cursorRowIndex: 10 },
   })
@@ -186,7 +186,7 @@ test('moving back to the anchor leaves an empty selection', (): void => {
 
   const result = cursorTopSelect(cursorBottomSelect(state))
 
-  expect(result.rightEditor).toEqual({ cursorColumnIndex: 0, cursorRowIndex: 0 })
+  expect(result.rightEditor).toStrictEqual({ cursorColumnIndex: 0, cursorRowIndex: 0 })
   expect(getSelectionRight(result)).toBeUndefined()
 })
 
@@ -202,7 +202,7 @@ test('selection keys in inline mode select on the modified side', (): void => {
   const result = cursorBottomSelect(createState({ diffMode: 'inline' }))
 
   expect(result.rightEditor.cursorRowIndex).toBe(499)
-  expect(result.selectionAnchorRight).toEqual({ cursorColumnIndex: 0, cursorRowIndex: 0 })
+  expect(result.selectionAnchorRight).toStrictEqual({ cursorColumnIndex: 0, cursorRowIndex: 0 })
 })
 
 const createSmallState = (cursorRowIndex: number, cursorColumnIndex: number): DiffViewState => {
@@ -223,7 +223,7 @@ test('deleteLeft removes the selected text', (): void => {
   const result = deleteLeft(selected)
 
   expect(result.contentRight).toBe('al')
-  expect(result.rightEditor).toEqual({ cursorColumnIndex: 2, cursorRowIndex: 0 })
+  expect(result.rightEditor).toStrictEqual({ cursorColumnIndex: 2, cursorRowIndex: 0 })
   expect(result.selectionAnchorRight).toBeUndefined()
   expect(result.modified).toBe(true)
 })
@@ -234,7 +234,7 @@ test('deleteRight removes the selected text', (): void => {
   const result = deleteRight(selected)
 
   expect(result.contentRight).toBe('ta\ngamma')
-  expect(result.rightEditor).toEqual({ cursorColumnIndex: 0, cursorRowIndex: 0 })
+  expect(result.rightEditor).toStrictEqual({ cursorColumnIndex: 0, cursorRowIndex: 0 })
 })
 
 test('typing replaces the selected text', (): void => {
@@ -243,7 +243,7 @@ test('typing replaces the selected text', (): void => {
   const result = handleBeforeInput(selected, 'insertText', 'X')
 
   expect(result.contentRight).toBe('alpha\nbX')
-  expect(result.rightEditor).toEqual({ cursorColumnIndex: 2, cursorRowIndex: 1 })
+  expect(result.rightEditor).toStrictEqual({ cursorColumnIndex: 2, cursorRowIndex: 1 })
   expect(result.selectionAnchorRight).toBeUndefined()
 
   const typedMore = handleBeforeInput(result, 'insertText', 'Y')

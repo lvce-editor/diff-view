@@ -13,7 +13,7 @@ test('getRowsDom renders the rows container and spacers', (): void => {
     text('row-1'),
   ])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 4,
       className: ClassNames.DiffEditorRows,

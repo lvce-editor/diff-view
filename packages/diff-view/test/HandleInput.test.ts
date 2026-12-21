@@ -8,7 +8,7 @@ import { runEdit } from './RunEdit/RunEdit.ts'
 test('handleInput inserts input at the start of the right content and recomputes the diff', async (): Promise<void> => {
   const diffWorkerRpc = DiffWorker.registerMockRpc({
     'Diff.diffInline': async (beforeLines: readonly string[], afterLines: readonly string[]): Promise<readonly unknown[]> => {
-      expect([beforeLines, afterLines]).toEqual([['alpha'], ['gamma beta']])
+      expect([beforeLines, afterLines]).toStrictEqual([['alpha'], ['gamma beta']])
       return [
         { leftIndex: 0, rightIndex: 0, type: 2 },
         { leftIndex: 0, rightIndex: 0, type: 1 },
@@ -30,7 +30,7 @@ test('handleInput inserts input at the start of the right content and recomputes
 
   const result = await runEdit(state, handleInput, 'gamma ')
 
-  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['alpha'], ['gamma beta'], { ignoreTrimWhitespace: false }]])
+  expect(diffWorkerRpc.invocations).toStrictEqual([['Diff.diffInline', ['alpha'], ['gamma beta'], { ignoreTrimWhitespace: false }]])
   expect(result).toMatchObject({
     contentRight: 'gamma beta',
     inputValue: 'gamma ',
@@ -57,7 +57,7 @@ test('handleInput inserts input at the start of the right content and recomputes
 test('handleInput applies the hidden input value before the stable right content', async (): Promise<void> => {
   const diffWorkerRpc = DiffWorker.registerMockRpc({
     'Diff.diffInline': async (beforeLines: readonly string[], afterLines: readonly string[]): Promise<readonly unknown[]> => {
-      expect([beforeLines, afterLines]).toEqual([['alpha'], ['gamma !beta']])
+      expect([beforeLines, afterLines]).toStrictEqual([['alpha'], ['gamma !beta']])
       return [
         { leftIndex: 0, rightIndex: 0, type: 2 },
         { leftIndex: 0, rightIndex: 0, type: 1 },
@@ -79,7 +79,7 @@ test('handleInput applies the hidden input value before the stable right content
 
   const result = await runEdit(state, handleInput, 'gamma !')
 
-  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['alpha'], ['gamma !beta'], { ignoreTrimWhitespace: false }]])
+  expect(diffWorkerRpc.invocations).toStrictEqual([['Diff.diffInline', ['alpha'], ['gamma !beta'], { ignoreTrimWhitespace: false }]])
   expect(result.contentRight).toBe('gamma !beta')
   expect(result.inputValue).toBe('gamma !')
 })
@@ -87,7 +87,7 @@ test('handleInput applies the hidden input value before the stable right content
 test('handleInput supports shrinking the hidden input value', async (): Promise<void> => {
   const diffWorkerRpc = DiffWorker.registerMockRpc({
     'Diff.diffInline': async (beforeLines: readonly string[], afterLines: readonly string[]): Promise<readonly unknown[]> => {
-      expect([beforeLines, afterLines]).toEqual([['alpha'], ['gammaBeta']])
+      expect([beforeLines, afterLines]).toStrictEqual([['alpha'], ['gammaBeta']])
       return []
     },
   })
@@ -106,7 +106,7 @@ test('handleInput supports shrinking the hidden input value', async (): Promise<
 
   const result = await runEdit(state, handleInput, 'gamma')
 
-  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['alpha'], ['gammaBeta'], { ignoreTrimWhitespace: false }]])
+  expect(diffWorkerRpc.invocations).toStrictEqual([['Diff.diffInline', ['alpha'], ['gammaBeta'], { ignoreTrimWhitespace: false }]])
   expect(result.contentRight).toBe('gammaBeta')
   expect(result.inputValue).toBe('gamma')
 })
@@ -124,7 +124,7 @@ test('handleInput returns the same state for unchanged input value', async (): P
 
   const result = await runEdit(state, handleInput, 'gamma ')
 
-  expect(diffWorkerRpc.invocations).toEqual([])
+  expect(diffWorkerRpc.invocations).toStrictEqual([])
   expect(result).toBe(state)
 })
 

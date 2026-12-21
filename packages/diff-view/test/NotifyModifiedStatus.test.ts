@@ -14,7 +14,7 @@ test('notifyModifiedStatus tells the editor group when the tab becomes dirty', a
 
   await notifyModifiedStatus(false, state)
 
-  expect(mockRpc.invocations).toEqual([['Main.handleModifiedStatusChange', uri, true]])
+  expect(mockRpc.invocations).toStrictEqual([['Main.handleModifiedStatusChange', uri, true]])
 })
 
 test('notifyModifiedStatus tells the editor group when the tab becomes clean', async (): Promise<void> => {
@@ -25,7 +25,7 @@ test('notifyModifiedStatus tells the editor group when the tab becomes clean', a
 
   await notifyModifiedStatus(true, state)
 
-  expect(mockRpc.invocations).toEqual([['Main.handleModifiedStatusChange', uri, false]])
+  expect(mockRpc.invocations).toStrictEqual([['Main.handleModifiedStatusChange', uri, false]])
 })
 
 test('notifyModifiedStatus sends nothing when the modified flag is unchanged', async (): Promise<void> => {
@@ -34,7 +34,7 @@ test('notifyModifiedStatus sends nothing when the modified flag is unchanged', a
 
   await notifyModifiedStatus(true, state)
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('notifyModifiedStatus sends nothing without a tab uri', async (): Promise<void> => {
@@ -43,7 +43,7 @@ test('notifyModifiedStatus sends nothing without a tab uri', async (): Promise<v
 
   await notifyModifiedStatus(false, state)
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('withModifiedStatus notifies when the wrapped command changes the modified flag', async (): Promise<void> => {
@@ -56,5 +56,5 @@ test('withModifiedStatus notifies when the wrapped command changes the modified 
   const result = await command(state)
 
   expect(result.modified).toBe(true)
-  expect(mockRpc.invocations).toEqual([['Main.handleModifiedStatusChange', uri, true]])
+  expect(mockRpc.invocations).toStrictEqual([['Main.handleModifiedStatusChange', uri, true]])
 })

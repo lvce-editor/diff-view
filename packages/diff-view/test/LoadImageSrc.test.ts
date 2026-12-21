@@ -16,7 +16,7 @@ test('loadImageSrc converts plain file paths before reading the blob', async ():
   const result = await loadImageSrc('/tmp/image.png')
 
   expect(result).toBe('blob:plain-file')
-  expect(fileSystemWorkerRpc.invocations).toEqual([['FileSystem.readFileAsBuffer', '/tmp/image.png']])
+  expect(fileSystemWorkerRpc.invocations).toStrictEqual([['FileSystem.readFileAsBuffer', '/tmp/image.png']])
   expect(createObjectUrlMock.mock.calls[0]?.[0]).toBeInstanceOf(Blob)
   createObjectUrlMock.mockRestore()
 })
@@ -35,7 +35,7 @@ test('loadImageSrc keeps non-file uris unchanged', async (): Promise<void> => {
   const result = await loadImageSrc('memfs:///icons/image.png')
 
   expect(result).toBe('blob:remote-file')
-  expect(fileSystemWorkerRpc.invocations).toEqual([['FileSystem.readFileAsBuffer', 'memfs:///icons/image.png']])
+  expect(fileSystemWorkerRpc.invocations).toStrictEqual([['FileSystem.readFileAsBuffer', 'memfs:///icons/image.png']])
   expect(createObjectUrlMock.mock.calls[0]?.[0]).toBeInstanceOf(Blob)
   createObjectUrlMock.mockRestore()
 })

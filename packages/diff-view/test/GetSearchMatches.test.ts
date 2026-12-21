@@ -11,7 +11,7 @@ test('getSearchMatches returns no matches while search is hidden', (): void => {
     searchQuery: 'alpha',
     searchVisible: false,
   }
-  expect(getSearchMatches(state)).toEqual([])
+  expect(getSearchMatches(state)).toStrictEqual([])
 })
 
 test('getSearchMatches returns no matches for an empty query', (): void => {
@@ -22,7 +22,7 @@ test('getSearchMatches returns no matches for an empty query', (): void => {
     searchQuery: '',
     searchVisible: true,
   }
-  expect(getSearchMatches(state)).toEqual([])
+  expect(getSearchMatches(state)).toStrictEqual([])
 })
 
 test('getSearchMatches finds matches on both sides ordered by row, left before right', (): void => {
@@ -39,7 +39,7 @@ test('getSearchMatches finds matches on both sides ordered by row, left before r
     searchQuery: 'alpha',
     searchVisible: true,
   }
-  expect(getSearchMatches(state)).toEqual([
+  expect(getSearchMatches(state)).toStrictEqual([
     { end: 5, row: 0, side: 'left', start: 0 },
     { end: 5, row: 0, side: 'right', start: 0 },
     { end: 5, row: 2, side: 'left', start: 0 },
@@ -56,7 +56,7 @@ test('getSearchMatches uses line indices as rows without inline changes', (): vo
     searchQuery: 'ALPHA',
     searchVisible: true,
   }
-  expect(getSearchMatches(state)).toEqual([
+  expect(getSearchMatches(state)).toStrictEqual([
     { end: 5, row: 1, side: 'left', start: 0 },
     { end: 5, row: 2, side: 'right', start: 0 },
   ])
@@ -72,7 +72,7 @@ test('getSearchMatches skips image and error sides', (): void => {
     searchQuery: 'alpha',
     searchVisible: true,
   }
-  expect(getSearchMatches(state)).toEqual([])
+  expect(getSearchMatches(state)).toStrictEqual([])
 })
 
 test('getSearchMatches counts each inline row once', (): void => {
@@ -84,7 +84,7 @@ test('getSearchMatches counts each inline row once', (): void => {
     searchQuery: 'alpha',
     searchVisible: true,
   }
-  expect(getSearchMatches(state)).toEqual([
+  expect(getSearchMatches(state)).toStrictEqual([
     { end: 5, row: 0, side: 'inline', start: 0 },
     { end: 5, row: 1, side: 'inline', start: 0 },
     { end: 5, row: 2, side: 'inline', start: 0 },
@@ -102,7 +102,7 @@ test('getSearchMatches does not match collapsed region placeholders in inline mo
     searchQuery: 'hidden',
     searchVisible: true,
   }
-  expect(getSearchMatches(state)).toEqual([])
+  expect(getSearchMatches(state)).toStrictEqual([])
 })
 
 test('getSearchMatches reuses the result for the same search state', (): void => {

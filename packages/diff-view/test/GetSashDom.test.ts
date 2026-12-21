@@ -5,7 +5,7 @@ import * as DomEventListenerFunctions from '../src/parts/DomEventListenerFunctio
 import { getSashDom } from '../src/parts/GetSashDom/GetSashDom.ts'
 
 test('getSashDom renders a pointer-driven divider', (): void => {
-  expect(getSashDom(ClassNames.SashVertical)).toEqual({
+  expect(getSashDom(ClassNames.SashVertical)).toStrictEqual({
     childCount: 0,
     className: `${ClassNames.Sash} ${ClassNames.SashVertical}`,
     name: 'sash',

@@ -27,7 +27,7 @@ test('handleClickLeftSide focuses the original side and starts a selection there
 
   expect(result.focus).toBe(DiffEditorWhenExpression.FocusDiffEditorOriginal)
   expect(result.focusVersion).toBe(5)
-  expect(result.leftEditor).toEqual({ cursorColumnIndex: 2, cursorRowIndex: 1 })
+  expect(result.leftEditor).toStrictEqual({ cursorColumnIndex: 2, cursorRowIndex: 1 })
   expect(result.selectionAnchorLeft).toBeUndefined()
   expect(result.selectionDragSide).toBe('left')
 })
@@ -36,7 +36,7 @@ test('handleClickLeftSide without coordinates focuses the start of the original 
   const result = handleClickLeftSide(createState())
 
   expect(result.focus).toBe(DiffEditorWhenExpression.FocusDiffEditorOriginal)
-  expect(result.leftEditor).toEqual({ cursorColumnIndex: 0, cursorRowIndex: 0 })
+  expect(result.leftEditor).toStrictEqual({ cursorColumnIndex: 0, cursorRowIndex: 0 })
 })
 
 test('handleClickLeftSide with the secondary button keeps a selection that contains the position', (): void => {
@@ -61,7 +61,7 @@ test('handleClickLeftSide with the secondary button outside the selection moves 
   const result = handleClickLeftSide(state, textLeft + 9, 45, '', 2)
 
   expect(result.selectionAnchorLeft).toBeUndefined()
-  expect(result.leftEditor).toEqual({ cursorColumnIndex: 1, cursorRowIndex: 2 })
+  expect(result.leftEditor).toStrictEqual({ cursorColumnIndex: 1, cursorRowIndex: 2 })
   expect(result.selectionDragSide).toBe('')
 })
 

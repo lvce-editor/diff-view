@@ -15,7 +15,7 @@ test('getVisibleLinesState returns visible lines for both panes', (): void => {
     totalLineCountRight: 3,
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     visibleLinesLeft: [
       { lineNumber: 2, tokens: [{ text: 'left-2', type: '' }], type: VisibleLineType.Normal },
       { lineNumber: 3, tokens: [{ text: 'left-3', type: '' }], type: VisibleLineType.Normal },
@@ -45,7 +45,7 @@ test('getVisibleLinesState hides line numbers for rows without a matching source
     totalLineCountRight: 4,
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     visibleLinesLeft: [
       { lineNumber: -1, tokens: [], type: VisibleLineType.Normal },
       { lineNumber: -1, tokens: [], type: VisibleLineType.Normal },
@@ -77,12 +77,12 @@ test('getVisibleLinesState highlights a one-character change inside paired lines
     totalLineCountRight: 1,
   })
 
-  expect(result.visibleLinesLeft[0].tokens).toEqual([
+  expect(result.visibleLinesLeft[0].tokens).toStrictEqual([
     { text: 'const value = c', type: '' },
     { text: 'a', type: 'DiffToken--changed DiffToken--removed' },
     { text: 't', type: '' },
   ])
-  expect(result.visibleLinesRight[0].tokens).toEqual([
+  expect(result.visibleLinesRight[0].tokens).toStrictEqual([
     { text: 'const value = c', type: '' },
     { text: 'u', type: 'DiffToken--changed DiffToken--inserted' },
     { text: 't', type: '' },

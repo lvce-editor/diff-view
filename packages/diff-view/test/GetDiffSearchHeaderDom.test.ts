@@ -7,17 +7,17 @@ import { getDiffSearchHeaderDom } from '../src/parts/GetDiffSearchHeaderDom/GetD
 test('getDiffSearchHeaderDom renders search header with match count', (): void => {
   const result = getDiffSearchHeaderDom('beta', 1, 2)
   expect(result).toHaveLength(5)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: ClassNames.DiffSearchHeader,
     type: VirtualDomElements.Div,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 2,
     className: 'DiffSearchWidget',
     type: VirtualDomElements.Div,
   })
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     childCount: 0,
     className: ClassNames.DiffSearchInput,
     inputType: 'search',
@@ -26,12 +26,12 @@ test('getDiffSearchHeaderDom renders search header with match count', (): void =
     type: VirtualDomElements.Input,
     value: 'beta',
   })
-  expect(result[3]).toEqual({
+  expect(result[3]).toStrictEqual({
     childCount: 1,
     className: 'DiffSearchMatchCount',
     type: VirtualDomElements.Div,
   })
-  expect(result[4]).toEqual(text('2 of 2'))
+  expect(result[4]).toStrictEqual(text('2 of 2'))
 })
 
 test('getDiffSearchHeaderDom shows no results class when query has no matches', (): void => {

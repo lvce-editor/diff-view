@@ -14,7 +14,6 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
     const content = Array.from({ length: 900 }, (_, index) => `shared line ${index + 1}`).join('\n')
     await FileSystem.writeFile(`${tmpDir}/before.txt`, `${content}\nbottom before`)
     await FileSystem.writeFile(`${tmpDir}/after.txt`, `${content}\nbottom after`)
-    // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
     await Command.execute('Workspace.setUri', tmpDir)
     await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
     // The diff opens revealed at its first change. This test starts from the top, as it did before the reveal,

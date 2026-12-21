@@ -7,7 +7,6 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   const longLine = 'x'.repeat(400)
   await FileSystem.writeFile(`${tmpDir}/before.txt`, `${longLine}\nbefore\nshared`)
   await FileSystem.writeFile(`${tmpDir}/after.txt`, `${longLine}\nafter\nshared`)
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   // Toggling saves diffEditor.renderSideBySide; reset it because e2e tests reuse one page.

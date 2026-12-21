@@ -34,8 +34,8 @@ test('loadContent shows only the binary notice when the right side contains a NU
 
   const result = await loadContent(createLoadState(), undefined)
 
-  expect(diffWorkerRpc.invocations).toEqual([])
-  expect(syntaxHighlightingWorkerRpc.invocations).toEqual([])
+  expect(diffWorkerRpc.invocations).toStrictEqual([])
+  expect(syntaxHighlightingWorkerRpc.invocations).toStrictEqual([])
   expect(result).toMatchObject({
     diffNotice: 'binary',
     inlineChanges: [],
@@ -61,7 +61,7 @@ test('compute anyway keeps the binary notice instead of computing a text diff', 
 
   const result = await handleClickAction(state, ActionName.ComputeDiffAnyway)
 
-  expect(diffWorkerRpc.invocations).toEqual([])
+  expect(diffWorkerRpc.invocations).toStrictEqual([])
   expect(result).toMatchObject({ diffNotice: 'binary', inlineChanges: [] })
 })
 

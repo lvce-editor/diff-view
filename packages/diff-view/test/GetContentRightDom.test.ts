@@ -18,7 +18,7 @@ test('getContentRightDom renders each right line inside an EditorRow', (): void 
     totalLineCount: 2,
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 3,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight}`,
@@ -82,7 +82,7 @@ test('getContentRightDom renders cursor for editable right content', (): void =>
     ],
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 5,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight}`,
@@ -149,7 +149,7 @@ test('getContentRightDom renders load errors when available', (): void => {
     errorMessage: 'permission denied',
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight} ${ClassNames.DiffEditorError}`,
@@ -181,7 +181,7 @@ test('getContentRightDom renders paired deletion and insertion on the same row',
     totalLineCount: 2,
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 3,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight}`,
@@ -245,7 +245,7 @@ test('getContentRightDom renders syntax-highlighted token spans', (): void => {
     totalLineCount: 1,
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 3,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight}`,

@@ -23,7 +23,7 @@ test('render2 queues renderer commands and returns a lightweight commit marker',
   const result = await Render2.render2(uid, [DiffType.RenderValue])
 
   expect(queueCommands).toHaveBeenCalledWith(uid, [[ViewletCommand.SetValueByName, uid, InputName.DiffEditorInput, 'commit message']])
-  expect(result).toEqual([['Viewlet.commitPending', uid, 17]])
+  expect(result).toStrictEqual([['Viewlet.commitPending', uid, 17]])
 })
 
 test('render2 skips queueCommands when there are no renderer process commands', async () => {
@@ -37,7 +37,7 @@ test('render2 skips queueCommands when there are no renderer process commands', 
   const result = await Render2.render2(uid, [DiffType.RenderFocusContext])
 
   expect(queueCommands).not.toHaveBeenCalled()
-  expect(result).toEqual([[ViewletCommand.SetFocusContext, uid, 3]])
+  expect(result).toStrictEqual([[ViewletCommand.SetFocusContext, uid, 3]])
 })
 
 test('render2 also renders state changes made after diff2 computed its result', async () => {
@@ -52,7 +52,7 @@ test('render2 also renders state changes made after diff2 computed its result', 
   const result = await Render2.render2(uid, [DiffType.RenderFocusContext])
 
   expect(queueCommands).toHaveBeenCalledWith(uid, [[ViewletCommand.SetValueByName, uid, InputName.DiffEditorInput, 'typed while diffing']])
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     [ViewletCommand.SetFocusContext, uid, 3],
     ['Viewlet.commitPending', uid, 29],
   ])

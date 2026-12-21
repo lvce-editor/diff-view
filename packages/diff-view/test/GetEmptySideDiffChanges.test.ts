@@ -3,7 +3,7 @@ import { getEmptySideDiffChanges } from '../src/parts/GetEmptySideDiffChanges/Ge
 import * as InlineDiffChangeType from '../src/parts/InlineDiffChangeType/InlineDiffChangeType.ts'
 
 test('an empty left side pairs its line with the first inserted line', (): void => {
-  expect(getEmptySideDiffChanges([''], ['abc', ''])).toEqual([
+  expect(getEmptySideDiffChanges([''], ['abc', ''])).toStrictEqual([
     { leftIndex: 0, rightIndex: 0, type: InlineDiffChangeType.Deletion },
     { leftIndex: 0, rightIndex: 0, type: InlineDiffChangeType.Insertion },
     { leftIndex: -1, rightIndex: 1, type: InlineDiffChangeType.Insertion },
@@ -11,7 +11,7 @@ test('an empty left side pairs its line with the first inserted line', (): void 
 })
 
 test('an empty right side pairs its line with the first deleted line', (): void => {
-  expect(getEmptySideDiffChanges(['abc', 'def', ''], [''])).toEqual([
+  expect(getEmptySideDiffChanges(['abc', 'def', ''], [''])).toStrictEqual([
     { leftIndex: 0, rightIndex: 0, type: InlineDiffChangeType.Deletion },
     { leftIndex: 0, rightIndex: 0, type: InlineDiffChangeType.Insertion },
     { leftIndex: 1, rightIndex: -1, type: InlineDiffChangeType.Deletion },

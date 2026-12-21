@@ -8,7 +8,6 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   const longRight = `${'right wrap '.repeat(40)}RIGHTEND`
   await FileSystem.writeFile(`${tmpDir}/before.txt`, `first\n${longLeft}`)
   await FileSystem.writeFile(`${tmpDir}/after.txt`, `first\n${longRight}`)
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   // diffEditor.wordWrap 'off' keeps long lines on one row even when editor.wordWrap is 'on'.

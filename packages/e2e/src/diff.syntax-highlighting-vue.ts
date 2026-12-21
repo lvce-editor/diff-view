@@ -26,7 +26,6 @@ const count = 2
 </script>
 `,
   )
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/file-1.vue`, `${tmpDir}/file-2.vue`)

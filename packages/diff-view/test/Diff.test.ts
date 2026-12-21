@@ -13,7 +13,7 @@ test('diff returns the renderers for changed state groups', (): void => {
     inputValue: 'changed',
   }
 
-  expect(diff(oldState, newState)).toEqual([
+  expect(diff(oldState, newState)).toStrictEqual([
     DiffType.RenderIncremental,
     DiffType.RenderValue,
     DiffType.RenderCss,
@@ -25,7 +25,7 @@ test('diff returns the renderers for changed state groups', (): void => {
 test('diff returns no renderers when states are equal', (): void => {
   const state = createDefaultState()
 
-  expect(diff(state, state)).toEqual([])
+  expect(diff(state, state)).toStrictEqual([])
 })
 
 test('diff returns incremental renderer when right content changes without line count changes', (): void => {
@@ -40,7 +40,7 @@ test('diff returns incremental renderer when right content changes without line 
     contentRight: 'gamma beta',
   }
 
-  expect(diff(oldState, newState)).toEqual([DiffType.RenderIncremental])
+  expect(diff(oldState, newState)).toStrictEqual([DiffType.RenderIncremental])
 })
 
 test('diff returns incremental renderer when show whitespace changes', (): void => {
@@ -50,7 +50,7 @@ test('diff returns incremental renderer when show whitespace changes', (): void 
     showWhitespace: true,
   }
 
-  expect(diff(oldState, newState)).toEqual([DiffType.RenderIncremental])
+  expect(diff(oldState, newState)).toStrictEqual([DiffType.RenderIncremental])
 })
 
 test('diff returns css renderer when right cursor position changes', (): void => {
@@ -63,5 +63,5 @@ test('diff returns css renderer when right cursor position changes', (): void =>
     },
   }
 
-  expect(diff(oldState, newState)).toEqual([DiffType.RenderCss])
+  expect(diff(oldState, newState)).toStrictEqual([DiffType.RenderCss])
 })

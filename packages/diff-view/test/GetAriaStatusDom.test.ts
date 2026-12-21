@@ -4,7 +4,7 @@ import * as ClassNames from '../src/parts/ClassNames/ClassNames.ts'
 import { getAriaStatusDom } from '../src/parts/GetAriaStatusDom/GetAriaStatusDom.ts'
 
 test('getAriaStatusDom renders a polite status region with the announcement', (): void => {
-  expect(getAriaStatusDom('Change 1 of 2')).toEqual([
+  expect(getAriaStatusDom('Change 1 of 2')).toStrictEqual([
     {
       ariaLive: AriaLive.Polite,
       childCount: 1,

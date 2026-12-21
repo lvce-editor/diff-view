@@ -28,7 +28,7 @@ test('saveState returns the persisted subset of the current state', (): void => 
 
   DiffViewStates.set(uid, oldState, newState)
 
-  expect(saveState(uid)).toEqual({
+  expect(saveState(uid)).toStrictEqual({
     deltaXLeft: 0,
     deltaXRight: 0,
     deltaY: 12,
@@ -52,8 +52,8 @@ test('diff2 returns the diff modules selected for the stored state pair', (): vo
 
   DiffViewStates.set(uid, oldState, newState)
 
-  expect(diff2(uid)).toEqual(Diff.diff(oldState, newState))
-  expect(diff2(uid)).toEqual([
+  expect(diff2(uid)).toStrictEqual(Diff.diff(oldState, newState))
+  expect(diff2(uid)).toStrictEqual([
     DiffType.RenderIncremental,
     DiffType.RenderValue,
     DiffType.RenderCss,
@@ -75,7 +75,7 @@ test('diff includes item render when search visibility changes', (): void => {
 test('renderIncremental returns an empty patch list for identical dom trees', (): void => {
   const state = createDefaultState()
 
-  expect(renderIncremental(state, state)).toEqual(['Viewlet.setPatches', 1, []])
+  expect(renderIncremental(state, state)).toStrictEqual(['Viewlet.setPatches', 1, []])
 })
 
 test('render2 stores the latest state before applying render commands', (): void => {
@@ -97,7 +97,7 @@ test('render2 stores the latest state before applying render commands', (): void
 
   expect(Array.isArray(commands) && commands.length > 0).toBe(true)
   expect(DiffViewStates.get(uid).oldState).toBe(newState)
-  expect(saveState(uid)).toEqual({
+  expect(saveState(uid)).toStrictEqual({
     deltaXLeft: 0,
     deltaXRight: 0,
     deltaY: 2,
@@ -117,5 +117,5 @@ test('render2 remembers the scroll position so a reopened diff can return to it'
   DiffViewStates.set(uid, oldState, newState)
   await render2(uid, [])
 
-  expect(ScrollPositionCache.get(uri, 'before', 'after')).toEqual({ deltaXLeft: 3, deltaXRight: 0, minLineY: 12 })
+  expect(ScrollPositionCache.get(uri, 'before', 'after')).toStrictEqual({ deltaXLeft: 3, deltaXRight: 0, minLineY: 12 })
 })

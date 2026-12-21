@@ -12,7 +12,6 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoa
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, getLines({}))
   await FileSystem.writeFile(`${tmpDir}/after.txt`, getLines({ 1: 'needle first', 1000: 'needle in the middle', 2000: 'needle near the end' }))
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)

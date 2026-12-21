@@ -7,7 +7,6 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'a\nb\n')
   await FileSystem.writeFile(`${tmpDir}/after-same.txt`, 'a\nb\n')
   await FileSystem.writeFile(`${tmpDir}/after-without-newline.txt`, 'a\nb')
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   const deletedRows = Locator('.DiffEditorContentLeft .EditorRow.Deletion')

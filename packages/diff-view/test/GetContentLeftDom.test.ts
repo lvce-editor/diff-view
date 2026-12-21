@@ -17,7 +17,7 @@ test('getContentLeftDom renders each left line inside an EditorRow', (): void =>
     totalLineCount: 2,
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 4,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentLeft}`,
@@ -75,7 +75,7 @@ test('getContentLeftDom omits the gutter when line numbers are disabled', (): vo
     totalLineCount: 2,
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 4,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentLeft}`,
@@ -108,7 +108,7 @@ test('getContentLeftDom renders load errors when available', (): void => {
     errorStack: 'Error: file not found\n    at read missing file (/tmp/missing-file.js:12:34)',
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentLeft} ${ClassNames.DiffEditorError}`,
@@ -164,7 +164,7 @@ test('getContentLeftDom renders paired deletion and insertion on the same row', 
     totalLineCount: 2,
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 4,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentLeft}`,
@@ -230,7 +230,7 @@ test('getContentLeftDom renders syntax-highlighted token spans', (): void => {
     totalLineCount: 1,
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 4,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentLeft}`,

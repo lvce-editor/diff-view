@@ -6,13 +6,13 @@ import { getErrorStackDom } from '../src/parts/GetErrorStackDom/GetErrorStackDom
 test('getErrorStackDom returns empty dom when stack trace is empty', (): void => {
   const result = getErrorStackDom('')
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getErrorStackDom renders the stack trace', (): void => {
   const result = getErrorStackDom('Error: file not found\n    at read missing file (/tmp/missing-file.js:12:34)')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.DiffEditorErrorStack,
@@ -43,7 +43,7 @@ test('getErrorStackDom renders the stack trace', (): void => {
 test('getErrorStackDom blocks disallowed link schemes', (): void => {
   const result = getErrorStackDom('Error: unsafe link\n    at read suspicious file (javascript://example.com/evil.js:12:34)')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.DiffEditorErrorStack,

@@ -6,7 +6,6 @@ export const test: Test = async ({ Command, DiffView, expect, Extension, FileSys
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'same')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'same\nadded')
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
   // The fixture theme sets DiffEditorInsertedLineBackground to rgb(10, 120, 30).
   await Extension.addWebExtension(import.meta.resolve('../fixtures/diff-color-theme'))

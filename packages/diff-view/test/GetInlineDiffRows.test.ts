@@ -11,11 +11,11 @@ import { getLines } from '../src/parts/GetLines/GetLines.ts'
 import { getLookAheadRows } from '../src/parts/GetLookAheadRows/GetLookAheadRows.ts'
 
 test('getLines splits content into lines', (): void => {
-  expect(getLines('a\nb')).toEqual(['a', 'b'])
+  expect(getLines('a\nb')).toStrictEqual(['a', 'b'])
 })
 
 test('getLines returns one empty line for empty content', (): void => {
-  expect(getLines('')).toEqual([''])
+  expect(getLines('')).toStrictEqual([''])
 })
 
 test('findLookAheadMatch finds a matching line within the lookahead limit', (): void => {
@@ -27,7 +27,7 @@ test('findLookAheadMatch returns -1 when the match is outside the lookahead limi
 })
 
 test('getContextRow creates a context row', (): void => {
-  expect(getContextRow(1, 2, 'same')).toEqual({
+  expect(getContextRow(1, 2, 'same')).toStrictEqual({
     lineNumberLeft: 1,
     lineNumberRight: 2,
     text: 'same',
@@ -36,7 +36,7 @@ test('getContextRow creates a context row', (): void => {
 })
 
 test('getDeletionRow creates a deletion row', (): void => {
-  expect(getDeletionRow(3, 'removed')).toEqual({
+  expect(getDeletionRow(3, 'removed')).toStrictEqual({
     lineNumberLeft: 3,
     lineNumberRight: null,
     text: 'removed',
@@ -45,7 +45,7 @@ test('getDeletionRow creates a deletion row', (): void => {
 })
 
 test('getInsertionRow creates an insertion row', (): void => {
-  expect(getInsertionRow(4, 'added')).toEqual({
+  expect(getInsertionRow(4, 'added')).toStrictEqual({
     lineNumberLeft: null,
     lineNumberRight: 4,
     text: 'added',
@@ -54,7 +54,7 @@ test('getInsertionRow creates an insertion row', (): void => {
 })
 
 test('getDeletionRows creates deletion rows for a line range', (): void => {
-  expect(getDeletionRows(['a', 'b', 'c'], 1, 3, 7)).toEqual([
+  expect(getDeletionRows(['a', 'b', 'c'], 1, 3, 7)).toStrictEqual([
     {
       lineNumberLeft: 7,
       lineNumberRight: null,
@@ -71,7 +71,7 @@ test('getDeletionRows creates deletion rows for a line range', (): void => {
 })
 
 test('getInsertionRows creates insertion rows for a line range', (): void => {
-  expect(getInsertionRows(['a', 'b', 'c'], 1, 3, 9)).toEqual([
+  expect(getInsertionRows(['a', 'b', 'c'], 1, 3, 9)).toStrictEqual([
     {
       lineNumberLeft: null,
       lineNumberRight: 9,
@@ -88,7 +88,7 @@ test('getInsertionRows creates insertion rows for a line range', (): void => {
 })
 
 test('getLookAheadRows returns deletion rows when the right line appears ahead on the left', (): void => {
-  expect(getLookAheadRows(['a', 'removed', 'b'], ['a', 'b'], 1, 1, 2, 2)).toEqual({
+  expect(getLookAheadRows(['a', 'removed', 'b'], ['a', 'b'], 1, 1, 2, 2)).toStrictEqual({
     leftCount: 1,
     rightCount: 0,
     rows: [
@@ -103,7 +103,7 @@ test('getLookAheadRows returns deletion rows when the right line appears ahead o
 })
 
 test('getLookAheadRows returns insertion rows when the left line appears ahead on the right', (): void => {
-  expect(getLookAheadRows(['a', 'b'], ['a', 'added', 'b'], 1, 1, 2, 2)).toEqual({
+  expect(getLookAheadRows(['a', 'b'], ['a', 'added', 'b'], 1, 1, 2, 2)).toStrictEqual({
     leftCount: 0,
     rightCount: 1,
     rows: [
@@ -122,7 +122,7 @@ test('getLookAheadRows returns undefined when no lookahead match exists', (): vo
 })
 
 test('getInlineDiffRows returns context rows for identical content', (): void => {
-  expect(getInlineDiffRows('a\nb', 'a\nb')).toEqual([
+  expect(getInlineDiffRows('a\nb', 'a\nb')).toStrictEqual([
     {
       lineNumberLeft: 1,
       lineNumberRight: 1,
@@ -139,7 +139,7 @@ test('getInlineDiffRows returns context rows for identical content', (): void =>
 })
 
 test('getInlineDiffRows returns deletion and insertion rows for changed content', (): void => {
-  expect(getInlineDiffRows('a\nold\nc', 'a\nnew\nc')).toEqual([
+  expect(getInlineDiffRows('a\nold\nc', 'a\nnew\nc')).toStrictEqual([
     {
       lineNumberLeft: 1,
       lineNumberRight: 1,
@@ -168,7 +168,7 @@ test('getInlineDiffRows returns deletion and insertion rows for changed content'
 })
 
 test('getInlineDiffRows uses lookahead rows for inserted lines', (): void => {
-  expect(getInlineDiffRows('a\nc', 'a\nb\nc')).toEqual([
+  expect(getInlineDiffRows('a\nc', 'a\nb\nc')).toStrictEqual([
     {
       lineNumberLeft: 1,
       lineNumberRight: 1,
@@ -193,7 +193,7 @@ test('getInlineDiffRows uses lookahead rows for inserted lines', (): void => {
 test('getInlineDiffRows inserts decorator rows for merge conflict markers', (): void => {
   expect(
     getInlineDiffRows('<<<<<<< HEAD\ncurrent\n=======\nincoming\n>>>>>>> branch', '<<<<<<< HEAD\ncurrent\n=======\nincoming\n>>>>>>> branch'),
-  ).toEqual([
+  ).toStrictEqual([
     {
       lineNumberLeft: null,
       lineNumberRight: null,
@@ -245,7 +245,7 @@ const summarizeRows = (rows: readonly InlineDiffRow[]): readonly (readonly [Inli
 
 test('getInlineDiffRows shows all deletions before insertions for a 5 line replacement', (): void => {
   const rows = getInlineDiffRows('a\no1\no2\no3\no4\no5\nz', 'a\nn1\nn2\nn3\nn4\nn5\nz')
-  expect(summarizeRows(rows)).toEqual([
+  expect(summarizeRows(rows)).toStrictEqual([
     [InlineDiffRowType.Context, 1, 1, 'a'],
     [InlineDiffRowType.Deletion, 2, null, 'o1'],
     [InlineDiffRowType.Deletion, 3, null, 'o2'],
@@ -263,7 +263,7 @@ test('getInlineDiffRows shows all deletions before insertions for a 5 line repla
 
 test('getInlineDiffRows orders deletions before insertions separately for each replaced block', (): void => {
   const rows = getInlineDiffRows('a\no1\no2\nb\np1\nc', 'a\nn1\nn2\nb\nq1\nc')
-  expect(summarizeRows(rows)).toEqual([
+  expect(summarizeRows(rows)).toStrictEqual([
     [InlineDiffRowType.Context, 1, 1, 'a'],
     [InlineDiffRowType.Deletion, 2, null, 'o1'],
     [InlineDiffRowType.Deletion, 3, null, 'o2'],
@@ -278,7 +278,7 @@ test('getInlineDiffRows orders deletions before insertions separately for each r
 
 test('getInlineDiffRows orders deletions before insertions for an uneven replacement of 3 deleted and 5 inserted lines', (): void => {
   const rows = getInlineDiffRows('a\no1\no2\no3\nz', 'a\nn1\nn2\nn3\nn4\nn5\nz')
-  expect(summarizeRows(rows)).toEqual([
+  expect(summarizeRows(rows)).toStrictEqual([
     [InlineDiffRowType.Context, 1, 1, 'a'],
     [InlineDiffRowType.Deletion, 2, null, 'o1'],
     [InlineDiffRowType.Deletion, 3, null, 'o2'],
@@ -293,15 +293,15 @@ test('getInlineDiffRows orders deletions before insertions for an uneven replace
 })
 
 test('getInlineDiffRows marks the line of an empty left side as deleted and all right lines as inserted', (): void => {
-  expect(getInlineDiffRows('', 'abc\n')).toEqual([getDeletionRow(1, ''), getInsertionRow(1, 'abc'), getInsertionRow(2, '')])
+  expect(getInlineDiffRows('', 'abc\n')).toStrictEqual([getDeletionRow(1, ''), getInsertionRow(1, 'abc'), getInsertionRow(2, '')])
 })
 
 test('getInlineDiffRows marks all left lines as deleted and the line of an empty right side as inserted', (): void => {
-  expect(getInlineDiffRows('abc\n', '')).toEqual([getDeletionRow(1, 'abc'), getDeletionRow(2, ''), getInsertionRow(1, '')])
+  expect(getInlineDiffRows('abc\n', '')).toStrictEqual([getDeletionRow(1, 'abc'), getDeletionRow(2, ''), getInsertionRow(1, '')])
 })
 
 test('getInlineDiffRows keeps two empty sides unchanged', (): void => {
-  expect(getInlineDiffRows('', '')).toEqual([getContextRow(1, 1, '')])
+  expect(getInlineDiffRows('', '')).toStrictEqual([getContextRow(1, 1, '')])
 })
 
 test('getInlineDiffRows reuses the rows for the same content', (): void => {

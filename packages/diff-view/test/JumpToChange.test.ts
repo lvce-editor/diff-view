@@ -42,7 +42,7 @@ const withCursor = (state: DiffViewState, cursorRowIndex: number): DiffViewState
 
 test('jumpToNextChange moves the cursor to the first change after it and reveals it with context', (): void => {
   const result = jumpToNextChange(createState())
-  expect(result.rightEditor).toEqual({ cursorColumnIndex: 0, cursorRowIndex: 10 })
+  expect(result.rightEditor).toStrictEqual({ cursorColumnIndex: 0, cursorRowIndex: 10 })
   expect(result).toMatchObject({ minLineY: 7 })
 })
 

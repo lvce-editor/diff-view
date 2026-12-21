@@ -68,7 +68,7 @@ const unchangedRows = (count: number): readonly string[] => {
 
 test('collapseUnchangedRows keeps three context lines around a change and hides the rest', () => {
   const rows = [...unchangedRows(10), changed, ...unchangedRows(10)]
-  expect(collapseUnchangedRows(rows, isUnchanged, createHiddenRow)).toEqual([
+  expect(collapseUnchangedRows(rows, isUnchanged, createHiddenRow)).toStrictEqual([
     'hidden:7',
     ...unchangedRows(3),
     changed,
@@ -79,45 +79,51 @@ test('collapseUnchangedRows keeps three context lines around a change and hides 
 
 test('collapseUnchangedRows does not collapse runs that would hide fewer than three lines', () => {
   const between = [changed, ...unchangedRows(8), changed]
-  expect(collapseUnchangedRows(between, isUnchanged, createHiddenRow)).toEqual(between)
+  expect(collapseUnchangedRows(between, isUnchanged, createHiddenRow)).toStrictEqual(between)
   const leading = [...unchangedRows(5), changed]
-  expect(collapseUnchangedRows(leading, isUnchanged, createHiddenRow)).toEqual(leading)
+  expect(collapseUnchangedRows(leading, isUnchanged, createHiddenRow)).toStrictEqual(leading)
   const trailing = [changed, ...unchangedRows(5)]
-  expect(collapseUnchangedRows(trailing, isUnchanged, createHiddenRow)).toEqual(trailing)
+  expect(collapseUnchangedRows(trailing, isUnchanged, createHiddenRow)).toStrictEqual(trailing)
 })
 
 test('collapseUnchangedRows collapses a run between two changes that hides exactly three lines', () => {
   const rows = [changed, ...unchangedRows(9), changed]
-  expect(collapseUnchangedRows(rows, isUnchanged, createHiddenRow)).toEqual([changed, ...unchangedRows(3), 'hidden:3', ...unchangedRows(3), changed])
+  expect(collapseUnchangedRows(rows, isUnchanged, createHiddenRow)).toStrictEqual([
+    changed,
+    ...unchangedRows(3),
+    'hidden:3',
+    ...unchangedRows(3),
+    changed,
+  ])
 })
 
 test('collapseUnchangedRows collapses a file without changes into a single placeholder', () => {
-  expect(collapseUnchangedRows(unchangedRows(5), isUnchanged, createHiddenRow)).toEqual(['hidden:5'])
-  expect(collapseUnchangedRows(unchangedRows(2), isUnchanged, createHiddenRow)).toEqual(unchangedRows(2))
-  expect(collapseUnchangedRows([], isUnchanged, createHiddenRow)).toEqual([])
+  expect(collapseUnchangedRows(unchangedRows(5), isUnchanged, createHiddenRow)).toStrictEqual(['hidden:5'])
+  expect(collapseUnchangedRows(unchangedRows(2), isUnchanged, createHiddenRow)).toStrictEqual(unchangedRows(2))
+  expect(collapseUnchangedRows([], isUnchanged, createHiddenRow)).toStrictEqual([])
 })
 
 test('getVisibleInlineDiffRows inserts hidden placeholder rows only when enabled', () => {
   expect(getVisibleInlineDiffRows(inlineChanges)).toHaveLength(lineCount)
   const rows = getVisibleInlineDiffRows(inlineChanges, true)
   expect(rows).toHaveLength(9)
-  expect(rows[0]).toEqual({ hiddenLineCount: 6 })
+  expect(rows[0]).toStrictEqual({ hiddenLineCount: 6 })
   expect(rows[4].leftChange?.type).toBe(2)
   expect(rows[4].rightChange?.type).toBe(1)
-  expect(rows[8]).toEqual({ hiddenLineCount: 7 })
+  expect(rows[8]).toStrictEqual({ hiddenLineCount: 7 })
 })
 
 test('getDiffRowMap maps placeholder rows to no document line and keeps real line numbers', () => {
   const map = getDiffRowMap(createState({ hideUnchangedRegions: true }))
-  expect(map.right.displayToDocument).toEqual([null, 6, 7, 8, 9, 10, 11, 12, null])
-  expect(map.left.displayToDocument).toEqual([null, 6, 7, 8, 9, 10, 11, 12, null])
+  expect(map.right.displayToDocument).toStrictEqual([null, 6, 7, 8, 9, 10, 11, 12, null])
+  expect(map.left.displayToDocument).toStrictEqual([null, 6, 7, 8, 9, 10, 11, 12, null])
   expect(map.right.documentToDisplay[changedIndex]).toBe(4)
 })
 
 test('getDiffRowMap maps inline placeholder rows to no document line', () => {
   const map = getDiffRowMap(createState({ diffMode: 'inline', hideUnchangedRegions: true }))
-  expect(map.right.displayToDocument).toEqual([null, 6, 7, 8, null, 9, 10, 11, 12, null])
-  expect(map.left.displayToDocument).toEqual([null, 6, 7, 8, 9, null, 10, 11, 12, null])
+  expect(map.right.displayToDocument).toStrictEqual([null, 6, 7, 8, null, 9, 10, 11, 12, null])
+  expect(map.left.displayToDocument).toStrictEqual([null, 6, 7, 8, 9, null, 10, 11, 12, null])
 })
 
 test('clicking a row after a placeholder resolves to the real document line', () => {
@@ -141,7 +147,7 @@ test('getScrollBarBackgroundImage positions markers relative to the collapsed ro
 
 test('getInlineDiffRows collapses unchanged regions with correct line numbers', () => {
   const rows = getInlineDiffRows(contentLeft, contentRight, true)
-  expect(rows.map((row) => [row.type, row.lineNumberLeft, row.lineNumberRight])).toEqual([
+  expect(rows.map((row) => [row.type, row.lineNumberLeft, row.lineNumberRight])).toStrictEqual([
     [InlineDiffRowType.Hidden, null, null],
     [InlineDiffRowType.Context, 7, 7],
     [InlineDiffRowType.Context, 8, 8],
@@ -183,14 +189,18 @@ test('toggleCollapseUnchangedRegions collapses side-by-side rows and toggling of
   expect(collapsed.hideUnchangedRegions).toBe(true)
   expect(collapsed.totalLineCount).toBe(9)
   expect(collapsed.scrollBarActive).toBe(false)
-  expect(collapsed.visibleLinesRight.map((line) => line.lineNumber)).toEqual([-1, 7, 8, 9, 10, 11, 12, 13, -1])
-  expect(collapsed.visibleLinesLeft[0]).toEqual({ lineNumber: -1, tokens: [{ text: '6 hidden lines', type: '' }], type: VisibleLineType.Hidden })
-  expect(collapsed.visibleLinesLeft[8].tokens).toEqual([{ text: '7 hidden lines', type: '' }])
+  expect(collapsed.visibleLinesRight.map((line) => line.lineNumber)).toStrictEqual([-1, 7, 8, 9, 10, 11, 12, 13, -1])
+  expect(collapsed.visibleLinesLeft[0]).toStrictEqual({
+    lineNumber: -1,
+    tokens: [{ text: '6 hidden lines', type: '' }],
+    type: VisibleLineType.Hidden,
+  })
+  expect(collapsed.visibleLinesLeft[8].tokens).toStrictEqual([{ text: '7 hidden lines', type: '' }])
 
   const restored = toggleCollapseUnchangedRegions(collapsed)
   expect(restored.hideUnchangedRegions).toBe(false)
   expect(restored.totalLineCount).toBe(20)
-  expect(restored.visibleLinesRight.map((line) => line.lineNumber)).toEqual(Array.from({ length: 20 }, (_, index) => index + 1))
+  expect(restored.visibleLinesRight.map((line) => line.lineNumber)).toStrictEqual(Array.from({ length: 20 }, (_, index) => index + 1))
 })
 
 test('setHideUnchangedRegions returns the same state when the value is unchanged', () => {
@@ -220,7 +230,7 @@ test('placeholder rows render with the hidden lines class and no line number', (
   expect(node.className).toBe(`${ClassNames.EditorRow} ${ClassNames.DiffEditorHiddenLines}`)
   const hiddenRow = { lineNumberLeft: null, lineNumberRight: null, text: '6 hidden lines', type: InlineDiffRowType.Hidden }
   expect(getInlineDiffRowClassName(hiddenRow)).toBe(`${ClassNames.EditorRow} ${ClassNames.DiffEditorHiddenLines}`)
-  expect(getInlineDiffLineNumberText(hiddenRow)).toEqual({ left: '', right: '' })
+  expect(getInlineDiffLineNumberText(hiddenRow)).toStrictEqual({ left: '', right: '' })
 })
 
 test('getDiffEditorVirtualDom renders placeholder rows when unchanged regions are collapsed', () => {

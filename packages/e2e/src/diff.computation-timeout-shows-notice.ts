@@ -15,7 +15,6 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   // Diffing 50,000 lines with 5,000 changed lines takes much longer than 1 ms.
   await FileSystem.writeFile(`${tmpDir}/before.txt`, getContent('before'))
   await FileSystem.writeFile(`${tmpDir}/after.txt`, getContent('after'))
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('Workspace.setUri', tmpDir)
 
   await Settings.update({ 'diffEditor.maxComputationTime': 1 })

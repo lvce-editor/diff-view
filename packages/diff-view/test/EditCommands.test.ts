@@ -9,7 +9,7 @@ import { runEdit } from './RunEdit/RunEdit.ts'
 test('insertLineBreak inserts a newline into the edit buffer', async (): Promise<void> => {
   const diffWorkerRpc = DiffWorker.registerMockRpc({
     'Diff.diffInline': async (beforeLines: readonly string[], afterLines: readonly string[]): Promise<readonly unknown[]> => {
-      expect([beforeLines, afterLines]).toEqual([['alpha'], ['gamma', 'Beta']])
+      expect([beforeLines, afterLines]).toStrictEqual([['alpha'], ['gamma', 'Beta']])
       return []
     },
   })
@@ -28,7 +28,7 @@ test('insertLineBreak inserts a newline into the edit buffer', async (): Promise
 
   const result = await runEdit(state, insertLineBreak)
 
-  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['alpha'], ['gamma', 'Beta'], { ignoreTrimWhitespace: false }]])
+  expect(diffWorkerRpc.invocations).toStrictEqual([['Diff.diffInline', ['alpha'], ['gamma', 'Beta'], { ignoreTrimWhitespace: false }]])
   expect(result.contentRight).toBe('gamma\nBeta')
   expect(result.inputValue).toBe('gamma\n')
   expect(result.totalLineCountRight).toBe(2)
@@ -48,14 +48,14 @@ test('insertLineBreak returns the same state when max input lines is reached', a
 
   const result = await runEdit(state, insertLineBreak)
 
-  expect(diffWorkerRpc.invocations).toEqual([])
+  expect(diffWorkerRpc.invocations).toStrictEqual([])
   expect(result).toBe(state)
 })
 
 test('deleteLeft deletes the previous edit buffer character', async (): Promise<void> => {
   const diffWorkerRpc = DiffWorker.registerMockRpc({
     'Diff.diffInline': async (beforeLines: readonly string[], afterLines: readonly string[]): Promise<readonly unknown[]> => {
-      expect([beforeLines, afterLines]).toEqual([['alpha'], ['gammaBeta']])
+      expect([beforeLines, afterLines]).toStrictEqual([['alpha'], ['gammaBeta']])
       return []
     },
   })
@@ -74,7 +74,7 @@ test('deleteLeft deletes the previous edit buffer character', async (): Promise<
 
   const result = await runEdit(state, deleteLeft)
 
-  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['alpha'], ['gammaBeta'], { ignoreTrimWhitespace: false }]])
+  expect(diffWorkerRpc.invocations).toStrictEqual([['Diff.diffInline', ['alpha'], ['gammaBeta'], { ignoreTrimWhitespace: false }]])
   expect(result.contentRight).toBe('gammaBeta')
   expect(result.inputValue).toBe('gamma')
 })

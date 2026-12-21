@@ -43,14 +43,14 @@ test('renderIncremental does not set the value of the search input the user is t
   const newState = await handleSearchInput(oldState, 'we')
 
   expect(newState.searchQuery).toBe('we')
-  expect(getValuePatches(oldState, newState)).toEqual([])
+  expect(getValuePatches(oldState, newState)).toStrictEqual([])
 })
 
 test('renderIncremental sets the value of the search input when the query was changed by a command', (): void => {
   const oldState = setSearchQuery({ ...createState(), searchVisible: true }, 'w')
   const newState = setSearchQuery(oldState, 'we')
 
-  expect(getValuePatches(oldState, newState)).toEqual([{ key: 'value', type: SetAttribute, value: 'we' }])
+  expect(getValuePatches(oldState, newState)).toStrictEqual([{ key: 'value', type: SetAttribute, value: 'we' }])
 })
 
 test('renderIncremental creates a shown search input with the typed query', async (): Promise<void> => {
@@ -64,12 +64,12 @@ test('renderIncremental does not set the value of the go to line input the user 
   const oldState = setGoToLineValue(showGoToLine(createState()), '1')
   const newState = handleGoToLineInput(oldState, '12')
 
-  expect(getValuePatches(oldState, newState)).toEqual([])
+  expect(getValuePatches(oldState, newState)).toStrictEqual([])
 })
 
 test('renderIncremental clears the go to line input when it is shown again', (): void => {
   const oldState = handleGoToLineInput(showGoToLine(createState()), '12')
   const newState = showGoToLine(oldState)
 
-  expect(getValuePatches(oldState, newState)).toEqual([{ key: 'value', type: SetAttribute, value: '' }])
+  expect(getValuePatches(oldState, newState)).toStrictEqual([{ key: 'value', type: SetAttribute, value: '' }])
 })

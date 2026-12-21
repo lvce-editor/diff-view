@@ -7,7 +7,7 @@ import { InlineDiffRowType } from '../src/parts/GetInlineDiffRows/GetInlineDiffR
 test('getInlineDiffLineNumberDom renders original and modified numbers in two columns', (): void => {
   const row = { lineNumberLeft: 88, lineNumberRight: 85, text: 'context', type: InlineDiffRowType.Context }
 
-  expect(getInlineDiffLineNumberDom(row)).toEqual([
+  expect(getInlineDiffLineNumberDom(row)).toStrictEqual([
     {
       childCount: 2,
       className: `${ClassNames.DiffEditorLineNumber} ${ClassNames.DiffEditorLineNumberRow}`,
@@ -32,8 +32,8 @@ test('getInlineDiffLineNumberDom leaves the column for an absent side empty', ()
   const row = { lineNumberLeft: 4, lineNumberRight: null, text: 'removed', type: InlineDiffRowType.Deletion }
   const nodes = getInlineDiffLineNumberDom(row)
 
-  expect(nodes[2]).toEqual(text('4'))
-  expect(nodes[4]).toEqual(text(''))
+  expect(nodes[2]).toStrictEqual(text('4'))
+  expect(nodes[4]).toStrictEqual(text(''))
   expect(nodes[0].className).toBe(
     `${ClassNames.DiffEditorLineNumber} ${ClassNames.DiffEditorLineNumberDeletion} ${ClassNames.DiffEditorLineNumberRow}`,
   )
@@ -55,6 +55,6 @@ test('getInlineDiffLineNumberDom renders no numbers for decorator rows', (): voi
   const nodes = getInlineDiffLineNumberDom(row)
 
   expect(nodes[0].className).toBe(`${ClassNames.DiffEditorLineNumber} ${ClassNames.DiffEditorLineNumberMeta} ${ClassNames.DiffEditorLineNumberRow}`)
-  expect(nodes[2]).toEqual(text(''))
-  expect(nodes[4]).toEqual(text(''))
+  expect(nodes[2]).toStrictEqual(text(''))
+  expect(nodes[4]).toStrictEqual(text(''))
 })

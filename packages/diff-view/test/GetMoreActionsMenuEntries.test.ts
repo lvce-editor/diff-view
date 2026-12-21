@@ -6,7 +6,7 @@ import * as MenuItemFlags from '../src/parts/MenuItemFlags/MenuItemFlags.ts'
 test('getMoreActionsMenuEntries lists the secondary diff actions with their commands', (): void => {
   const result = getMoreActionsMenuEntries(createDefaultState())
 
-  expect(result.map(({ command, label }) => [label, command])).toEqual([
+  expect(result.map(({ command, label }) => [label, command])).toStrictEqual([
     ['Toggle Inline View', 'DiffView.toggleDiffMode'],
     ['Show Leading/Trailing Whitespace Differences', 'DiffView.toggleWhitespace'],
     ['Collapse Unchanged Regions', 'DiffView.toggleCollapseUnchangedRegions'],

@@ -1,9 +1,5 @@
 export const HandleContextMenu = 2
-export const HandleFocus = 3
 export const HandleInput = 4
-export const HandleMouseOutAt = 6
-export const HandleMouseOver = 7
-export const HandleMouseOverAt = 8
 export const HandleWheel = 9
 export const HandleClickAction = 10
 export const HandleSashPointerDown = 11

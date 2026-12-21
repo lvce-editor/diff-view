@@ -37,7 +37,7 @@ const textLeft = 58
 const charWidth = 9
 
 test('getSelectionRects highlights each selected line, including selected line breaks', (): void => {
-  expect(getSelectionRects(createState(), [])).toEqual([
+  expect(getSelectionRects(createState(), [])).toStrictEqual([
     { left: textLeft + 2 * charWidth, top: 0, width: 4 * charWidth },
     { left: textLeft, top: 20, width: 5 * charWidth },
     { left: textLeft, top: 40, width: 3 * charWidth },
@@ -50,21 +50,21 @@ test('getSelectionRects is the same when the cursor is before the anchor', (): v
     selectionAnchorRight: { cursorColumnIndex: 3, cursorRowIndex: 2 },
   })
 
-  expect(getSelectionRects(state, [])).toEqual(getSelectionRects(createState(), []))
+  expect(getSelectionRects(state, [])).toStrictEqual(getSelectionRects(createState(), []))
 })
 
 test('getSelectionRects skips rows outside of the viewport', (): void => {
   const state = createState({ maxLineY: 3, minLineY: 1 })
 
-  expect(getSelectionRects(state, [])).toEqual([
+  expect(getSelectionRects(state, [])).toStrictEqual([
     { left: textLeft, top: 0, width: 5 * charWidth },
     { left: textLeft, top: 20, width: 3 * charWidth },
   ])
 })
 
 test('getSelectionRects returns nothing without a selection', (): void => {
-  expect(getSelectionRects(createState({ selectionAnchorRight: undefined }), [])).toEqual([])
-  expect(getSelectionRects(createState({ selectionAnchorRight: { cursorColumnIndex: 3, cursorRowIndex: 2 } }), [])).toEqual([])
+  expect(getSelectionRects(createState({ selectionAnchorRight: undefined }), [])).toStrictEqual([])
+  expect(getSelectionRects(createState({ selectionAnchorRight: { cursorColumnIndex: 3, cursorRowIndex: 2 } }), [])).toStrictEqual([])
 })
 
 test('getSelectionRects in inline mode highlights the modified lines in the inline rows', (): void => {
@@ -80,7 +80,7 @@ test('getSelectionRects in inline mode highlights the modified lines in the inli
   // Two line number columns (2 * 18 + 9 + 28), the indicator column (16) and the inline row padding of 8.
   const inlineTextLeft = 2 * 18 + 9 + 28 + 16 + 8
 
-  expect(getSelectionRects(state, [])).toEqual([
+  expect(getSelectionRects(state, [])).toStrictEqual([
     { left: inlineTextLeft + 2 * charWidth, top: 0, width: 4 * charWidth },
     { left: inlineTextLeft, top: 40, width: 5 * charWidth },
     { left: inlineTextLeft, top: 60, width: 3 * charWidth },
@@ -105,7 +105,7 @@ test('getSelectionRects splits wrapped lines into one rectangle per visual line'
   })
 
   // The wrapped line shows four characters per visual line, then xy is on the next row. cspell:disable-line
-  expect(getSelectionRects(state, [3, 1])).toEqual([
+  expect(getSelectionRects(state, [3, 1])).toStrictEqual([
     { left: 12 + 2 * charWidth, top: 0, width: 2 * charWidth },
     { left: 12, top: 20, width: 4 * charWidth },
     { left: 12, top: 40, width: 3 * charWidth },
@@ -172,15 +172,15 @@ const createLeftState = (overrides: Partial<DiffViewState> = {}): DiffViewState 
 }
 
 test('getSelectionRects highlights the selection of the original side in its pane', (): void => {
-  expect(getSelectionRects(createLeftState(), [], 'left')).toEqual([
+  expect(getSelectionRects(createLeftState(), [], 'left')).toStrictEqual([
     { left: textLeft + charWidth, top: 0, width: 5 * charWidth },
     { left: textLeft, top: 20, width: 2 * charWidth },
   ])
-  expect(getSelectionRects(createLeftState(), [])).toEqual([])
+  expect(getSelectionRects(createLeftState(), [])).toStrictEqual([])
 })
 
 test('the original side has no selection in inline mode', (): void => {
-  expect(getSelectionRects(createLeftState({ diffMode: 'inline' }), [], 'left')).toEqual([])
+  expect(getSelectionRects(createLeftState({ diffMode: 'inline' }), [], 'left')).toStrictEqual([])
 })
 
 test('the selection of the original side is rendered in the original pane and positioned by css', (): void => {

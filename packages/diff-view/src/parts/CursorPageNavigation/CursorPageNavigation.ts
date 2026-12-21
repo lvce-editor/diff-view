@@ -2,7 +2,6 @@ import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import type { CursorPosition } from '../MultiCursor/MultiCursor.ts'
 import { clamp } from '../Clamp/Clamp.ts'
 import { ensureRowDisplayed, getDisplayRowRight } from '../EnsureRowDisplayed/EnsureRowDisplayed.ts'
-import { isInlineDiffRendered } from '../GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
 import { getLines } from '../GetLines/GetLines.ts'
 import { revealCursorHorizontally } from '../RevealCursorHorizontally/RevealCursorHorizontally.ts'
 import { revealRow } from '../RevealRow/RevealRow.ts'
@@ -61,8 +60,7 @@ const getPageDown: GetTarget = (lines, cursor, pageSize) => {
 
 // Extending a selection keeps its anchor; a new selection starts at the cursor.
 const getAnchor = (state: DiffViewState, cursor: CursorPosition, select: boolean): CursorPosition | undefined => {
-  // Inline mode has no cursor or selection to show.
-  if (!select || isInlineDiffRendered(state)) {
+  if (!select) {
     return undefined
   }
   const { selectionAnchorRight } = state

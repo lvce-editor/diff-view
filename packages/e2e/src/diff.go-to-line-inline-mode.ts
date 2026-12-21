@@ -32,6 +32,6 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoa
   await KeyBoard.press('Enter')
 
   await expect(goToLineWidget).toHaveCount(0)
-  // Inline mode has no caret element, so the line is checked through the revealed rows.
+  // The line is checked through the revealed rows.
   await expect(inlineRows).toContainText('line 250')
 }

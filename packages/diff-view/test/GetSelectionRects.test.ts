@@ -61,10 +61,29 @@ test('getSelectionRects skips rows outside of the viewport', (): void => {
   ])
 })
 
-test('getSelectionRects returns nothing without a selection or in inline mode', (): void => {
+test('getSelectionRects returns nothing without a selection', (): void => {
   expect(getSelectionRects(createState({ selectionAnchorRight: undefined }), [])).toEqual([])
   expect(getSelectionRects(createState({ selectionAnchorRight: { cursorColumnIndex: 3, cursorRowIndex: 2 } }), [])).toEqual([])
-  expect(getSelectionRects(createState({ diffMode: 'inline' }), [])).toEqual([])
+})
+
+test('getSelectionRects in inline mode highlights the modified lines in the inline rows', (): void => {
+  // Inline rows: 'alpha' (unchanged), 'beta' (deleted), 'BETA' (inserted), 'gamma' (unchanged).
+  const state = createState({
+    contentLeft: content,
+    contentRight: 'alpha\nBETA\ngamma',
+    diffMode: 'inline',
+    maxLineY: 4,
+    totalLineCount: 4,
+    width: 1200,
+  })
+  // Two line number columns (2 * 18 + 9 + 28), the indicator column (16) and the inline row padding of 8.
+  const inlineTextLeft = 2 * 18 + 9 + 28 + 16 + 8
+
+  expect(getSelectionRects(state, [])).toEqual([
+    { left: inlineTextLeft + 2 * charWidth, top: 0, width: 4 * charWidth },
+    { left: inlineTextLeft, top: 40, width: 5 * charWidth },
+    { left: inlineTextLeft, top: 60, width: 3 * charWidth },
+  ])
 })
 
 test('getSelectionRects splits wrapped lines into one rectangle per visual line', (): void => {
@@ -128,7 +147,7 @@ test('the selection is rendered as elements before the cursor and positioned by 
 
   const css = renderCss(createDefaultState(), state)[2]
   expect(css).toContain(
-    `.DiffEditor .DiffEditorContentRight .DiffEditorSelection-0 {\n  left: ${textLeft + 2 * charWidth}px;\n  top: 0px;\n  width: ${4 * charWidth}px;\n}`,
+    `.DiffEditor .DiffEditorContentRight .DiffEditorSelection-0,\n.InlineDiffEditor .InlineDiffEditorContent .DiffEditorSelection-0 {\n  left: ${textLeft + 2 * charWidth}px;\n  top: 0px;\n  width: ${4 * charWidth}px;\n}`,
   )
 })
 

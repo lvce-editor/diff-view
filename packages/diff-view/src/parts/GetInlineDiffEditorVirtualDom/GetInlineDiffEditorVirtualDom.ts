@@ -6,6 +6,7 @@ import type { TokenizedLine } from '../TokenizedLine/TokenizedLine.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import { getAriaStatusDom } from '../GetAriaStatusDom/GetAriaStatusDom.ts'
+import { getCursorDom } from '../GetCursorDom/GetCursorDom.ts'
 import { getDiffSearchHeaderDom } from '../GetDiffSearchHeaderDom/GetDiffSearchHeaderDom.ts'
 import { getHorizontalScrollBarDom } from '../GetHorizontalScrollBarDom/GetHorizontalScrollBarDom.ts'
 import { getInlineDiffIndicatorDom } from '../GetInlineDiffIndicatorDom/GetInlineDiffIndicatorDom.ts'
@@ -14,6 +15,7 @@ import { getInlineDiffRowDom } from '../GetInlineDiffRowDom/GetInlineDiffRowDom.
 import { getInlineDiffRows } from '../GetInlineDiffRows/GetInlineDiffRows.ts'
 import { getInlinePairedTexts } from '../GetInlinePairedTexts/GetInlinePairedTexts.ts'
 import { getInlineRevertRows } from '../GetInlineRevertRows/GetInlineRevertRows.ts'
+import { getInputWrapperDom } from '../GetInputWrapperDom/GetInputWrapperDom.ts'
 import { getLineEndingNoticeDom } from '../GetLineEndingNoticeDom/GetLineEndingNoticeDom.ts'
 import { getScrollBarDom } from '../GetScrollBarDom/GetScrollBarDom.ts'
 import { getSearchRowRanges } from '../GetSearchRowRanges/GetSearchRowRanges.ts'
@@ -56,14 +58,18 @@ export const getInlineDiffEditorVirtualDom = (
   rowLineCounts: readonly number[] = [],
   wordWrap = false,
   ariaAnnouncement = '',
+  // Text typed since the cursor was placed; the hidden text area that receives typing keeps it.
+  inputValue = '',
+  selectionRectCount = 0,
 ): readonly VirtualDomNode[] => {
   const rows = getInlineDiffRows(contentLeft, contentRight, hideUnchangedRegions)
   const visibleRows = rows.slice(minLineY, maxLineY)
   const visiblePairedTexts = getInlinePairedTexts(rows).slice(minLineY, maxLineY)
   const revertRows = getInlineRevertRows(visibleRows, hunks)
   // The indicator column is rendered unless diffEditor.renderIndicators is false, even without line numbers.
-  // Line numbers, indicators, rows and the horizontal scroll bar.
-  const contentChildCount = (lineNumbers ? 1 : 0) + (renderIndicators ? 3 : 2)
+  // Line numbers, indicators, rows, the horizontal scroll bar, the cursor layer and the text area.
+  // Inserted and unchanged rows are edited as the modified side; the cursor is positioned by RenderCss.
+  const contentChildCount = (lineNumbers ? 1 : 0) + (renderIndicators ? 3 : 2) + 2
   const scrollBarActive = visibleRows.length < rows.length
   const rowsChildCount = visibleRows.length
   const lineNumberDom = lineNumbers
@@ -103,6 +109,7 @@ export const getInlineDiffEditorVirtualDom = (
     {
       childCount: contentChildCount,
       className: inlineDiffEditorContentClassName,
+      onPointerDown: DomEventListenerFunctions.HandleClickRightSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
     },
@@ -126,6 +133,8 @@ export const getInlineDiffEditorVirtualDom = (
       ),
     ),
     ...getHorizontalScrollBarDom('right'),
+    ...getCursorDom(0, selectionRectCount),
+    ...getInputWrapperDom(inputValue),
     ...scrollBarDom,
     ...getAriaStatusDom(ariaAnnouncement),
   ]

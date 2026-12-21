@@ -604,8 +604,9 @@ test('getDiffEditorVirtualDom renders inline mode as a single combined diff pane
       type: VirtualDomElements.Div,
     },
     {
-      childCount: 4,
+      childCount: 6,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.InlineDiffEditorContent}`,
+      onPointerDown: DomEventListenerFunctions.HandleClickRightSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
     },
@@ -761,6 +762,32 @@ test('getDiffEditorVirtualDom renders inline mode as a single combined diff pane
     },
     text('shared'),
     ...getHorizontalScrollBarDom('right'),
+    {
+      childCount: 1,
+      className: ClassNames.DiffEditorSelections,
+      type: VirtualDomElements.Div,
+    },
+    {
+      childCount: 0,
+      className: `${ClassNames.EditorCursor} ${ClassNames.EditorCursorRight}`,
+      type: VirtualDomElements.Div,
+    },
+    {
+      childCount: 1,
+      className: ClassNames.DiffEditorInputWrapper,
+      type: VirtualDomElements.Div,
+    },
+    {
+      ariaLabel: 'Diff editor, modified side',
+      childCount: 0,
+      className: ClassNames.DiffEditorInput,
+      name: InputName.DiffEditorInput,
+      onInput: DomEventListenerFunctions.HandleInput,
+      selectionEnd: 0,
+      selectionStart: 0,
+      type: VirtualDomElements.TextArea,
+      value: '',
+    },
     ...ariaStatusDom,
   ])
 })

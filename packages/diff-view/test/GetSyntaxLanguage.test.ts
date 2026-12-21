@@ -55,3 +55,10 @@ test.each([
 ] as const)('$name', ({ args, expected }) => {
   expect(getSyntaxLanguage(args[0], args[1])).toEqual(expected)
 })
+
+test('getSyntaxLanguage reads the file name of a source control uri from its query', () => {
+  expect(getSyntaxLanguage('scm://?file=src%2Fa.ts&group=index&provider=git&ref=INDEX&root=repo', languages)).toEqual({
+    languageId: 'typescript',
+    tokenizerPath: 'typescript',
+  })
+})

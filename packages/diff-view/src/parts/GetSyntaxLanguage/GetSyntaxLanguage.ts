@@ -1,5 +1,6 @@
 import { getPath } from '../GetPath/GetPath.ts'
 import { getProtocol } from '../GetProtocol/GetProtocol.ts'
+import { isSourceControlUri, parseSourceControlUri } from '../ParseSourceControlUri/ParseSourceControlUri.ts'
 
 export interface SyntaxLanguageContribution {
   readonly extensions?: readonly string[]
@@ -15,9 +16,16 @@ export interface SyntaxLanguageInfo {
 
 const queryOrHashRegex = /[?#]/
 
+// A source control uri (for example the staged version of a file) names its file in the query.
+const getUriPath = (uri: string): string => {
+  if (isSourceControlUri(uri)) {
+    return parseSourceControlUri(uri).file
+  }
+  return getPath(getProtocol(uri), uri).split(queryOrHashRegex, 1)[0]
+}
+
 const getFileName = (uri: string): string => {
-  const protocol = getProtocol(uri)
-  const path = getPath(protocol, uri).split(queryOrHashRegex, 1)[0]
+  const path = getUriPath(uri)
   const lastSlashIndex = Math.max(path.lastIndexOf('/'), path.lastIndexOf('\\'))
   if (lastSlashIndex === -1) {
     return path

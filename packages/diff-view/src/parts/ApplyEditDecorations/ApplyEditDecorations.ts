@@ -16,20 +16,20 @@ const isSameEdit = (latest: DiffViewState, edited: DiffViewState): boolean => {
 }
 
 /**
-Merges diff and syntax highlighting results into the latest state. Results for
-an older edit are dropped, because a newer edit computes its own results.
+Merges diff and syntax highlighting results into a state and updates the scroll bar and visible lines.
 */
-export const applyEditDecorations = (latest: DiffViewState, edited: DiffViewState, decorations: EditDecorations): DiffViewState => {
-  if (!isSameEdit(latest, edited)) {
-    return latest
-  }
+export const mergeEditDecorations = (latest: DiffViewState, decorations: EditDecorations): DiffViewState => {
   const { inlineChanges, totalLineCount } = decorations
+  const scrollBarBackgroundImage =
+    inlineChanges === latest.inlineChanges && totalLineCount === latest.totalLineCount
+      ? latest.scrollBarBackgroundImage
+      : getScrollBarBackgroundImage(inlineChanges, totalLineCount, latest.hideUnchangedRegions)
   const decoratedState: DiffViewState = {
     ...latest,
     inlineChanges,
     languageIdLeft: decorations.languageIdLeft || latest.languageIdLeft,
     languageIdRight: decorations.languageIdRight || latest.languageIdRight,
-    scrollBarBackgroundImage: getScrollBarBackgroundImage(inlineChanges, totalLineCount, latest.hideUnchangedRegions),
+    scrollBarBackgroundImage,
     tokenizedLinesLeft: decorations.tokenizedLinesLeft,
     tokenizedLinesRight: decorations.tokenizedLinesRight,
     totalLineCount,
@@ -53,4 +53,15 @@ export const applyEditDecorations = (latest: DiffViewState, edited: DiffViewStat
       totalLineCountRight: nextState.totalLineCountRight,
     }),
   }
+}
+
+/**
+Merges diff and syntax highlighting results into the latest state. Results for
+an older edit are dropped, because a newer edit computes its own results.
+*/
+export const applyEditDecorations = (latest: DiffViewState, edited: DiffViewState, decorations: EditDecorations): DiffViewState => {
+  if (!isSameEdit(latest, edited)) {
+    return latest
+  }
+  return mergeEditDecorations(latest, decorations)
 }

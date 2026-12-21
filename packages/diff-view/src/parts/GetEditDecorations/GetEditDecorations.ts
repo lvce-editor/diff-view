@@ -2,7 +2,7 @@ import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import type { InlineDiffChange } from '../InlineDiffChange/InlineDiffChange.ts'
 import type { TokenizedLine } from '../TokenizedLine/TokenizedLine.ts'
 import { getInlineDiffState } from '../GetInlineDiffState/GetInlineDiffState.ts'
-import { loadSyntaxHighlighting } from '../LoadSyntaxHighlighting/LoadSyntaxHighlighting.ts'
+import { loadSyntaxHighlightingRight } from '../LoadSyntaxHighlighting/LoadSyntaxHighlighting.ts'
 
 export interface EditDecorations {
   readonly inlineChanges: readonly InlineDiffChange[]
@@ -13,6 +13,10 @@ export interface EditDecorations {
   readonly totalLineCount: number
 }
 
+/**
+Re-diffs both sides and re-tokenizes the edited (right) side. The original side is not edited,
+so it keeps its tokens; applyEditDecorations drops the result if the original side changed meanwhile.
+*/
 export const getEditDecorations = async (state: DiffViewState): Promise<EditDecorations> => {
   const {
     assetDir,
@@ -21,11 +25,12 @@ export const getEditDecorations = async (state: DiffViewState): Promise<EditDeco
     diffMode,
     errorLeftMessage,
     hideUnchangedRegions,
+    languageIdLeft,
     platform,
     renderModeLeft,
+    tokenizedLinesLeft,
     totalLineCountLeft,
     totalLineCountRight,
-    uriLeft,
     uriRight,
   } = state
   const canComputeInlineDiff = renderModeLeft === 'text' && !errorLeftMessage
@@ -36,13 +41,13 @@ export const getEditDecorations = async (state: DiffViewState): Promise<EditDeco
           inlineChanges: [],
           totalLineCount: Math.max(totalLineCountLeft, totalLineCountRight),
         },
-    loadSyntaxHighlighting(contentLeft, contentRight, uriLeft, uriRight, platform, assetDir),
+    loadSyntaxHighlightingRight(contentRight, uriRight, platform, assetDir),
   ])
   return {
     inlineChanges,
-    languageIdLeft: syntaxHighlightingState.languageIdLeft,
+    languageIdLeft,
     languageIdRight: syntaxHighlightingState.languageIdRight,
-    tokenizedLinesLeft: syntaxHighlightingState.tokenizedLinesLeft,
+    tokenizedLinesLeft,
     tokenizedLinesRight: syntaxHighlightingState.tokenizedLinesRight,
     totalLineCount,
   }

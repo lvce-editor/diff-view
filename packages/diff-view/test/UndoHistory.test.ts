@@ -97,3 +97,15 @@ test('endUndoStop makes the next edit start a new undo stop', (): void => {
   expect(endUndoStop(ended)).toBe(ended)
   expect(recordEdit(ended, 'a', 'ab', cursor(1), cursor(2)).undoStack).toHaveLength(2)
 })
+
+test('getTextChange finds a change in content longer than one comparison chunk', (): void => {
+  const start = 'a'.repeat(5000)
+  const end = 'b'.repeat(5000)
+  expect(getTextChange(`${start}x${end}`, `${start}yz${end}`)).toEqual({ deleted: 'x', inserted: 'yz', start: 5000 })
+  expect(getTextChange(`${start}${end}`, `${start}${end}!`)).toEqual({ deleted: '', inserted: '!', start: 10_000 })
+  expect(getTextChange(`!${start}${end}`, `${start}${end}`)).toEqual({ deleted: '!', inserted: '', start: 0 })
+})
+
+test('getTextChange does not split a surrogate pair whose second half changed', (): void => {
+  expect(getTextChange('a😀b', 'a😁b')).toEqual({ deleted: '😀', inserted: '😁', start: 1 })
+})

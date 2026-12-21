@@ -1,7 +1,8 @@
 import type { AsyncCommandContext } from '@lvce-editor/viewlet-registry'
 import type { DiffViewState } from '../../src/parts/DiffViewState/DiffViewState.ts'
 import type { TextEdit } from '../../src/parts/EditCommand/EditCommand.ts'
-import { runEditCommand } from '../../src/parts/EditCommand/EditCommand.ts'
+import { runEditCommandWith } from '../../src/parts/EditCommand/EditCommand.ts'
+import { updateEditDecorations } from '../../src/parts/EditDecorationScheduler/EditDecorationScheduler.ts'
 
 export interface StateStore {
   readonly context: AsyncCommandContext<DiffViewState>
@@ -32,10 +33,31 @@ export const createStateStore = (initialState: DiffViewState): StateStore => {
 }
 
 /**
-Runs an edit command like the registry does and returns the final state.
+Runs an edit command and starts its re-diff right away instead of after the typing delay.
+Resolves when the re-diff has finished.
+*/
+export const runEditCommandNow = async <Args extends readonly unknown[]>(
+  context: AsyncCommandContext<DiffViewState>,
+  edit: TextEdit<Args>,
+  ...args: Args
+): Promise<void> => {
+  let decorations: Promise<boolean> | undefined
+  await runEditCommandWith(
+    context,
+    (scheduledContext, edited) => {
+      decorations = updateEditDecorations(scheduledContext, edited)
+    },
+    edit,
+    ...args,
+  )
+  await decorations
+}
+
+/**
+Runs an edit command like the registry does, including its re-diff, and returns the final state.
 */
 export const runEdit = async <Args extends readonly unknown[]>(state: DiffViewState, edit: TextEdit<Args>, ...args: Args): Promise<DiffViewState> => {
   const store = createStateStore(state)
-  await runEditCommand(store.context, edit, ...args)
+  await runEditCommandNow(store.context, edit, ...args)
   return store.getState()
 }

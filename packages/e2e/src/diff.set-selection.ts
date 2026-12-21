@@ -2,6 +2,9 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.set-selection'
 
+// WebKit's cursor positions differ by platform: 9.5px per column on Linux, but 9px on Windows.
+export const skip = ['webkit']
+
 // Same pattern as diff.set-cursor-position: Fira Code at 15px gives positions that match across platforms, up to nearPx's fraction.
 const nearPx = (px: number): string => {
   const exact = String(px).replace('.', String.raw`\.`)

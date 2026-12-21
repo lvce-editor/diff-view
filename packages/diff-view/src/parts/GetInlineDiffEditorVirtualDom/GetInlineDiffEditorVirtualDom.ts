@@ -8,6 +8,7 @@ import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEven
 import { getAriaStatusDom } from '../GetAriaStatusDom/GetAriaStatusDom.ts'
 import { getCursorDom } from '../GetCursorDom/GetCursorDom.ts'
 import { getDiffSearchHeaderDom } from '../GetDiffSearchHeaderDom/GetDiffSearchHeaderDom.ts'
+import { getHighlightRowRanges } from '../GetHighlightRowRanges/GetHighlightRowRanges.ts'
 import { getHorizontalScrollBarDom } from '../GetHorizontalScrollBarDom/GetHorizontalScrollBarDom.ts'
 import { getInlineDiffIndicatorDom } from '../GetInlineDiffIndicatorDom/GetInlineDiffIndicatorDom.ts'
 import { getInlineDiffLineNumberDom } from '../GetInlineDiffLineNumberDom/GetInlineDiffLineNumberDom.ts'
@@ -18,7 +19,6 @@ import { getInlineRevertRows } from '../GetInlineRevertRows/GetInlineRevertRows.
 import { getInputWrapperDom } from '../GetInputWrapperDom/GetInputWrapperDom.ts'
 import { getLineEndingNoticeDom } from '../GetLineEndingNoticeDom/GetLineEndingNoticeDom.ts'
 import { getScrollBarDom } from '../GetScrollBarDom/GetScrollBarDom.ts'
-import { getSearchRowRanges } from '../GetSearchRowRanges/GetSearchRowRanges.ts'
 import { getRowLinesClassName } from '../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
 import { mergeClassNames } from '../MergeClassNames/MergeClassNames.ts'
 
@@ -61,6 +61,8 @@ export const getInlineDiffEditorVirtualDom = (
   // Text typed since the cursor was placed; the hidden text area that receives typing keeps it.
   inputValue = '',
   selectionRectCount = 0,
+  // Occurrences of the selected word, drawn under the search highlights.
+  occurrenceMatches: readonly SearchMatch[] = [],
 ): readonly VirtualDomNode[] => {
   const rows = getInlineDiffRows(contentLeft, contentRight, hideUnchangedRegions)
   const visibleRows = rows.slice(minLineY, maxLineY)
@@ -94,7 +96,7 @@ export const getInlineDiffEditorVirtualDom = (
     : []
   const scrollBarDom = scrollBarActive ? getScrollBarDom(searchMarkers) : []
   const searchHeaderDom = searchVisible ? getDiffSearchHeaderDom(searchQuery, searchMatchIndex, searchMatches.length) : []
-  const searchRanges = getSearchRowRanges(searchMatches, searchMatchIndex, 'inline', minLineY, maxLineY)
+  const searchRanges = getHighlightRowRanges(searchMatches, searchMatchIndex, occurrenceMatches, 'inline', minLineY, maxLineY)
   const noticeDom = lineEndingNotice ? getLineEndingNoticeDom(lineEndingNotice) : []
   return [
     {
@@ -109,6 +111,7 @@ export const getInlineDiffEditorVirtualDom = (
     {
       childCount: contentChildCount,
       className: inlineDiffEditorContentClassName,
+      onDblClick: DomEventListenerFunctions.HandleWordDoubleClickRight,
       onPointerDown: DomEventListenerFunctions.HandleClickRightSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,

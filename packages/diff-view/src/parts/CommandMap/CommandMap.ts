@@ -88,6 +88,7 @@ import { save } from '../Save/Save.ts'
 import { saveState } from '../SaveState/SaveState.ts'
 import { selectAll } from '../SelectAll/SelectAll.ts'
 import { selectDiffMode } from '../SelectDiffMode/SelectDiffMode.ts'
+import { selectWordLeft, selectWordRight } from '../SelectWord/SelectWord.ts'
 import { setCursorPosition } from '../SetCursorPosition/SetCursorPosition.ts'
 import { setFontFamily } from '../SetFontFamily/SetFontFamily.ts'
 import { setLayout } from '../SetLayout/SetLayout.ts'
@@ -172,6 +173,8 @@ export const commandMap = {
   'DiffView.handleSettingsChanged': wrapCommand(handleSettingsChanged),
   'DiffView.handleSourceControlProgressChange': wrapCommand(withModifiedStatus(handleSourceControlProgressChange)),
   'DiffView.handleWheel': wrapCommand(handleWheel),
+  'DiffView.handleWordDoubleClickLeft': wrapCommand(selectWordLeft),
+  'DiffView.handleWordDoubleClickRight': wrapCommand(selectWordRight),
   'DiffView.handleWorkspaceChange': wrapCommand(withModifiedStatus(handleWorkspaceChange)),
   'DiffView.hideGoToLine': wrapCommand(hideGoToLine),
   'DiffView.hideSearch': wrapCommand(hideSearch),

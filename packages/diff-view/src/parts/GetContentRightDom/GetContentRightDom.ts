@@ -99,6 +99,7 @@ export const getContentRightDom = ({
     {
       ...content,
       childCount: content.childCount + 2,
+      onDblClick: DomEventListenerFunctions.HandleWordDoubleClickRight,
       onPointerDown: DomEventListenerFunctions.HandleClickRightSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
     },

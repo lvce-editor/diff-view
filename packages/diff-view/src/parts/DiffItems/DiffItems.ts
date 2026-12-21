@@ -1,4 +1,5 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
+import { getOccurrenceSelection, isSameOccurrenceSelection } from '../GetOccurrenceSelection/GetOccurrenceSelection.ts'
 import { getSelectionRectCount } from '../GetSelectionRectCount/GetSelectionRectCount.ts'
 
 // Wrapped rows carry height classes, which change with the pane widths and the font.
@@ -42,6 +43,8 @@ export const isEqual = (oldState: DiffViewState, newState: DiffViewState): boole
     // Each visible line of the selection is highlighted by its own element.
     getSelectionRectCount(oldState) === getSelectionRectCount(newState) &&
     getSelectionRectCount(oldState, 'left') === getSelectionRectCount(newState, 'left') &&
+    // Occurrence highlights follow the selected word, which can change while the rectangle count stays the same.
+    isSameOccurrenceSelection(getOccurrenceSelection(oldState), getOccurrenceSelection(newState)) &&
     oldState.showWhitespace === newState.showWhitespace &&
     oldState.tokenizedLinesLeft === newState.tokenizedLinesLeft &&
     oldState.tokenizedLinesRight === newState.tokenizedLinesRight &&

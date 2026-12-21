@@ -288,6 +288,7 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   --DiffSearchMatchCurrentBackground: rgba(81, 92, 106, 0.9);
   --DiffSearchMatchCurrentBorder: rgba(116, 135, 159, 1);
   --DiffSearchMatchScrollBarMarker: rgba(209, 134, 22, 0.8);
+  --DiffSelectionHighlightBackground: rgba(120, 130, 150, 0.3);
   --ItemHeight: ${itemHeight}px;
   --LeftWidth: ${leftWidth}px;
   --RightWidth: ${rightWidth}px;
@@ -538,6 +539,11 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
 .DiffEditor .DiffSearchMatchCurrent {
   background: var(--DiffSearchMatchCurrentBackground);
   outline: 1px solid var(--DiffSearchMatchCurrentBorder);
+}
+
+.DiffEditor .DiffSelectionHighlight {
+  background: var(--DiffSelectionHighlightBackground);
+  border-radius: 2px;
 }
 
 .DiffEditorActions {

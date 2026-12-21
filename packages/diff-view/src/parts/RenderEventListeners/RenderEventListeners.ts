@@ -46,6 +46,14 @@ export const renderEventListeners = (): readonly DomEventListener[] => {
       trackPointerEvents: [DomEventListenersFunctions.HandleSelectionPointerMove, DomEventListenersFunctions.HandleSelectionPointerUp],
     },
     {
+      name: DomEventListenersFunctions.HandleWordDoubleClickLeft,
+      params: ['handleWordDoubleClickLeft'],
+    },
+    {
+      name: DomEventListenersFunctions.HandleWordDoubleClickRight,
+      params: ['handleWordDoubleClickRight'],
+    },
+    {
       name: DomEventListenersFunctions.HandleSelectionPointerMove,
       params: ['handleSelectionPointerMove', EventExpression.ClientX, EventExpression.ClientY],
     },

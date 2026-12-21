@@ -86,6 +86,7 @@ test('getContentRightDom renders cursor for editable right content', (): void =>
     {
       childCount: 5,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight}`,
+      onDblClick: DomEventListenerFunctions.HandleWordDoubleClickRight,
       onPointerDown: DomEventListenerFunctions.HandleClickRightSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,

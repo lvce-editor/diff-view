@@ -2,6 +2,7 @@ import { expect, test } from '@jest/globals'
 import type { DiffViewState } from '../src/parts/DiffViewState/DiffViewState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { getCursorPositionFromCoordinates } from '../src/parts/GetCursorPositionFromCoordinates/GetCursorPositionFromCoordinates.ts'
+import { HunkMarginWidth } from '../src/parts/GetHunkMarginWidth/GetHunkMarginWidth.ts'
 import { createHorizontalScrollState } from './HorizontalScrollTestState/HorizontalScrollTestState.ts'
 
 test('getCursorPositionFromCoordinates computes cursor position in horizontal layout', (): void => {
@@ -15,7 +16,8 @@ test('getCursorPositionFromCoordinates computes cursor position in horizontal la
     y: 20,
   }
 
-  const result = getCursorPositionFromCoordinates(state, 10 + 100 + 18 + 28 + 12 + 27, 20 + 40)
+  // The modified pane starts after the 1px sash and the hunk margin.
+  const result = getCursorPositionFromCoordinates(state, 10 + 100 + 1 + HunkMarginWidth + 18 + 28 + 12 + 27, 20 + 40)
 
   expect(result).toEqual({
     cursorColumnIndex: 3,
@@ -107,7 +109,7 @@ test('getCursorPositionFromCoordinates accounts for the horizontal scroll offset
   const state = createHorizontalScrollState({ deltaXLeft: 300, deltaXRight: 500 })
 
   // 5px past the row padding of the visible text, plus the 500px offset, is column 50.
-  const result = getCursorPositionFromCoordinates(state, 300 + 37 + 12 + 5, 20)
+  const result = getCursorPositionFromCoordinates(state, 300 + 1 + HunkMarginWidth + 37 + 12 + 5, 20)
 
   expect(result).toEqual({
     cursorColumnIndex: 50,

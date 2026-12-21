@@ -31,7 +31,7 @@ test('findNextMatch reveals a match at the end of a long line', (): void => {
   const result = findNextMatch(state)
 
   // The match ends at 12 + 106 * 10 = 1072px, the end of the line.
-  expect(result.deltaXRight).toBe(1072 + 12 - 263)
+  expect(result.deltaXRight).toBe(1072 + 12 - 239)
   // The left pane has a 100 character line, so it stops at its own end of 761px.
   expect(result.deltaXLeft).toBe(761)
 })

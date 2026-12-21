@@ -23,7 +23,7 @@ test('pointer down on the track centers the thumb on the pointer', (): void => {
 
   const result = handleHorizontalScrollBarPointerDown(state, 'right', 338 + 263)
 
-  expect(result.deltaXRight).toBe(761)
+  expect(result.deltaXRight).toBe(785)
   expect(result.deltaXLeft).toBe(761)
   expect(result.horizontalScrollBarDragPane).toBe('right')
   expect(result.horizontalScrollBarDragOffsetX).toBeCloseTo(thumbWidth)

@@ -11,7 +11,7 @@ test('moving the cursor to the end of a long line scrolls the right pane to that
 
   expect(result.rightEditor.cursorColumnIndex).toBe(100)
   // The cursor at 12 + 100 * 10 = 1012px plus the 2px cursor and 12px padding must fit into 263px.
-  expect(result.deltaXRight).toBe(761)
+  expect(result.deltaXRight).toBe(785)
   expect(result.deltaXLeft).toBe(761)
 })
 
@@ -28,7 +28,7 @@ test('revealCursorHorizontally scrolls only as far as needed', (): void => {
 
   const result = revealCursorHorizontally(state)
 
-  expect(result.deltaXRight).toBe(12 + 300 + 2 + 12 - 263)
+  expect(result.deltaXRight).toBe(12 + 300 + 2 + 12 - 239)
   expect(result.deltaXLeft).toBe(result.deltaXRight)
 })
 

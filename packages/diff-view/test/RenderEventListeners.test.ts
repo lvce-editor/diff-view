@@ -55,7 +55,7 @@ test('renderEventListeners registers tracked sash pointer listeners', (): void =
   })
   expect(result).toContainEqual({
     name: DomEventListenerFunctions.HandleInput,
-    params: ['handleInput', EventExpression.TargetValue],
+    params: ['handleInput', EventExpression.TargetValue, 'event.inputType', 'event.data'],
   })
 })
 

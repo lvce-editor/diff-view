@@ -4,6 +4,8 @@ import * as DomEventListenersFunctions from '../DomEventListenerFunctions/DomEve
 
 // Not exported by the pinned @lvce-editor/constants, but supported by the renderer.
 const DeltaX = 'event.deltaX'
+const InputType = 'event.inputType'
+const Data = 'event.data'
 
 export const renderEventListeners = (): readonly DomEventListener[] => {
   return [
@@ -59,7 +61,7 @@ export const renderEventListeners = (): readonly DomEventListener[] => {
     },
     {
       name: DomEventListenersFunctions.HandleInput,
-      params: ['handleInput', EventExpression.TargetValue],
+      params: ['handleInput', EventExpression.TargetValue, InputType, Data],
     },
     {
       name: DomEventListenersFunctions.HandleSearchInput,

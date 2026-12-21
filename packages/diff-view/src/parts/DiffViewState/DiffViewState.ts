@@ -57,6 +57,10 @@ export interface DiffViewState {
   readonly fontFamily: string
   readonly fontSize: number
   readonly gitRoot: string
+  /**
+  InputSource.User when goToLineValue came from the go to line input element, which then already shows it.
+  */
+  readonly goToLineInputSource: number
   // Text typed into the go to line widget (Ctrl+G).
   readonly goToLineValue: string
   readonly goToLineVisible: boolean
@@ -120,6 +124,10 @@ export interface DiffViewState {
   readonly scrollBarBackgroundImage: string
   readonly scrollBarDragOffsetY: number
   readonly scrollBarHeight: number
+  /**
+  InputSource.User when searchQuery came from the search input element, which then already shows it.
+  */
+  readonly searchInputSource: number
   readonly searchMatchIndex: number
   readonly searchQuery: string
   readonly searchVisible: boolean

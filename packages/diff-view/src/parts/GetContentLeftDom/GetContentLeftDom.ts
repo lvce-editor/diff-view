@@ -95,6 +95,7 @@ export const getContentLeftDom = ({
     {
       ...content,
       childCount: content.childCount + 1 + (selectionsDom.length > 0 ? 1 : 0) + (messageDom.length > 0 ? 1 : 0),
+      onDblClick: DomEventListenerFunctions.HandleWordDoubleClickLeft,
       onPointerDown: DomEventListenerFunctions.HandleClickLeftSide,
       onWheel: DomEventListenerFunctions.HandleHorizontalWheelLeft,
     },

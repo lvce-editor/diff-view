@@ -12,6 +12,7 @@ export const getSearchRowRanges = (
   side: SearchSide,
   minLineY: number,
   maxLineY: number,
+  className = ClassNames.DiffSearchMatch,
 ): readonly (readonly HighlightRange[])[] => {
   const rowRanges: HighlightRange[][] = []
   for (let index = 0; index < matches.length; index++) {
@@ -22,7 +23,7 @@ export const getSearchRowRanges = (
     const relativeRow = match.row - minLineY
     rowRanges[relativeRow] ??= []
     rowRanges[relativeRow].push({
-      className: index === currentIndex ? currentMatchClassName : ClassNames.DiffSearchMatch,
+      className: index === currentIndex ? currentMatchClassName : className,
       end: match.end,
       start: match.start,
     })

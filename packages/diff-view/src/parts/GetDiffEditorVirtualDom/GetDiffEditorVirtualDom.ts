@@ -10,6 +10,7 @@ import { getContentRightDom } from '../GetContentRightDom/GetContentRightDom.ts'
 import { getDiffNoticeDom } from '../GetDiffNoticeDom/GetDiffNoticeDom.ts'
 import { getDiffSearchHeaderDom } from '../GetDiffSearchHeaderDom/GetDiffSearchHeaderDom.ts'
 import { withGoToLineWidgetDom } from '../GetGoToLineWidgetDom/GetGoToLineWidgetDom.ts'
+import { getHighlightRowRanges } from '../GetHighlightRowRanges/GetHighlightRowRanges.ts'
 import { isWordWrapActive } from '../GetHorizontalScrollMetrics/GetHorizontalScrollMetrics.ts'
 import { getHunkMarginDom } from '../GetHunkMarginDom/GetHunkMarginDom.ts'
 import { getHunkMarginWidth } from '../GetHunkMarginWidth/GetHunkMarginWidth.ts'
@@ -18,12 +19,12 @@ import { getImageLeftDom } from '../GetImageLeftDom/GetImageLeftDom.ts'
 import { getImageRightDom } from '../GetImageRightDom/GetImageRightDom.ts'
 import { getInlineDiffEditorVirtualDom } from '../GetInlineDiffEditorVirtualDom/GetInlineDiffEditorVirtualDom.ts'
 import { getLineEndingNoticeDom } from '../GetLineEndingNoticeDom/GetLineEndingNoticeDom.ts'
+import { getOccurrenceMatches } from '../GetOccurrenceMatches/GetOccurrenceMatches.ts'
 import { isReadOnlyMessageVisible } from '../GetReadOnlyMessagePosition/GetReadOnlyMessagePosition.ts'
 import { getSashDom } from '../GetSashDom/GetSashDom.ts'
 import { getScrollBarDom } from '../GetScrollBarDom/GetScrollBarDom.ts'
 import { getSearchMatches } from '../GetSearchMatches/GetSearchMatches.ts'
 import { getSearchMatchIndex } from '../GetSearchMatchIndex/GetSearchMatchIndex.ts'
-import { getSearchRowRanges } from '../GetSearchRowRanges/GetSearchRowRanges.ts'
 import { getSearchScrollBarMarkers } from '../GetSearchScrollBarMarkers/GetSearchScrollBarMarkers.ts'
 import { getSelectionRectCount } from '../GetSelectionRectCount/GetSelectionRectCount.ts'
 import { getVisibleRevertRows } from '../GetVisibleRevertRows/GetVisibleRevertRows.ts'
@@ -174,6 +175,7 @@ const getComputedDiffVirtualDom = (state: DiffViewState): readonly VirtualDomNod
   const canRenderInline = diffMode === 'inline' && renderModeLeft === 'text' && renderModeRight === 'text' && !errorLeftMessage && !errorRightMessage
   const noticeDom = lineEndingNotice ? getLineEndingNoticeDom(lineEndingNotice) : []
   const searchMatches = getSearchMatches(state)
+  const occurrenceMatches = getOccurrenceMatches(state)
   const searchMatchIndex = getSearchMatchIndex(storedSearchMatchIndex, searchMatches.length)
   // RenderCss positions the markers using the same row count.
   const searchMarkers = getSearchScrollBarMarkers(searchMatches, totalLineCount)
@@ -205,6 +207,7 @@ const getComputedDiffVirtualDom = (state: DiffViewState): readonly VirtualDomNod
       ariaAnnouncement,
       inputValue,
       getSelectionRectCount(state),
+      occurrenceMatches,
     )
   }
   const { hunkMarginDom, rowRevertRows } = getHunkActions(state)
@@ -229,7 +232,7 @@ const getComputedDiffVirtualDom = (state: DiffViewState): readonly VirtualDomNod
           readOnlyMessageVisible: isReadOnlyMessageVisible(state),
           renderIndicators,
           rowLineCounts,
-          searchRanges: getSearchRowRanges(searchMatches, searchMatchIndex, 'left', minLineY, maxLineY),
+          searchRanges: getHighlightRowRanges(searchMatches, searchMatchIndex, occurrenceMatches, 'left', minLineY, maxLineY),
           selectionRectCount: getSelectionRectCount(state, 'left'),
           tokenizedLines: tokenizedLinesLeft,
           totalLineCount: totalLineCountLeft,
@@ -254,7 +257,7 @@ const getComputedDiffVirtualDom = (state: DiffViewState): readonly VirtualDomNod
           renderIndicators,
           revertRows: rowRevertRows,
           rowLineCounts,
-          searchRanges: getSearchRowRanges(searchMatches, searchMatchIndex, 'right', minLineY, maxLineY),
+          searchRanges: getHighlightRowRanges(searchMatches, searchMatchIndex, occurrenceMatches, 'right', minLineY, maxLineY),
           secondaryCursorCount: secondaryCursorsRight.length,
           selectionRectCount: getSelectionRectCount(state),
           tokenizedLines: tokenizedLinesRight,

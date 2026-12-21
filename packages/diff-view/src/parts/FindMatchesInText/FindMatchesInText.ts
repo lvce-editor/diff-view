@@ -14,6 +14,14 @@ export const createSearchRegExp = (query: string): RegExp | undefined => {
   return new RegExp(escapeRegExp(query), 'giu')
 }
 
+// Whole identifiers only, matched case-sensitively like VS Code's occurrence highlight. Identifier characters are [A-Za-z0-9_$].
+export const createWordRegExp = (word: string): RegExp | undefined => {
+  if (!word) {
+    return undefined
+  }
+  return new RegExp(`(?<![A-Za-z0-9_$])${escapeRegExp(word)}(?![A-Za-z0-9_$])`, 'gu')
+}
+
 export const findMatchesInText = (text: string, regExp: RegExp | undefined): readonly TextRange[] => {
   if (!regExp || !text) {
     return []

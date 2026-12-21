@@ -14,7 +14,7 @@ test('getScrollBarBackgroundImage renders added and deleted scrollbar markers', 
       5,
     ),
   ).toBe(
-    'linear-gradient(to bottom, transparent 0%, rgba(248, 81, 73, 0.72) 0%, rgba(248, 81, 73, 0.72) 40%, transparent 40%) left top / 50% 100% no-repeat, linear-gradient(to bottom, transparent 60%, rgba(46, 160, 67, 0.72) 60%, rgba(46, 160, 67, 0.72) 100%, transparent 100%) right top / 50% 100% no-repeat',
+    'linear-gradient(to bottom, transparent 0%, var(--DiffOverviewRemovedForeground) 0%, var(--DiffOverviewRemovedForeground) 40%, transparent 40%) left top / 50% 100% no-repeat, linear-gradient(to bottom, transparent 60%, var(--DiffOverviewInsertedForeground) 60%, var(--DiffOverviewInsertedForeground) 100%, transparent 100%) right top / 50% 100% no-repeat',
   )
 })
 
@@ -41,6 +41,6 @@ test('getScrollBarBackgroundImage returns none when there are no changes', (): v
 
 test('getScrollBarBackgroundImage rounds percentage markers to four decimals', (): void => {
   expect(getScrollBarBackgroundImage([{ leftIndex: 1, rightIndex: 1, type: 1 }], 250_000)).toBe(
-    'linear-gradient(to bottom, transparent 0%, rgba(46, 160, 67, 0.72) 0%, rgba(46, 160, 67, 0.72) 0.0004%, transparent 0.0004%) right top / 50% 100% no-repeat',
+    'linear-gradient(to bottom, transparent 0%, var(--DiffOverviewInsertedForeground) 0%, var(--DiffOverviewInsertedForeground) 0.0004%, transparent 0.0004%) right top / 50% 100% no-repeat',
   )
 })

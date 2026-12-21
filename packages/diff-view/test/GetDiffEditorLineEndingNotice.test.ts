@@ -23,9 +23,9 @@ test('getDiffEditorVirtualDom adds a notice child to the side-by-side root when 
     totalLineCount: 2,
   })
 
-  expect(withoutNotice[0]).toMatchObject({ childCount: 3 })
+  expect(withoutNotice[0]).toMatchObject({ childCount: 4 })
   expect(withNotice).toHaveLength(withoutNotice.length + 2)
-  expect(withNotice[0]).toMatchObject({ childCount: 4 })
+  expect(withNotice[0]).toMatchObject({ childCount: 5 })
   expect(withNotice[1]).toEqual({ childCount: 1, className: ClassNames.DiffLineEndingNotice, type: expect.any(Number) })
   expect(withNotice[2]).toEqual(text(notice))
 })

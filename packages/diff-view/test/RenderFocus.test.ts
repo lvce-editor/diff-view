@@ -26,6 +26,17 @@ test('renderFocus focuses the search input when the search input receives focus'
   expect(renderFocus(oldState, newState)).toEqual([ViewletCommand.FocusSelector, 7, '.DiffSearchInput'])
 })
 
+test('renderFocus focuses the go to line input when it receives focus', (): void => {
+  const oldState = createDefaultState()
+  const newState = {
+    ...oldState,
+    focus: DiffEditorWhenExpression.FocusDiffGoToLineInput,
+    id: 7,
+  }
+
+  expect(renderFocus(oldState, newState)).toEqual([ViewletCommand.FocusSelector, 7, '.DiffGoToLineInput'])
+})
+
 test('renderFocus returns no command for non-editor focus', (): void => {
   const oldState = createDefaultState()
   const newState = {

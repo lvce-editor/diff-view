@@ -21,8 +21,7 @@ export interface HorizontalScrollMetrics {
   readonly viewportWidth: number
 }
 
-const InlineRowPaddingLeft = 8
-const InlineIndicatorColumnCount = 3
+export const InlineRowPaddingLeft = 8
 const InlineGutterExtraWidth = 9
 
 export const isInlineDiffRendered = (state: DiffViewState): boolean => {
@@ -67,9 +66,11 @@ interface PaneGeometry {
 }
 
 const getInlineGeometry = (state: DiffViewState): PaneGeometry => {
-  const { charWidth, contentLeft, contentRight, gutterWidthVariable, lineNumbers, width, x } = state
+  const { contentLeft, contentRight, gutterWidthVariable, lineNumbers, renderIndicators = true, width, x } = state
   const lineNumberWidth = lineNumbers ? gutterWidthVariable * 2 + InlineGutterExtraWidth + CursorConstants.GutterPaddingWidth : 0
-  const gutterWidth = lineNumberWidth + InlineIndicatorColumnCount * charWidth
+  // Hidden indicators (diffEditor.renderIndicators: false) take no columns.
+  const indicatorWidth = renderIndicators ? CursorConstants.IndicatorColumnWidth : 0
+  const gutterWidth = lineNumberWidth + indicatorWidth
   return {
     clientLeft: x + gutterWidth,
     contentColumnCount: Math.max(getLongestLineColumnCount(contentLeft), getLongestLineColumnCount(contentRight)),
@@ -108,6 +109,29 @@ const emptyMetrics: HorizontalScrollMetrics = {
   viewportWidth: 0,
 }
 
+// With word wrap, rows reserve room for the vertical scroll bar on the right, so text never wraps beneath it.
+export const WordWrapScrollBarSpace = ScrollBarConstants.ScrollBarWidth + ScrollBarConstants.ScrollBarRight
+
+export const isWordWrapActive = (state: DiffViewState): boolean => {
+  const { errorLeftMessage, errorRightMessage, renderModeLeft, renderModeRight, wordWrap } = state
+  return wordWrap && renderModeLeft === 'text' && renderModeRight === 'text' && !errorLeftMessage && !errorRightMessage
+}
+
+/**
+Returns how many characters fit on one visual line of a wrapped pane. Inline mode has a single pane, addressed as 'right'.
+Returns 0 when word wrap is not active.
+*/
+export const getWrapColumnCount = (state: DiffViewState, pane: HorizontalScrollPane): number => {
+  const { charWidth } = state
+  if (!isWordWrapActive(state) || charWidth <= 0) {
+    return 0
+  }
+  const { gutterWidth, paneWidth, rowPadding } = isInlineDiffRendered(state) ? getInlineGeometry(state) : getSideBySideGeometry(state, pane)
+  // One pixel of slack keeps rounding from fitting one more character than the browser does.
+  const textWidth = paneWidth - gutterWidth - rowPadding * 2 - WordWrapScrollBarSpace - 1
+  return Math.max(Math.floor(textWidth / charWidth), 1)
+}
+
 /**
 Computes the horizontal scroll range of one pane. Inline mode has a single pane, addressed as 'right'.
 The stored offset can exceed the range after a resize or an edit, so the applied offset is clamped here.
@@ -126,7 +150,8 @@ export const getHorizontalScrollMetrics = (state: DiffViewState, pane: Horizonta
   const overlayWidth = getOverlayWidth(state, pane, inline)
   const viewportWidth = Math.max(paneWidth - gutterWidth - overlayWidth, 0)
   const { charWidth, deltaXLeft, deltaXRight } = state
-  const contentWidth = contentColumnCount === 0 ? 0 : contentColumnCount * charWidth + rowPadding * 2
+  // Wrapped rows never extend past the viewport, so there is nothing to scroll horizontally.
+  const contentWidth = contentColumnCount === 0 || isWordWrapActive(state) ? 0 : contentColumnCount * charWidth + rowPadding * 2
   const maxDeltaX = Math.max(Math.ceil(contentWidth - viewportWidth), 0)
   const storedDeltaX = pane === 'left' ? deltaXLeft : deltaXRight
   const deltaX = Math.min(Math.max(storedDeltaX, 0), maxDeltaX)

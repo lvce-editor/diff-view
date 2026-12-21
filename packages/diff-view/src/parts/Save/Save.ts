@@ -1,26 +1,27 @@
 import type { AsyncCommandContext } from '@lvce-editor/viewlet-registry'
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
+import { restoreByteOrderMark } from '../ByteOrderMark/ByteOrderMark.ts'
 import { getOptional } from '../DiffViewStates/DiffViewStates.ts'
 import { normalizeLineEndings } from '../NormalizeLineEndings/NormalizeLineEndings.ts'
 import { notifyModifiedStatus } from '../NotifyModifiedStatus/NotifyModifiedStatus.ts'
 import { restoreLineEndings } from '../RestoreLineEndings/RestoreLineEndings.ts'
 import { canWriteFile, writeFile } from '../WriteFile/WriteFile.ts'
 
-const toFileContent = (content: string, lineEnding: string): string => {
-  return restoreLineEndings(normalizeLineEndings(content), lineEnding)
+const toFileContent = (content: string, lineEnding: string, byteOrderMark: boolean): string => {
+  return restoreByteOrderMark(restoreLineEndings(normalizeLineEndings(content), lineEnding), byteOrderMark)
 }
 
 /**
-Writes the modified (right) side to its uri with the file's original line endings. Edits that
+Writes the modified (right) side to its uri with the file's original line endings and byte order mark. Edits that
 arrive while the file is being written keep the tab dirty, because the content on disk is then
 older than the content in the diff view.
 */
 export const save = async (context: AsyncCommandContext<DiffViewState>): Promise<void> => {
-  const { contentRight, id, lineEndingRight, modified, uriRight } = context.getState()
+  const { byteOrderMarkRight, contentRight, id, lineEndingRight, modified, uriRight } = context.getState()
   if (!modified || !canWriteFile(uriRight)) {
     return
   }
-  await writeFile(uriRight, toFileContent(contentRight, lineEndingRight))
+  await writeFile(uriRight, toFileContent(contentRight, lineEndingRight, byteOrderMarkRight))
   let wasModified: boolean = modified
   const update = { applied: false }
   const saved = await context.updateState((latest) => {

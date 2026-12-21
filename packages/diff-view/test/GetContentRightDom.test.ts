@@ -129,6 +129,7 @@ test('getContentRightDom renders cursor for editable right content', (): void =>
       type: VirtualDomElements.Div,
     },
     {
+      ariaLabel: 'Diff editor, modified side',
       childCount: 0,
       className: ClassNames.DiffEditorInput,
       name: InputName.DiffEditorInput,
@@ -203,13 +204,13 @@ test('getContentRightDom renders paired deletion and insertion on the same row',
       className: `${ClassNames.DiffEditorLineNumber} ${ClassNames.DiffEditorLineNumberInsertion}`,
       type: VirtualDomElements.Div,
     },
+    text('2'),
     {
       childCount: 1,
       className: ClassNames.DiffEditorLineNumberIndicator,
       type: VirtualDomElements.Div,
     },
     text('+'),
-    text('2'),
     {
       childCount: 2,
       className: ClassNames.DiffEditorRows,

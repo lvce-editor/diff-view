@@ -1,6 +1,7 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import { getScrollState } from '../GetScrollState/GetScrollState.ts'
 import { getVisibleLinesState } from '../GetVisibleLinesState/GetVisibleLinesState.ts'
+import { getScrollLineCount } from '../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
 
 // Unchanged rows kept above a revealed change so the change is not flush with the top edge.
 const contextRowCount = 3
@@ -22,7 +23,13 @@ export const revealRowWithContext = (state: DiffViewState, row: number): DiffVie
     totalLineCountLeft,
     totalLineCountRight,
   } = state
-  const scrollState = getScrollState(height, itemHeight, totalLineCount, minimumSliderSize, Math.max(row - contextRowCount, 0) * itemHeight)
+  const scrollState = getScrollState(
+    height,
+    itemHeight,
+    getScrollLineCount(state, totalLineCount),
+    minimumSliderSize,
+    Math.max(row - contextRowCount, 0) * itemHeight,
+  )
   if (scrollState.minLineY === minLineY) {
     return state
   }

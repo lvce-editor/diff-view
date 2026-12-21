@@ -19,6 +19,9 @@ interface GetContentLeftDomOptions {
   readonly lineNumbers?: boolean
   readonly maxLineY?: number
   readonly minLineY?: number
+  readonly renderIndicators?: boolean
+  // Visual line counts of wrapped rows, indexed like visibleLines. Empty without word wrap.
+  readonly rowLineCounts?: readonly number[]
   readonly searchRanges?: readonly (readonly HighlightRange[] | undefined)[]
   readonly tokenizedLines?: readonly TokenizedLine[]
   readonly totalLineCount?: number
@@ -36,6 +39,8 @@ export const getContentLeftDom = ({
   lineNumbers = true,
   maxLineY,
   minLineY = 0,
+  renderIndicators = true,
+  rowLineCounts = [],
   searchRanges,
   tokenizedLines = [],
   totalLineCount,
@@ -62,6 +67,8 @@ export const getContentLeftDom = ({
     itemHeight,
     [],
     searchRanges,
+    renderIndicators,
+    rowLineCounts,
   )
   return [
     {

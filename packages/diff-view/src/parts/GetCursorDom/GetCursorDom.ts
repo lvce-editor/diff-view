@@ -2,18 +2,38 @@ import { VirtualDomElements, type VirtualDomNode } from '@lvce-editor/virtual-do
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import { mergeClassNames } from '../MergeClassNames/MergeClassNames.ts'
 
-const diffEditorSelectionsNode: VirtualDomNode = {
-  childCount: 1,
-  className: ClassNames.DiffEditorSelections,
-  type: VirtualDomElements.Div,
-}
-
 const editorCursorNode: VirtualDomNode = {
   childCount: 0,
   className: mergeClassNames(ClassNames.EditorCursor, ClassNames.EditorCursorRight),
   type: VirtualDomElements.Div,
 }
 
-export const getCursorDom = (): readonly VirtualDomNode[] => {
-  return [diffEditorSelectionsNode, editorCursorNode]
+export const getSecondaryCursorClassName = (index: number): string => {
+  return `${ClassNames.EditorCursorSecondary}-${index}`
+}
+
+const getSecondaryCursorNode = (index: number): VirtualDomNode => {
+  return {
+    childCount: 0,
+    className: mergeClassNames(
+      ClassNames.EditorCursor,
+      ClassNames.EditorCursorRight,
+      ClassNames.EditorCursorSecondary,
+      getSecondaryCursorClassName(index),
+    ),
+    type: VirtualDomElements.Div,
+  }
+}
+
+export const getCursorDom = (secondaryCursorCount = 0): readonly VirtualDomNode[] => {
+  const secondaryCursorNodes = Array.from({ length: secondaryCursorCount }, (_, index) => getSecondaryCursorNode(index))
+  return [
+    {
+      childCount: 1 + secondaryCursorCount,
+      className: ClassNames.DiffEditorSelections,
+      type: VirtualDomElements.Div,
+    },
+    editorCursorNode,
+    ...secondaryCursorNodes,
+  ]
 }

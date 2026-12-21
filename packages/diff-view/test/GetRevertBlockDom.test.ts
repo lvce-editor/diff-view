@@ -6,6 +6,7 @@ import { getRevertBlockDom } from '../src/parts/GetRevertBlockDom/GetRevertBlock
 
 test('getRevertBlockDom renders an icon-only button that carries its hunk index', (): void => {
   expect(getRevertBlockDom(2)).toEqual({
+    ariaLabel: 'Revert Block',
     childCount: 0,
     className: ClassNames.DiffEditorRevertBlock,
     name: 'revertBlock:2',

@@ -4,6 +4,7 @@ import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import * as ApplyRender from '../ApplyRender/ApplyRender.ts'
 import * as Diff from '../Diff/Diff.ts'
 import * as DiffViewStates from '../DiffViewStates/DiffViewStates.ts'
+import * as ScrollPositionCache from '../ScrollPositionCache/ScrollPositionCache.ts'
 
 /**
 The diff result was computed by an earlier diff2 call. When an async command
@@ -22,6 +23,7 @@ const getRenderDiffResult = (oldState: DiffViewState, newState: DiffViewState, d
 export const render2 = (uid: number, diffResult: readonly number[]): readonly RenderCommand[] | Promise<readonly RenderCommand[]> => {
   const { newState, oldState } = DiffViewStates.get(uid)
   DiffViewStates.set(uid, newState, newState)
+  ScrollPositionCache.remember(oldState, newState)
   const commands = ApplyRender.applyRender(oldState, newState, getRenderDiffResult(oldState, newState, diffResult))
   if (!RendererProcess.isConnected()) return commands
   return renderDirect(uid, commands)

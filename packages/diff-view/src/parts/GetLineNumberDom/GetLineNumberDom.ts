@@ -24,8 +24,12 @@ const getIndicatorText = (type: VisibleLine['type']): string | undefined => {
   return undefined
 }
 
-export const getLineNumberDom = (lineNumber: number, type: VisibleLine['type'] = VisibleLineType.Normal): readonly VirtualDomNode[] => {
-  const indicatorText = lineNumber === -1 ? undefined : getIndicatorText(type)
+export const getLineNumberDom = (
+  lineNumber: number,
+  type: VisibleLine['type'] = VisibleLineType.Normal,
+  renderIndicators = true,
+): readonly VirtualDomNode[] => {
+  const indicatorText = lineNumber === -1 || !renderIndicators ? undefined : getIndicatorText(type)
 
   if (indicatorText === undefined) {
     return [
@@ -38,15 +42,16 @@ export const getLineNumberDom = (lineNumber: number, type: VisibleLine['type'] =
     ]
   }
 
-  // Changed rows get a +/- indicator. It is absolutely positioned, so the number stays in place.
+  // The line-number cell is a grid: the number fills the first column and the +/- indicator sits in its own
+  // fixed 16px second column. Context rows leave that column empty, so the numbers stay aligned.
   return [
     {
       childCount: 2,
       className: getLineNumberClassName(type),
       type: VirtualDomElements.Div,
     },
+    text(String(lineNumber)),
     indicatorDom,
     text(indicatorText),
-    text(String(lineNumber)),
   ]
 }

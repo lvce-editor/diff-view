@@ -1,6 +1,8 @@
 import type { DiffNotice } from '../DiffNotice/DiffNotice.ts'
 import type { DiffMode, DiffViewState, RenderMode } from '../DiffViewState/DiffViewState.ts'
 import type { InlineDiffChange } from '../InlineDiffChange/InlineDiffChange.ts'
+import { hasByteOrderMark, stripByteOrderMark } from '../ByteOrderMark/ByteOrderMark.ts'
+import { getByteOrderMarkNotice } from '../GetByteOrderMarkNotice/GetByteOrderMarkNotice.ts'
 import { getDiffNotice } from '../GetDiffNotice/GetDiffNotice.ts'
 import { getGutterWidthVariable } from '../GetGutterWidthVariable/GetGutterWidthVariable.ts'
 import { getInlineDiffChangesWithTimeout } from '../GetInlineDiffChangesWithTimeout/GetInlineDiffChangesWithTimeout.ts'
@@ -14,6 +16,7 @@ import { getScrollBarBackgroundImage } from '../GetScrollBarBackgroundImage/GetS
 import { getScrollState } from '../GetScrollState/GetScrollState.ts'
 import { getDisplayedContent } from '../GetTotalLineCount/GetTotalLineCount.ts'
 import { getVisibleLinesState } from '../GetVisibleLinesState/GetVisibleLinesState.ts'
+import { getScrollLineCount } from '../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
 import { loadImageSrc } from '../LoadImageSrc/LoadImageSrc.ts'
 import { loadSyntaxHighlighting } from '../LoadSyntaxHighlighting/LoadSyntaxHighlighting.ts'
 import { normalizeLineEndings } from '../NormalizeLineEndings/NormalizeLineEndings.ts'
@@ -92,13 +95,16 @@ export const reloadContent = async (
   } = state
   const renderModeLeft = getRenderMode(uriLeft, knownImageExtensions)
   const renderModeRight = getRenderMode(uriRight, knownImageExtensions)
-  // Line endings are normalized before diffing and display, so CRLF and LF sides with equal text show no changes.
+  // The byte order mark is removed and line endings are normalized before diffing and display, so sides
+  // with equal text show no changes. A notice explains why files that differ on disk show no changes.
+  const contentLeftWithoutBom = stripByteOrderMark(rawContentLeft)
+  const contentRightWithoutBom = stripByteOrderMark(rawContentRight)
   const lineEndingNotice =
     renderModeLeft === 'text' && renderModeRight === 'text' && !errorLeftMessage && !errorRightMessage
-      ? getLineEndingNotice(rawContentLeft, rawContentRight)
+      ? getLineEndingNotice(contentLeftWithoutBom, contentRightWithoutBom) || getByteOrderMarkNotice(rawContentLeft, rawContentRight)
       : ''
-  const contentLeft = normalizeLineEndings(rawContentLeft)
-  const contentRight = normalizeLineEndings(rawContentRight)
+  const contentLeft = normalizeLineEndings(contentLeftWithoutBom)
+  const contentRight = normalizeLineEndings(contentRightWithoutBom)
   const displayedContentLeft = getDisplayedContent(contentLeft, errorLeftMessage, errorLeftCodeFrame, errorLeftStack)
   const displayedContentRight = getDisplayedContent(contentRight, errorRightMessage, errorRightCodeFrame, errorRightStack)
   const totalLineCountLeft = renderModeLeft === 'image' ? 1 : getLineCount(displayedContentLeft)
@@ -132,9 +138,11 @@ export const reloadContent = async (
   const [imageSrcLeft, imageSrcRight] = await loadImages(renderModeLeft, renderModeRight, errorLeftMessage, errorRightMessage, uriLeft, uriRight)
   const scrollBarBackgroundImage = getScrollBarBackgroundImage(inlineChanges, totalLineCount, hideUnchangedRegions)
 
-  const nextState = {
+  const contentState = {
     // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- commands run through ViewletRegistry.wrapCommand, which only passes the captured state; moving to a latest-state API is a separate refactor
     ...state,
+    byteOrderMarkLeft: hasByteOrderMark(rawContentLeft),
+    byteOrderMarkRight: hasByteOrderMark(rawContentRight),
     contentLeft,
     contentRight,
     diffNotice,
@@ -165,7 +173,10 @@ export const reloadContent = async (
     totalLineCount,
     totalLineCountLeft,
     totalLineCountRight,
-    ...getScrollState(height, itemHeight, totalLineCount, minimumSliderSize, minLineY * itemHeight),
+  }
+  const nextState = {
+    ...contentState,
+    ...getScrollState(height, itemHeight, getScrollLineCount(contentState, totalLineCount), minimumSliderSize, minLineY * itemHeight),
   }
 
   const { visibleLinesLeft, visibleLinesRight } = getVisibleLinesState({

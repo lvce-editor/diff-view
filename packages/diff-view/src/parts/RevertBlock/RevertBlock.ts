@@ -8,9 +8,11 @@ import { getLineCount } from '../GetLineCount/GetLineCount.ts'
 import { getScrollBarBackgroundImage } from '../GetScrollBarBackgroundImage/GetScrollBarBackgroundImage.ts'
 import { getScrollState } from '../GetScrollState/GetScrollState.ts'
 import { getVisibleLinesState } from '../GetVisibleLinesState/GetVisibleLinesState.ts'
+import { getScrollLineCount } from '../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
 import * as InputSource from '../InputSource/InputSource.ts'
 import { loadSyntaxHighlighting } from '../LoadSyntaxHighlighting/LoadSyntaxHighlighting.ts'
 import { revertHunks } from '../RevertHunks/RevertHunks.ts'
+import { recordEdit } from '../UndoHistory/UndoHistory.ts'
 
 // Reverting uses the same state transition as typing: the modified side changes, the diff is
 // recomputed and inputSource becomes User, which lets the host treat the document as edited.
@@ -35,6 +37,7 @@ const applyRevert = async (state: DiffViewState, hunks: readonly Hunk[]): Promis
     rightEditor,
     savedContentRight,
     totalLineCountLeft,
+    undoHistory,
     uriLeft,
     uriRight,
   } = state
@@ -59,9 +62,8 @@ const applyRevert = async (state: DiffViewState, hunks: readonly Hunk[]): Promis
         inlineChanges: [],
         totalLineCount: Math.max(totalLineCountLeft, totalLineCountRight),
       }
-  const scrollState = getScrollState(height, itemHeight, totalLineCount, minimumSliderSize, deltaY)
   const syntaxHighlightingState = await loadSyntaxHighlighting(contentLeft, contentRight, uriLeft, uriRight, platform, assetDir)
-  const nextState = {
+  const revertedState = {
     // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- commands run through ViewletRegistry.wrapCommand, which only passes the captured state
     ...state,
     contentRight,
@@ -79,7 +81,12 @@ const applyRevert = async (state: DiffViewState, hunks: readonly Hunk[]): Promis
     totalLineCount,
     totalLineCountLeft,
     totalLineCountRight,
-    ...scrollState,
+    // Ctrl+Z restores the reverted block, as its own undo stop.
+    undoHistory: recordEdit(undoHistory, contentRightBefore, contentRight, rightEditor, nextRightEditor, true),
+  }
+  const nextState = {
+    ...revertedState,
+    ...getScrollState(height, itemHeight, getScrollLineCount(revertedState, totalLineCount), minimumSliderSize, deltaY),
   }
 
   return {

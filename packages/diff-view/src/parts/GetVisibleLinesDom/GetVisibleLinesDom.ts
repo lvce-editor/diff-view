@@ -8,6 +8,7 @@ export const getVisibleLinesDom = (
   visibleLines: readonly VisibleLine[],
   revertRows: readonly (number | undefined)[] = [],
   searchRanges: readonly (readonly HighlightRange[] | undefined)[] = [],
+  rowLineCounts: readonly number[] = [],
 ): readonly VirtualDomNode[] => {
-  return visibleLines.flatMap((line, index) => getLineDom(line, revertRows[index], searchRanges[index]))
+  return visibleLines.flatMap((line, index) => getLineDom(line, revertRows[index], searchRanges[index], rowLineCounts[index]))
 }

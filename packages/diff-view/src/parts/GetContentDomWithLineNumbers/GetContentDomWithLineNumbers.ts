@@ -12,6 +12,8 @@ export const getContentDomWithLineNumbers = (
   rowsChildCount: number,
   rows: readonly VirtualDomNode[],
   itemHeight = 20,
+  renderIndicators = true,
+  rowLineCounts: readonly number[] = [],
 ): readonly VirtualDomNode[] => {
   return [
     {
@@ -19,7 +21,7 @@ export const getContentDomWithLineNumbers = (
       className: mergeClassNames(ClassNames.DiffEditorContent, contentClassName),
       type: VirtualDomElements.Div,
     },
-    ...getGutterDom(visibleLines, itemHeight),
+    ...getGutterDom(visibleLines, itemHeight, renderIndicators, rowLineCounts),
     ...getRowsDom(rowsChildCount, rows),
   ]
 }

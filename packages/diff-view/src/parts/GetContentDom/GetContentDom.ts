@@ -28,6 +28,8 @@ export const getContentDom = (
   itemHeight = 20,
   revertRows: readonly (number | undefined)[] = [],
   searchRanges: readonly (readonly HighlightRange[] | undefined)[] = [],
+  renderIndicators = true,
+  rowLineCounts: readonly number[] = [],
 ): readonly VirtualDomNode[] => {
   if (errorMessage) {
     return getErrorDom(contentClassName, errorMessage, errorCodeFrame, errorStack, allowedLinkSchemes)
@@ -35,11 +37,11 @@ export const getContentDom = (
   const lines =
     visibleLines.length > 0 ? visibleLines : getVisibleLines(content, '', totalLineCount, inlineChanges, minLineY, maxLineY, side, tokenizedLines)
   // searchRanges is indexed by visible row, like lines.
-  const rows = getVisibleLinesDom(lines, revertRows, searchRanges)
+  const rows = getVisibleLinesDom(lines, revertRows, searchRanges, rowLineCounts)
   const rowsChildCount = lines.length
 
   const [contentNode, ...rest] = lineNumbers
-    ? getContentDomWithLineNumbers(contentClassName, lines, rowsChildCount, rows, itemHeight)
+    ? getContentDomWithLineNumbers(contentClassName, lines, rowsChildCount, rows, itemHeight, renderIndicators, rowLineCounts)
     : getContentDomWithoutLineNumbers(contentClassName, rowsChildCount, rows)
   return [
     {

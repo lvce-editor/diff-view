@@ -17,6 +17,10 @@ test('renderEventListeners registers tracked sash pointer listeners', (): void =
     trackPointerEvents: [DomEventListenerFunctions.HandleSashPointerMove, DomEventListenerFunctions.HandleSashPointerUp],
   })
   expect(result).toContainEqual({
+    name: DomEventListenerFunctions.HandleSashDoubleClick,
+    params: ['handleSashDoubleClick'],
+  })
+  expect(result).toContainEqual({
     name: DomEventListenerFunctions.HandleSashPointerMove,
     params: ['handleSashPointerMove', EventExpression.ClientX, EventExpression.ClientY],
   })
@@ -47,7 +51,7 @@ test('renderEventListeners registers tracked sash pointer listeners', (): void =
   })
   expect(result).toContainEqual({
     name: DomEventListenerFunctions.HandleClickRightSide,
-    params: ['handleClickRightSide', EventExpression.ClientX, EventExpression.ClientY, EventExpression.EventTargetClassName],
+    params: ['handleClickRightSide', EventExpression.ClientX, EventExpression.ClientY, EventExpression.EventTargetClassName, EventExpression.AltKey],
   })
   expect(result).toContainEqual({
     name: DomEventListenerFunctions.HandleInput,

@@ -5,6 +5,7 @@ import type { VisibleLine } from '../../VisibleLine/VisibleLine.ts'
 import * as ClassNames from '../../ClassNames/ClassNames.ts'
 import { getHighlightedTokensDom } from '../../GetHighlightedTokensDom/GetHighlightedTokensDom.ts'
 import { getHunkActionsDom } from '../../GetHunkActionsDom/GetHunkActionsDom.ts'
+import { getRowLinesClassName } from '../../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
 import { mergeClassNames } from '../../MergeClassNames/MergeClassNames.ts'
 import { VisibleLineType } from '../../VisibleLine/VisibleLine.ts'
 import { getRowClassName } from '../GetRowClassName/GetRowClassName.ts'
@@ -24,13 +25,18 @@ const getClassName = (line: VisibleLine): string => {
 
 const emptyTokensDom = { childCount: 1, dom: [text('')] }
 
-export const getLineDom = (line: VisibleLine, revertHunkIndex?: number, searchRanges: readonly HighlightRange[] = []): readonly VirtualDomNode[] => {
+export const getLineDom = (
+  line: VisibleLine,
+  revertHunkIndex?: number,
+  searchRanges: readonly HighlightRange[] = [],
+  lineCount = 1,
+): readonly VirtualDomNode[] => {
   const { childCount: tokenChildCount, dom: tokenChildren } =
     line.tokens.length === 0 ? emptyTokensDom : getHighlightedTokensDom(line.tokens, searchRanges)
   const actions = getHunkActionsDom(revertHunkIndex)
   const children = [...actions, ...tokenChildren]
   const childCount = tokenChildCount + actions.length
-  const className = getClassName(line)
+  const className = mergeClassNames(getClassName(line), getRowLinesClassName(lineCount))
   return [
     {
       childCount,

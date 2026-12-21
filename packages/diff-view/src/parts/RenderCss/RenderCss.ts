@@ -530,6 +530,10 @@ export const renderCss = (oldState: DiffViewState, newState: DiffViewState): Ren
   mask-image: ${getIconMaskUrl('M2 2h12v12H2zm1 1v10h10V3zm1 1h8v1H4zm0 3h8v1H4zm0 3h8v1H4z')};
 }
 
+.DiffEditorIconMoreActions {
+  mask-image: ${getIconMaskUrl('M3 7h2v2H3zm4 0h2v2H7zm4 0h2v2h-2z')};
+}
+
 .DiffEditorIconSwapSides {
   mask-image: ${getIconMaskUrl('M2 5h9.3L9.6 3.3l.7-.7L13.2 5.5l-2.9 2.9-.7-.7L11.3 6H2zm12 6H4.7l1.7 1.7-.7.7-2.9-2.9 2.9-2.9.7.7L4.7 10H14z')};
 }

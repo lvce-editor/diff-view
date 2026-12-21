@@ -33,4 +33,13 @@ export const OnlyLineEndingsDiffer = 'Only line endings differ ({PH1} → {PH2})
 export const OnlyByteOrderMarkDiffers = 'Only the byte order mark differs'
 export const DiffEditorModifiedSide = 'Diff editor, modified side'
 export const DiffEditorActions = 'Diff editor actions'
+export const AccessibleDiffViewer = 'Accessible Diff Viewer'
+export const AccessibleDiffViewerBlankLine = 'blank'
+export const AccessibleDiffViewerDeletedLine = '- {PH1} original line {PH2}'
+export const AccessibleDiffViewerDifference =
+  'Difference {PH1} of {PH2}: original line {PH3}, {PH4} lines changed, modified line {PH5}, {PH6} lines changed'
+export const AccessibleDiffViewerInsertedLine = '+ {PH1} modified line {PH2}'
+export const AccessibleDiffViewerNoChanges = 'No changes'
+export const AccessibleDiffViewerUnchangedLine = '{PH1} original line {PH2} modified line {PH3}'
+export const Close = 'Close'
 export const ChangeAnnouncement = 'Change {PH1} of {PH2}: original line {PH3}, {PH4} lines changed, modified line {PH5}, {PH6} lines changed'

@@ -5,6 +5,7 @@ import type { Hunk } from '../Hunk/Hunk.ts'
 import type { InlineDiffChange } from '../InlineDiffChange/InlineDiffChange.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
+import { withAccessibleDiffViewerDom } from '../GetAccessibleDiffViewerDom/GetAccessibleDiffViewerDom.ts'
 import { getAriaStatusDom } from '../GetAriaStatusDom/GetAriaStatusDom.ts'
 import { getContentLeftDom } from '../GetContentLeftDom/GetContentLeftDom.ts'
 import { getContentRightDom } from '../GetContentRightDom/GetContentRightDom.ts'
@@ -285,7 +286,7 @@ const getComputedDiffVirtualDom = (state: DiffViewState): readonly VirtualDomNod
 export const getDiffEditorVirtualDom = (state: DiffViewState): readonly VirtualDomNode[] => {
   const { diffNotice, layout, maxComputationTime, maxFileSize } = state
   if (!diffNotice) {
-    return withGoToLineWidgetDom(state, getComputedDiffVirtualDom(state))
+    return withGoToLineWidgetDom(state, withAccessibleDiffViewerDom(state, getComputedDiffVirtualDom(state)))
   }
   // A stopped diff shows only the notice, never a partial or wrong diff, in both diff modes.
   const diffEditorLayoutClass = layout === 'vertical' ? ClassNames.DiffEditorVertical : ClassNames.DiffEditorHorizontal

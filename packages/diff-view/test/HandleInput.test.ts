@@ -30,7 +30,7 @@ test('handleInput inserts input at the start of the right content and recomputes
 
   const result = await runEdit(state, handleInput, 'gamma ')
 
-  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['alpha'], ['gamma beta']]])
+  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['alpha'], ['gamma beta'], { ignoreTrimWhitespace: false }]])
   expect(result).toMatchObject({
     contentRight: 'gamma beta',
     inputValue: 'gamma ',
@@ -79,7 +79,7 @@ test('handleInput applies the hidden input value before the stable right content
 
   const result = await runEdit(state, handleInput, 'gamma !')
 
-  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['alpha'], ['gamma !beta']]])
+  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['alpha'], ['gamma !beta'], { ignoreTrimWhitespace: false }]])
   expect(result.contentRight).toBe('gamma !beta')
   expect(result.inputValue).toBe('gamma !')
 })
@@ -106,7 +106,7 @@ test('handleInput supports shrinking the hidden input value', async (): Promise<
 
   const result = await runEdit(state, handleInput, 'gamma')
 
-  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['alpha'], ['gammaBeta']]])
+  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['alpha'], ['gammaBeta'], { ignoreTrimWhitespace: false }]])
   expect(result.contentRight).toBe('gammaBeta')
   expect(result.inputValue).toBe('gamma')
 })

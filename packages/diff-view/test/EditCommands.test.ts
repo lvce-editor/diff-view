@@ -28,7 +28,7 @@ test('insertLineBreak inserts a newline into the edit buffer', async (): Promise
 
   const result = await runEdit(state, insertLineBreak)
 
-  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['alpha'], ['gamma', 'Beta']]])
+  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['alpha'], ['gamma', 'Beta'], { ignoreTrimWhitespace: false }]])
   expect(result.contentRight).toBe('gamma\nBeta')
   expect(result.inputValue).toBe('gamma\n')
   expect(result.totalLineCountRight).toBe(2)
@@ -74,7 +74,7 @@ test('deleteLeft deletes the previous edit buffer character', async (): Promise<
 
   const result = await runEdit(state, deleteLeft)
 
-  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['alpha'], ['gammaBeta']]])
+  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['alpha'], ['gammaBeta'], { ignoreTrimWhitespace: false }]])
   expect(result.contentRight).toBe('gammaBeta')
   expect(result.inputValue).toBe('gamma')
 })

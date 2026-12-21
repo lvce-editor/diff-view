@@ -30,12 +30,16 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
 
   const deletedRows = Locator('.DiffEditorContentLeft .EditorRow.Deletion')
   const insertedRows = Locator('.DiffEditorContentRight .EditorRow.Insertion')
+  // The top of the file is visible first: the moved function is deleted there.
   await expect(deletedRows).toHaveCount(movedFunction.length)
-  await expect(insertedRows).toHaveCount(movedFunction.length)
   const firstDeletedRow = deletedRows.nth(0)
+  await expect(firstDeletedRow).toContainText('export const formatDate')
+  // Scroll to the bottom, where the moved function is inserted.
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('DiffView.handleWheel', 0, 9999)
+  await expect(insertedRows).toHaveCount(movedFunction.length)
   const firstInsertedRow = insertedRows.nth(0)
   const closingBraceRow = insertedRows.nth(movedFunction.length - 2)
-  await expect(firstDeletedRow).toContainText('export const formatDate')
   await expect(firstInsertedRow).toContainText('export const formatDate')
   await expect(closingBraceRow).toContainText('}')
 }

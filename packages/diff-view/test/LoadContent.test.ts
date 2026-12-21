@@ -42,7 +42,7 @@ test('loadContent loads both sides of an inline diff uri', async (): Promise<voi
 
   const result = await loadContent(state, { minLineY: 1 })
 
-  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['before-content'], ['after-content', 'second-line']]])
+  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['before-content'], ['after-content', 'second-line'], { ignoreTrimWhitespace: false }]])
   expect(fileSystemWorkerRpc.invocations).toEqual([['FileSystem.readFile', 'file:///tmp/after.txt']])
   expect(result).toMatchObject({
     contentLeft: 'before-content',
@@ -276,7 +276,7 @@ test('loadContent expands total line count for inline mode when replacements spl
 
   const result = await loadContent(state, { minLineY: 0 })
 
-  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['same', 'before', 'shared'], ['same', 'after', 'shared']]])
+  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['same', 'before', 'shared'], ['same', 'after', 'shared'], { ignoreTrimWhitespace: false }]])
   expect(fileSystemWorkerRpc.invocations).toEqual([
     ['FileSystem.readFile', 'file:///tmp/before.txt'],
     ['FileSystem.readFile', 'file:///tmp/after.txt'],
@@ -400,7 +400,7 @@ test('loadContent resolves language ids and tokenizes both panes when syntax met
 
   const result = await loadContent(state, { minLineY: 0 })
 
-  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['const left = 1'], ['const right = 2']]])
+  expect(diffWorkerRpc.invocations).toEqual([['Diff.diffInline', ['const left = 1'], ['const right = 2'], { ignoreTrimWhitespace: false }]])
   expect(extensionManagementWorkerRpc.invocations).toEqual([['Extensions.getLanguages', 7, '/tmp/assets']])
   expect(fileSystemWorkerRpc.invocations).toEqual([
     ['FileSystem.readFile', 'file:///tmp/left.ts'],

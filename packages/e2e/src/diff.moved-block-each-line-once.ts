@@ -28,9 +28,12 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 
-  // A duplicated alignment adds extra changed rows, so exact counts catch it.
+  // The side-by-side view renders only a window of rows, so check the deleted rows at the top and the inserted rows at the bottom.
+  // A duplicated alignment adds extra changed rows, so exact counts in each window catch it.
   const deletedRows = Locator('.DiffEditorContentLeft .EditorRow.Deletion')
   const insertedRows = Locator('.DiffEditorContentRight .EditorRow.Insertion')
   await expect(deletedRows).toHaveCount(movedFunction.length)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('DiffView.handleWheel', 0, 9999)
   await expect(insertedRows).toHaveCount(movedFunction.length)
 }

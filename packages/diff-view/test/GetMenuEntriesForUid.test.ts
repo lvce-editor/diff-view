@@ -38,3 +38,26 @@ test('getMenuEntriesForUid falls back to default entries for an unknown uid', ()
   expect(result.map((entry) => entry.id)).toContain('cut')
   expect(result.find((entry) => entry.id === 'toggleInlineView')?.flags).toBe(MenuItemFlags.Unchecked)
 })
+
+test('getMenuEntriesForUid returns the More Actions entries for the More Actions menu', (): void => {
+  const uid = 7
+  const state = { ...createDefaultState(), hideUnchangedRegions: true, id: uid, showWhitespace: true }
+  DiffViewStates.set(uid, state, state)
+
+  const result = getMenuEntriesForUid(uid, { menuId: MenuEntryId.MoreActions })
+
+  expect(result.map((entry) => entry.id)).toEqual([
+    'toggleInlineView',
+    'showWhitespaceDifferences',
+    'collapseUnchangedRegions',
+    'swapSides',
+    'separator',
+    'openAccessibleDiffViewer',
+    'separator',
+    'stageSelectedRanges',
+    'revertSelectedRanges',
+  ])
+  expect(result.find((entry) => entry.id === 'toggleInlineView')?.flags).toBe(MenuItemFlags.Unchecked)
+  expect(result.find((entry) => entry.id === 'showWhitespaceDifferences')?.flags).toBe(MenuItemFlags.Checked)
+  expect(result.find((entry) => entry.id === 'collapseUnchangedRegions')?.flags).toBe(MenuItemFlags.Checked)
+})

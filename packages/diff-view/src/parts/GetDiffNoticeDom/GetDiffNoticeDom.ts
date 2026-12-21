@@ -35,8 +35,19 @@ const computeAnywayButtonNode: VirtualDomNode = {
   type: VirtualDomElements.Button,
 }
 
+// Binary content has no text diff to compute, so its notice opens the file instead of offering Compute Anyway.
+const openFileButtonNode: VirtualDomNode = {
+  childCount: 1,
+  className: ClassNames.DiffComputationNoticeButton,
+  name: ActionName.OpenFile,
+  onClick: DomEventListenerFunctions.HandleClickAction,
+  type: VirtualDomElements.Button,
+}
+
 const getDiffNoticeMessage = (diffNotice: DiffNotice, maxFileSize: number, maxComputationTime: number): string => {
   switch (diffNotice) {
+    case 'binary':
+      return DiffStrings.binaryFilesDiffer()
     case 'providerTooLarge':
       return DiffStrings.diffProviderTooLarge()
     case 'timeout':
@@ -50,6 +61,9 @@ const getDiffNoticeMessage = (diffNotice: DiffNotice, maxFileSize: number, maxCo
 // retried with the limits removed, so only size and time limits offer "Compute Anyway".
 export const getDiffNoticeDom = (diffNotice: DiffNotice, maxFileSize: number, maxComputationTime: number): readonly VirtualDomNode[] => {
   const message = text(getDiffNoticeMessage(diffNotice, maxFileSize, maxComputationTime))
+  if (diffNotice === 'binary') {
+    return [noticeWithButtonNode, messageNode, message, openFileButtonNode, text(DiffStrings.openFile())]
+  }
   if (diffNotice === 'providerTooLarge') {
     return [noticeWithoutButtonNode, messageNode, message]
   }

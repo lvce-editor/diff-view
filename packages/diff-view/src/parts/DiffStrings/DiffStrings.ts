@@ -41,6 +41,18 @@ export const openFile = (): string => {
   return I18nString.i18nString(UiStrings.OpenFile)
 }
 
+export const collapseUnchangedRegionsTitle = (): string => {
+  return I18nString.i18nString(UiStrings.CollapseUnchangedRegionsTitle)
+}
+
+export const moreActions = (): string => {
+  return I18nString.i18nString(UiStrings.MoreActions)
+}
+
+export const openAccessibleDiffViewer = (): string => {
+  return I18nString.i18nString(UiStrings.OpenAccessibleDiffViewer)
+}
+
 export const swapSides = (): string => {
   return I18nString.i18nString(UiStrings.SwapSides)
 }
@@ -128,6 +140,10 @@ export const diffComputationStopped = (maxComputationTime: number): string => {
 
 export const diffProviderTooLarge = (): string => {
   return I18nString.i18nString(UiStrings.DiffProviderTooLarge)
+}
+
+export const binaryFilesDiffer = (): string => {
+  return I18nString.i18nString(UiStrings.BinaryFilesDiffer)
 }
 
 export const diffEditorModifiedSide = (): string => {

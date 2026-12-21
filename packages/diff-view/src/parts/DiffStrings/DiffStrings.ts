@@ -130,6 +130,10 @@ export const diffProviderTooLarge = (): string => {
   return I18nString.i18nString(UiStrings.DiffProviderTooLarge)
 }
 
+export const binaryFilesDiffer = (): string => {
+  return I18nString.i18nString(UiStrings.BinaryFilesDiffer)
+}
+
 export const diffEditorModifiedSide = (): string => {
   return I18nString.i18nString(UiStrings.DiffEditorModifiedSide)
 }

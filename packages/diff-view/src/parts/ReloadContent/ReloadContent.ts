@@ -17,6 +17,7 @@ import { getScrollState } from '../GetScrollState/GetScrollState.ts'
 import { getDisplayedContent } from '../GetTotalLineCount/GetTotalLineCount.ts'
 import { getVisibleLinesState } from '../GetVisibleLinesState/GetVisibleLinesState.ts'
 import { getScrollLineCount } from '../GetWrappedRowLineCounts/GetWrappedRowLineCounts.ts'
+import { isBinaryContent } from '../IsBinaryContent/IsBinaryContent.ts'
 import { loadImageSrc } from '../LoadImageSrc/LoadImageSrc.ts'
 import { loadSyntaxHighlighting } from '../LoadSyntaxHighlighting/LoadSyntaxHighlighting.ts'
 import { normalizeLineEndings } from '../NormalizeLineEndings/NormalizeLineEndings.ts'
@@ -111,25 +112,31 @@ export const reloadContent = async (
   const totalLineCountRight = renderModeRight === 'image' ? 1 : getLineCount(displayedContentRight)
   const gutterWidthVariable = getGutterWidthVariable(Math.max(totalLineCountLeft, totalLineCountRight))
   const fallbackTotalLineCount = Math.max(totalLineCountLeft, totalLineCountRight)
-  const initialDiffNotice = getDiffNotice(contentLeft, contentRight, errorLeftMessage, errorRightMessage, maxFileSize, diffLimitsIgnored)
+  // Binary text is never diffed as text, and this check ignores the size limits, so Compute Anyway cannot reach it.
+  // Image sides keep their image preview, so only text sides are checked.
+  const hasBinaryText = (renderModeLeft === 'text' && isBinaryContent(contentLeft)) || (renderModeRight === 'text' && isBinaryContent(contentRight))
+  const initialDiffNotice: DiffNotice = hasBinaryText
+    ? 'binary'
+    : getDiffNotice(contentLeft, contentRight, errorLeftMessage, errorRightMessage, maxFileSize, diffLimitsIgnored)
   const effectiveMaxComputationTime = diffLimitsIgnored ? 0 : maxComputationTime
   const canComputeInlineDiff =
     renderModeLeft === 'text' && renderModeRight === 'text' && ((!errorLeftMessage && !errorRightMessage) || initialDiffNotice === 'providerTooLarge')
-  const { diffNotice, inlineChanges, totalLineCount } = canComputeInlineDiff
-    ? await getLimitedInlineDiffState(
-        contentLeft,
-        contentRight,
-        diffMode,
-        hideUnchangedRegions,
-        initialDiffNotice,
-        effectiveMaxComputationTime,
-        fallbackTotalLineCount,
-      )
-    : {
-        diffNotice: '' as const,
-        inlineChanges: [],
-        totalLineCount: fallbackTotalLineCount,
-      }
+  const { diffNotice, inlineChanges, totalLineCount } =
+    canComputeInlineDiff || initialDiffNotice === 'binary'
+      ? await getLimitedInlineDiffState(
+          contentLeft,
+          contentRight,
+          diffMode,
+          hideUnchangedRegions,
+          initialDiffNotice,
+          effectiveMaxComputationTime,
+          fallbackTotalLineCount,
+        )
+      : {
+          diffNotice: '' as const,
+          inlineChanges: [],
+          totalLineCount: fallbackTotalLineCount,
+        }
   // A stopped diff is not shown, so its sides are not highlighted either.
   const canHighlightLeft = renderModeLeft === 'text' && !errorLeftMessage && !diffNotice
   const canHighlightRight = renderModeRight === 'text' && !errorRightMessage && !diffNotice

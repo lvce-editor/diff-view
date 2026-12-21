@@ -9,6 +9,7 @@ test('getSashDom renders a pointer-driven divider', (): void => {
     childCount: 0,
     className: `${ClassNames.Sash} ${ClassNames.SashVertical}`,
     name: 'sash',
+    onDblClick: DomEventListenerFunctions.HandleSashDoubleClick,
     onPointerDown: DomEventListenerFunctions.HandleSashPointerDown,
     type: VirtualDomElements.Div,
   })

@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.scrollbar-drag'
 
+// Requires the integrated diff view and the editor workers that render its two sides.
 export const skip = 1
 
 const getLargeFileContent = (bottomLine: string): string => {
@@ -13,11 +14,12 @@ const getLargeFileContent = (bottomLine: string): string => {
   return lines.join('\n')
 }
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, getLargeFileContent('drag bottom before'))
   await FileSystem.writeFile(`${tmpDir}/after.txt`, getLargeFileContent('drag bottom after'))
-  await Workspace.setPath(tmpDir)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 
@@ -26,8 +28,11 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   const rightRows = Locator('.DiffEditorContentRight .DiffEditorRows')
   await expect(firstLineNumber).toBeVisible()
 
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('DiffView.handleScrollBarPointerDown', 20)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('DiffView.handleScrollBarPointerMove', 400)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('DiffView.handleScrollBarPointerUp', 400)
 
   await expect(leftRows).toContainText('drag bottom before')

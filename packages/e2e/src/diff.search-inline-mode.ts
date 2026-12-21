@@ -2,9 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.search-inline-mode'
 
-export const skip = 1
-
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoard, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoard, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
     `${tmpDir}/before.txt`,
@@ -18,11 +16,14 @@ alpha removed`,
 shared
 alpha added`,
   )
-  await Workspace.setPath(tmpDir)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('DiffView.setDiffMode', 'inline')
 
+  await Command.execute('DiffView.handleClickRightSide')
   await KeyBoard.press('Control+f')
 
   const inlineEditor = Locator('.InlineDiffEditor')
@@ -38,6 +39,7 @@ alpha added`,
   await expect(inlineMatches).toHaveCount(4)
   await expect(currentMatch).toHaveCount(1)
 
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('DiffView.setDiffMode', 'side-by-side')
   await expect(matchCount).toHaveText('1 of 4')
   await expect(horizontalMatches).toHaveCount(4)

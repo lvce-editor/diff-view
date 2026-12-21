@@ -2,6 +2,7 @@ import { expect, test } from '@jest/globals'
 import { DiffWorker } from '@lvce-editor/rpc-registry'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { deleteLeft } from '../src/parts/DeleteLeft/DeleteLeft.ts'
+import { runEdit } from './RunEdit/RunEdit.ts'
 
 test('deleteLeft deletes a character to the left of the cursor', async (): Promise<void> => {
   DiffWorker.registerMockRpc({
@@ -26,7 +27,7 @@ test('deleteLeft deletes a character to the left of the cursor', async (): Promi
     },
   }
 
-  const result = await deleteLeft(state)
+  const result = await runEdit(state, deleteLeft)
 
   expect(result.contentRight).toBe('hell world')
 })
@@ -42,7 +43,7 @@ test('deleteLeft returns state when cursor is at the beginning', async (): Promi
     },
   }
 
-  const result = await deleteLeft(state)
+  const result = await runEdit(state, deleteLeft)
 
   expect(result).toBe(state)
 })
@@ -71,7 +72,7 @@ test('deleteLeft uses inputValue when present', async (): Promise<void> => {
     },
   }
 
-  const result = await deleteLeft(state)
+  const result = await runEdit(state, deleteLeft)
 
   expect(result.inputValue).toBe('ab')
 })

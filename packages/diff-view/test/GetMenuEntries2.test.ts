@@ -7,5 +7,14 @@ test('getMenuEntries2', (): void => {
 
   const result = getMenuEntries2(state)
 
-  expect(result.map((entry) => entry.id)).toEqual(['cut', 'copy', 'paste'])
+  expect(result.map((entry) => entry.id)).toEqual([
+    'openFile',
+    'cut',
+    'copy',
+    'paste',
+    'stageSelectedRanges',
+    'revertSelectedRanges',
+    'toggleInlineView',
+    'showWhitespaceDifferences',
+  ])
 })

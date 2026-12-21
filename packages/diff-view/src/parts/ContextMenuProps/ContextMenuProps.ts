@@ -1,11 +1,13 @@
+import type { ContextMenuSide } from '../ContextMenuSide/ContextMenuSide.ts'
 import type * as MenuEntryId from '../MenuEntryId/MenuEntryId.ts'
 
-export interface ContextMenuPropsBase {
+interface ContextMenuPropsBase {
   readonly menuId: number
 }
 
-export interface ContextMenuPropsSourceControl extends ContextMenuPropsBase {
+interface ContextMenuPropsDiff extends ContextMenuPropsBase {
   readonly menuId: typeof MenuEntryId.Diff
+  readonly side: ContextMenuSide
 }
 
-export type ContextMenuProps = ContextMenuPropsSourceControl
+export type ContextMenuProps = ContextMenuPropsDiff

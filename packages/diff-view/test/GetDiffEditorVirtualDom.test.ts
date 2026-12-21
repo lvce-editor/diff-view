@@ -1,11 +1,23 @@
 import { expect, test } from '@jest/globals'
-import { text, VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
-import * as ActionName from '../src/parts/ActionName/ActionName.ts'
+import { AriaLive, AriaRoles, text, VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import * as ClassNames from '../src/parts/ClassNames/ClassNames.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as DomEventListenerFunctions from '../src/parts/DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import { getDiffEditorVirtualDom } from '../src/parts/GetDiffEditorVirtualDom/GetDiffEditorVirtualDom.ts'
+import { getHorizontalScrollBarDom } from '../src/parts/GetHorizontalScrollBarDom/GetHorizontalScrollBarDom.ts'
 import * as InputName from '../src/parts/InputName/InputName.ts'
+
+// The visually hidden live region is the root's last child in both diff modes.
+const ariaStatusDom = [
+  {
+    ariaLive: AriaLive.Polite,
+    childCount: 1,
+    className: ClassNames.DiffEditorAriaStatus,
+    role: AriaRoles.Status,
+    type: VirtualDomElements.Div,
+  },
+  text(''),
+]
 
 test('getDiffEditorVirtualDom renders left and right lines inside EditorRow wrappers', (): void => {
   const result = getDiffEditorVirtualDom({
@@ -27,9 +39,10 @@ test('getDiffEditorVirtualDom renders left and right lines inside EditorRow wrap
       type: VirtualDomElements.Div,
     },
     {
-      childCount: 2,
+      childCount: 3,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentLeft}`,
       onClick: DomEventListenerFunctions.HandleClickLeftSide,
+      onWheel: DomEventListenerFunctions.HandleHorizontalWheelLeft,
       type: VirtualDomElements.Div,
     },
     {
@@ -66,17 +79,20 @@ test('getDiffEditorVirtualDom renders left and right lines inside EditorRow wrap
       type: VirtualDomElements.Div,
     },
     text('second-before'),
+    ...getHorizontalScrollBarDom('left'),
     {
       childCount: 0,
       className: `${ClassNames.Sash} ${ClassNames.SashVertical}`,
       name: 'sash',
+      onDblClick: DomEventListenerFunctions.HandleSashDoubleClick,
       onPointerDown: 11,
       type: VirtualDomElements.Div,
     },
     {
-      childCount: 4,
+      childCount: 5,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight}`,
       onClick: DomEventListenerFunctions.HandleClickRightSide,
+      onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
     },
     {
@@ -113,6 +129,7 @@ test('getDiffEditorVirtualDom renders left and right lines inside EditorRow wrap
       type: VirtualDomElements.Div,
     },
     text('second-after'),
+    ...getHorizontalScrollBarDom('right'),
     {
       childCount: 1,
       className: ClassNames.DiffEditorSelections,
@@ -129,6 +146,7 @@ test('getDiffEditorVirtualDom renders left and right lines inside EditorRow wrap
       type: VirtualDomElements.Div,
     },
     {
+      ariaLabel: 'Diff editor, modified side',
       childCount: 0,
       className: ClassNames.DiffEditorInput,
       name: InputName.DiffEditorInput,
@@ -138,29 +156,7 @@ test('getDiffEditorVirtualDom renders left and right lines inside EditorRow wrap
       type: VirtualDomElements.TextArea,
       value: '',
     },
-    {
-      childCount: 2,
-      className: ClassNames.DiffEditorButtons,
-      type: VirtualDomElements.Div,
-    },
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorWhitespaceToggle,
-      name: ActionName.ToggleWhitespace,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Show whitespace',
-      type: VirtualDomElements.Button,
-    },
-    text('Show whitespace'),
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorModeToggle,
-      name: ActionName.ToggleDiffMode,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Switch to Inline diff',
-      type: VirtualDomElements.Button,
-    },
-    text('Inline'),
+    ...ariaStatusDom,
   ])
 })
 
@@ -185,9 +181,10 @@ test('getDiffEditorVirtualDom omits line number gutters when disabled in state',
       type: VirtualDomElements.Div,
     },
     {
-      childCount: 1,
+      childCount: 2,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentLeft}`,
       onClick: DomEventListenerFunctions.HandleClickLeftSide,
+      onWheel: DomEventListenerFunctions.HandleHorizontalWheelLeft,
       type: VirtualDomElements.Div,
     },
     {
@@ -196,17 +193,20 @@ test('getDiffEditorVirtualDom omits line number gutters when disabled in state',
       type: VirtualDomElements.Div,
     },
     text('before-content'),
+    ...getHorizontalScrollBarDom('left'),
     {
       childCount: 0,
       className: `${ClassNames.Sash} ${ClassNames.SashVertical}`,
       name: 'sash',
+      onDblClick: DomEventListenerFunctions.HandleSashDoubleClick,
       onPointerDown: 11,
       type: VirtualDomElements.Div,
     },
     {
-      childCount: 3,
+      childCount: 4,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight}`,
       onClick: DomEventListenerFunctions.HandleClickRightSide,
+      onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
     },
     {
@@ -215,6 +215,7 @@ test('getDiffEditorVirtualDom omits line number gutters when disabled in state',
       type: VirtualDomElements.Div,
     },
     text('after-content'),
+    ...getHorizontalScrollBarDom('right'),
     {
       childCount: 1,
       className: ClassNames.DiffEditorSelections,
@@ -231,6 +232,7 @@ test('getDiffEditorVirtualDom omits line number gutters when disabled in state',
       type: VirtualDomElements.Div,
     },
     {
+      ariaLabel: 'Diff editor, modified side',
       childCount: 0,
       className: ClassNames.DiffEditorInput,
       name: InputName.DiffEditorInput,
@@ -240,29 +242,7 @@ test('getDiffEditorVirtualDom omits line number gutters when disabled in state',
       type: VirtualDomElements.TextArea,
       value: '',
     },
-    {
-      childCount: 2,
-      className: ClassNames.DiffEditorButtons,
-      type: VirtualDomElements.Div,
-    },
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorWhitespaceToggle,
-      name: ActionName.ToggleWhitespace,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Show whitespace',
-      type: VirtualDomElements.Button,
-    },
-    text('Show whitespace'),
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorModeToggle,
-      name: ActionName.ToggleDiffMode,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Switch to Inline diff',
-      type: VirtualDomElements.Button,
-    },
-    text('Inline'),
+    ...ariaStatusDom,
   ])
 })
 
@@ -282,6 +262,7 @@ test('getDiffEditorVirtualDom renders the hidden right editor input for text pan
     type: VirtualDomElements.Div,
   })
   expect(result).toContainEqual({
+    ariaLabel: 'Diff editor, modified side',
     childCount: 0,
     className: ClassNames.DiffEditorInput,
     name: InputName.DiffEditorInput,
@@ -305,6 +286,7 @@ test('getDiffEditorVirtualDom does not render search by default', (): void => {
     childCount: 0,
     className: ClassNames.DiffSearchInput,
     inputType: 'search',
+    onInput: DomEventListenerFunctions.HandleSearchInput,
     placeholder: 'Search',
     type: VirtualDomElements.Input,
     value: '',
@@ -333,6 +315,7 @@ test('getDiffEditorVirtualDom renders search when visible', (): void => {
     childCount: 0,
     className: ClassNames.DiffSearchInput,
     inputType: 'search',
+    onInput: DomEventListenerFunctions.HandleSearchInput,
     placeholder: 'Search',
     type: VirtualDomElements.Input,
     value: '',
@@ -344,20 +327,14 @@ test('getDiffEditorVirtualDom renders search when visible', (): void => {
   })
 })
 
-test('getDiffEditorVirtualDom marks the whitespace toggle active when showWhitespace is true', (): void => {
-  const result = getDiffEditorVirtualDom({
-    ...createDefaultState(),
-    showWhitespace: true,
-  })
+test('getDiffEditorVirtualDom does not render actions over the text area', (): void => {
+  const sideBySide = getDiffEditorVirtualDom(createDefaultState())
+  const inline = getDiffEditorVirtualDom({ ...createDefaultState(), diffMode: 'inline' })
 
-  expect(result).toContainEqual({
-    childCount: 1,
-    className: `${ClassNames.DiffEditorWhitespaceToggle} ${ClassNames.DiffEditorWhitespaceToggleActive}`,
-    name: ActionName.ToggleWhitespace,
-    onClick: DomEventListenerFunctions.HandleClickAction,
-    title: 'Hide whitespace',
-    type: VirtualDomElements.Button,
-  })
+  for (const dom of [sideBySide, inline]) {
+    expect(dom.some((node) => node.type === VirtualDomElements.Button && node.onClick === DomEventListenerFunctions.HandleClickAction)).toBe(false)
+    expect(dom.some((node) => node.className?.includes(ClassNames.DiffEditorActions))).toBe(false)
+  }
 })
 
 test('getDiffEditorVirtualDom renders image panes when render mode is image', (): void => {
@@ -403,13 +380,15 @@ test('getDiffEditorVirtualDom renders image panes when render mode is image', ()
       childCount: 0,
       className: `${ClassNames.Sash} ${ClassNames.SashVertical}`,
       name: 'sash',
+      onDblClick: DomEventListenerFunctions.HandleSashDoubleClick,
       onPointerDown: 11,
       type: VirtualDomElements.Div,
     },
     {
-      childCount: 3,
+      childCount: 4,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight}`,
       onClick: DomEventListenerFunctions.HandleClickRightSide,
+      onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
     },
     {
@@ -418,6 +397,7 @@ test('getDiffEditorVirtualDom renders image panes when render mode is image', ()
       type: VirtualDomElements.Div,
     },
     text('after-content'),
+    ...getHorizontalScrollBarDom('right'),
     {
       childCount: 1,
       className: ClassNames.DiffEditorSelections,
@@ -434,6 +414,7 @@ test('getDiffEditorVirtualDom renders image panes when render mode is image', ()
       type: VirtualDomElements.Div,
     },
     {
+      ariaLabel: 'Diff editor, modified side',
       childCount: 0,
       className: ClassNames.DiffEditorInput,
       name: InputName.DiffEditorInput,
@@ -443,29 +424,7 @@ test('getDiffEditorVirtualDom renders image panes when render mode is image', ()
       type: VirtualDomElements.TextArea,
       value: '',
     },
-    {
-      childCount: 2,
-      className: ClassNames.DiffEditorButtons,
-      type: VirtualDomElements.Div,
-    },
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorWhitespaceToggle,
-      name: ActionName.ToggleWhitespace,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Show whitespace',
-      type: VirtualDomElements.Button,
-    },
-    text('Show whitespace'),
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorModeToggle,
-      name: ActionName.ToggleDiffMode,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Switch to Inline diff',
-      type: VirtualDomElements.Button,
-    },
-    text('Inline'),
+    ...ariaStatusDom,
   ])
 })
 
@@ -482,7 +441,7 @@ test('getDiffEditorVirtualDom only renders existing gutter numbers for an empty 
     uriRight: '/tmp/after.txt',
   })
 
-  expect(result.slice(0, 9)).toEqual([
+  expect(result.slice(0, 11)).toEqual([
     {
       childCount: 4,
       className: `${ClassNames.Viewlet} ${ClassNames.DiffEditor} ${ClassNames.DiffEditorHorizontal}`,
@@ -491,9 +450,10 @@ test('getDiffEditorVirtualDom only renders existing gutter numbers for an empty 
       type: VirtualDomElements.Div,
     },
     {
-      childCount: 2,
+      childCount: 3,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentLeft}`,
       onClick: DomEventListenerFunctions.HandleClickLeftSide,
+      onWheel: DomEventListenerFunctions.HandleHorizontalWheelLeft,
       type: VirtualDomElements.Div,
     },
     {
@@ -518,10 +478,12 @@ test('getDiffEditorVirtualDom only renders existing gutter numbers for an empty 
       type: VirtualDomElements.Div,
     },
     text(''),
+    ...getHorizontalScrollBarDom('left'),
     {
       childCount: 0,
       className: `${ClassNames.Sash} ${ClassNames.SashVertical}`,
       name: 'sash',
+      onDblClick: DomEventListenerFunctions.HandleSashDoubleClick,
       onPointerDown: 11,
       type: VirtualDomElements.Div,
     },
@@ -550,9 +512,10 @@ test('getDiffEditorVirtualDom renders pane errors without crashing', (): void =>
       type: VirtualDomElements.Div,
     },
     {
-      childCount: 2,
+      childCount: 3,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentLeft}`,
       onClick: DomEventListenerFunctions.HandleClickLeftSide,
+      onWheel: DomEventListenerFunctions.HandleHorizontalWheelLeft,
       type: VirtualDomElements.Div,
     },
     {
@@ -577,10 +540,12 @@ test('getDiffEditorVirtualDom renders pane errors without crashing', (): void =>
       type: VirtualDomElements.Div,
     },
     text('before-content'),
+    ...getHorizontalScrollBarDom('left'),
     {
       childCount: 0,
       className: `${ClassNames.Sash} ${ClassNames.SashVertical}`,
       name: 'sash',
+      onDblClick: DomEventListenerFunctions.HandleSashDoubleClick,
       onPointerDown: 11,
       type: VirtualDomElements.Div,
     },
@@ -588,6 +553,7 @@ test('getDiffEditorVirtualDom renders pane errors without crashing', (): void =>
       childCount: 2,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.DiffEditorContentRight} ${ClassNames.DiffEditorError}`,
       onClick: DomEventListenerFunctions.HandleClickRightSide,
+      onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
     },
     {
@@ -611,31 +577,11 @@ test('getDiffEditorVirtualDom renders pane errors without crashing', (): void =>
       type: VirtualDomElements.Div,
     },
     text('    at read missing file'),
-    {
-      childCount: 2,
-      className: ClassNames.DiffEditorButtons,
-      type: VirtualDomElements.Div,
-    },
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorWhitespaceToggle,
-      name: ActionName.ToggleWhitespace,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Show whitespace',
-      type: VirtualDomElements.Button,
-    },
-    text('Show whitespace'),
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorModeToggle,
-      name: ActionName.ToggleDiffMode,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Switch to Inline diff',
-      type: VirtualDomElements.Button,
-    },
-    text('Inline'),
+    ...ariaStatusDom,
   ])
 })
+
+const minusSign = '\u{2212}'
 
 test('getDiffEditorVirtualDom renders inline mode as a single combined diff pane', (): void => {
   const result = getDiffEditorVirtualDom({
@@ -653,11 +599,14 @@ test('getDiffEditorVirtualDom renders inline mode as a single combined diff pane
     {
       childCount: 2,
       className: `${ClassNames.Viewlet} ${ClassNames.DiffEditor} ${ClassNames.InlineDiffEditor}`,
+      onContextMenu: DomEventListenerFunctions.HandleContextMenu,
+      onWheel: DomEventListenerFunctions.HandleWheel,
       type: VirtualDomElements.Div,
     },
     {
-      childCount: 2,
+      childCount: 4,
       className: `${ClassNames.DiffEditorContent} ${ClassNames.InlineDiffEditorContent}`,
+      onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       type: VirtualDomElements.Div,
     },
     {
@@ -666,29 +615,102 @@ test('getDiffEditorVirtualDom renders inline mode as a single combined diff pane
       type: VirtualDomElements.Div,
     },
     {
-      childCount: 1,
-      className: ClassNames.DiffEditorLineNumber,
+      childCount: 2,
+      className: `${ClassNames.DiffEditorLineNumber} ${ClassNames.DiffEditorLineNumberRow}`,
       type: VirtualDomElements.Div,
     },
-    text('1 1'),
     {
       childCount: 1,
-      className: `${ClassNames.DiffEditorLineNumber} ${ClassNames.DiffEditorLineNumberDeletion}`,
+      className: ClassNames.DiffEditorLineNumberColumn,
       type: VirtualDomElements.Div,
     },
-    text('2 '),
+    text('1'),
     {
       childCount: 1,
-      className: `${ClassNames.DiffEditorLineNumber} ${ClassNames.DiffEditorLineNumberInsertion}`,
+      className: ClassNames.DiffEditorLineNumberColumn,
       type: VirtualDomElements.Div,
     },
-    text(' 2'),
+    text('1'),
+    {
+      childCount: 2,
+      className: `${ClassNames.DiffEditorLineNumber} ${ClassNames.DiffEditorLineNumberDeletion} ${ClassNames.DiffEditorLineNumberRow}`,
+      type: VirtualDomElements.Div,
+    },
     {
       childCount: 1,
-      className: ClassNames.DiffEditorLineNumber,
+      className: ClassNames.DiffEditorLineNumberColumn,
       type: VirtualDomElements.Div,
     },
-    text('3 3'),
+    text('2'),
+    {
+      childCount: 1,
+      className: ClassNames.DiffEditorLineNumberColumn,
+      type: VirtualDomElements.Div,
+    },
+    text(''),
+    {
+      childCount: 2,
+      className: `${ClassNames.DiffEditorLineNumber} ${ClassNames.DiffEditorLineNumberInsertion} ${ClassNames.DiffEditorLineNumberRow}`,
+      type: VirtualDomElements.Div,
+    },
+    {
+      childCount: 1,
+      className: ClassNames.DiffEditorLineNumberColumn,
+      type: VirtualDomElements.Div,
+    },
+    text(''),
+    {
+      childCount: 1,
+      className: ClassNames.DiffEditorLineNumberColumn,
+      type: VirtualDomElements.Div,
+    },
+    text('2'),
+    {
+      childCount: 2,
+      className: `${ClassNames.DiffEditorLineNumber} ${ClassNames.DiffEditorLineNumberRow}`,
+      type: VirtualDomElements.Div,
+    },
+    {
+      childCount: 1,
+      className: ClassNames.DiffEditorLineNumberColumn,
+      type: VirtualDomElements.Div,
+    },
+    text('3'),
+    {
+      childCount: 1,
+      className: ClassNames.DiffEditorLineNumberColumn,
+      type: VirtualDomElements.Div,
+    },
+    text('3'),
+    {
+      childCount: 4,
+      className: ClassNames.DiffEditorIndicators,
+      type: VirtualDomElements.Div,
+    },
+    {
+      childCount: 1,
+      className: ClassNames.DiffEditorIndicator,
+      type: VirtualDomElements.Div,
+    },
+    text(''),
+    {
+      childCount: 1,
+      className: `${ClassNames.DiffEditorIndicator} ${ClassNames.DiffEditorIndicatorDeletion}`,
+      type: VirtualDomElements.Div,
+    },
+    text(minusSign),
+    {
+      childCount: 1,
+      className: `${ClassNames.DiffEditorIndicator} ${ClassNames.DiffEditorIndicatorInsertion}`,
+      type: VirtualDomElements.Div,
+    },
+    text('+'),
+    {
+      childCount: 1,
+      className: ClassNames.DiffEditorIndicator,
+      type: VirtualDomElements.Div,
+    },
+    text(''),
     {
       childCount: 4,
       className: ClassNames.DiffEditorRows,
@@ -699,49 +721,80 @@ test('getDiffEditorVirtualDom renders inline mode as a single combined diff pane
       className: ClassNames.EditorRow,
       type: VirtualDomElements.Div,
     },
-    text('  same'),
+    text('same'),
+    // Paired deleted and inserted rows highlight their changed characters, like the side-by-side panes.
     {
-      childCount: 1,
+      childCount: 4,
       className: ClassNames.EditorRowDeletion,
       type: VirtualDomElements.Div,
     },
-    text('- before'),
     {
       childCount: 1,
+      className: `${ClassNames.DiffTokenChanged} ${ClassNames.DiffTokenRemoved}`,
+      type: VirtualDomElements.Span,
+    },
+    text('be'),
+    text('f'),
+    {
+      childCount: 1,
+      className: `${ClassNames.DiffTokenChanged} ${ClassNames.DiffTokenRemoved}`,
+      type: VirtualDomElements.Span,
+    },
+    text('or'),
+    text('e'),
+    {
+      childCount: 2,
       className: ClassNames.EditorRowInsertion,
       type: VirtualDomElements.Div,
     },
-    text('+ after'),
+    {
+      childCount: 1,
+      className: `${ClassNames.DiffTokenChanged} ${ClassNames.DiffTokenInserted}`,
+      type: VirtualDomElements.Span,
+    },
+    text('aft'),
+    text('er'),
     {
       childCount: 1,
       className: ClassNames.EditorRow,
       type: VirtualDomElements.Div,
     },
-    text('  shared'),
-    {
-      childCount: 2,
-      className: ClassNames.DiffEditorButtons,
-      type: VirtualDomElements.Div,
-    },
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorWhitespaceToggle,
-      name: ActionName.ToggleWhitespace,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Show whitespace',
-      type: VirtualDomElements.Button,
-    },
-    text('Show whitespace'),
-    {
-      childCount: 1,
-      className: ClassNames.DiffEditorModeToggle,
-      name: ActionName.ToggleDiffMode,
-      onClick: DomEventListenerFunctions.HandleClickAction,
-      title: 'Switch to Side by side diff',
-      type: VirtualDomElements.Button,
-    },
-    text('Side by side'),
+    text('shared'),
+    ...getHorizontalScrollBarDom('right'),
+    ...ariaStatusDom,
   ])
+})
+
+test('getDiffEditorVirtualDom renders syntax highlighting in inline mode', (): void => {
+  const result = getDiffEditorVirtualDom({
+    ...createDefaultState(),
+    contentLeft: 'name: Before',
+    contentRight: 'name: After',
+    diffMode: 'inline',
+    maxLineY: 2,
+    tokenizedLinesLeft: [['name', 'Token YamlPropertyName', ': ', 'Token Punctuation', 'Before', 'Token YamlPropertyValueString']],
+    tokenizedLinesRight: [['name', 'Token YamlPropertyName', ': ', 'Token Punctuation', 'After', 'Token YamlPropertyValueString']],
+    totalLineCount: 2,
+    uriLeft: '/tmp/before.yml',
+    uriRight: '/tmp/after.yml',
+  })
+
+  expect(result).toContainEqual({
+    childCount: 1,
+    className: 'Token YamlPropertyName',
+    type: VirtualDomElements.Span,
+  })
+  expect(result).toContainEqual({
+    childCount: 1,
+    className: 'Token YamlPropertyValueString DiffToken--changed DiffToken--removed',
+    type: VirtualDomElements.Span,
+  })
+  expect(result).toContainEqual({
+    childCount: 1,
+    className: 'Token YamlPropertyValueString DiffToken--changed DiffToken--inserted',
+    type: VirtualDomElements.Span,
+  })
+  expect(result).toContainEqual(text('name'))
 })
 
 test('getDiffEditorVirtualDom renders a horizontal sash for vertical layout', (): void => {
@@ -763,10 +816,11 @@ test('getDiffEditorVirtualDom renders a horizontal sash for vertical layout', ()
     onWheel: DomEventListenerFunctions.HandleWheel,
     type: VirtualDomElements.Div,
   })
-  expect(result[8]).toEqual({
+  expect(result[10]).toEqual({
     childCount: 0,
     className: `${ClassNames.Sash} ${ClassNames.SashHorizontal}`,
     name: 'sash',
+    onDblClick: DomEventListenerFunctions.HandleSashDoubleClick,
     onPointerDown: 11,
     type: VirtualDomElements.Div,
   })

@@ -96,12 +96,13 @@ const getPackageLockContent = (side: 'left' | 'right'): string => {
 
 export const name = 'diff.package-lock-json-thousand-lines'
 
-export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
 
   await FileSystem.writeFile(`${tmpDir}/left/package-lock.json`, getPackageLockContent('left'))
   await FileSystem.writeFile(`${tmpDir}/right/package-lock.json`, getPackageLockContent('right'))
-  await Workspace.setPath(tmpDir)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/left/package-lock.json`, `${tmpDir}/right/package-lock.json`)
 
@@ -112,6 +113,7 @@ export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Worksp
   await expect(beforePane).toContainText('"version": "1.0.0"')
   await expect(afterPane).toContainText('"version": "1.0.1"')
   await expect(scrollBar).toHaveCount(1)
+  await expect(scrollBar).toHaveCSS('width', '44px')
 
   // await Command.execute('DiffView.handleWheel', 0, 999_999)
 

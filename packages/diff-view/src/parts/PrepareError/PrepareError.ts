@@ -38,7 +38,7 @@ const normalizePreparedError = (error: unknown, preparedError: unknown): PrettyE
 
 export const prepareError = async (error: unknown): Promise<PrettyError> => {
   try {
-    const preparedError = await ErrorWorker.invoke('Errors.prepare', error)
+    const preparedError = await ErrorWorker.prepare(error)
     return normalizePreparedError(error, preparedError)
   } catch {
     return normalizePreparedError(error, undefined)

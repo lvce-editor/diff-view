@@ -1,10 +1,12 @@
 import { expect, test } from '@jest/globals'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { getCursorPositionFromCoordinates } from '../src/parts/GetCursorPositionFromCoordinates/GetCursorPositionFromCoordinates.ts'
+import { createHorizontalScrollState } from './HorizontalScrollTestState/HorizontalScrollTestState.ts'
 
 test('getCursorPositionFromCoordinates computes cursor position in horizontal layout', (): void => {
   const state = {
     ...createDefaultState(),
+    contentRight: 'zero\none\ntwo',
     gutterWidthVariable: 18,
     leftWidth: 100,
     totalLineCountRight: 3,
@@ -12,7 +14,7 @@ test('getCursorPositionFromCoordinates computes cursor position in horizontal la
     y: 20,
   }
 
-  const result = getCursorPositionFromCoordinates(state, 10 + 100 + 18 + 20 + 12 + 27, 20 + 40)
+  const result = getCursorPositionFromCoordinates(state, 10 + 100 + 18 + 28 + 12 + 27, 20 + 40)
 
   expect(result).toEqual({
     cursorColumnIndex: 3,
@@ -23,6 +25,7 @@ test('getCursorPositionFromCoordinates computes cursor position in horizontal la
 test('getCursorPositionFromCoordinates computes cursor position in vertical layout', (): void => {
   const state = {
     ...createDefaultState(),
+    contentRight: 'zero\none\ntwo\nthree',
     gutterWidthVariable: 18,
     layout: 'vertical' as const,
     leftWidth: 100,
@@ -31,7 +34,7 @@ test('getCursorPositionFromCoordinates computes cursor position in vertical layo
     y: 20,
   }
 
-  const result = getCursorPositionFromCoordinates(state, 10 + 18 + 20 + 12 + 18, 20 + 100 + 60)
+  const result = getCursorPositionFromCoordinates(state, 10 + 18 + 28 + 12 + 18, 20 + 100 + 60)
 
   expect(result).toEqual({
     cursorColumnIndex: 2,
@@ -48,7 +51,7 @@ test('getCursorPositionFromCoordinates includes minLineY', (): void => {
     y: 0,
   }
 
-  const result = getCursorPositionFromCoordinates(state, 9 + 20 + 12, 40)
+  const result = getCursorPositionFromCoordinates(state, 9 + 28 + 12, 40)
 
   expect(result).toEqual({
     cursorColumnIndex: 0,
@@ -82,5 +85,31 @@ test('getCursorPositionFromCoordinates clamps rows to the last right editor line
   expect(result).toEqual({
     cursorColumnIndex: 0,
     cursorRowIndex: 2,
+  })
+})
+
+test('getCursorPositionFromCoordinates clamps columns to the line length', (): void => {
+  const state = {
+    ...createDefaultState(),
+    contentRight: 'abc',
+  }
+
+  const result = getCursorPositionFromCoordinates(state, 1000, 0)
+
+  expect(result).toEqual({
+    cursorColumnIndex: 3,
+    cursorRowIndex: 0,
+  })
+})
+
+test('getCursorPositionFromCoordinates accounts for the horizontal scroll offset of the right pane', (): void => {
+  const state = createHorizontalScrollState({ deltaXLeft: 300, deltaXRight: 500 })
+
+  // 5px past the row padding of the visible text, plus the 500px offset, is column 50.
+  const result = getCursorPositionFromCoordinates(state, 300 + 37 + 12 + 5, 20)
+
+  expect(result).toEqual({
+    cursorColumnIndex: 50,
+    cursorRowIndex: 1,
   })
 })

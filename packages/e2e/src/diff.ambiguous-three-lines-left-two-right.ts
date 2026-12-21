@@ -2,7 +2,11 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.ambiguous-three-lines-left-two-right'
 
-const expectRowsToHaveText = async (expect: any, rows: any, texts: readonly string[]): Promise<void> => {
+const expectRowsToHaveText = async (
+  expect: Parameters<Test>[0]['expect'],
+  rows: ReturnType<Parameters<Test>[0]['Locator']>,
+  texts: readonly string[],
+): Promise<void> => {
   for (let index = 0; index < texts.length; index += 1) {
     const expectedLocator0 = rows.nth(index)
     await expect(expectedLocator0).toHaveText(texts[index])
@@ -32,7 +36,7 @@ const expectOneOf = async (callbacks: ReadonlyArray<() => Promise<void>>): Promi
   throw toError(errors[0], 'No expected layout matched')
 }
 
-export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
     `${tmpDir}/before.ts`,
@@ -49,7 +53,8 @@ renderItem()
 renderItem()
 const afterAnchor = true`,
   )
-  await Workspace.setPath(tmpDir)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.ts`, `${tmpDir}/after.ts`)
 
@@ -73,11 +78,20 @@ const afterAnchor = true`,
   const expectedLocator1 = deletedRows.nth(0)
   await expect(expectedLocator1).toHaveText('renderItem()')
 
-  await expectRowsToHaveText(expect, leftRows, ['const beforeAnchor = true', 'renderItem()', 'renderItem()', 'renderItem()', 'const afterAnchor = true'])
+  await expectRowsToHaveText(expect, leftRows, [
+    'const beforeAnchor = true',
+    'renderItem()',
+    'renderItem()',
+    'renderItem()',
+    'const afterAnchor = true',
+  ])
   await expectOneOf([
-    (): Promise<void> => expectRowsToHaveText(expect, rightRows, ['const beforeAnchor = true', '', 'renderItem()', 'renderItem()', 'const afterAnchor = true']),
-    (): Promise<void> => expectRowsToHaveText(expect, rightRows, ['const beforeAnchor = true', 'renderItem()', '', 'renderItem()', 'const afterAnchor = true']),
-    (): Promise<void> => expectRowsToHaveText(expect, rightRows, ['const beforeAnchor = true', 'renderItem()', 'renderItem()', '', 'const afterAnchor = true']),
+    (): Promise<void> =>
+      expectRowsToHaveText(expect, rightRows, ['const beforeAnchor = true', '', 'renderItem()', 'renderItem()', 'const afterAnchor = true']),
+    (): Promise<void> =>
+      expectRowsToHaveText(expect, rightRows, ['const beforeAnchor = true', 'renderItem()', '', 'renderItem()', 'const afterAnchor = true']),
+    (): Promise<void> =>
+      expectRowsToHaveText(expect, rightRows, ['const beforeAnchor = true', 'renderItem()', 'renderItem()', '', 'const afterAnchor = true']),
   ])
   await expectOneOf([
     (): Promise<void> => expectRowsToHaveText(expect, rightGutterItems, ['1', '', '2', '3', '4']),

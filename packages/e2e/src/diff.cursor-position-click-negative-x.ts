@@ -2,13 +2,15 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.cursor-position-click-negative-x'
 
+// Requires the integrated diff view and the editor workers that render its two sides.
 export const skip = 1
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'alpha\nbeta\ngamma')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'alpha\nbeta\ngamma')
-  await Workspace.setPath(tmpDir)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 
@@ -17,6 +19,6 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
 
   await Command.execute('DiffView.handleClickRightSide', -100, 120)
 
-  await expect(cursor).toHaveCSS('left', '41px')
+  await expect(cursor).toHaveCSS('left', '49px')
   await expect(cursor).toHaveCSS('top', '40px')
 }

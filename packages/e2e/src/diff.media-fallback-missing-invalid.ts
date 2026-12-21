@@ -2,11 +2,15 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.media-fallback-missing-invalid'
 
+// Requires the integrated diff view and the editor workers that render its two sides.
 export const skip = 1
 
-export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
+const svgDataUriRegex = /^data:image\/svg\+xml;/
+
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
-  await Workspace.setPath(tmpDir)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await FileSystem.writeFile(`${tmpDir}/right.svg`, '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"></svg>')
   await DiffView.open(`${tmpDir}/missing-left.svg`, `${tmpDir}/right.svg`)
@@ -15,7 +19,7 @@ export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Worksp
   const afterPane = Locator('.DiffPane--after')
   const afterImage = Locator('.DiffPane--after .ImageElement')
   await expect(beforePane).toContainText('Failed to load image')
-  await expect(afterImage).toHaveAttribute('src', /^data:image\/svg\+xml;/ as unknown as string)
+  await expect(afterImage).toHaveAttribute('src', svgDataUriRegex as unknown as string)
 
   await FileSystem.writeFile(`${tmpDir}/left-invalid.mp4`, 'not a video')
   await DiffView.open(`${tmpDir}/left-invalid.mp4`, `${tmpDir}/missing-right.mp4`)

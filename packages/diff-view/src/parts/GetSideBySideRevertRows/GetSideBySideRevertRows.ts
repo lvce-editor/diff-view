@@ -1,0 +1,32 @@
+import type { Hunk } from '../Hunk/Hunk.ts'
+import type { InlineDiffChange } from '../InlineDiffChange/InlineDiffChange.ts'
+import { getVisibleInlineDiffRows } from '../GetVisibleInlineDiffRows/GetVisibleInlineDiffRows.ts'
+
+// Maps each side-by-side display row to the hunk it belongs to. Rows match getVisibleInlineDiffRows:
+// a deletion directly followed by an insertion shares one display row, and collapsed unchanged
+// regions occupy a single placeholder row.
+export const getSideBySideRevertRows = (
+  inlineChanges: readonly InlineDiffChange[],
+  hunks: readonly Hunk[],
+  hideUnchangedRegions = false,
+): readonly (number | undefined)[] => {
+  const displayRowOfChange = new Map<InlineDiffChange, number>()
+  for (const [displayRow, row] of getVisibleInlineDiffRows(inlineChanges, hideUnchangedRegions).entries()) {
+    if (row.leftChange) {
+      displayRowOfChange.set(row.leftChange, displayRow)
+    }
+    if (row.rightChange) {
+      displayRowOfChange.set(row.rightChange, displayRow)
+    }
+  }
+  const rows: (number | undefined)[] = []
+  for (const [hunkIndex, hunk] of hunks.entries()) {
+    for (let index = hunk.changeStart; index < hunk.changeEnd; index++) {
+      const displayRow = displayRowOfChange.get(inlineChanges[index])
+      if (displayRow !== undefined) {
+        rows[displayRow] = hunkIndex
+      }
+    }
+  }
+  return rows
+}

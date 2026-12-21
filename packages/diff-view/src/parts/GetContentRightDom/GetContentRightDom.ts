@@ -1,9 +1,11 @@
 import { VirtualDomElements, type VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
+import type { HighlightRange } from '../GetHighlightedTokensDom/GetHighlightedTokensDom.ts'
 import type { InlineDiffChange } from '../InlineDiffChange/InlineDiffChange.ts'
 import type { TokenizedLine } from '../TokenizedLine/TokenizedLine.ts'
 import type { VisibleLine } from '../VisibleLine/VisibleLine.ts'
 import { defaultAllowedLinkSchemes } from '../AllowedLinkSchemes/AllowedLinkSchemes.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
+import * as DiffStrings from '../DiffStrings/DiffStrings.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import { getContentDom } from '../GetContentDom/GetContentDom.ts'
 import { getCursorDom } from '../GetCursorDom/GetCursorDom.ts'
@@ -22,6 +24,12 @@ interface GetContentRightDomOptions {
   readonly lineNumbers?: boolean
   readonly maxLineY?: number
   readonly minLineY?: number
+  readonly renderIndicators?: boolean
+  readonly revertRows?: readonly (number | undefined)[]
+  // Visual line counts of wrapped rows, indexed like visibleLines. Empty without word wrap.
+  readonly rowLineCounts?: readonly number[]
+  readonly searchRanges?: readonly (readonly HighlightRange[] | undefined)[]
+  readonly secondaryCursorCount?: number
   readonly selectionEnd?: number
   readonly selectionStart?: number
   readonly tokenizedLines?: readonly TokenizedLine[]
@@ -29,13 +37,16 @@ interface GetContentRightDomOptions {
   readonly visibleLines?: readonly VisibleLine[]
 }
 
+const diffEditorInputWrapperNode: VirtualDomNode = {
+  childCount: 1,
+  className: ClassNames.DiffEditorInputWrapper,
+  type: VirtualDomElements.Div,
+}
+
 const getInputWrapperDom = (inputValue: string, selectionStart = inputValue.length, selectionEnd = selectionStart): readonly VirtualDomNode[] => [
+  diffEditorInputWrapperNode,
   {
-    childCount: 1,
-    className: ClassNames.DiffEditorInputWrapper,
-    type: VirtualDomElements.Div,
-  },
-  {
+    ariaLabel: DiffStrings.diffEditorModifiedSide(),
     childCount: 0,
     className: ClassNames.DiffEditorInput,
     name: InputName.DiffEditorInput,
@@ -60,6 +71,11 @@ export const getContentRightDom = ({
   lineNumbers = true,
   maxLineY,
   minLineY = 0,
+  renderIndicators = true,
+  revertRows = [],
+  rowLineCounts = [],
+  searchRanges,
+  secondaryCursorCount = 0,
   selectionEnd,
   selectionStart,
   tokenizedLines = [],
@@ -85,6 +101,10 @@ export const getContentRightDom = ({
     tokenizedLines,
     visibleLines,
     itemHeight,
+    revertRows,
+    searchRanges,
+    renderIndicators,
+    rowLineCounts,
   )
   if (!editable || errorMessage) {
     const [content, ...rest] = contentDom
@@ -92,17 +112,19 @@ export const getContentRightDom = ({
       {
         ...content,
         onClick: DomEventListenerFunctions.HandleClickRightSide,
+        onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
       },
       ...rest,
     ]
   }
   const [content, ...rest] = contentDom
-  const cursorDom = getCursorDom()
+  const cursorDom = getCursorDom(secondaryCursorCount)
   return [
     {
       ...content,
       childCount: content.childCount + 2,
       onClick: DomEventListenerFunctions.HandleClickRightSide,
+      onWheel: DomEventListenerFunctions.HandleHorizontalWheelRight,
     },
     ...rest,
     ...cursorDom,

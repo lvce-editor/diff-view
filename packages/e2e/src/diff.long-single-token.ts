@@ -2,13 +2,14 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.long-single-token'
 
-export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const beforeToken = `prefix-${'a'.repeat(5000)}-suffix`
   const afterToken = `prefix-${'b'.repeat(5000)}-suffix`
   await FileSystem.writeFile(`${tmpDir}/before.txt`, beforeToken)
   await FileSystem.writeFile(`${tmpDir}/after.txt`, afterToken)
-  await Workspace.setPath(tmpDir)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 

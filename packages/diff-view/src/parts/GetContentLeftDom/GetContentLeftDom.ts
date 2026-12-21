@@ -1,4 +1,5 @@
 import type { VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
+import type { HighlightRange } from '../GetHighlightedTokensDom/GetHighlightedTokensDom.ts'
 import type { InlineDiffChange } from '../InlineDiffChange/InlineDiffChange.ts'
 import type { TokenizedLine } from '../TokenizedLine/TokenizedLine.ts'
 import type { VisibleLine } from '../VisibleLine/VisibleLine.ts'
@@ -18,6 +19,10 @@ interface GetContentLeftDomOptions {
   readonly lineNumbers?: boolean
   readonly maxLineY?: number
   readonly minLineY?: number
+  readonly renderIndicators?: boolean
+  // Visual line counts of wrapped rows, indexed like visibleLines. Empty without word wrap.
+  readonly rowLineCounts?: readonly number[]
+  readonly searchRanges?: readonly (readonly HighlightRange[] | undefined)[]
   readonly tokenizedLines?: readonly TokenizedLine[]
   readonly totalLineCount?: number
   readonly visibleLines?: readonly VisibleLine[]
@@ -34,6 +39,9 @@ export const getContentLeftDom = ({
   lineNumbers = true,
   maxLineY,
   minLineY = 0,
+  renderIndicators = true,
+  rowLineCounts = [],
+  searchRanges,
   tokenizedLines = [],
   totalLineCount,
   visibleLines = [],
@@ -57,11 +65,16 @@ export const getContentLeftDom = ({
     tokenizedLines,
     visibleLines,
     itemHeight,
+    [],
+    searchRanges,
+    renderIndicators,
+    rowLineCounts,
   )
   return [
     {
       ...content,
       onClick: DomEventListenerFunctions.HandleClickLeftSide,
+      onWheel: DomEventListenerFunctions.HandleHorizontalWheelLeft,
     },
     ...rest,
   ]

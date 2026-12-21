@@ -1,83 +1,36 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
-import { getGutterWidthVariable } from '../GetGutterWidthVariable/GetGutterWidthVariable.ts'
-import { getInlineDiffState } from '../GetInlineDiffState/GetInlineDiffState.ts'
 import { getLineCount } from '../GetLineCount/GetLineCount.ts'
-import { getScrollBarBackgroundImage } from '../GetScrollBarBackgroundImage/GetScrollBarBackgroundImage.ts'
-import { getScrollState } from '../GetScrollState/GetScrollState.ts'
-import { getVisibleLinesState } from '../GetVisibleLinesState/GetVisibleLinesState.ts'
-import * as InputSource from '../InputSource/InputSource.ts'
+import { editAtAllCursors, hasSecondaryCursors } from '../MultiCursor/MultiCursor.ts'
+import { setContentRight } from '../SetContentRight/SetContentRight.ts'
 
-const getBaseContentRight = (state: DiffViewState): string => {
-  if (state.inputValue && state.contentRight.startsWith(state.inputValue)) {
-    return state.contentRight.slice(state.inputValue.length)
-  }
-  return state.contentRight
-}
-
-export const applyEditInput = async (state: DiffViewState, inputValue: string): Promise<DiffViewState> => {
-  if (inputValue === state.inputValue || state.renderModeRight !== 'text' || state.errorRightMessage || getLineCount(inputValue) > state.maxInputLines) {
+/**
+Replaces the text typed since the cursor was placed (state.inputValue) with
+the new input value and moves the cursor behind it. With several cursors, the
+same text is typed at each of them.
+*/
+export const applyEditInput = (state: DiffViewState, inputValue: string): DiffViewState => {
+  if (
+    inputValue === state.inputValue ||
+    state.renderModeRight !== 'text' ||
+    state.errorRightMessage ||
+    getLineCount(inputValue) > state.maxInputLines
+  ) {
     return state
   }
-
-  const { totalLineCountLeft } = state
-  // compute base content without any previously-applied input buffer
-  const baseContent = getBaseContentRight(state)
-
-  // derive insertion index from cursor position (row/column)
-  // compute full content index (including any previously-applied inputValue prefix)
-  const fullLines = state.contentRight ? state.contentRight.split('\n') : ['']
-  const fullCursorRow = Math.max(0, Math.min(state.rightEditor.cursorRowIndex, fullLines.length - 1))
-  const fullCurrentLine = fullLines[fullCursorRow] ?? ''
-  const fullCursorCol = Math.max(0, Math.min(state.rightEditor.cursorColumnIndex, fullCurrentLine.length))
-  let fullIndex = 0
-  for (let i = 0; i < fullCursorRow; i++) {
-    fullIndex += (fullLines[i] ?? '').length + 1
+  if (hasSecondaryCursors(state)) {
+    const edit = editAtAllCursors(state, state.inputValue.length, 0, inputValue)
+    return setContentRight(state, edit.contentRight, inputValue, edit.primary, edit.secondary)
   }
-  fullIndex += fullCursorCol
-
-  const prefixLength = state.inputValue && state.contentRight.startsWith(state.inputValue) ? state.inputValue.length : 0
-  const index = Math.max(0, fullIndex - prefixLength)
-  // base content split into lines is available if needed
-
-  const before = baseContent.slice(0, index)
-  const after = baseContent.slice(index)
+  const { cursorColumnIndex, cursorRowIndex } = state.rightEditor
+  const precedingLines = state.contentRight.split('\n').slice(0, cursorRowIndex).join('\n')
+  const fullIndex = precedingLines.length + (cursorRowIndex === 0 ? 0 : 1) + cursorColumnIndex
+  const inputStart = Math.max(fullIndex - state.inputValue.length, 0)
+  const before = state.contentRight.slice(0, inputStart)
+  const after = state.contentRight.slice(fullIndex)
   const contentRight = `${before}${inputValue}${after}`
-  const totalLineCountRight = getLineCount(contentRight)
-  const canComputeInlineDiff = state.renderModeLeft === 'text' && !state.errorLeftMessage
-  const { inlineChanges, totalLineCount } = canComputeInlineDiff
-    ? await getInlineDiffState(state.contentLeft, contentRight)
-    : {
-        inlineChanges: [],
-        totalLineCount: Math.max(totalLineCountLeft, totalLineCountRight),
-      }
-  const scrollState = getScrollState(state.height, state.itemHeight, totalLineCount, state.minimumSliderSize, state.deltaY)
-  const nextState = {
-    ...state,
-    contentRight,
-    gutterWidthVariable: getGutterWidthVariable(Math.max(totalLineCountLeft, totalLineCountRight)),
-    inlineChanges,
-    inputSource: InputSource.User,
-    inputValue,
-    scrollBarBackgroundImage: getScrollBarBackgroundImage(inlineChanges, totalLineCount),
-    tokenizedLinesRight: [],
-    totalLineCount,
-    totalLineCountLeft,
-    totalLineCountRight,
-    ...scrollState,
-  }
-
-  return {
-    ...nextState,
-    ...getVisibleLinesState({
-      contentLeft: nextState.contentLeft,
-      contentRight: nextState.contentRight,
-      inlineChanges: nextState.inlineChanges,
-      maxLineY: nextState.maxLineY,
-      minLineY: nextState.minLineY,
-      tokenizedLinesLeft: nextState.tokenizedLinesLeft,
-      tokenizedLinesRight: nextState.tokenizedLinesRight,
-      totalLineCountLeft: nextState.totalLineCountLeft,
-      totalLineCountRight: nextState.totalLineCountRight,
-    }),
-  }
+  const linesBeforeCursor = `${before}${inputValue}`.split('\n')
+  return setContentRight(state, contentRight, inputValue, {
+    cursorColumnIndex: (linesBeforeCursor.at(-1) || '').length,
+    cursorRowIndex: linesBeforeCursor.length - 1,
+  })
 }

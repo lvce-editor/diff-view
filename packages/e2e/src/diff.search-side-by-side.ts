@@ -2,9 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.search-side-by-side'
 
-export const skip = 1
-
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoard, Locator, Workspace }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoard, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
     `${tmpDir}/before.txt`,
@@ -20,10 +18,12 @@ beta shared
 alpha inserted
 omega alpha`,
   )
-  await Workspace.setPath(tmpDir)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('Workspace.setUri', tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 
+  await Command.execute('DiffView.handleClickRightSide')
   await KeyBoard.press('Control+f')
   const matchCount = Locator('.DiffSearchMatchCount')
   const matches = Locator('.DiffSearchMatch')

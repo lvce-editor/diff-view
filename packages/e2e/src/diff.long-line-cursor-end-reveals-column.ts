@@ -32,9 +32,11 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoa
   // The pane scrolls so that the cursor at the end of the long line stays visible.
   await expect(rightRow).toHaveCSS('text-indent', RE_NEGATIVE_PIXELS as unknown as string)
   await expect(cursor).toHaveCSS('display', 'block')
-  await expect(leftRow).toHaveCSS('text-indent', '0px')
+  // Horizontal scrolling is synced, so the left pane follows to its own end of the range.
+  await expect(leftRow).toHaveCSS('text-indent', RE_NEGATIVE_PIXELS as unknown as string)
 
   await KeyBoard.press('Home')
 
   await expect(rightRow).toHaveCSS('text-indent', '0px')
+  await expect(leftRow).toHaveCSS('text-indent', '0px')
 }

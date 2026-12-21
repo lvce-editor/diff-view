@@ -1,4 +1,5 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
+import { endUndoStop } from '../UndoHistory/UndoHistory.ts'
 
 export interface CursorPosition {
   readonly cursorColumnIndex: number
@@ -66,7 +67,7 @@ const normalizeSecondaryCursors = (
 
 // The typing buffer belongs to the old cursor positions, so it is cleared and the text area is reset.
 const withCursors = (state: DiffViewState, primary: CursorPosition, secondary: readonly CursorPosition[]): DiffViewState => {
-  const { contentRight, rightEditor } = state
+  const { contentRight, rightEditor, undoHistory } = state
   const lines = getLines(contentRight)
   const clampedPrimary = clampCursor(lines, primary)
   return {
@@ -79,6 +80,8 @@ const withCursors = (state: DiffViewState, primary: CursorPosition, secondary: r
       cursorRowIndex: clampedPrimary.cursorRowIndex,
     },
     secondaryCursorsRight: normalizeSecondaryCursors(lines, clampedPrimary, secondary),
+    // Like a cursor move, changing the cursors starts a new undo stop.
+    undoHistory: endUndoStop(undoHistory),
   }
 }
 

@@ -1,6 +1,7 @@
 import type { DiffViewState as DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import { defaultAllowedLinkSchemes } from '../AllowedLinkSchemes/AllowedLinkSchemes.ts'
 import { defaultDiffLimits } from '../GetDiffLimits/GetDiffLimits.ts'
+import { emptyUndoHistory } from '../UndoHistory/UndoHistory.ts'
 
 export const createDefaultState = (): DiffViewState => ({
   allowedLinkSchemes: defaultAllowedLinkSchemes,
@@ -100,6 +101,7 @@ export const createDefaultState = (): DiffViewState => ({
   totalLineCount: 1,
   totalLineCountLeft: 1,
   totalLineCountRight: 1,
+  undoHistory: emptyUndoHistory,
   uri: '',
   uriLeft: '',
   uriRight: '',

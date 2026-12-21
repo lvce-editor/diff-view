@@ -1,6 +1,7 @@
 import type { DiffViewState } from '../DiffViewState/DiffViewState.ts'
 import { type CursorPosition, hasSecondaryCursors, moveAllCursors, type MoveCursorFunction } from '../MultiCursor/MultiCursor.ts'
 import { revealCursorHorizontally } from '../RevealCursorHorizontally/RevealCursorHorizontally.ts'
+import { endUndoStop } from '../UndoHistory/UndoHistory.ts'
 
 const getLines = (content: string): readonly string[] => {
   if (!content) {
@@ -74,6 +75,7 @@ const moveCursor = (state: DiffViewState, move: MoveCursorFunction): DiffViewSta
       cursorColumnIndex,
       cursorRowIndex,
     },
+    undoHistory: endUndoStop(state.undoHistory),
   })
 }
 

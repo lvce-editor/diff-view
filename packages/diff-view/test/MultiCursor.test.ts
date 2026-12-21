@@ -13,6 +13,7 @@ import { moveCursorDown, moveCursorLeft, moveCursorRight, moveCursorToEndOfLine 
 import { addCursorAbove, addCursorBelow, removeSecondaryCursors, toggleCursorAt } from '../src/parts/MultiCursor/MultiCursor.ts'
 import { renderCss } from '../src/parts/RenderCss/RenderCss.ts'
 import { setCursorPosition } from '../src/parts/SetCursorPosition/SetCursorPosition.ts'
+import { redo, undo } from '../src/parts/Undo/Undo.ts'
 
 const createState = (contentRight: string, cursorColumnIndex = 0, cursorRowIndex = 0): DiffViewState => {
   return {
@@ -300,4 +301,28 @@ test('the dom and css are rendered again when cursors are added or moved', (): v
   expect(isItemsEqual(added, moved)).toBe(true)
   expect(isCssEqual(added, moved)).toBe(false)
   expect(isCssEqual(moved, { ...moved, secondaryCursorsRight: [...moved.secondaryCursorsRight] })).toBe(true)
+})
+
+test('undo after typing at several cursors restores the content and one cursor', (): void => {
+  const state = addCursorBelow(addCursorBelow(createState('alpha\nbeta\ngamma\ndelta')))
+  const typed = applyEditInput(applyEditInput(applyEditInput(state, '/'), '//'), '// ')
+
+  let result = typed
+  for (let i = 0; i < 3; i++) {
+    result = undo(result)
+  }
+
+  expect(result.contentRight).toBe('alpha\nbeta\ngamma\ndelta')
+  expect(result.rightEditor).toEqual(cursor(0, 0))
+  expect(result.secondaryCursorsRight).toEqual([])
+  expect(redo(result).contentRight).toBe('/alpha\n/beta\n/gamma\ndelta')
+})
+
+test('adding a cursor starts a new undo stop', (): void => {
+  const typed = applyEditInput(createState('alpha\nbeta'), 'x')
+
+  const result = addCursorBelow(typed)
+
+  expect(typed.undoHistory.lastEditType).not.toBe(0)
+  expect(result.undoHistory.lastEditType).toBe(0)
 })

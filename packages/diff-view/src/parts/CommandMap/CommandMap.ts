@@ -78,6 +78,7 @@ import { swapSides } from '../SwapSides/SwapSides.ts'
 import { toggleCollapseUnchangedRegions } from '../ToggleCollapseUnchangedRegions/ToggleCollapseUnchangedRegions.ts'
 import { toggleDiffMode } from '../ToggleDiffMode/ToggleDiffMode.ts'
 import { toggleWhitespace } from '../ToggleWhitespace/ToggleWhitespace.ts'
+import { redo, undo } from '../Undo/Undo.ts'
 
 // Text edits run against the latest state; see runEditCommand.
 const wrapEditCommand = <Args extends readonly unknown[]>(edit: TextEdit<Args>): ReturnType<typeof wrapAsyncCommand> =>
@@ -146,6 +147,7 @@ export const commandMap = {
   'DiffView.moveCursorToStartOfLine': wrapCommand(moveCursorToStartOfLine),
   'DiffView.moveCursorUp': wrapCommand(moveCursorUp),
   'DiffView.openFile': wrapCommand(openFile),
+  'DiffView.redo': wrapEditCommand(redo),
   'DiffView.removeSecondaryCursors': wrapCommand(removeSecondaryCursors),
   'DiffView.render2': render2,
   'DiffView.renderActions2': renderActions2,
@@ -169,5 +171,6 @@ export const commandMap = {
   'DiffView.toggleCollapseUnchangedRegions': wrapCommand(toggleCollapseUnchangedRegions),
   'DiffView.toggleDiffMode': wrapCommand(toggleDiffMode),
   'DiffView.toggleWhitespace': wrapCommand(toggleWhitespace),
+  'DiffView.undo': wrapEditCommand(undo),
   'Initialize.initialize': Initialize.initialize,
 }

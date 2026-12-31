@@ -18,9 +18,9 @@ const parseLimit = (value: unknown, fallback: number): number => {
 }
 
 export const getDiffLimits = async (): Promise<DiffLimits> => {
-  const [maxFileSize, maxComputationTime] = await Promise.all([
-    RendererWorker.getPreference('diffEditor.maxFileSize'),
-    RendererWorker.getPreference('diffEditor.maxComputationTime'),
+  const [maxFileSize, maxComputationTime] = await RendererWorker.invoke('Preferences.getMany', [
+    'diffEditor.maxFileSize',
+    'diffEditor.maxComputationTime',
   ])
   return {
     maxComputationTime: parseLimit(maxComputationTime, defaultDiffLimits.maxComputationTime),

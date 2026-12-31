@@ -5,6 +5,19 @@ import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaul
 import { loadContent } from '../src/parts/LoadContent/LoadContent.ts'
 import * as ScrollPositionCache from '../src/parts/ScrollPositionCache/ScrollPositionCache.ts'
 
+// getMany answers each key through the Preferences.get handler, so the batched typography and limits reads resolve as before.
+const withPreferencesGetMany = <T extends Readonly<Record<string, unknown>>>(
+  commands: T,
+): T & { readonly 'Preferences.getMany': (keys: readonly string[]) => Promise<unknown[]> } => {
+  const get = commands['Preferences.get'] as ((key: string) => unknown) | undefined
+  return {
+    ...commands,
+    async 'Preferences.getMany'(keys: readonly string[]): Promise<unknown[]> {
+      return Promise.all(keys.map(async (key) => get?.(key)))
+    },
+  }
+}
+
 const uri = 'diff://file:///tmp/before.txt<->/tmp/after.txt'
 
 const linesLeft = Array.from({ length: 100 }, (_, index) => `line ${index}`)
@@ -26,9 +39,11 @@ const getInlineChanges = (): readonly { readonly leftIndex: number; readonly rig
 
 beforeEach(() => {
   ScrollPositionCache.clear()
-  RendererWorker.registerMockRpc({
-    'Preferences.get': async (): Promise<undefined> => undefined,
-  })
+  RendererWorker.registerMockRpc(
+    withPreferencesGetMany({
+      'Preferences.get': async (): Promise<undefined> => undefined,
+    }),
+  )
   FileSystemWorker.registerMockRpc({
     'FileSystem.readFile': async (fileUri: string): Promise<string> => {
       return fileUri.includes('after') ? contentRight : contentLeft

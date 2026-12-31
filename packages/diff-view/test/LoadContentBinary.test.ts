@@ -5,6 +5,19 @@ import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaul
 import { handleClickAction } from '../src/parts/HandleClickAction/HandleClickAction.ts'
 import { loadContent } from '../src/parts/LoadContent/LoadContent.ts'
 
+// getMany answers each key through the Preferences.get handler, so the batched typography and limits reads resolve as before.
+const withPreferencesGetMany = <T extends Readonly<Record<string, unknown>>>(
+  commands: T,
+): T & { readonly 'Preferences.getMany': (keys: readonly string[]) => Promise<unknown[]> } => {
+  const get = commands['Preferences.get'] as ((key: string) => unknown) | undefined
+  return {
+    ...commands,
+    async 'Preferences.getMany'(keys: readonly string[]): Promise<unknown[]> {
+      return Promise.all(keys.map(async (key) => get?.(key)))
+    },
+  }
+}
+
 const getPreferences =
   (preferences: Readonly<Record<string, unknown>>) =>
   async (key: string): Promise<unknown> =>
@@ -21,9 +34,11 @@ const createLoadState = (): ReturnType<typeof createDefaultState> => ({
 const changes = [{ leftIndex: 0, rightIndex: 0, type: 2 }]
 
 test('loadContent shows only the binary notice when the right side contains a NUL character', async (): Promise<void> => {
-  using _rendererWorkerRpc = RendererWorker.registerMockRpc({
-    'Preferences.get': getPreferences({}),
-  })
+  using _rendererWorkerRpc = RendererWorker.registerMockRpc(
+    withPreferencesGetMany({
+      'Preferences.get': getPreferences({}),
+    }),
+  )
   using _fileSystemWorkerRpc = FileSystemWorker.registerMockRpc({
     'FileSystem.readFile': async (uri: string): Promise<string> => (uri === 'file:///tmp/before.txt' ? 'text\nbefore' : 'text\0\0after'),
   })
@@ -43,9 +58,11 @@ test('loadContent shows only the binary notice when the right side contains a NU
 })
 
 test('compute anyway keeps the binary notice instead of computing a text diff', async (): Promise<void> => {
-  using _rendererWorkerRpc = RendererWorker.registerMockRpc({
-    'Preferences.get': async (): Promise<undefined> => undefined,
-  })
+  using _rendererWorkerRpc = RendererWorker.registerMockRpc(
+    withPreferencesGetMany({
+      'Preferences.get': async (): Promise<undefined> => undefined,
+    }),
+  )
   using _fileSystemWorkerRpc = FileSystemWorker.registerMockRpc({
     'FileSystem.readFile': async (uri: string): Promise<string> => (uri === 'file:///tmp/before.txt' ? '\0binary' : 'text'),
   })
@@ -66,9 +83,11 @@ test('compute anyway keeps the binary notice instead of computing a text diff', 
 })
 
 test('loadContent keeps the text diff when no side contains a NUL character', async (): Promise<void> => {
-  using _rendererWorkerRpc = RendererWorker.registerMockRpc({
-    'Preferences.get': getPreferences({}),
-  })
+  using _rendererWorkerRpc = RendererWorker.registerMockRpc(
+    withPreferencesGetMany({
+      'Preferences.get': getPreferences({}),
+    }),
+  )
   using _fileSystemWorkerRpc = FileSystemWorker.registerMockRpc({
     'FileSystem.readFile': async (uri: string): Promise<string> => (uri === 'file:///tmp/before.txt' ? 'same\nbefore' : 'same\nafter'),
   })

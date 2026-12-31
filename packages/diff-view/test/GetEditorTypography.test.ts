@@ -4,7 +4,7 @@ import { defaultEditorTypography, getEditorTypography } from '../src/parts/GetEd
 
 const mockPreferences = (values: Readonly<Record<string, unknown>>): ReturnType<typeof RendererWorker.registerMockRpc> => {
   return RendererWorker.registerMockRpc({
-    'Preferences.get': async (key: string): Promise<unknown> => values[key],
+    'Preferences.getMany': async (keys: readonly string[]): Promise<unknown[]> => keys.map((key) => values[key]),
   })
 }
 
@@ -15,10 +15,7 @@ test('getEditorTypography falls back to the diff view defaults when settings are
 
   expect(result).toStrictEqual(defaultEditorTypography)
   expect(rendererWorkerRpc.invocations).toStrictEqual([
-    ['Preferences.get', 'editor.fontFamily'],
-    ['Preferences.get', 'editor.fontSize'],
-    ['Preferences.get', 'editor.letterSpacing'],
-    ['Preferences.get', 'editor.lineHeight'],
+    ['Preferences.getMany', ['editor.fontFamily', 'editor.fontSize', 'editor.letterSpacing', 'editor.lineHeight']],
   ])
 })
 

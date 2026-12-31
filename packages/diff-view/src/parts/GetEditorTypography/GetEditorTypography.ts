@@ -35,11 +35,11 @@ const parsePositiveNumber = (value: unknown, fallback: number): number => {
 }
 
 export const getEditorTypography = async (): Promise<EditorTypography> => {
-  const [fontFamily, fontSize, letterSpacing, lineHeight] = await Promise.all([
-    RendererWorker.getPreference('editor.fontFamily'),
-    RendererWorker.getPreference('editor.fontSize'),
-    RendererWorker.getPreference('editor.letterSpacing'),
-    RendererWorker.getPreference('editor.lineHeight'),
+  const [fontFamily, fontSize, letterSpacing, lineHeight] = await RendererWorker.invoke('Preferences.getMany', [
+    'editor.fontFamily',
+    'editor.fontSize',
+    'editor.letterSpacing',
+    'editor.lineHeight',
   ])
   return {
     fontFamily: parseFontFamily(fontFamily),

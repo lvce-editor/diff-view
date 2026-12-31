@@ -5,13 +5,14 @@ import { loadContent } from '../src/parts/LoadContent/LoadContent.ts'
 
 test('loadContent applies editor typography settings before laying out rows', async (): Promise<void> => {
   using rendererWorkerRpc = RendererWorker.registerMockRpc({
-    'Preferences.get': async (key: string): Promise<unknown> => {
+    'Preferences.get': async (): Promise<undefined> => undefined,
+    'Preferences.getMany': async (keys: readonly string[]): Promise<unknown[]> => {
       const values: Record<string, unknown> = {
         'editor.fontFamily': 'serif',
         'editor.fontSize': 18,
         'editor.lineHeight': 30,
       }
-      return values[key]
+      return keys.map((key) => values[key])
     },
   })
   using textMeasurementWorkerRpc = TextMeasurementWorker.registerMockRpc({
@@ -33,7 +34,10 @@ test('loadContent applies editor typography settings before laying out rows', as
 
   const result = await loadContent(state, undefined)
 
-  expect(rendererWorkerRpc.invocations.map(([, key]) => key)).toContain('editor.lineHeight')
+  expect(rendererWorkerRpc.invocations).toContainEqual([
+    'Preferences.getMany',
+    ['editor.fontFamily', 'editor.fontSize', 'editor.letterSpacing', 'editor.lineHeight'],
+  ])
   expect(textMeasurementWorkerRpc.invocations).toHaveLength(1)
   expect(result).toMatchObject({
     charWidth: 18,

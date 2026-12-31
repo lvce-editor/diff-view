@@ -17,6 +17,19 @@ import { setWordWrap } from '../src/parts/SetWordWrap/SetWordWrap.ts'
 import { VisibleLineType } from '../src/parts/VisibleLine/VisibleLine.ts'
 import { createHorizontalScrollState } from './HorizontalScrollTestState/HorizontalScrollTestState.ts'
 
+// getMany answers each key through the Preferences.get handler, so the batched typography and limits reads resolve as before.
+const withPreferencesGetMany = <T extends Readonly<Record<string, unknown>>>(
+  commands: T,
+): T & { readonly 'Preferences.getMany': (keys: readonly string[]) => Promise<unknown[]> } => {
+  const get = commands['Preferences.get'] as ((key: string) => unknown) | undefined
+  return {
+    ...commands,
+    async 'Preferences.getMany'(keys: readonly string[]): Promise<unknown[]> {
+      return Promise.all(keys.map(async (key) => get?.(key)))
+    },
+  }
+}
+
 const line = (lineNumber: number, text: string): VisibleLine => ({
   lineNumber,
   tokens: text ? [{ text, type: '' }] : [],
@@ -163,15 +176,17 @@ test('render diffing notices word wrap and wrapped width changes', (): void => {
 })
 
 test('handleSettingsChanged re-reads diffEditor.wordWrap and diffEditor.renderIndicators', async (): Promise<void> => {
-  using _rendererWorkerRpc = RendererWorker.registerMockRpc({
-    'Preferences.get': async (key: string): Promise<unknown> => {
-      const values: Record<string, unknown> = {
-        'diffEditor.renderIndicators': false,
-        'diffEditor.wordWrap': 'on',
-      }
-      return values[key]
-    },
-  })
+  using _rendererWorkerRpc = RendererWorker.registerMockRpc(
+    withPreferencesGetMany({
+      'Preferences.get': async (key: string): Promise<unknown> => {
+        const values: Record<string, unknown> = {
+          'diffEditor.renderIndicators': false,
+          'diffEditor.wordWrap': 'on',
+        }
+        return values[key]
+      },
+    }),
+  )
   using _textMeasurementWorkerRpc = TextMeasurementWorker.registerMockRpc({
     'TextMeasurement.measureTextWidth': async (): Promise<number> => 90,
   })

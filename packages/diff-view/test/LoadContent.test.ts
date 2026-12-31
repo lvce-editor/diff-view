@@ -6,10 +6,25 @@ import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaul
 import { loadContent } from '../src/parts/LoadContent/LoadContent.ts'
 import { VisibleLineType } from '../src/parts/VisibleLine/VisibleLine.ts'
 
+// getMany answers each key through the Preferences.get handler, so the batched typography and limits reads resolve as before.
+const withPreferencesGetMany = <T extends Readonly<Record<string, unknown>>>(
+  commands: T,
+): T & { readonly 'Preferences.getMany': (keys: readonly string[]) => Promise<unknown[]> } => {
+  const get = commands['Preferences.get'] as ((key: string) => unknown) | undefined
+  return {
+    ...commands,
+    async 'Preferences.getMany'(keys: readonly string[]): Promise<unknown[]> {
+      return Promise.all(keys.map(async (key) => get?.(key)))
+    },
+  }
+}
+
 beforeEach(() => {
-  RendererWorker.registerMockRpc({
-    'Preferences.get': async (): Promise<undefined> => undefined,
-  })
+  RendererWorker.registerMockRpc(
+    withPreferencesGetMany({
+      'Preferences.get': async (): Promise<undefined> => undefined,
+    }),
+  )
 })
 
 test('loadContent loads both sides of an inline diff uri', async (): Promise<void> => {
@@ -473,9 +488,11 @@ test.each([
 ] as const)(
   'loadContent opens a wide diff with diffEditor.renderSideBySide %p in %s mode',
   async (renderSideBySide, expectedDiffMode, expectedDiffModeExplicit): Promise<void> => {
-    using _rendererWorkerRpc = RendererWorker.registerMockRpc({
-      'Preferences.get': async (key: string): Promise<unknown> => (key === 'diffEditor.renderSideBySide' ? renderSideBySide : undefined),
-    })
+    using _rendererWorkerRpc = RendererWorker.registerMockRpc(
+      withPreferencesGetMany({
+        'Preferences.get': async (key: string): Promise<unknown> => (key === 'diffEditor.renderSideBySide' ? renderSideBySide : undefined),
+      }),
+    )
     using _fileSystemWorkerRpc = FileSystemWorker.registerMockRpc({
       'FileSystem.readFile': async (): Promise<string> => 'after-content',
     })
@@ -505,9 +522,11 @@ test.each([
 test('loadContent collapses unchanged regions when diffEditor.hideUnchangedRegions.enabled is set', async (): Promise<void> => {
   const before = Array.from({ length: 20 }, (_, index) => `line ${index + 1}`)
   const after = before.map((line, index) => (index === 9 ? 'changed' : line))
-  using rendererWorkerRpc = RendererWorker.registerMockRpc({
-    'Preferences.get': async (key: string): Promise<boolean | undefined> => (key === 'diffEditor.hideUnchangedRegions.enabled' ? true : undefined),
-  })
+  using rendererWorkerRpc = RendererWorker.registerMockRpc(
+    withPreferencesGetMany({
+      'Preferences.get': async (key: string): Promise<boolean | undefined> => (key === 'diffEditor.hideUnchangedRegions.enabled' ? true : undefined),
+    }),
+  )
   using _fileSystemWorkerRpc = FileSystemWorker.registerMockRpc({
     'FileSystem.readFile': async (): Promise<string> => after.join('\n'),
   })
@@ -531,12 +550,8 @@ test('loadContent collapses unchanged regions when diffEditor.hideUnchangedRegio
 
   expect(rendererWorkerRpc.invocations).toStrictEqual([
     ['Preferences.get', 'diffEditor.hideUnchangedRegions.enabled'],
-    ['Preferences.get', 'editor.fontFamily'],
-    ['Preferences.get', 'editor.fontSize'],
-    ['Preferences.get', 'editor.letterSpacing'],
-    ['Preferences.get', 'editor.lineHeight'],
-    ['Preferences.get', 'diffEditor.maxFileSize'],
-    ['Preferences.get', 'diffEditor.maxComputationTime'],
+    ['Preferences.getMany', ['editor.fontFamily', 'editor.fontSize', 'editor.letterSpacing', 'editor.lineHeight']],
+    ['Preferences.getMany', ['diffEditor.maxFileSize', 'diffEditor.maxComputationTime']],
     ['Preferences.get', 'diffEditor.renderIndicators'],
     ['Preferences.get', 'diffEditor.renderSideBySide'],
     ['Preferences.get', 'diffEditor.wordWrap'],

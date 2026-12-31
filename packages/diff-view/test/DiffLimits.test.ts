@@ -16,6 +16,19 @@ import { loadContent } from '../src/parts/LoadContent/LoadContent.ts'
 import { setDiffMode } from '../src/parts/SetDiffMode/SetDiffMode.ts'
 import { setHideUnchangedRegions } from '../src/parts/SetHideUnchangedRegions/SetHideUnchangedRegions.ts'
 
+// getMany answers each key through the Preferences.get handler, so the batched typography and limits reads resolve as before.
+const withPreferencesGetMany = <T extends Readonly<Record<string, unknown>>>(
+  commands: T,
+): T & { readonly 'Preferences.getMany': (keys: readonly string[]) => Promise<unknown[]> } => {
+  const get = commands['Preferences.get'] as ((key: string) => unknown) | undefined
+  return {
+    ...commands,
+    async 'Preferences.getMany'(keys: readonly string[]): Promise<unknown[]> {
+      return Promise.all(keys.map(async (key) => get?.(key)))
+    },
+  }
+}
+
 const changes = [
   { leftIndex: 0, rightIndex: 0, type: 2 },
   { leftIndex: 0, rightIndex: 0, type: 1 },
@@ -23,12 +36,13 @@ const changes = [
 
 const getPreferences =
   (preferences: Readonly<Record<string, unknown>>) =>
-  async (key: string): Promise<unknown> =>
-    preferences[key]
+  async (keys: readonly string[]): Promise<unknown[]> =>
+    keys.map((key) => preferences[key])
 
 test('getDiffLimits uses the VS Code defaults for missing or invalid settings', async (): Promise<void> => {
   using _rendererWorkerRpc = RendererWorker.registerMockRpc({
-    'Preferences.get': getPreferences({ 'diffEditor.maxComputationTime': -1, 'diffEditor.maxFileSize': 'big' }),
+    'Preferences.get': async (): Promise<undefined> => undefined,
+    'Preferences.getMany': getPreferences({ 'diffEditor.maxComputationTime': -1, 'diffEditor.maxFileSize': 'big' }),
   })
 
   expect(await getDiffLimits()).toStrictEqual(defaultDiffLimits)
@@ -37,7 +51,8 @@ test('getDiffLimits uses the VS Code defaults for missing or invalid settings', 
 
 test('getDiffLimits reads both settings, where 0 disables a limit', async (): Promise<void> => {
   using _rendererWorkerRpc = RendererWorker.registerMockRpc({
-    'Preferences.get': getPreferences({ 'diffEditor.maxComputationTime': 0, 'diffEditor.maxFileSize': 0.5 }),
+    'Preferences.get': async (): Promise<undefined> => undefined,
+    'Preferences.getMany': getPreferences({ 'diffEditor.maxComputationTime': 0, 'diffEditor.maxFileSize': 0.5 }),
   })
 
   expect(await getDiffLimits()).toStrictEqual({ maxComputationTime: 0, maxFileSize: 0.5 })
@@ -99,7 +114,8 @@ const files: Readonly<Record<string, string>> = {
 
 test('loadContent shows a too large notice instead of computing the diff', async (): Promise<void> => {
   using _rendererWorkerRpc = RendererWorker.registerMockRpc({
-    'Preferences.get': getPreferences({ 'diffEditor.maxFileSize': 0.001 }),
+    'Preferences.get': async (): Promise<undefined> => undefined,
+    'Preferences.getMany': getPreferences({ 'diffEditor.maxFileSize': 0.001 }),
   })
   using _fileSystemWorkerRpc = FileSystemWorker.registerMockRpc({
     'FileSystem.readFile': async (uri: string): Promise<string> => files[uri],
@@ -124,7 +140,8 @@ test('loadContent shows a too large notice instead of computing the diff', async
 
 test('loadContent shows a timeout notice when the diff takes longer than diffEditor.maxComputationTime', async (): Promise<void> => {
   using _rendererWorkerRpc = RendererWorker.registerMockRpc({
-    'Preferences.get': getPreferences({ 'diffEditor.maxComputationTime': 1 }),
+    'Preferences.get': async (): Promise<undefined> => undefined,
+    'Preferences.getMany': getPreferences({ 'diffEditor.maxComputationTime': 1 }),
   })
   using _fileSystemWorkerRpc = FileSystemWorker.registerMockRpc({
     'FileSystem.readFile': async (uri: string): Promise<string> => files[uri],
@@ -143,9 +160,11 @@ test('loadContent shows a timeout notice when the diff takes longer than diffEdi
 })
 
 test('compute anyway reloads both sides and computes the diff without limits', async (): Promise<void> => {
-  using _rendererWorkerRpc = RendererWorker.registerMockRpc({
-    'Preferences.get': async (): Promise<undefined> => undefined,
-  })
+  using _rendererWorkerRpc = RendererWorker.registerMockRpc(
+    withPreferencesGetMany({
+      'Preferences.get': async (): Promise<undefined> => undefined,
+    }),
+  )
   using fileSystemWorkerRpc = FileSystemWorker.registerMockRpc({
     'FileSystem.readFile': async (uri: string): Promise<string> => files[uri],
   })

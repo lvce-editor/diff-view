@@ -6,11 +6,11 @@ export const name = 'diff.font-preference-change-rerenders'
 // Until that renderer change ships in the release used by this harness, the live update path cannot be observed end to end.
 export const skip = 1
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Settings }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Settings, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'alpha\nbeta\ngamma')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'alpha\nbeta\ndelta')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
   const firstRow = Locator('.DiffEditorRows .EditorRow').nth(0)

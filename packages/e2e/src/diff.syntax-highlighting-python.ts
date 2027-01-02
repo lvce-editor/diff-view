@@ -3,11 +3,11 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 export const name = 'diff.syntax-highlighting-python'
 
 // Unchanged lines keep whole tokens; changed lines are split into per-character diff spans, so keywords are checked on shared lines.
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.py`, `def main():\n    return 2\nvalue = 1\n`)
   await FileSystem.writeFile(`${tmpDir}/after.py`, `def main():\n    return 2\nvalue = 3\n`)
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.py`, `${tmpDir}/after.py`)
 

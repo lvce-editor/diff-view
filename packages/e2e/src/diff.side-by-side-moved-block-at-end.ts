@@ -10,12 +10,12 @@ export const skip = 1
 const movedFunction = ['function moved() {', '  return 42', '}']
 
 // The function moves from the top of the file to the end. Its new location is rows past both raw line counts.
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const shared = Array.from({ length: 40 }, (_, index) => `shared ${index + 1}`)
   await FileSystem.writeFile(`${tmpDir}/before.txt`, [...movedFunction, ...shared].join('\n'))
   await FileSystem.writeFile(`${tmpDir}/after.txt`, [...shared, ...movedFunction].join('\n'))
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 

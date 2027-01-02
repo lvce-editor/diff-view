@@ -4,11 +4,11 @@ export const name = 'diff.inline-deleted-row-read-only'
 
 // Deleted rows in inline mode belong to the original file, which is read-only. A click on a deleted row
 // places the cursor on the next line of the modified file, so typing never changes the deleted text.
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before-inline-deleted-row.txt`, 'old\nkeep')
   await FileSystem.writeFile(`${tmpDir}/after-inline-deleted-row.txt`, 'keep')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before-inline-deleted-row.txt`, `${tmpDir}/after-inline-deleted-row.txt`)
   // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call

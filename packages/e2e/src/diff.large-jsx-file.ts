@@ -4,11 +4,11 @@ export const name = 'diff.large-jsx-file'
 
 // export const skip = 1
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
   // arrange
   const fixtureUrl = import.meta.resolve('../fixtures/large-jsx-file')
   const tmpDir = await FileSystem.loadFixture(fixtureUrl)
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 

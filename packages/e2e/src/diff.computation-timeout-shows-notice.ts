@@ -10,12 +10,12 @@ const getContent = (prefix: string): string => {
 
 export const name = 'diff.computation-timeout-shows-notice'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Settings }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Settings, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   // Diffing 50,000 lines with 5,000 changed lines takes much longer than 1 ms.
   await FileSystem.writeFile(`${tmpDir}/before.txt`, getContent('before'))
   await FileSystem.writeFile(`${tmpDir}/after.txt`, getContent('after'))
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await Settings.update({ 'diffEditor.maxComputationTime': 1 })
   try {

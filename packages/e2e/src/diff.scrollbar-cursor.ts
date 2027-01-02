@@ -6,7 +6,7 @@ export const name = 'diff.scrollbar-cursor'
 const defaultWidth = 1280
 const defaultHeight = 720
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
   // Pin the layout width so the diff mode does not depend on widths left by earlier tests in the shared page.
   await Command.execute('Layout.handleResize', defaultWidth, defaultHeight)
   try {
@@ -14,7 +14,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
     const content = Array.from({ length: 900 }, (_, index) => `shared line ${index + 1}`).join('\n')
     await FileSystem.writeFile(`${tmpDir}/before.txt`, `${content}\nbottom before`)
     await FileSystem.writeFile(`${tmpDir}/after.txt`, `${content}\nbottom after`)
-    await Command.execute('Workspace.setUri', tmpDir)
+    await Workspace.setUri(tmpDir)
     await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
     // The diff opens revealed at its first change. This test starts from the top, as it did before the reveal,
     // so the scroll-cursor checks below run from the same position.

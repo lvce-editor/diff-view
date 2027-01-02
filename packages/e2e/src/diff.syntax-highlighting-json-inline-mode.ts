@@ -2,11 +2,11 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.syntax-highlighting-json-inline-mode'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.json`, `{\n  "name": "shared",\n  "count": 1\n}\n`)
   await FileSystem.writeFile(`${tmpDir}/after.json`, `{\n  "name": "shared",\n  "count": 2\n}\n`)
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.json`, `${tmpDir}/after.json`)
   await DiffView.setDiffMode('inline')

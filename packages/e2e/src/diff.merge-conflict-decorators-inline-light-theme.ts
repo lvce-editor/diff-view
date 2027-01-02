@@ -5,7 +5,7 @@ export const name = 'diff.merge-conflict-decorators-inline-light-theme'
 // Requires the integrated diff view and the editor workers that render its two sides.
 export const skip = 1
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const content = `<<<<<<< HEAD
 body { color: green; }
@@ -15,7 +15,7 @@ body { color: blue; }
 
   await FileSystem.writeFile(`${tmpDir}/before.css`, content)
   await FileSystem.writeFile(`${tmpDir}/after.css`, content)
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
   // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ColorTheme.setColorTheme', 'ayu')
 

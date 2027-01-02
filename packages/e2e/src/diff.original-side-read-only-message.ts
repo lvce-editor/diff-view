@@ -5,11 +5,11 @@ export const name = 'diff.original-side-read-only-message'
 // The original (left) side is read-only. Like VS Code, typing there changes nothing and shows
 // "Cannot edit in read-only editor". Inline mode has no original side to type into: a click on a
 // deleted row places the cursor on the modified side (see diff.inline-deleted-row-read-only).
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before-read-only-message.txt`, 'same\nbefore\nshared')
   await FileSystem.writeFile(`${tmpDir}/after-read-only-message.txt`, 'same\nafter\nshared')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before-read-only-message.txt`, `${tmpDir}/after-read-only-message.txt`)
 

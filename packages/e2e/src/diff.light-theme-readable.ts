@@ -5,11 +5,11 @@ export const name = 'diff.light-theme-readable'
 // Skip reason: Requires the full editor theme, like diff.css-three-lines-added-light-theme.
 export const skip = navigator.platform === 'Win32'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'same\nremoved')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'same\nadded')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
   // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ColorTheme.setColorTheme', 'ayu')
 

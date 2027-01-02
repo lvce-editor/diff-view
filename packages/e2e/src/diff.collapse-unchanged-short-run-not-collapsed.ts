@@ -11,13 +11,13 @@ const getContent = (changed: boolean): string => {
   return lines.join('\n')
 }
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   // The 8 unchanged lines between the two changes are covered by 3 context lines on each side
   // plus 2 remaining lines, which is below the minimum of 3 hidden lines.
   await FileSystem.writeFile(`${tmpDir}/before.txt`, getContent(false))
   await FileSystem.writeFile(`${tmpDir}/after.txt`, getContent(true))
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
   await Command.execute('DiffView.toggleCollapseUnchangedRegions')

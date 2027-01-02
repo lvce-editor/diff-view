@@ -9,13 +9,13 @@ const getLines = (count: number): string[] => {
   return Array.from({ length: count }, (_, index) => `line ${index + 1}`)
 }
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const before = getLines(99)
   const after = [...before.slice(0, insertionIndex), 'inserted at 75 percent', ...before.slice(insertionIndex)]
   await FileSystem.writeFile(`${tmpDir}/before.txt`, before.join('\n'))
   await FileSystem.writeFile(`${tmpDir}/after.txt`, after.join('\n'))
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 

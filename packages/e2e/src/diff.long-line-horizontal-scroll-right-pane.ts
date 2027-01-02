@@ -5,14 +5,14 @@ const RE_NEGATIVE_PIXELS = /^-\d+(\.\d+)?px$/
 
 export const name = 'diff.long-line-horizontal-scroll-right-pane'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const longLeft = `${'l'.repeat(300)}LEFTEND`
   const longRight = `${'r'.repeat(300)}RIGHTEND`
   // Own file names, because a diff with the same files and content that an earlier test scrolled reopens at that position.
   await FileSystem.writeFile(`${tmpDir}/before-right-pane.txt`, `first\n${longLeft}`)
   await FileSystem.writeFile(`${tmpDir}/after-right-pane.txt`, `first\n${longRight}`)
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before-right-pane.txt`, `${tmpDir}/after-right-pane.txt`)
 

@@ -2,14 +2,14 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.stage-block-calls-provider'
 
-export const test: Test = async ({ Command, DiffView, expect, Extension, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, Extension, FileSystem, Locator, Workspace }) => {
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/mock-source-control'))
   const tmpDir = await FileSystem.getTmpDir()
-  await Command.execute('Workspace.setUri', tmpDir)
   // The fixture stands in for the Git extension and records git.stageRanges calls.
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/mock-source-control'))
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'one\ntwo\nthree\nfour\nfive\nsix')
   // Hunk 0 replaces "two" (row 1), hunk 1 inserts "new a" and "new b" (rows 5 and 6).
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'one\nTWO\nthree\nfour\nfive\nnew a\nnew b\nsix')
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 

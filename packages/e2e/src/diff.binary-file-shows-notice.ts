@@ -2,12 +2,12 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.binary-file-shows-notice'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   // Both sides contain a NUL character near the start, like a PNG header, so neither is diffed as text.
   await FileSystem.writeFile(`${tmpDir}/before.bin`, 'PNG\0\0\0\rIHDR before')
   await FileSystem.writeFile(`${tmpDir}/after.bin`, 'PNG\0\0\0\rIHDR after')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.bin`, `${tmpDir}/after.bin`)
 

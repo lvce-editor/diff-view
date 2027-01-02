@@ -3,11 +3,11 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 export const name = 'diff.inline-inner-highlight-word'
 
 // A changed word is highlighted as one range on the deleted and the inserted row, in both diff modes.
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, `first\ntitle: hello world\nlast`)
   await FileSystem.writeFile(`${tmpDir}/after.txt`, `first\ntitle: hello quick\nlast`)
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 

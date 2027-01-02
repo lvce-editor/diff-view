@@ -13,11 +13,11 @@ const getContent = (line55: string, lastLine: string): string => {
 
 // A line in view is changed in the modified file outside the diff view while it is scrolled.
 // The diff reloads and stays at the same position instead of jumping to the first change.
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, getContent('shared line 55', 'old value'))
   await FileSystem.writeFile(`${tmpDir}/after.txt`, getContent('shared line 55', 'new value'))
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 

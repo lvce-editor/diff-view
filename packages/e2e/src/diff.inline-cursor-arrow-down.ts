@@ -4,11 +4,11 @@ export const name = 'diff.inline-cursor-arrow-down'
 
 // Inline mode has a cursor on the inserted and unchanged rows. ArrowDown moves it to the next line of the
 // modified file, so the deleted row in between is skipped, like VS Code.
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoard, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoard, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before-inline-cursor-arrow-down.txt`, 'keep\nold\nend')
   await FileSystem.writeFile(`${tmpDir}/after-inline-cursor-arrow-down.txt`, 'keep\nnew\nend')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before-inline-cursor-arrow-down.txt`, `${tmpDir}/after-inline-cursor-arrow-down.txt`)
   // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call

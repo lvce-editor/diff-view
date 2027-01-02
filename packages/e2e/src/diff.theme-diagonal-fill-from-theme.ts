@@ -2,13 +2,13 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.theme-diagonal-fill-from-theme'
 
-export const test: Test = async ({ Command, DiffView, expect, Extension, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, Extension, FileSystem, Locator, Workspace }) => {
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/diff-color-theme'))
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'same')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'same\nadded')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
   // The fixture theme sets DiffEditorDiagonalFill to rgb(200, 100, 0).
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/diff-color-theme'))
   // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ColorTheme.setColorTheme', 'test-diff-color-theme')
 

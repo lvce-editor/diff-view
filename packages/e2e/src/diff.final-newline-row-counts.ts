@@ -2,12 +2,12 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.final-newline-row-counts'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'a\nb\n')
   await FileSystem.writeFile(`${tmpDir}/after-same.txt`, 'a\nb\n')
   await FileSystem.writeFile(`${tmpDir}/after-without-newline.txt`, 'a\nb')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   const deletedRows = Locator('.DiffEditorContentLeft .EditorRow.Deletion')
   const insertedRows = Locator('.DiffEditorContentRight .EditorRow.Insertion')

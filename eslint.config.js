@@ -52,4 +52,25 @@ export default defineConfig([
     files: ['packages/e2e-integration/src/**/*.ts'],
     rules: { '@typescript-eslint/prefer-readonly-parameter-types': 'off' },
   },
+  {
+    // test-worker's Test parameter type is not readonly, so this rule reports unchanged e2e files.
+    files: ['packages/e2e/**', 'packages/e2e-integration/**'],
+    rules: { '@typescript-eslint/prefer-readonly-parameter-types': 'off' },
+  },
+  {
+    // These tests cover real DOM input on the diff view.
+    files: ['packages/e2e/**/*.ts', 'packages/e2e-integration/**/*.ts'],
+    rules: {
+      '@typescript-eslint/no-deprecated': [
+        'error',
+        {
+          allow: [
+            { from: 'package', name: 'click', package: '@lvce-editor/test-worker' },
+            { from: 'package', name: 'dispatchEvent', package: '@lvce-editor/test-worker' },
+            { from: 'package', name: 'type', package: '@lvce-editor/test-worker' },
+          ],
+        },
+      ],
+    },
+  },
 ])

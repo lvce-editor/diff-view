@@ -4,11 +4,11 @@ const combiningAcuteAccent = '\u{301}'
 
 export const name = 'diff.coverage-combining-mark-replacement'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, `Cafe${combiningAcuteAccent}`)
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'Cafe')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 

@@ -5,11 +5,11 @@ export const name = 'diff.gutter-indicator-column'
 const minusSign = '\u{2212}'
 
 // Matches the VS Code diff editor: a neutral changed-line gutter, dimmer line numbers and an 11px grey indicator in a 16px column.
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'shared one\nold line\nshared two')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'shared one\nnew line\nshared two')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 

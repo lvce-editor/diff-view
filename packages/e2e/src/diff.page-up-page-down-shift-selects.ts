@@ -12,7 +12,7 @@ const getLines = (): string => {
   return Array.from({ length: lineCount }, (_, index) => `line ${index + 1}`).join('\n')
 }
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoard, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoard, Locator, Workspace }) => {
   // Pin the layout width so the diff stays side by side regardless of widths left by earlier tests in the shared page.
   await Command.execute('Layout.handleResize', defaultWidth, defaultHeight)
   try {
@@ -20,7 +20,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoa
     // Own file names, because a diff with the same files and content that an earlier test scrolled reopens at that position.
     await FileSystem.writeFile(`${tmpDir}/before-page-up-page-down-shift-selects.txt`, getLines())
     await FileSystem.writeFile(`${tmpDir}/after-page-up-page-down-shift-selects.txt`, getLines())
-    await Command.execute('Workspace.setUri', tmpDir)
+    await Workspace.setUri(tmpDir)
 
     await DiffView.open(`${tmpDir}/before-page-up-page-down-shift-selects.txt`, `${tmpDir}/after-page-up-page-down-shift-selects.txt`)
 

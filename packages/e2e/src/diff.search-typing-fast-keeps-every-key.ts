@@ -10,11 +10,11 @@ const wait = async (milliseconds: number): Promise<void> => {
   })
 }
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoard, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoard, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'const weight = 1\nconst total = weight * 2')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'const weight = 2\nconst total = weight * 2')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 

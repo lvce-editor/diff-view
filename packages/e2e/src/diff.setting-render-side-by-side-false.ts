@@ -2,11 +2,11 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.setting-render-side-by-side-false'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Settings }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Settings, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'shared\nold line')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'shared\nnew line')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   const horizontalEditor = Locator('.DiffEditorHorizontal')
   const contentRightRows = Locator('.DiffEditorContentRight .DiffEditorRows')

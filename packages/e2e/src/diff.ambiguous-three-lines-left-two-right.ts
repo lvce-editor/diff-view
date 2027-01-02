@@ -36,7 +36,7 @@ const expectOneOf = async (callbacks: ReadonlyArray<() => Promise<void>>): Promi
   throw toError(errors[0], 'No expected layout matched')
 }
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
     `${tmpDir}/before.ts`,
@@ -53,7 +53,7 @@ renderItem()
 renderItem()
 const afterAnchor = true`,
   )
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.ts`, `${tmpDir}/after.ts`)
 

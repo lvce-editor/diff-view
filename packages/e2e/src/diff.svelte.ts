@@ -6,7 +6,7 @@ export const name = 'diff.svelte'
 export const skip = 1
 const openBrace = '{'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
     `${tmpDir}/left.svelte`,
@@ -26,7 +26,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
 <h1>Hello ${openBrace}name}</h1>
 `,
   )
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/left.svelte`, `${tmpDir}/right.svelte`)
 

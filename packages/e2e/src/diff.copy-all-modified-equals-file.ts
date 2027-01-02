@@ -20,13 +20,13 @@ const waitForClipBoardText = async (ClipBoard: TestApi['ClipBoard'], expected: s
 }
 
 // Ctrl+A, Ctrl+C in the modified side copies the file exactly, empty lines included.
-export const test: Test = async ({ ClipBoard, Command, DiffView, expect, FileSystem, KeyBoard, Locator }) => {
+export const test: Test = async ({ ClipBoard, Command, DiffView, expect, FileSystem, KeyBoard, Locator, Workspace }) => {
   const before = `const greeting = 'hello'\n\nexport { greeting }\n`
   const after = `const greeting = 'hello'\n\n\nconst name = 'world'\n\nexport { greeting, name }\n`
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before-copy-all-modified.ts`, before)
   await FileSystem.writeFile(`${tmpDir}/after-copy-all-modified.ts`, after)
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
   await ClipBoard.enableMemoryClipBoard()
 
   await DiffView.open(`${tmpDir}/before-copy-all-modified.ts`, `${tmpDir}/after-copy-all-modified.ts`)

@@ -10,11 +10,11 @@ const getContent = (changedLine: string): string => {
   return lines.join('\n')
 }
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, getContent('line 500'))
   await FileSystem.writeFile(`${tmpDir}/after.txt`, getContent('changed line 500'))
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
   await Command.execute('DiffView.toggleCollapseUnchangedRegions')

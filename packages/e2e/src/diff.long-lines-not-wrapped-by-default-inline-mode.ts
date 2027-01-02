@@ -2,12 +2,12 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.long-lines-not-wrapped-by-default-inline-mode'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const longLine = 'long line without wrapping '.repeat(60)
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'short\n')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, `short\n${longLine}\n`)
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
   await DiffView.setDiffMode('inline')

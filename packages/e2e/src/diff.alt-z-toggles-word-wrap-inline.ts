@@ -2,13 +2,13 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.alt-z-toggles-word-wrap-inline'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoard, Locator, Settings }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoard, Locator, Settings, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const beforeLine = `${'alt z inline before '.repeat(40)}BEFOREEND`
   const afterLine = `${'alt z inline after '.repeat(40)}AFTEREND`
   await FileSystem.writeFile(`${tmpDir}/before.txt`, beforeLine)
   await FileSystem.writeFile(`${tmpDir}/after.txt`, afterLine)
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   // diffEditor.wordWrap stays at its default ('off'), so the long rows start unwrapped.
   await Settings.update({ 'editor.lineHeight': 20 })

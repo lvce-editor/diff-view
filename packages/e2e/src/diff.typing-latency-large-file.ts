@@ -32,11 +32,11 @@ const wait = async (milliseconds: number): Promise<void> => {
   })
 }
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before-latency.ts`, getContent('before'))
   await FileSystem.writeFile(`${tmpDir}/after-latency.ts`, getContent('after'))
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before-latency.ts`, `${tmpDir}/after-latency.ts`)
 

@@ -13,11 +13,11 @@ const getAfterContent = (): string => {
 
 export const name = 'diff.command-palette-next-change'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, QuickPick, Settings }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, QuickPick, Settings, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, getBeforeContent())
   await FileSystem.writeFile(`${tmpDir}/after.txt`, getAfterContent())
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   // Switching to inline mode saves diffEditor.renderSideBySide; reset it because e2e tests reuse one page.
   try {

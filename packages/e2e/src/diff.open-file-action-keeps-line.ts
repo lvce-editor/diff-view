@@ -13,11 +13,11 @@ const createLines = (prefix: string): string => {
 // The context-menu entry dispatches DiffView.openFile. Opening the host context menu fails on the
 // Windows WebKit runner ("Can't find variable: OffscreenCanvas", host runtime outside this repo), so
 // this test runs the command the entry dispatches; the entry itself is covered by the GetMenuEntries unit tests.
-export const test: Test = async ({ Command, DiffView, Editor, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, Editor, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, createLines('before'))
   await FileSystem.writeFile(`${tmpDir}/after.txt`, createLines('after'))
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 

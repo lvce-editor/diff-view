@@ -12,7 +12,7 @@ const getLines = (replacements: Readonly<Record<number, string>>): string => {
   return Array.from({ length: lineCount }, (_, index) => replacements[index + 1] ?? `line ${index + 1}`).join('\n')
 }
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoard, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoard, Locator, Workspace }) => {
   // Pin the layout width so the diff stays side by side regardless of widths left by earlier tests in the shared page.
   await Command.execute('Layout.handleResize', defaultWidth, defaultHeight)
   try {
@@ -20,7 +20,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoa
     // Own file names, because a diff with the same files and content that an earlier test scrolled reopens at that position.
     await FileSystem.writeFile(`${tmpDir}/before-go-to-line.txt`, getLines({}))
     await FileSystem.writeFile(`${tmpDir}/after-go-to-line.txt`, getLines({ 3: 'changed 3' }))
-    await Command.execute('Workspace.setUri', tmpDir)
+    await Workspace.setUri(tmpDir)
 
     await DiffView.open(`${tmpDir}/before-go-to-line.txt`, `${tmpDir}/after-go-to-line.txt`)
 

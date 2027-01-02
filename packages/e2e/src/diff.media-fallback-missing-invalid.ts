@@ -7,11 +7,12 @@ export const skip = 1
 
 const svgDataUriRegex = /^data:image\/svg\+xml;/
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
-  await Command.execute('Workspace.setUri', tmpDir)
+  await FileSystem.writeFile(`${tmpDir}/left-invalid.mp4`, 'not a video')
 
   await FileSystem.writeFile(`${tmpDir}/right.svg`, '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"></svg>')
+  await Workspace.setUri(tmpDir)
   await DiffView.open(`${tmpDir}/missing-left.svg`, `${tmpDir}/right.svg`)
 
   const beforePane = Locator('.DiffPane--before')
@@ -20,7 +21,6 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   await expect(beforePane).toContainText('Failed to load image')
   await expect(afterImage).toHaveAttribute('src', svgDataUriRegex as unknown as string)
 
-  await FileSystem.writeFile(`${tmpDir}/left-invalid.mp4`, 'not a video')
   await DiffView.open(`${tmpDir}/left-invalid.mp4`, `${tmpDir}/missing-right.mp4`)
 
   await expect(beforePane).toContainText('Failed to load video')

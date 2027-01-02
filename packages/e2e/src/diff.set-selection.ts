@@ -12,11 +12,11 @@ const nearPx = (px: number): string => {
   return new RegExp(String.raw`^(?:${exact}|${below}\d*)px$`) as unknown as string
 }
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Settings }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Settings, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'alpha\nbeta\ngamma')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'alpha\nbeta\ngamma')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await Settings.update({ 'editor.fontFamily': "'Fira Code'", 'editor.fontSize': 15 })
   try {

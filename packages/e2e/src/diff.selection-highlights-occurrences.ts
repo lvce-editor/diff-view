@@ -2,11 +2,11 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.selection-highlights-occurrences'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'alpha beta alpha\ngamma alpha')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'alpha beta alpha\ngamma alpha!')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 

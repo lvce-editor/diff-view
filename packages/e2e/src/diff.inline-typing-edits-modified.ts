@@ -4,11 +4,11 @@ export const name = 'diff.inline-typing-edits-modified'
 
 // Typing in inline mode edits the modified file. The original side keeps its text, so the edited
 // unchanged line turns into a deleted and an inserted row.
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoard, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoard, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before-inline-typing.txt`, 'one\ntwo\nthree')
   await FileSystem.writeFile(`${tmpDir}/after-inline-typing.txt`, 'one\n2\nthree')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before-inline-typing.txt`, `${tmpDir}/after-inline-typing.txt`)
   // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call

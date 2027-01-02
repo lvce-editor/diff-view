@@ -3,11 +3,11 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 export const name = 'diff.unicode-cjk-replacement'
 
 // Line 2 of the edge/unicode.txt comparison fixture: a CJK line with a replaced character run.
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'Hello world\n你好，世界\nEmoji: 👍 🎉\nCafé crème\n')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'Hello world!\n你好，美丽的世界\nEmoji: 👍🏽 🎉 🚀\nCafé crème brûlée\n')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 

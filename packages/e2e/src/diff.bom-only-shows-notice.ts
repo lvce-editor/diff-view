@@ -4,11 +4,11 @@ const bom = '\u{FEFF}'
 
 export const name = 'diff.bom-only-shows-notice'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'alpha\nbeta\ngamma\n')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, `${bom}alpha\nbeta\ngamma\n`)
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 

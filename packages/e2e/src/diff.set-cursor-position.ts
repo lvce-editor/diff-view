@@ -13,11 +13,11 @@ const nearPx = (px: number): string => {
   return new RegExp(String.raw`^(?:${exact}|${below}\d*)px$`) as unknown as string
 }
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Settings }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Settings, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'alpha\nbeta\ngamma')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'alpha\nbeta\ngamma')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   // Cursor positions follow the measured character width. Fira Code at 15px is 9px wide, plus the default letter spacing
   // of 0.5px. At 13px its 7.8px advance is rounded to 8px on Linux Chromium only, so this size keeps the positions

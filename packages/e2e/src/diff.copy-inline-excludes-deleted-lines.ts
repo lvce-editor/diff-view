@@ -21,13 +21,13 @@ const waitForClipBoardText = async (ClipBoard: TestApi['ClipBoard'], expected: s
 
 // In inline mode, a selection across a change copies only the modified text: the deleted
 // line shown between the rows is not part of it, and empty lines are kept.
-export const test: Test = async ({ ClipBoard, Command, DiffView, expect, FileSystem, KeyBoard, Locator }) => {
+export const test: Test = async ({ ClipBoard, Command, DiffView, expect, FileSystem, KeyBoard, Locator, Workspace }) => {
   const before = `const name = formatName(greeting.name)\n\nreturn name\n`
   const after = `const name = formatName(greeting.name.trim())\n\nreturn name\n`
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before-copy-inline.ts`, before)
   await FileSystem.writeFile(`${tmpDir}/after-copy-inline.ts`, after)
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
   await ClipBoard.enableMemoryClipBoard()
 
   await DiffView.open(`${tmpDir}/before-copy-inline.ts`, `${tmpDir}/after-copy-inline.ts`)

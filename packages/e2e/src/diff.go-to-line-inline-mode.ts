@@ -8,11 +8,11 @@ const getLines = (replacements: Readonly<Record<number, string>>): string => {
   return Array.from({ length: lineCount }, (_, index) => replacements[index + 1] ?? `line ${index + 1}`).join('\n')
 }
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoard, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoard, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, getLines({}))
   await FileSystem.writeFile(`${tmpDir}/after.txt`, getLines({ 3: 'changed 3' }))
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
   // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call

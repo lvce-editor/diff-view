@@ -2,13 +2,13 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.setting-word-wrap-off'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Settings }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Settings, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const longLeft = `${'left wrap '.repeat(40)}LEFTEND`
   const longRight = `${'right wrap '.repeat(40)}RIGHTEND`
   await FileSystem.writeFile(`${tmpDir}/before.txt`, `first\n${longLeft}`)
   await FileSystem.writeFile(`${tmpDir}/after.txt`, `first\n${longRight}`)
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   // diffEditor.wordWrap 'off' keeps long lines on one row even when editor.wordWrap is 'on'.
   await Settings.update({ 'diffEditor.wordWrap': 'off', 'editor.lineHeight': 20, 'editor.wordWrap': 'on' })

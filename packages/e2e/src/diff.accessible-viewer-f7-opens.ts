@@ -13,11 +13,11 @@ const getAfterContent = (): string => {
 
 export const name = 'diff.accessible-viewer-f7-opens'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoard, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoard, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, getBeforeContent())
   await FileSystem.writeFile(`${tmpDir}/after.txt`, getAfterContent())
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 

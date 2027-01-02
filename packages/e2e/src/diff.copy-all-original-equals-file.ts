@@ -20,13 +20,13 @@ const waitForClipBoardText = async (ClipBoard: TestApi['ClipBoard'], expected: s
 }
 
 // Ctrl+A, Ctrl+C in the original side copies the file exactly: empty lines and its CRLF line endings included.
-export const test: Test = async ({ ClipBoard, Command, DiffView, expect, FileSystem, KeyBoard, Locator }) => {
+export const test: Test = async ({ ClipBoard, Command, DiffView, expect, FileSystem, KeyBoard, Locator, Workspace }) => {
   const before = `import { formatName } from './format.ts'\r\n\r\nexport interface Greeting {\r\n  name: string\r\n}\r\n\r\n\r\nexport const a = 1\r\n`
   const after = `import { formatName } from './format.ts'\n\nexport interface Greeting {\n  readonly name: string\n}\n`
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before-copy-all-original.ts`, before)
   await FileSystem.writeFile(`${tmpDir}/after-copy-all-original.ts`, after)
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
   await ClipBoard.enableMemoryClipBoard()
 
   await DiffView.open(`${tmpDir}/before-copy-all-original.ts`, `${tmpDir}/after-copy-all-original.ts`)

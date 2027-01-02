@@ -5,11 +5,11 @@ export const name = 'diff.text-cursor'
 // Skip reason: Requires the integrated diff editor focus and cursor fixture.
 export const skip = navigator.platform === 'Win32'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'alpha')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'beta')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
   // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('ColorTheme.setColorTheme', 'slime')
 

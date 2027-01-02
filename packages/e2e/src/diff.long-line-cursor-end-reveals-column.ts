@@ -5,13 +5,13 @@ const RE_NEGATIVE_PIXELS = /^-\d+(\.\d+)?px$/
 
 export const name = 'diff.long-line-cursor-end-reveals-column'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoard, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoard, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const longLeft = `${'l'.repeat(300)}LEFTEND`
   const longRight = `${'r'.repeat(300)}RIGHTEND`
   await FileSystem.writeFile(`${tmpDir}/before.txt`, `first\n${longLeft}`)
   await FileSystem.writeFile(`${tmpDir}/after.txt`, `first\n${longRight}`)
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 

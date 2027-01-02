@@ -2,12 +2,12 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.line-endings-cr-only'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   // Old Mac line endings: lone \r separates the lines.
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'one\rtwo\rthree')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'one\rtwo changed\rthree')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 

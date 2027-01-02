@@ -4,11 +4,11 @@ export const name = 'diff.sash-hover-color'
 
 // The test fixture's hover() dispatches only a synthetic mouseenter, so CSS :hover is not applied here.
 // The :hover rule is covered by the RenderCss unit test. This test checks the sash colour comes from the theme variable.
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'a')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'b')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 

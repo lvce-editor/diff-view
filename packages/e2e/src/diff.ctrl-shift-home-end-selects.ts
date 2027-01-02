@@ -2,12 +2,12 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.ctrl-shift-home-end-selects'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoard, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoard, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   // Own file names, because a diff with the same files and content that an earlier test scrolled reopens at that position.
   await FileSystem.writeFile(`${tmpDir}/before-ctrl-shift-home-end-selects.txt`, 'alpha\nbeta\ngamma')
   await FileSystem.writeFile(`${tmpDir}/after-ctrl-shift-home-end-selects.txt`, 'alpha\nbeta\ngamma')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before-ctrl-shift-home-end-selects.txt`, `${tmpDir}/after-ctrl-shift-home-end-selects.txt`)
 

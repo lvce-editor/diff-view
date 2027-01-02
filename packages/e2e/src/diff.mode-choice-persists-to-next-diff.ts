@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.mode-choice-persists-to-next-diff'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Settings }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Settings, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/first-before.txt`, 'shared\nfirst old')
   await FileSystem.writeFile(`${tmpDir}/first-after.txt`, 'shared\nfirst new')
@@ -10,7 +10,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
   await FileSystem.writeFile(`${tmpDir}/second-after.txt`, 'shared\nsecond new')
   await FileSystem.writeFile(`${tmpDir}/third-before.txt`, 'shared\nthird old')
   await FileSystem.writeFile(`${tmpDir}/third-after.txt`, 'shared\nthird new')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   const horizontalEditor = Locator('.DiffEditorHorizontal')
   const contentRightRows = Locator('.DiffEditorContentRight .DiffEditorRows')

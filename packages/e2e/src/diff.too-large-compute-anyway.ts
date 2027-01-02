@@ -2,13 +2,13 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.too-large-compute-anyway'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Settings }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Settings, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   // 0.001 MB is about 1,049 characters, so the modified side is too large.
   const longLine = 'x'.repeat(2000)
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'alpha\nbeta\ngamma')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, `alpha\n${longLine}\ngamma`)
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await Settings.update({ 'diffEditor.maxFileSize': 0.001 })
   try {

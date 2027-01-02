@@ -10,11 +10,11 @@ const createLines = (prefix: string): string => {
   return Array.from({ length: 100 }, (_, index) => `${prefix} ${index + 1}`).join('\n')
 }
 
-export const test: Test = async ({ Command, DiffView, Editor, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, Editor, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, createLines('before'))
   await FileSystem.writeFile(`${tmpDir}/after.txt`, createLines('after'))
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
   await DiffView.setDiffMode('inline')

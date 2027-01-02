@@ -2,12 +2,12 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.alt-z-toggles-word-wrap'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoard, Locator, Settings }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, KeyBoard, Locator, Settings, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const longRight = `${'alt z right wrap '.repeat(40)}RIGHTEND`
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'first')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, `first\n${longRight}`)
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   // diffEditor.wordWrap stays at its default ('off'), so the long row starts unwrapped.
   await Settings.update({ 'editor.lineHeight': 20 })

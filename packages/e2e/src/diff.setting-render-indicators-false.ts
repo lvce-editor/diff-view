@@ -2,11 +2,11 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.setting-render-indicators-false'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Settings }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Settings, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'shared one\nold line\nshared two')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'shared one\nnew line\nshared two')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   const sideBySideIndicators = Locator('.DiffEditorContentRight .DiffEditorLineNumberIndicator')
   const inlineIndicatorColumn = Locator('.InlineDiffEditor .DiffEditorIndicators')

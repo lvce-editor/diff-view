@@ -2,12 +2,12 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.syntax-highlighting-go-inline-mode'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const shared = `package main\n\nfunc run() int {\n\treturn 2\n}\n`
   await FileSystem.writeFile(`${tmpDir}/before.go`, `${shared}var value = 1\n`)
   await FileSystem.writeFile(`${tmpDir}/after.go`, `${shared}var value = 3\n`)
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.go`, `${tmpDir}/after.go`)
   await DiffView.setDiffMode('inline')

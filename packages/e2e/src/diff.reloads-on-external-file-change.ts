@@ -4,11 +4,11 @@ export const name = 'diff.reloads-on-external-file-change'
 
 // A file shown in the diff changes outside the diff view, for example when a line is appended in a terminal.
 // The diff updates without reopening it or running a command.
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'alpha\nbeta')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'alpha\nbeta')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 

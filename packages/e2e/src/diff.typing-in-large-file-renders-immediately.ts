@@ -23,11 +23,11 @@ const getMedian = (values: readonly number[]): number => {
 }
 
 // Each key must show up right away instead of after both 10,000-line files were re-diffed and re-tokenized.
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before-large.ts`, getContent('before'))
   await FileSystem.writeFile(`${tmpDir}/after-large.ts`, getContent('after'))
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before-large.ts`, `${tmpDir}/after-large.ts`)
 

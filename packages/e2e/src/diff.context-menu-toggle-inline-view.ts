@@ -9,11 +9,11 @@ export const skip = isWindowsWebKit
 
 export const name = 'diff.context-menu-toggle-inline-view'
 
-export const test: Test = async ({ Command, ContextMenu, DiffView, expect, FileSystem, Locator, Settings }) => {
+export const test: Test = async ({ ContextMenu, DiffView, expect, FileSystem, Locator, Settings, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'same\nbefore\nshared')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'same\nafter\nshared')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   // Toggling saves diffEditor.renderSideBySide; reset it because e2e tests reuse one page.
   try {

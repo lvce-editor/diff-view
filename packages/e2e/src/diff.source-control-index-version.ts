@@ -2,11 +2,11 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.source-control-index-version'
 
-export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, Main }) => {
+export const test: Test = async ({ expect, Extension, FileSystem, Locator, Main, Workspace }) => {
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/mock-source-control-provider'))
   const tmpDir = await FileSystem.getTmpDir()
-  await Command.execute('Workspace.setUri', tmpDir)
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/mock-source-control-provider'))
   await FileSystem.writeFile(`${tmpDir}/src/file.txt`, 'working tree version')
+  await Workspace.setUri(tmpDir)
   // A staged file compares its HEAD version with its staged (INDEX) version, like VS Code.
   const getUri = (ref: string): string => {
     const query = new URLSearchParams({ file: 'src/file.txt', group: 'index', provider: 'test-source-control', ref, root: tmpDir })

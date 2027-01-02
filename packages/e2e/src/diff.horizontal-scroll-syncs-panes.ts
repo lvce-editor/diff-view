@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.horizontal-scroll-syncs-panes'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Settings }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Settings, Workspace }) => {
   // Firefox scales wheel deltas by application.scrollspeed.firefox (5 by default); pin 1 so the pixel offsets below apply.
   // Reset it afterwards because e2e tests reuse one page.
   await Settings.update({ 'application.scrollspeed.firefox': 1 })
@@ -13,7 +13,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
     // Own file names, because a diff with the same files and content that an earlier test scrolled reopens at that position.
     await FileSystem.writeFile(`${tmpDir}/before-syncs-panes.txt`, `first\n${longLeft}`)
     await FileSystem.writeFile(`${tmpDir}/after-syncs-panes.txt`, `first\n${longRight}`)
-    await Command.execute('Workspace.setUri', tmpDir)
+    await Workspace.setUri(tmpDir)
 
     await DiffView.open(`${tmpDir}/before-syncs-panes.txt`, `${tmpDir}/after-syncs-panes.txt`)
 

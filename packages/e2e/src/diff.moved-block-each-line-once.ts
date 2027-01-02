@@ -19,11 +19,11 @@ for (let index = 0; index < 6; index += 1) {
 otherFunctions.pop()
 
 // The function moves from the top of the file to the bottom. Side-by-side rows must show each line once, not twice.
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, [...movedFunction, ...otherFunctions].join('\n'))
   await FileSystem.writeFile(`${tmpDir}/after.txt`, [...otherFunctions, ...movedFunction].join('\n'))
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 

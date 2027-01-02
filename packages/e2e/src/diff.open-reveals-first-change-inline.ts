@@ -16,11 +16,11 @@ const getContent = (changedLine: string): string => {
   return lines.join('\n')
 }
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, getContent('old value'))
   await FileSystem.writeFile(`${tmpDir}/after.txt`, getContent('new value'))
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
   // A narrow editor opens the diff in inline mode.
   await Command.execute('Layout.handleResize', 760, 600)
   try {

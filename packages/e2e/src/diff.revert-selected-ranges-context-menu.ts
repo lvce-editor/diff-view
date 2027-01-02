@@ -6,11 +6,11 @@ export const name = 'diff.revert-selected-ranges-context-menu'
 // Windows WebKit runner with "Can't find variable: OffscreenCanvas" (host runtime, outside this repo),
 // and the repo's other context-menu tests are skipped for the same reason. This test therefore runs the
 // command the entry dispatches. The entry itself is covered by the GetMenuEntries unit tests.
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'one\ntwo\nthree\nfour')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'one\nTWO\nthree\nfour\nfive')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 

@@ -3,11 +3,11 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 export const name = 'diff.inline-inner-highlight-emoji'
 
 // A replaced emoji is highlighted as a whole on both rows, never as a lone surrogate half (both emoji share the same high surrogate).
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, `first\nlaunch: 😀 now\nlast`)
   await FileSystem.writeFile(`${tmpDir}/after.txt`, `first\nlaunch: 😎 now\nlast`)
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 

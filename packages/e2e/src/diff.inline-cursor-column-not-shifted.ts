@@ -5,11 +5,11 @@ export const name = 'diff.inline-cursor-column-not-shifted'
 // Clicks in inline mode map a column to the row text. This checks the DOM invariant that
 // the mapping depends on: the row text starts at source column 0, and no marker is
 // rendered inside the row.
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, `value = 1\nbefore line\nshared`)
   await FileSystem.writeFile(`${tmpDir}/after.txt`, `value = 1\nafter line\nshared`)
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
   // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call

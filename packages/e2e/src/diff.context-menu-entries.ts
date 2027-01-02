@@ -9,11 +9,11 @@ export const skip = isWindowsWebKit
 
 export const name = 'diff.context-menu-entries'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'same\nbefore\nshared')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'same\nafter\nshared')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 

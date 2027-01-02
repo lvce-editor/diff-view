@@ -93,7 +93,7 @@ const createExpectedRightGutterItems = (blankBlockPosition: number, visibleBlock
   return items
 }
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const beforeBlockCount = 6
   const afterBlockCount = 3
@@ -101,7 +101,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
 
   await FileSystem.writeFile(`${tmpDir}/before.ts`, createFileContent(beforeBlockCount))
   await FileSystem.writeFile(`${tmpDir}/after.ts`, createFileContent(afterBlockCount))
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.ts`, `${tmpDir}/after.ts`)
 

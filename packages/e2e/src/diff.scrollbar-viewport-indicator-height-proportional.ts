@@ -14,13 +14,13 @@ const getLongContent = (firstLine: string): string => {
   return lines.join('\n')
 }
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
   await Command.execute('Layout.handleResize', defaultWidth, defaultHeight)
   try {
     const tmpDir = await FileSystem.getTmpDir()
     await FileSystem.writeFile(`${tmpDir}/before.txt`, getLongContent('before first'))
     await FileSystem.writeFile(`${tmpDir}/after.txt`, getLongContent('after first'))
-    await Command.execute('Workspace.setUri', tmpDir)
+    await Workspace.setUri(tmpDir)
 
     await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 

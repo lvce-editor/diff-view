@@ -2,11 +2,11 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'diff.command-palette-toggle-inline'
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, QuickPick, Settings }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, QuickPick, Settings, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'same\nbefore\nshared')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'same\nafter\nshared')
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   // Toggling saves diffEditor.renderSideBySide; reset it because e2e tests reuse one page.
   try {

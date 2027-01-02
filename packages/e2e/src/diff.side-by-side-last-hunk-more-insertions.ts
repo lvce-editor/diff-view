@@ -4,7 +4,7 @@ export const name = 'diff.side-by-side-last-hunk-more-insertions'
 
 // An earlier hunk deletes rows on the left, so the aligned row count exceeds both raw line counts.
 // The last hunk deletes one line and inserts three, which must stay reachable at the bottom.
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const shared = Array.from({ length: 80 }, (_, index) => `shared ${index + 1}`)
   await FileSystem.writeFile(
@@ -12,7 +12,7 @@ export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locato
     [...shared.slice(0, 40), 'drop 1', 'drop 2', 'drop 3', ...shared.slice(40), 'old tail'].join('\n'),
   )
   await FileSystem.writeFile(`${tmpDir}/after.txt`, [...shared, 'new tail 1', 'new tail 2', 'new tail 3'].join('\n'))
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 

@@ -6,13 +6,13 @@ export const name = 'diff.stage-selected-ranges-context-menu'
 // Windows WebKit runner with "Can't find variable: OffscreenCanvas" (host runtime, outside this repo),
 // as described in diff.revert-selected-ranges-context-menu. This test therefore runs the command the
 // entry dispatches. The entry itself is covered by the GetMenuEntries unit tests.
-export const test: Test = async ({ Command, DiffView, Extension, FileSystem }) => {
+export const test: Test = async ({ Command, DiffView, Extension, FileSystem, Workspace }) => {
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/mock-source-control'))
   const tmpDir = await FileSystem.getTmpDir()
-  await Command.execute('Workspace.setUri', tmpDir)
   // The fixture stands in for the Git extension and records git.stageRanges calls.
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/mock-source-control'))
   await FileSystem.writeFile(`${tmpDir}/before.txt`, 'one\ntwo\nthree\nfour')
   await FileSystem.writeFile(`${tmpDir}/after.txt`, 'one\nTWO\nthree\nfour\nfive')
+  await Workspace.setUri(tmpDir)
 
   await DiffView.open(`${tmpDir}/before.txt`, `${tmpDir}/after.txt`)
 

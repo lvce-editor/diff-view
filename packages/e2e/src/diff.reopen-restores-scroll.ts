@@ -11,13 +11,13 @@ const getContent = (changedLine: string): string => {
   return lines.join('\n')
 }
 
-export const test: Test = async ({ Command, DiffView, expect, FileSystem, Locator, Main, Settings }) => {
+export const test: Test = async ({ DiffView, expect, FileSystem, Locator, Main, Settings, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/before.txt`, getContent('old value'))
   await FileSystem.writeFile(`${tmpDir}/after.txt`, getContent('new value'))
   await FileSystem.writeFile(`${tmpDir}/before-inline.txt`, getContent('old inline value'))
   await FileSystem.writeFile(`${tmpDir}/after-inline.txt`, getContent('new inline value'))
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
 
   // Side by side: scroll from the first change down to line 151, close and reopen.
   const firstLeftRow = Locator('.DiffEditorContentLeft .EditorRow').nth(0)
